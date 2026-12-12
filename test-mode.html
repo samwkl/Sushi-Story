@@ -60,7 +60,7 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .bar{pointer-events:auto;display:flex;gap:3px;padding:6px calc(env(safe-area-inset-right) + 6px) calc(env(safe-area-inset-bottom) + 6px) calc(env(safe-area-inset-left) + 6px);border-radius:0;background:var(--indigo);box-shadow:0 6px 14px rgba(0,0,0,.3)}
 .bar button{flex:1 1 0;min-height:50px;border:0;border-radius:10px;background:rgba(255,255,255,.1);color:#fff;font-weight:900;font-size:min(15px,3.3vw);padding:0 1px;white-space:nowrap;letter-spacing:-.01em}
 .bar button.on{background:var(--salmon)}
-#tabs{flex-wrap:wrap}#tabs button{flex:1 1 calc(12.5% - 3px)}#tabs button:is([data-t="reg"],[data-t="ad"],[data-t="ach"]){flex-basis:calc(30% - 3px);min-height:38px}
+#tabs{flex-wrap:wrap}#tabs button{flex:1 1 calc(12.5% - 3px)}#tabs button:is([data-t="reg"],[data-t="ad"],[data-t="ach"]){flex-basis:calc(30% - 3px);min-height:38px}#tabs button.due{position:relative}#tabs button.due::after{content:'';position:absolute;top:5px;right:8px;width:9px;height:9px;border-radius:50%;background:#e0554a;border:1.5px solid #fff}
 .bk,.bl{display:flex;justify-content:space-between;align-items:center;gap:10px}.bk>:last-child,.bl>:last-child{flex:none;font-weight:700;white-space:nowrap}.bk small,.bl small{display:block;font-size:12px;line-height:1.45;opacity:.8;font-weight:400}.bl s{opacity:.7}
 .bk>span:nth-last-child(2),.bl>span:nth-last-child(2){flex:1;min-width:0}.bl>canvas{width:40px;height:40px;flex:none}.bl>svg{width:30px;height:30px;margin:5px;flex:none}.bk>svg{width:24px;height:24px;flex:none}.bkt{font-size:15px}.bkt .bk{padding:6px 4px;border-bottom:1px solid var(--line)}.bkt summary{list-style:none;cursor:pointer}.bkt summary::-webkit-details-marker{display:none}.bkt summary::after{content:'›';display:inline-block;flex:none;width:14px;margin-left:6px;text-align:center;opacity:.65;font-size:22px;font-weight:700;line-height:1;transition:transform .2s}.bkt details[open]>summary::after{transform:rotate(90deg)}.bkt>.bk::after{content:'';width:14px;margin-left:6px;flex:none}
 .bls{background:rgba(255,255,255,.05);border-radius:0 0 10px 10px;padding:2px 10px;font-size:14px}.bls .bl{padding:6px 0;border-bottom:1px solid var(--line)}.bls .bl:last-child{border-bottom:0}.bls.pg1{border-radius:10px;margin:8px 0;font-size:15px}
@@ -1631,7 +1631,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v168';
+const GAMEV='v169';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2701,7 +2701,11 @@ function endYear(){
   `<h2>Year ${y} sushi ranking</h2><p>You placed <b>#${rank}</b> this year! ${rank===1?'Best in town, amazing!':rank<=3?'You made the podium!':'Try again next year!'}</p>${tbl}<p>Reward: ¥${fmt(m)}, ${rp} research points</p><p class="ds">Rivals get stronger every year.</p>`));
  S.yearRev=0;
 }
-function checkAch(){for(const a of ACH)if(!S.ach[a[0]]&&a[3]()){S.ach[a[0]]=1;S.rp+=a[4];log(T(`成就達成：「${a[1]}」研究點 +${a[4]}`,`Achievement: "${achN(a)}" research +${a[4]}`));dirty=1}}
+// meeting a condition only makes the achievement ready (and it stays ready); the player unlocks it in the Awards tab
+const achReady=a=>!S.ach[a[0]]&&!!(S.achR&&S.achR[a[0]]);
+function checkAch(){S.achR=S.achR||{};for(const a of ACH)if(!S.ach[a[0]]&&!S.achR[a[0]]&&a[3]()){S.achR[a[0]]=1;log(T(`成就可以解鎖：「${a[1]}」，到「成就」頁領取`,`Achievement ready: "${achN(a)}" — unlock it in "Awards"`));dirty=1}achDot()}
+function achDot(){const e=document.querySelector('#tabs [data-t="ach"]');if(e)e.classList.toggle('due',ACH.some(achReady))}
+function achGet(k){const a=ACH.find(x=>x[0]===k);if(!a||!achReady(a))return;S.ach[k]=1;delete S.achR[k];S.rp+=a[4];popEl('[data-act="achGet"][data-k="'+k+'"]');log(T(`成就解鎖：「${a[1]}」研究點 +${a[4]}`,`Achievement unlocked: "${achN(a)}" research +${a[4]}`));achDot();save();render()}
 
 function step(dt){
  S.t+=dt;if(S.t>=DAY){S.t-=DAY;newDay();dirty=1}
@@ -3759,7 +3763,7 @@ function render(){
  }
  else if(tab==='ach'){
   h+=`<div class="card"><div class="nm">${T('已達成','Achieved')}：${Object.keys(S.ach).length}/${ACH.length}</div></div>`;
-  for(const a of ACH)if(a[0]!=='fr1'||S.tabs.fr)h+=`<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><div><div class="nm">${achN(a)}</div><div class="ds">${achD(a)}${T('｜獎勵 ',' · reward ')}${a[4]}${T(' 研究點',' research pts')}</div></div>${S.ach[a[0]]?`<span class="done">${T('達成','Done')}</span>`:`<span class="ds">${T('未達成','Not yet')}</span>`}</div>`;
+  for(const a of [...ACH].sort((p,q)=>achReady(q)-achReady(p)))if(a[0]!=='fr1'||S.tabs.fr)h+=`<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><div><div class="nm">${achN(a)}</div><div class="ds">${achD(a)}${T('｜獎勵 ',' · reward ')}${a[4]}${T(' 研究點',' research pts')}</div></div>${S.ach[a[0]]?`<span class="done">${T('達成','Done')}</span>`:achReady(a)?btn('achGet',T('解鎖','Unlock'),0,`data-k="${a[0]}"`):`<span class="ds">${T('未達成','Not yet')}</span>`}</div>`;
   h+=`<h3>${T('總紀錄','All-time records')}</h3><div class="ds">${T(`總共服務 ${fmt(S.life.served)} 位客人｜總收入 ¥${fmt(S.life.earned)}`,`Guests served ${fmt(S.life.served)} · total income ¥${fmt(S.life.earned)}`)}${S.tabs.fr?T(`｜開設過 ${S.fr} 間分店`,` · branches opened ${S.fr}`):''}</div>`;
  }
  if(tab==='fr'){const C=chainOf(),n=1+Object.keys(C.shops).length,rq=brReq();
@@ -4281,7 +4285,7 @@ function extendShop(){const e=S.ext||0;if(e>=4)return;const x=extInfo(e+1);if(S.
  celebrate('🔨',T('擴建完成！','Extension done!'),T(`店面${x.row?'加了一行':'加了一列'}，現在是 ${COLS()}×${DEP()}。每月租金變為 ¥${fmt(rentNow())}。`,`Your shop gained a ${x.row?'row':'column'} and is now ${COLS()}×${DEP()}. Rent is now ¥${fmt(rentNow())}/month.`)+(S.ext>=4?'<br>'+T('下一次是大型擴建，會解鎖更多傢俬和功能！','Next is a big extension, with more furniture and features!'):''),
   [T(`人氣達到 ${x.fame}`,`Reached ${x.fame} fame`),T('上次工程後已營業 2 個月','2 months since the last works'),T('招待了足夠的客人，座位亦已善用','Served enough guests and used the seats well'),T(`支付 ¥${fmt(x.cost)} 擴建費`,`Paid ¥${fmt(x.cost)} for the work`),T('新的地方會閃動數秒','The new floor flashes for a few seconds')])}
 // ===== chain: every shop sits on one map; you run one at a time, and managers keep the others going =====
-const SHARED=new Set(['v','fg','fgInit','money','fame','rp','day','month','year','t','res','nid','plates','fr','ach','life','speed','saved','seen','acc','pix','tabs','lang','tut','tutEnd','htut','hired','tutTr','chain','gOn','yearRev','runEarned','newsCd','mktIdx','satTut','hap','uq','branches','dname','aucM','aucMs','ev','store']);
+const SHARED=new Set(['v','fg','fgInit','money','fame','rp','day','month','year','t','res','nid','plates','fr','ach','life','speed','saved','seen','acc','pix','tabs','lang','achR','tut','tutEnd','htut','hired','tutTr','chain','gOn','yearRev','runEarned','newsCd','mktIdx','satTut','hap','uq','branches','dname','aucM','aucMs','ev','store']);
 // each new branch asks for more cash in hand; the money is only checked, never taken
 const BR_CASH=[150000,200000,300000,450000],brNeed=()=>BR_CASH[Math.min(3,Object.keys(chainOf().shops).length)],brGain=()=>Math.max(1,Math.floor(Math.sqrt(S.runEarned/30000)));
 const chainOf=()=>S.chain||(S.chain={cur:'home',shops:{}}),ownedLoc=k=>curLoc()===k||!!chainOf().shops[k],locN=k=>T(...LOC[k].n);
@@ -4425,6 +4429,7 @@ const onAct=e=>{
  if(a==='cxl'){cxL=k;render();return}
  if(a==='regP'){const [l,i]=k.split(':'),o=cxShop(l);if(o)regProfile(regList(l,o.reg)[+i],o.reg[i]);return}
  if(a==='shop')upgradeShop();
+ if(a==='achGet')achGet(k);
  if(a==='ext')extendShop();
  if(a==='ad'){adBuy(k);return}
  if(a==='tree'){treeLearn(k);return}
