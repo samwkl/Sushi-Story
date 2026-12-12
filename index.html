@@ -40,7 +40,7 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fame{margin-left:auto;font-weight:900;display:flex;align-items:center}
 .hmoney{font-weight:900;font-size:21px;line-height:1.25;display:flex;justify-content:flex-end;align-items:center;padding:4px 10px 0;white-space:nowrap}
 .hmoney.neg{color:#c0392b}
-.hsmall{display:flex;justify-content:flex-end;gap:12px;padding:2px 10px 7px;font-size:14px;font-weight:900;white-space:nowrap}.hsmall span[hidden]{display:none!important}.hsmall span{display:flex;align-items:center}.hcard:has(.heat:not([hidden])) .hsmall{padding-bottom:2px}.heat{display:flex;align-items:center;gap:5px;line-height:14px;padding:0 10px 5px;font-size:13px;font-weight:900}.heat[hidden]{display:none}.heat i{flex:1;min-width:70px;height:10px;border-radius:5px;background:rgba(0,0,0,.18);position:relative;overflow:hidden}.heat b{position:absolute;left:0;top:0;bottom:0;background:#43a95a}.heat.mid b{background:#e8b32a}.heat.low b{background:#e0322a}.heat u{position:absolute;left:80%;top:0;bottom:0;width:2px;background:currentColor}.heat em{font-style:normal;min-width:34px;text-align:right}.heat.low em{color:#e0322a}
+.hsmall{display:flex;justify-content:flex-end;gap:12px;padding:2px 10px 7px;font-size:14px;font-weight:900;white-space:nowrap}.hsmall span[hidden]{display:none!important}.hsmall span{display:flex;align-items:center}.hcard:has(.heat:not([hidden])) .hsmall{padding-bottom:2px}.heat{display:flex;align-items:center;gap:5px;line-height:14px;padding:0 10px 5px;font-size:13px;font-weight:900}.heat[hidden]{display:none}.heat i{flex:1;min-width:70px;height:10px;border-radius:5px;background:rgba(0,0,0,.18);position:relative;overflow:hidden}.heat b{position:absolute;left:0;top:0;bottom:0;background:#43a95a}.heat.mid b{background:#e8b32a}.heat.low b{background:#e0322a}.heat u{position:absolute;left:80%;top:0;bottom:0;width:2px;background:currentColor}.heat em{font-style:normal;font-variant-numeric:tabular-nums;min-width:52px;text-align:right}.heat.low em{color:#e0322a}
 /* tools under the cards */
 .tools{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 96px);max-width:760px;margin:auto;padding:0 calc(env(safe-area-inset-right) + 6px) 0 calc(env(safe-area-inset-left) + 6px);display:flex;justify-content:space-between;align-items:flex-start;gap:6px;pointer-events:none}
 .lt{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
@@ -1601,7 +1601,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v174';
+const GAMEV='v175';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2517,6 +2517,8 @@ function pay(c){
  if(c.critic){if(sat>=70){boost(60,30);toast('🧐',T('食評家評分','Critic verdict')+' ★★★★★',T('這裏的壽司值得專程來品嚐！','This sushi is worth a special trip!'),fxTxt(60,30))}else{boost(-25,-15);toast('🧐',T('食評家評分','Critic verdict')+' ★★',T('質素仍有進步空間……','There is still room for improvement…'),fxTxt(-25,-15))}}
  floats.push({x:c.x,y:c.y,z:c.seat.z,txt:'+'+fmt(amt),col:'#8ee07a',t:1.4,coin:1});
  if(sat>=85&&Math.random()<.06)review(true,d,primeD(d)?'prime':c.waitDone<8?'fast':'tasty');
+ // a regular (affection already full) paying the bill adds a touch of heat
+ if(c.reg!=null&&regSt(REG[c.reg]).u)boost(0,.1);
  if(c.reg!=null)regPaid(c,amt);
  if(sat>=80)floats.push({x:c.x+.25,y:c.y-.25,z:c.seat.z+14,txt:'♥',col:'#ff7a8a',t:1});
 }
@@ -2787,9 +2789,9 @@ function heatStep(dt){const t=S.trend||0;if(!S.tabs.ad){S.trend=Math.max(t,100);
  if(!ADS.some(a=>adOn(a.k)))S.trend=Math.max(Math.min(t,HEAT_MIN),t-dt*HEAT_DAY/DAY);
  if(S.trend<HEAT_MIN)S.trend=HEAT_MIN;
  const low=heatLow();if(low&&!S.heatWarn)log(T(`熱度只剩 ${Math.round(S.trend)}%，客人少了，到「廣告」頁宣傳吧`,`Heat is down to ${Math.round(S.trend)}% and guests are thinning out: advertise in the Ads tab`));S.heatWarn=low?1:0}
-const heatLow=()=>!!S.tabs.ad&&Math.round(S.trend||0)<=HEAT_LOW;
+const heatLow=()=>!!S.tabs.ad&&Math.round((S.trend||0)*100)<=HEAT_LOW*100;
 // the heat gauge in the money card: green above 80, yellow from 40 to 80, red below 40; the notch marks 80
-function heatBar(){const e=$('#hHeat'),v=Math.round(S.trend||0);e.hidden=!S.tabs.ad;if(e.dataset.v!==String(v)){e.dataset.v=v;e.className='heat '+(v>80?'':v>=40?'mid':'low');e.innerHTML=`${IC.flame}<i><b style="width:${v}%"></b><u></u></i><em>${v}%</em>`}
+function heatBar(){const e=$('#hHeat'),n=Math.round((S.trend||0)*100)/100,v=n.toFixed(2);e.hidden=!S.tabs.ad;if(e.dataset.v!==v){e.dataset.v=v;e.className='heat '+(n>80?'':n>=40?'mid':'low');e.innerHTML=`${IC.flame}<i><b style="width:${v}%"></b><u></u></i><em>${v}%</em>`}
  const t=document.querySelector('#tabs [data-t="ad"]');if(t)t.classList.toggle('due',heatLow())}
 // below 40 the old master steps in, once each time it sinks that far
 function heatTalk(){if(!S.tabs.ad)return;if(S.trend>=50){S.heatTalk=0;return}
@@ -4053,7 +4055,7 @@ const HELP=[
   ['⭐','分數有甚麼用','What the score does',['80 分或以上：客人頭上出現心心，這一餐多付 15%。','高於 45 分：人氣上升，分數越高升得越快。低於 45 分：人氣下跌。','每位客人分開計算，只看為他做壽司和送餐的員工。只有一位高手並不足夠，整隊人都要好。'],['80 or more: a heart appears over the guest, who pays 15% extra for the meal.','Above 45: fame rises, faster for higher scores. Below 45: fame falls.','Each guest is counted separately, by the staff who made and carried that plate. One star is not enough: the whole team has to be good.']],
   ['🔪','五項能力的作用','What each ability does',['廚藝：廚師做得更快，客人更滿意；飲品員的飲品賣得更貴。','服務：侍應令客人更滿意、付更多錢，熟練之後更可以一次端幾碟壽司；飲品員的飲品亦賣得更貴。','速度：走路更快；廚師做壽司亦會更快。','清潔：清潔員清理得更快。','管理：只有升為店長後才有用，令全店收入增加。'],['Cooking: chefs work faster and please guests more; drinks staff sell drinks for more.','Service: waiters please guests more and earn more, and with practice they carry several plates at once; drinks staff also sell drinks for more.','Speed: everyone walks faster, and chefs also make sushi faster.','Cleaning: cleaners tidy up faster.','Management: only counts once promoted to manager, and raises the whole shop\'s income.']],
   ['💬','評語','Reviews',['客人離開時頭上會出現評語，可以從中知道哪方面需要改善，例如等太久或太骯髒。'],['Guests show a comment as they leave. It tells you what to fix, such as long waits or a dirty shop.']],
-  ['💬','熟客','Regulars',['有些客人會在用餐後和你聊天。不同的回應帶來不同的結果：可能影響好感度、人氣、熱度、資金或研究點，也可能甚麼都沒有改變。','每次光臨最多聊一次。好感度滿了，客人就會成為熟客。進度可以在「熟客」頁查看。','亦有人因雜誌採訪、明星包場而成為熟客。','熟客會記錄在「熟客」頁，點擊即可查看他們的資料卡，包括本名、職業和最愛的壽司。'],['Some guests chat with you after their meal. Each answer leads somewhere different: it may move affection, fame, heat, money or research, or change nothing at all.','There is at most one chat per visit. When affection is full, the guest becomes a regular. See the progress in "Regulars".','Others become regulars through a magazine interview or a celebrity buy-out.','They are listed in "Regulars". Tap one to see their card: real name, job and favourite sushi.']]]],
+  ['💬','熟客','Regulars',['有些客人會在用餐後和你聊天。不同的回應帶來不同的結果：可能影響好感度、人氣、熱度、資金或研究點，也可能甚麼都沒有改變。','每次光臨最多聊一次。好感度滿了，客人就會成為熟客。熟客每次結帳，熱度 +0.1%。進度可以在「熟客」頁查看。','亦有人因雜誌採訪、明星包場而成為熟客。','熟客會記錄在「熟客」頁，點擊即可查看他們的資料卡，包括本名、職業和最愛的壽司。'],['Some guests chat with you after their meal. Each answer leads somewhere different: it may move affection, fame, heat, money or research, or change nothing at all.','There is at most one chat per visit. When affection is full, the guest becomes a regular. Each time a regular pays the bill, heat rises by 0.1%. See the progress in "Regulars".','Others become regulars through a magazine interview or a celebrity buy-out.','They are listed in "Regulars". Tap one to see their card: real name, job and favourite sushi.']]]],
  ['店舖','Your shop',[
   ['🔨','放置傢俬','Placing furniture',['在「建設」按傢俬旁的價錢按鈕，再點擊淺綠色的格子即可放下。可以連續放置多件，完成後按「完成」。','放置前可以按「轉向」改變方向。','地上的傢俬（包括座墊和椅子）都會擋路。紅色格子是門口或唯一的通道，不能放置傢俬。'],['In "Shop", tap the price button next to an item, then tap a light green square. Keep tapping to place more, then tap "Done".','Tap "Turn" before placing to change its direction.','All furniture on the floor blocks the way, cushions and chairs included. Red squares are the door or the only way through, so nothing can go there.']],
   ['🏪','倉庫','Storage',['店內太擠、沒有位置重新擺放時，可以先把傢俬收起。點擊傢俬，再按「放入倉庫」，等級會保留，不收任何費用。','在「建設」按右邊的「倉庫」（木箱圖案），可以看到所有收起的傢俬，相同的會疊在一起，例如「x3」。點擊圖示就可以取出放置，或者賣出。'],['When the shop is too crowded to rearrange, put some furniture away first. Tap it, then "Store". It keeps its level and costs nothing.','The "Storage" button (a crate) in "Shop" shows everything you have put away, with identical pieces piled up, such as "x3". Tap a picture to place it again or sell it.']],
