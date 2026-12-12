@@ -35,12 +35,12 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .hud{position:absolute;top:0;left:0;right:0;max-width:760px;margin:auto;padding:calc(env(safe-area-inset-top) + 6px) calc(env(safe-area-inset-right) + 6px) 0 calc(env(safe-area-inset-left) + 6px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6px;pointer-events:none}
 .hcard{background:var(--wood);color:var(--ink2);border:2px solid #fffaf0;border-radius:12px;overflow:hidden;box-shadow:0 2px 0 #b98f55,0 6px 14px rgba(0,0,0,.28)}
 .hdate{background:var(--indigo);color:#fff;font-weight:900;font-size:14px;padding:2px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hrow{display:flex;align-items:center;gap:6px;padding:5px 10px 7px;font-size:14px;white-space:nowrap}
+.hcash{display:flex;flex-direction:column;justify-content:center;gap:4px}.hrow{display:flex;align-items:center;gap:6px;padding:4px 10px 0;font-size:14px;white-space:nowrap}
 .hshop{font-weight:900;color:var(--indigo);overflow:hidden;text-overflow:ellipsis}
 .fame{margin-left:auto;font-weight:900;display:flex;align-items:center}
-.hmoney{font-weight:900;font-size:21px;line-height:1.25;display:flex;justify-content:flex-end;align-items:center;padding:4px 10px 0;white-space:nowrap}
+.hmoney{font-weight:900;font-size:21px;line-height:1.25;display:flex;justify-content:flex-end;align-items:center;padding:0 10px;white-space:nowrap}
 .hmoney.neg{color:#c0392b}
-.hsmall{display:flex;justify-content:flex-end;gap:12px;padding:2px 10px 7px;font-size:14px;font-weight:900;white-space:nowrap}.hsmall span[hidden]{display:none!important}.hsmall span{display:flex;align-items:center}.hcard:has(.heat:not([hidden])) .hsmall{padding-bottom:2px}.heat{display:flex;align-items:center;gap:5px;line-height:14px;padding:0 10px 5px;font-size:13px;font-weight:900}.heat[hidden]{display:none}.heat i{flex:1;min-width:70px;height:10px;border-radius:5px;background:rgba(0,0,0,.18);position:relative;overflow:hidden}.heat b{position:absolute;left:0;top:0;bottom:0;background:#43a95a}.heat.mid b{background:#e8b32a}.heat.low b{background:#e0322a}.heat u{position:absolute;left:80%;top:0;bottom:0;width:2px;background:currentColor}.heat em{font-style:normal;font-variant-numeric:tabular-nums;min-width:52px;text-align:right}.heat.low em{color:#e0322a}
+.hsmall{display:flex;gap:12px;overflow:hidden;padding:2px 10px 6px;font-size:14px;font-weight:900;white-space:nowrap}.hsmall span[hidden]{display:none!important}.hsmall span{display:flex;align-items:center}.heat{display:flex;align-items:center;gap:5px;margin:0 7px;line-height:1}.heat[hidden]{display:none}.heat i{flex:1;min-width:0;height:19px;border-radius:10px;background:#6d5a45;position:relative;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.45)}.heat b{position:absolute;left:0;top:0;bottom:0;background:#38a152}.heat.mid b{background:#d99a12}.heat.low b{background:#d8332b}.heat u{position:absolute;left:80%;top:0;bottom:0;width:2px;background:#fff;opacity:.85}.heat em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:900;color:#fff;text-shadow:0 0 3px #000,0 1px 2px #000;z-index:1}
 /* tools under the cards */
 .tools{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 96px);max-width:760px;margin:auto;padding:0 calc(env(safe-area-inset-right) + 6px) 0 calc(env(safe-area-inset-left) + 6px);display:flex;justify-content:space-between;align-items:flex-start;gap:6px;pointer-events:none}
 .lt{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
@@ -260,8 +260,8 @@ tr.me td{font-weight:900;color:var(--salmon)}
 <div id="app">
   <canvas id="cv"></canvas>
   <header class="hud">
-    <div class="hcard"><div class="hdate" id="hDate">第1年 1月 1日</div><div class="hrow"><span class="hshop" id="shopname"></span><span class="fame" id="hFame">人氣 0</span></div></div>
-    <div class="hcard"><div class="hmoney" id="hMoney">¥0</div><div class="hsmall"><span id="hRp">研究點 0</span><span id="hPlates">金盤 0</span></div><div class="heat" id="hHeat" hidden></div></div>
+    <div class="hcard"><div class="hdate" id="hDate">第1年 1月 1日</div><div class="hrow"><span class="hshop" id="shopname"></span></div><div class="hsmall"><span id="hFame">人氣 0</span><span id="hRp">研究點 0</span><span id="hPlates">金盤 0</span></div></div>
+    <div class="hcard hcash"><div class="hmoney" id="hMoney">¥0</div><div class="heat" id="hHeat" hidden></div></div>
   </header>
   <div class="tools" id="tools">
     <div class="lt"><div class="grp" id="speed"><button class="ib" id="playBtn" aria-label="暫停">■</button></div><button class="limst" id="limSt"></button><div class="savest" id="saveSt"></div></div>
@@ -1601,7 +1601,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v175';
+const GAMEV='v176';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2791,7 +2791,7 @@ function heatStep(dt){const t=S.trend||0;if(!S.tabs.ad){S.trend=Math.max(t,100);
  const low=heatLow();if(low&&!S.heatWarn)log(T(`熱度只剩 ${Math.round(S.trend)}%，客人少了，到「廣告」頁宣傳吧`,`Heat is down to ${Math.round(S.trend)}% and guests are thinning out: advertise in the Ads tab`));S.heatWarn=low?1:0}
 const heatLow=()=>!!S.tabs.ad&&Math.round((S.trend||0)*100)<=HEAT_LOW*100;
 // the heat gauge in the money card: green above 80, yellow from 40 to 80, red below 40; the notch marks 80
-function heatBar(){const e=$('#hHeat'),n=Math.round((S.trend||0)*100)/100,v=n.toFixed(2);e.hidden=!S.tabs.ad;if(e.dataset.v!==v){e.dataset.v=v;e.className='heat '+(n>80?'':n>=40?'mid':'low');e.innerHTML=`${IC.flame}<i><b style="width:${v}%"></b><u></u></i><em>${v}%</em>`}
+function heatBar(){const e=$('#hHeat'),n=Math.round((S.trend||0)*100)/100,v=n.toFixed(2);e.hidden=!S.tabs.ad;if(e.dataset.v!==v){e.dataset.v=v;e.className='heat '+(n>80?'':n>=40?'mid':'low');e.innerHTML=`${IC.flame}<i><b style="width:${v}%"></b><u></u><em>${v}%</em></i>`}
  const t=document.querySelector('#tabs [data-t="ad"]');if(t)t.classList.toggle('due',heatLow())}
 // below 40 the old master steps in, once each time it sinks that far
 function heatTalk(){if(!S.tabs.ad)return;if(S.trend>=50){S.heatTalk=0;return}
