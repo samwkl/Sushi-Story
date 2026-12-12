@@ -901,23 +901,25 @@ function rotateDoor(){const C=COLS(),R=ROWS(),D=DOOR(),cand=[];
 // everything that stands on the floor, seats included, blocks its square
 const blockedT=(x,y)=>S.items.some(i=>!ITEM[i.k].wall&&covers(i,x,y));
 // seats take more than one square: a single is a seat and its little table, a double (and a booth) is seat, table, seat.
-// (x,y) is the seat for a single and the table for a double, so turning a piece swings it around the square that was tapped
+// (x,y) is a seat for singles and doubles, the rest runs off in the direction turned to, so all four turns differ
 const DV4=[[1,0],[0,1],[-1,0],[0,-1]];
 const seatKind=k=>{if(!ITEM[k]||!ITEM[k].seats)return 0;const K=BK(k);return K==='pstool'||K==='chair'?1:K==='booth'?3:2};
 const axisY=i=>BK(i.k)==='booth'?!(rot(i)%2):!!(rot(i)%2);
 function cellsOf(i){const n=seatKind(i.k);if(!n)return[[i.x,i.y]];
  if(n===1){const f=DV4[rot(i)];return[[i.x,i.y],[i.x+f[0],i.y+f[1]]]}
  if(n===3)return[[i.x,i.y],[i.x+1,i.y],[i.x,i.y+1],[i.x+1,i.y+1]];// a booth is a 2×2 block, (x,y) its far corner
- const dx=axisY(i)?0:1,dy=1-dx;return[[i.x,i.y],[i.x-dx,i.y-dy],[i.x+dx,i.y+dy]]}
+ const f=DV4[rot(i)];return[[i.x,i.y],[i.x+f[0],i.y+f[1]],[i.x+2*f[0],i.y+2*f[1]]]}
 const covers=(i,x,y)=>i.x===x&&i.y===y||cellsOf(i).some(c=>c[0]===x&&c[1]===y);
 const seatCells=i=>seatDefs(i).map(d=>[Math.floor(i.x+d.dx),Math.floor(i.y+d.dy)]);
+// one-off: doubles saved while (x,y) was the table move their anchor to an end seat, so nothing shifts on the floor
+function seatAnchor(){if(S.m167)return;S.m167=1;if(!S.m166)return;for(const i of S.items)if(seatKind(i.k)===2){i.r=rot(i)%2;if(i.r)i.y--;else i.x--}}
 // one-off: seats placed before they grew. Turn them where that helps; the ones with no room go to storage
 function seatFit(){if(S.m166)return;S.m166=1;const L=S.items.filter(i=>seatKind(i.k));if(!L.length)return;
  S.items=S.items.filter(i=>!seatKind(i.k));let n=0;
  for(const it of L){const r0=rot(it),N=ROTATES[it.k]||1;let ok=false;
   // a booth may also slide up or left, as long as it still covers the square it stood on
-  const ax=it.x,ay=it.y,at=seatKind(it.k)===3?[[0,0],[1,0],[0,1],[1,1]]:[[0,0]];
-  for(const [ox,oy] of at)for(let k=0;k<N&&!ok;k++){const r=(r0+k)%N;if(canPlace(ax-ox,ay-oy,null,it.k,r)){it.x=ax-ox;it.y=ay-oy;it.r=r;S.items.push(it);ok=true}}
+  const ax=it.x,ay=it.y,n=seatKind(it.k),at=r=>n===3?[[0,0],[1,0],[0,1],[1,1]]:n===2?[0,1,2].map(j=>[j*DV4[r][0],j*DV4[r][1]]):[[0,0]];
+  for(let k=0;k<N&&!ok;k++){const r=(r0+k)%N;for(const [ox,oy] of at(r))if(!ok&&canPlace(ax-ox,ay-oy,null,it.k,r)){it.x=ax-ox;it.y=ay-oy;it.r=r;S.items.push(it);ok=true}}
   if(!ok){const e={...it};delete e.x;delete e.y;delete e.id;(S.store=S.store||[]).push(e);n++}}
  if(n)setTimeout(()=>toast('⚠️',T('枱凳變大了','Seats take more room now'),T(`老闆，枱凳現在連枱一起佔地方，有 ${n} 件放不下，已經搬到倉庫。`,`Boss, seats now come with their tables. ${n} did not fit and went to storage.`),''),800)}
 // the squares people can walk to from a starting square, given a set of blocked squares
@@ -1415,7 +1417,7 @@ function staffCard(s){if(!s)return;const P0=s.pi!=null?staffPool()[s.pi]:null,md
    +row(T('現在狀態','Mood now'),`<b style="color:${md[2]}">${L(md)}</b>${moodBoost(s)>1?T('，幹勁十足，工作表現更好',', fired up and working better'):''}${s.snk?T('，而且很想偷吃壽司',', and eyeing the sushi'):''}`);
  modal(`<div class="prof">${spkCv(staffLook(s))}<h2>${sName(s)}</h2>${body}</div>`,[{t:T('改名','Rename'),fn:()=>renameStaff(s)},{t:T('關閉','Close'),ghost:1}]);paintIcons()}
 // runs after every const exists (unlike migrateStaff, which runs while the save loads)
-function migrate2(){if(S.trash&&S.trash.length){const old=S.trash.slice(0,TRASH_MAX);S.trash=[];for(const t of old){if(!blockedT(Math.floor(t.x),Math.floor(t.y)))S.trash.push(t);else{const p=trashSpot(t.x,t.y);if(p)S.trash.push({...t,...p})}}}regMig();seatFit();
+function migrate2(){if(S.trash&&S.trash.length){const old=S.trash.slice(0,TRASH_MAX);S.trash=[];for(const t of old){if(!blockedT(Math.floor(t.x),Math.floor(t.y)))S.trash.push(t);else{const p=trashSpot(t.x,t.y);if(p)S.trash.push({...t,...p})}}}regMig();seatAnchor();seatFit();
  // v127: take the v126 origins out of the quotes again (a signed price only ever goes down)
  if(!ORG_ON)for(const k in S.dlr||{}){const L=S.dlr[k],s=SUP.find(s=>s.k===k);if(!L.some(d=>d.o!=null))continue;if(!(S.sup&&S.sup[k])||!s){delete S.dlr[k];continue}
   for(const d of L){const O=ORG[orgI(s)],m=O&&d.o!=null?Math.max(1,ORGT[O[d.o%O.length].t].q):1;for(const f of ['q','q0','fl','oq','sq'])if(d[f])d[f]/=m;delete d.o}}
@@ -1581,8 +1583,8 @@ const totalAp=()=>S.items.reduce((a,i)=>a+(ITEM[i.k].seats?0:decorAp(i)*(locDeco
 function seatDefs(it){const K=BK(it.k),z=K==='chair'?(ITEM[it.k].hi?22:15):K==='booth'?10:4;
  if(K==='pstool'||K==='chair')return[{dx:.5,dy:.5,f:rot(it),z}];
  if(!seatKind(it.k))return[];
- const ay=axisY(it),ws=K==='booth'?[.5,1.5]:[.5],ends=K==='booth'?[.35,1.65]:[-.4,1.4],L=[];
- for(const [a,f] of [[ends[0],ay?1:0],[ends[1],ay?3:2]])for(const w of ws)L.push(ay?{dx:w,dy:a,f,z}:{dx:a,dy:w,f,z});
+ const ay=axisY(it),ws=K==='booth'?[.5,1.5]:[.5],ends=K==='booth'?[.35,1.65]:[-.4,1.4],L=[],[ox,oy]=K==='booth'?[0,0]:DV4[rot(it)];
+ for(const [a,f] of [[ends[0],ay?1:0],[ends[1],ay?3:2]])for(const w of ws)L.push(ay?{dx:w+ox,dy:a+oy,f,z}:{dx:a+ox,dy:w+oy,f,z});
  return L}
 // height of the table in front of each kind of seat
 const tblH=k=>{const K=BK(k);return K==='chair'?(ITEM[k].hi?29:22):K==='booth'?15:K==='table'?14:13};
@@ -1615,7 +1617,7 @@ function seatParts(g,it,add){const {x,y}=it,K=BK(it.k),V=ITEM[it.k],l=Math.min(5
    if(!front){add(d-.4,()=>slab(.06,.1,30,dk));add(d-.05,()=>slab(.34,.42,10,red))}
    else{add(d-.05,()=>slab(1.66,.42,10,red));add(d+.4,()=>slab(1.94,.1,18,dk))}}
   return}
- add(x+y+1,()=>{table(cx,cy,ay?.56:.7,ay?.7:.56);things(cx,cy)});
+ const M=DV4[r];add(x+y+1+M[0]+M[1],()=>{table(cx+M[0],cy+M[1],ay?.56:.7,ay?.7:.56);things(cx+M[0],cy+M[1])});
  for(const s of seatDefs(it)){const px=x+s.dx,py=y+s.dy,q=K==='stool'?.46:.4;add(px+py-.02,()=>cushion(px,py,q))}}
 const useSeats=()=>seats().filter(s=>canReach(Math.floor(s.x),Math.floor(s.y)));
 const seats=()=>S.items.filter(i=>ITEM[i.k].seats).flatMap(i=>seatDefs(i).map((d,n)=>({id:i.id+':'+n,it:i,x:i.x+d.dx,y:i.y+d.dy,f:d.f,z:d.z})));
@@ -1629,7 +1631,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v166';
+const GAMEV='v167';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2978,7 +2980,7 @@ function seatBack(g,it){
  if(wd)line(g,[L(.06,z+h+1),L(.94,z+h+1)],'rgba(255,255,255,.35)',1);
 }
 // how many facings each item has (round decor has none)
-const ROTATES={dfridge:4,dcounter:4,kcounter:4,freezer:4,fridge:4,prep:4,cabinet:4,ksink:4,stove:4,stool:2,pstool:4,table:2,booth:2,cat:2,screen:2,aquarium:2,toilet:4,sink:4,part:2,chair:4};
+const ROTATES={dfridge:4,dcounter:4,kcounter:4,freezer:4,fridge:4,prep:4,cabinet:4,ksink:4,stove:4,stool:4,pstool:4,table:4,booth:2,cat:2,screen:2,aquarium:2,toilet:4,sink:4,part:2,chair:4};
 // upgrade looks, Lv1..Lv5: seat fabric, wood and plastic colours; decor gets a nicer mat; Lv5 sparkles
 const TIER={pad:['#b23a3a','#3b5b8f','#2f7a55','#7a3d8a','#d4a537'],wood:['#c8743e','#b8673a','#8a4f2a','#5b3420','#2a1d14'],
  table:['#9b6338','#a8703f','#7a4a28','#5b3420','#2a1d14'],plastic:['#e04545','#f08a3c','#2a9d8f','#3b5b8f','#d4a537'],
