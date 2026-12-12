@@ -1631,7 +1631,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v169';
+const GAMEV='v170';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2139,25 +2139,70 @@ const LDREAM={home:'把舊招牌一個一個保存下來|save the old shop signs
 for(const k in LDREAM)LDREAM[k]=LDREAM[k].split(';').map(s=>s.split('|'));
 // small scenes that could only happen in this district; the first answer is the kind one
 const LSTORY={home:[
- ['{n}拿着一張發黃的照片，說這裏從前是一間老戲院。你會怎樣做？','{n} holds a faded photo and says this used to be an old cinema. What do you do?',[['請對方坐下，慢慢說從前的故事','Ask them to sit and tell you the old stories'],['說舊事物早就應該拆掉','Say old things should have been torn down long ago'],['說你只對租金有興趣','Say you only care about the rent']]],
- ['巴士突然停駛，{n}趕不及回家吃飯。你會怎樣做？','The buses have stopped, and {n} cannot get home for dinner. What do you do?',[['先上一碗熱湯，請對方安心等','Bring hot soup and tell them to wait in comfort'],['說等車請到外面等','Tell them to wait for the bus outside'],['建議對方跑步回家','Suggest they run home']]],
- ['{n}剛從市場回來，手上的菜掉了一地。你會怎樣做？','{n} is back from the market and drops vegetables everywhere. What do you do?',[['一起拾起來，再送一個結實的袋子','Help pick them up and offer a strong bag'],['提醒對方不要弄髒地板','Warn them not to dirty the floor'],['踏過去繼續送菜','Step over them and carry on']]]],
+ [`{n}拿着舊照片，說這裏從前是老戲院，希望你在牆上掛起它。照片已經又黃又皺。`,`{n} brings a faded photo of the old cinema that stood here and hopes you will hang it up.`,[
+  [`掛在最顯眼的位置`,`Hang it in pride of place`,[34,-2,-4,0,0]],
+  [`花錢請人翻新後再掛`,`Pay to have it restored first`,[22,-7,4,0,0]],
+  [`收下來，說有合適位置再掛`,`Keep it for when there is a good spot`,[10,0,0,-3,2]]]],
+ [`巴士停駛，{n}想在店裏坐到通車為止。`,`The buses have stopped, and {n} wants to stay until they run again.`,[
+  [`陪對方等，熱茶不斷`,`Wait with them and keep the tea coming`,[34,-4,0,0,-2]],
+  [`請對方坐到角落，不用點餐`,`Offer a corner, no order needed`,[18,0,0,-6,0]],
+  [`邀請對方幫忙摺餐巾，邊做邊聊`,`Invite them to fold napkins and chat`,[10,3,0,6,-1]]]],
+ [`{n}在市場買多了菜，想寄放在你的雪櫃一個下午。`,`{n} asks to leave a load of shopping in your fridge all afternoon.`,[
+  [`騰出位置給對方`,`Make room for it`,[34,-4,0,0,0]],
+  [`只收下容易變壞的幾樣`,`Take only what would spoil`,[18,0,0,-4,0]],
+  [`答應，順口請對方下次介紹朋友來`,`Agree, and ask them to bring friends`,[-8,0,5,0,0]]]]],
  biz:[
- ['{n}看着手錶說：「我十五分鐘後要開會。」你會怎樣做？','{n} looks at the time: "I have a meeting in fifteen minutes." What do you do?',[['推介最快上桌的壽司，先送上熱茶','Suggest the quickest sushi and bring tea at once'],['叫對方不如改期','Tell them to move the meeting'],['說趕時間就不要來','Say people in a hurry should not come']]],
- ['{n}帶着重要客戶前來，神情十分緊張。你會怎樣做？','{n} arrives with an important client, looking very nervous. What do you do?',[['安排安靜的座位，細心介紹每一道菜','Give them a quiet table and explain every dish'],['大聲問誰付錢','Ask loudly who is paying'],['向客戶推銷包場服務','Try to sell the client a buy-out']]],
- ['晚上十點，{n}抱着手提電腦走進來，還在回覆電郵。你會怎樣做？','At ten at night, {n} walks in with a laptop, still answering emails. What do you do?',[['輕輕放下一碟小食，請對方先休息一會','Set down a small bite and suggest a short break'],['收取電力費','Charge for the electricity'],['說這裏不是辦公室','Say this is not an office']]]],
+ [`{n}說十五分鐘後要開會，卻又想吃最費工夫的那款。`,`{n} has a meeting in fifteen minutes but wants the most fiddly dish.`,[
+  [`叫全廚房先趕這一份`,`Put the whole kitchen on it`,[34,0,-6,0,0]],
+  [`建議換一款快的`,`Suggest something quicker`,[10,3,3,-4,0]],
+  [`先上兩件，餘下送到對方辦公室`,`Serve two now and deliver the rest`,[26,-6,4,0,0]]]],
+ [`{n}帶重要客戶來，暗示你把帳單寫高一點好報銷。`,`{n} brings a client and hints that you should pad the bill.`,[
+  [`照實寫，另送一道菜替對方撐場面`,`Bill honestly and add a free dish to impress`,[22,-5,3,0,0]],
+  [`照對方意思寫`,`Do as they ask`,[34,6,-8,0,0]],
+  [`婉轉拒絕`,`Politely refuse`,[-8,0,6,0,3]]]],
+ [`晚上十點，{n}抱着電腦走進來，想借插座邊工作邊吃。`,`At ten at night, {n} wants a socket and a seat to work while eating.`,[
+  [`讓出座位和插座，多久都可以`,`Give them the socket for as long as they like`,[34,-4,0,-3,0]],
+  [`勸對方先吃完再工作`,`Tell them to eat first, work after`,[18,0,3,-4,0]],
+  [`可以，不過要點滿一定金額`,`Fine, with a minimum order`,[-8,5,0,0,0]]]]],
  sub:[
- ['{n}行山後滿身泥濘，站在門口不敢進來。你會怎樣做？','{n} is covered in mud from the trail and too shy to come in. What do you do?',[['遞上毛巾，笑着請對方進來','Hand over a towel and welcome them in with a smile'],['請對方先回家洗澡','Tell them to go home and wash first'],['關上大門','Close the door']]],
- ['{n}送來一籃剛收成的蔬菜，說種得太多吃不完。你會怎樣做？','{n} brings a basket of fresh vegetables, saying there are too many to eat. What do you do?',[['道謝，並即場做一款壽司回贈','Thank them and make sushi with it on the spot'],['說你有自己的供應商','Say you already have a supplier'],['嫌棄菜葉上有蟲洞','Complain about the holes in the leaves']]],
- ['天色已黑，{n}說錯過了尾班車。你會怎樣做？','It is dark, and {n} has missed the last bus. What do you do?',[['幫忙打電話叫車，陪對方一起等','Call a car and wait with them'],['說鄉下地方就是這樣','Say that is life in the country'],['開始關燈','Start turning off the lights']]]],
+ [`{n}行山回來滿身泥，想進店坐下。裏面的客人正在看着。`,`{n} is caked in mud from the trail, and the other guests are watching.`,[
+  [`照樣請進來坐正中間`,`Seat them right in the middle`,[34,0,-6,0,0]],
+  [`在門外擺一張小桌給對方`,`Set up a little table outside`,[-8,0,3,8,0]],
+  [`借出後面的水喉和衣服`,`Lend them the back tap and a clean shirt`,[24,-4,0,0,-2]]]],
+ [`{n}送來一籃自己種的菜，希望你放上餐牌。味道其實很普通。`,`{n} brings home-grown vegetables for your menu. They are rather ordinary.`,[
+  [`做成當日特選`,`Make them today's special`,[34,0,-5,4,0]],
+  [`只做給員工吃，老實告訴對方`,`Use them for staff meals and say so`,[14,3,0,0,-2]],
+  [`研究新做法，把味道提起來`,`Work out a way to make them shine`,[24,-5,0,0,3]]]],
+ [`{n}錯過了尾班車，問能不能讓你送一程。`,`{n} has missed the last bus and asks if you could drive them.`,[
+  [`親自送`,`Drive them yourself`,[34,-2,0,0,-4]],
+  [`替對方叫車，車錢由你付`,`Call a car and pay the fare`,[22,-6,0,0,0]],
+  [`請別的客人順路載對方`,`Ask another guest to give them a lift`,[10,0,-2,10,0]]]]],
  res:[
- ['{n}數着零錢，猶豫該點哪一款。你會怎樣做？','{n} counts some coins, unsure what to order. What do you do?',[['介紹最划算的配搭，多送一碗湯','Suggest the best-value set and add a bowl of soup'],['說沒錢就不要坐這麼久','Say not to sit so long without money'],['只推介最貴的一款','Recommend only the dearest one']]],
- ['{n}一家三代前來，座位卻不夠。你會怎樣做？','Three generations of {n}\'s family arrive, but there are not enough seats. What do you do?',[['併好枱椅，先請長者坐下','Push tables together and seat the eldest first'],['請他們分開坐','Tell them to sit apart'],['說這裏不適合大家庭','Say this is no place for a big family']]],
- ['{n}的孩子在店裏做功課，遇到不懂的題目。你會怎樣做？','{n}\'s child is doing homework in the shop and gets stuck. What do you do?',[['趁空檔過去一起想答案','Sit down in a quiet moment and work it out together'],['請孩子不要佔用座位','Tell the child to stop taking up a seat'],['告訴孩子一個錯誤的答案','Give the child a wrong answer']]]],
+ [`{n}數着零錢，想點喜歡的那款又不夠錢。`,`{n} counts coins and cannot quite afford the dish they want.`,[
+  [`照收手上的錢就好`,`Take what they have and call it enough`,[34,-5,0,0,0]],
+  [`減少份量，按價收費`,`Serve a smaller portion at a fair price`,[18,0,0,-4,0]],
+  [`讓對方記帳`,`Put it on a tab`,[24,-3,-3,6,0]]]],
+ [`{n}一家三代前來，要併枱，其他客人只好擠一擠。`,`Three generations of {n}'s family want the tables pushed together.`,[
+  [`馬上併枱`,`Push them together at once`,[34,4,-6,0,0]],
+  [`請他們分兩批吃`,`Ask them to eat in two sittings`,[8,0,5,-4,0]],
+  [`併枱，並送其他客人一點小食作補償`,`Push them together and treat the others`,[24,-6,0,6,0]]]],
+ [`{n}的孩子天天在店裏做功課，一坐就是半天。`,`{n}'s child does homework in your shop for half the day.`,[
+  [`留一個固定座位給孩子`,`Keep a seat just for the child`,[34,-5,0,0,0]],
+  [`忙的時候請孩子到裏面坐`,`Move the child to the back when busy`,[18,0,0,-3,-2]],
+  [`和{n}商量好時間限制`,`Agree a time limit with {n}`,[-8,4,3,0,0]]]]],
  sea:[
- ['{n}拿着地圖，用不流利的說話問路。你會怎樣做？','{n} holds a map and asks the way in halting words. What do you do?',[['在地圖上畫好路線，再推介附近的好去處','Draw the route and point out good places nearby'],['隨手指一個方向','Point in any direction'],['說你很忙，請問別人','Say you are busy and to ask someone else']]],
- ['海風吹走了{n}的帽子，一直吹到你的店前。你會怎樣做？','The sea wind blows {n}\'s hat all the way to your shop. What do you do?',[['追上去拾回帽子，笑着歸還','Run after it and return it with a smile'],['說在海邊不應該戴帽','Say nobody should wear a hat by the sea'],['把帽子掛在店裏當裝飾','Hang it up as shop decor']]],
- ['{n}說明天就要離開這個城市了。你會怎樣做？','{n} says they leave the city tomorrow. What do you do?',[['合照留念，說「這裏永遠歡迎你」','Take a photo together and say "You are always welcome here"'],['催促對方多買一點紀念品','Push them to buy souvenirs'],['說反正旅客不會再來','Say tourists never come back anyway']]]]};
+ [`{n}拿着地圖問路，說得很慢，門外已經排了隊。`,`{n} asks directions, slowly, while a queue builds.`,[
+  [`親自帶對方走到路口`,`Walk them to the corner yourself`,[34,-3,-3,0,0]],
+  [`畫一張地圖給對方`,`Draw them a map`,[18,0,0,-3,0]],
+  [`請對方先吃點東西，吃完再慢慢說`,`Suggest they eat first and talk after`,[10,5,-2,0,0]]]],
+ [`海風把{n}的帽子吹進海裏，對方說那是家人送的。`,`The wind takes {n}'s hat into the sea. It was a family gift.`,[
+  [`花錢請船家幫忙撈回`,`Pay a boatman to fish it out`,[34,-7,0,4,0]],
+  [`陪對方沿岸找一找`,`Search the shore with them`,[24,0,0,-6,-2]],
+  [`送一頂印有店名的帽子`,`Give them a hat with your shop's name`,[10,-2,5,0,0]]]],
+ [`{n}明天就要離開，想學你做一件壽司。`,`{n} leaves tomorrow and wants to learn to make one piece.`,[
+  [`放下生意，認真教`,`Put work aside and teach properly`,[34,-4,0,0,-3]],
+  [`收學費教一節`,`Teach them for a fee`,[10,6,-3,0,0]],
+  [`讓對方在大家面前試做`,`Let them try in front of everyone`,[20,-2,0,12,0]]]]]};
 // read a cast into the same shape the old lists use
 function mkCast(loc,o){const R=[];let si=0,mi=o+3,fi=o+3,km=o+2,kf=o+2,em=o+5,ef=o+8;CAST[loc].split('\n\n').forEach((tier,st)=>tier.split('\n').forEach(e=>{const [zh,en,u,lk,wz,we,kz,ke]=e.split('|'),i=R.length,s=SUR[(i+o+9)%50],L=lk.split(' ');let g=L[0]==='f'?1:0,n,ne,full,fe,nick=0;
  if(u==='s'){const x=STARS[loc][si++];n=full=x[0];ne=fe=x[1];g=x[2]}
@@ -2261,38 +2306,98 @@ function regPaid(c,amt){if(c.star){c.bill=(c.bill||0)+amt;if(!c.fin)return;amt=c
  if(c.star){toast('⭐',T('包場結帳','Buy-out bill'),T(`今天吃了 ${c.ate.length} 道菜，非常滿意！帳單一共 ¥${fmt(amt)}，我一定會再來！`,`I had ${c.ate.length} courses today and loved them all! The bill comes to ¥${fmt(amt)}. I will be back!`),'',{n:regName(r),l:regLook(r)});unlockReg(r,'s');return}
  if(st.u){if(c.dish.k===r.fav)floats.push({x:c.x+.2,y:c.y-.2,z:c.seat.z+16,txt:'♥',col:'#ffd65a',t:1.2});return}
  if(regDue(r,st))regStory(r)}
-// a small story after a few visits: the kind answer turns the guest into a regular
+// every answer gives something and costs something: [affection, money, fame, heat, research]. Numbers are shown only after choosing
 const STORIES=[
- ['{n}今天神情疲憊，說剛完成一整晚的工作。你會怎樣做？','{n} looks exhausted after working all night. What do you do?',[['送上一杯熱茶，請對方慢慢享用','Bring a hot tea and tell them to take their time'],['催促對方快點點餐','Hurry them to order'],['向對方推銷最貴的套餐','Push the most expensive set']]],
- ['{n}說今天是自己的生日，但沒有人記得。你會怎樣做？','{n} says today is their birthday, but nobody remembered. What do you do?',[['送上一件小甜品，祝對方生日快樂','Bring a small dessert and wish them happy birthday'],['說「是嗎？」然後繼續工作','Say "Really?" and get back to work'],['提醒對方生日不設折扣','Remind them there is no birthday discount']]],
- ['下雨天，{n}全身濕透地走進店內。你會怎樣做？','On a rainy day, {n} walks in soaked. What do you do?',[['遞上毛巾，安排對方坐在溫暖的位置','Hand them a towel and seat them somewhere warm'],['請對方在門外滴乾才進來','Ask them to drip dry outside first'],['當作沒有看見','Pretend not to notice']]],
- ['{n}想試新口味，但不知道該點甚麼。你會怎樣做？','{n} wants to try something new but cannot decide. What do you do?',[['細心介紹今日最新鮮的魚','Introduce today\'s freshest fish'],['隨便推介一款賣不出去的壽司','Recommend whatever is not selling'],['叫對方自己看餐牌','Tell them to read the menu']]],
- ['{n}不小心打翻了醬油，非常尷尬。你會怎樣做？','{n} knocks over the soy sauce and is embarrassed. What do you do?',[['笑說沒關係，立即幫忙清理','Smile, say it is fine and help clean up'],['大聲提醒其他客人小心','Loudly warn the other guests'],['要求對方賠償','Ask them to pay for it']]],
- ['{n}一邊用餐，一邊說起工作上的煩惱。你會怎樣做？','{n} talks about worries at work while eating. What do you do?',[['耐心聆聽，並鼓勵對方','Listen patiently and encourage them'],['打斷對方，談論自己的事','Interrupt and talk about yourself'],['轉身招呼其他客人，不予理會','Turn away to serve others']]],
- ['{n}帶着年幼的孩子前來，孩子吵着要吃東西。你會怎樣做？','{n} brings a small child who is hungry and fussing. What do you do?',[['先為孩子做一件小巧的玉子壽司','Make the child a little tamago sushi first'],['請對方下次不要帶孩子來','Ask them not to bring the child next time'],['讓孩子自己慢慢等','Let the child wait']]],
- ['{n}說上次的壽司米飯有點硬。你會怎樣做？','{n} says the rice was a little hard last time. What do you do?',[['誠懇道謝，並請廚師改善','Thank them sincerely and ask the chef to improve'],['堅持米飯沒有問題','Insist the rice was fine'],['說其他客人都沒有投訴','Say nobody else complained']]],
- ['快打烊了，{n}才匆匆趕到。你會怎樣做？','Just before closing, {n} rushes in. What do you do?',[['微笑招待，為對方準備最後一份壽司','Welcome them and make one last plate'],['告訴對方已經打烊','Tell them you are closed'],['催對方十分鐘內吃完','Tell them to finish in ten minutes']]],
- ['{n}說想向心儀的人表白，問你有甚麼建議。你會怎樣做？','{n} wants to confess to someone special and asks for advice. What do you do?',[['建議帶對方來店裏，你會準備特別的壽司','Suggest bringing them here; you will prepare something special'],['叫對方放棄','Tell them to give up'],['取笑對方','Laugh at them']]],
- ['{n}忘記帶錢包，十分不好意思。你會怎樣做？','{n} forgot their wallet and is embarrassed. What do you do?',[['說下次再付也可以','Say they can pay next time'],['要求對方留下手機作抵押','Ask them to leave their phone as a deposit'],['大聲告訴其他客人','Announce it to the other guests']]],
- ['{n}說最近當{j}的工作很忙，好久沒有好好吃一頓飯。你會怎樣做？','{n} says work as a {j} has been so busy they have not had a proper meal for ages. What do you do?',[['為對方配一份營養均衡的套餐','Put together a balanced set for them'],['只給對方最便宜的青瓜卷','Serve only the cheapest cucumber roll'],['說忙是對方自己的問題','Say being busy is their own problem']]],
+ [`{n}剛做完通宵的工作，一坐下就說：「甚麼都好，我想快點吃完回家睡覺。」`,`{n} has worked all night: "Anything. I just want to eat fast and go home to sleep."`,[
+  [`讓對方插隊，先做這一份`,`Jump the queue and make theirs first`,[22,0,-3,0,0]],
+  [`請對方喝一碗熱湯，勸對方先歇一歇`,`Give them hot soup and ask them to rest a while`,[34,-3,0,-4,0]],
+  [`照排隊次序做，但做得特別仔細`,`Keep the queue, but make it with extra care`,[8,0,4,0,-1]]]],
+ [`{n}小聲說今天是自己的生日，不想讓別人知道。`,`{n} whispers that it is their birthday and they would rather nobody knew.`,[
+  [`悄悄送一件甜品，甚麼也不說`,`Slip them a small dessert without a word`,[34,-4,0,0,0]],
+  [`請全店為對方唱生日歌`,`Get the whole shop to sing`,[-8,0,4,14,0]],
+  [`只說一句「生日快樂」，不收額外招待`,`Just say happy birthday, nothing on the house`,[14,2,0,-3,0]]]],
+ [`大雨天，{n}渾身濕透，偏偏想坐最暖的位置，可是那裏已經有人訂了。`,`{n} is drenched and wants the warmest seat, but it is booked.`,[
+  [`把位置讓給{n}，訂座的客人另作安排`,`Give {n} the seat and rearrange the booking`,[34,0,-6,0,0]],
+  [`守住訂座，另外拿毛巾和熱茶給對方`,`Keep the booking; bring a towel and tea instead`,[14,-2,3,0,0]],
+  [`問訂座的客人肯不肯讓座，送他一碟壽司作謝禮`,`Ask the other guest to swap, with a free plate as thanks`,[22,-4,0,6,0]]]],
+ [`{n}說：「今天由你作主，我甚麼都吃。」可是最貴的魚今天並非最好。`,`{n} says: "You choose today." The dearest fish is not the best one today.`,[
+  [`老實說出來，推介便宜而新鮮的`,`Say so, and serve the cheaper, fresher fish`,[34,-3,0,0,0]],
+  [`照舊端上最貴的套餐`,`Serve the dearest set anyway`,[-8,6,0,4,0]],
+  [`趁機請對方試你的新做法`,`Try out a new idea of yours on them`,[14,-2,0,0,3]]]],
+ [`{n}打翻醬油，弄髒了鄰座客人的袋子，雙方都很尷尬。`,`{n} spills soy sauce onto the next guest's bag.`,[
+  [`由店舖賠償，不讓{n}難堪`,`The shop pays for the bag`,[34,-6,0,0,0]],
+  [`請兩位各自商量，你只幫忙清潔`,`Clean up and let the two of them sort it out`,[-8,3,0,8,0]],
+  [`代{n}道歉，送鄰座一份小食`,`Apologise for {n} and give the neighbour a snack`,[22,-3,2,-4,0]]]],
+ [`{n}一邊吃一邊訴說工作煩惱，越說越久，門外已有人在等位。`,`{n} keeps talking about work while people wait outside.`,[
+  [`放下手上的事，聽對方說完`,`Stop and hear them out`,[34,0,-5,-4,0]],
+  [`一邊做壽司一邊應着`,`Listen with half an ear while you work`,[10,2,0,0,-1]],
+  [`坦白說現在很忙，約對方打烊後再聊`,`Say you are busy and offer to talk after closing`,[22,0,3,0,-3]]]],
+ [`{n}帶着孩子來，孩子想吃生魚，{n}卻不准。孩子開始大哭。`,`{n}'s child wants raw fish, {n} says no, and the crying starts.`,[
+  [`另外為孩子做一件熟食小壽司`,`Make the child a little cooked piece`,[22,-3,0,-3,0]],
+  [`站在{n}這邊，勸孩子長大再吃`,`Back {n} up and tell the child to wait`,[14,0,0,-6,2]],
+  [`用魚形的玩法逗孩子笑`,`Clown around with fish shapes to cheer the child up`,[10,-1,0,12,-2]]]],
+ [`{n}說：「上次的飯好像硬了一點。」你自己覺得那是剛剛好。`,`{n}: "The rice was a little hard last time." You think it was just right.`,[
+  [`照對方的口味，另外煮一鍋軟飯`,`Cook a softer pot just for them`,[34,-4,0,0,-2]],
+  [`解釋你為何這樣煮，請對方再試一次`,`Explain why you cook it that way and ask them to try again`,[14,0,4,-4,2]],
+  [`道歉並免收今天的湯錢`,`Apologise and waive the soup`,[18,-2,-3,0,0]]]],
+ [`快打烊了，{n}才趕到，員工已經在收拾。`,`{n} arrives at closing time while the staff are packing up.`,[
+  [`自己留下來親手招待`,`Send the staff home and serve them yourself`,[34,-2,0,0,-3]],
+  [`請員工多留一會，照常招待`,`Ask the staff to stay on`,[22,-4,3,0,0]],
+  [`包一盒外賣，請對方帶回家`,`Pack a box for them to take home`,[10,3,-3,0,0]]]],
+ [`{n}想向喜歡的人表白，問能否借你的店，那晚卻是全週最旺的一晚。`,`{n} wants to use your shop to confess to someone, on the busiest night of the week.`,[
+  [`答應，那晚留一角給對方`,`Say yes and set a corner aside`,[34,-6,0,6,0]],
+  [`建議改在清靜的下午`,`Suggest a quiet afternoon instead`,[14,0,0,-4,2]],
+  [`答應，但可以讓其他客人一起打氣`,`Yes, if the other guests may cheer`,[-8,3,3,14,0]]]],
+ [`{n}忘記帶錢包，堅持要把手錶留下作抵押。`,`{n} forgot their wallet and insists on leaving a watch.`,[
+  [`這一餐當作請客`,`Call it your treat`,[34,-6,3,0,0]],
+  [`不收手錶，下次再付`,`No watch needed; pay next time`,[22,-2,0,0,0]],
+  [`收下手錶，讓對方安心`,`Take the watch so they feel easy`,[8,4,-3,0,0]]]],
+ [`{n}當{j}忙了很久，想點一大堆油膩的來吃，臉色卻很差。`,`Worn out from work as a {j}, {n} orders a mountain of rich food but looks unwell.`,[
+  [`勸對方少吃一點，改配清淡的`,`Talk them into less, and lighter`,[26,-4,0,-3,0]],
+  [`照單全做，讓對方盡興`,`Make everything they asked for`,[14,6,-3,0,0]],
+  [`照做，但每碟份量悄悄減少`,`Make it all, with quietly smaller portions`,[-8,4,0,0,2]]]],
 ];
 // the second half of the story: the guest is about to leave, and what you say now decides whether they come back
 const STORY2=[
- ['{n}看了看手錶，開始收拾東西……','{n} checks the time and starts to pack up…',[['「下次想吃甚麼？我先為你預留。」','"What would you like next time? I will keep some for you."'],['「快一點，後面還有人等位。」','"Quickly please, others are waiting."'],['一句話也不說，繼續抹枱','Say nothing and go on wiping the table']]],
- ['{n}站起來，輕輕嘆了一口氣：「其實附近也有別的壽司店……」','{n} stands up with a sigh: "There are other sushi places nearby, you know…"',[['「每家都有長處，不過我會記得你的口味。」','"They all have their strengths. But I will remember how you like it."'],['「那你去別家吧。」','"Then go to one of them."'],['「別家的魚全都不新鮮！」','"Their fish is never fresh!"']]],
- ['{n}在門口停下腳步，似乎有話想說……','{n} stops at the door, as if about to say something…',[['走過去，輕聲問：「今天還合口味嗎？」','Walk over and ask softly: "Was everything to your taste today?"'],['指一指門，示意要關門','Point at the door: you want to close up'],['大聲問：「還有甚麼事？」','Shout: "What else do you want?"']]],
- ['{n}忽然問：「你……真的記得我嗎？」','{n} suddenly asks: "Do you… really remember me?"',[['「當然！你最喜歡{f}。」','"Of course! You love our {f}."'],['「每天那麼多客人，誰記得住？」','"With so many guests a day, who could?"'],['「你是上次投訴的那位吧？」','"You are the one who complained last time, right?"']]],
- ['{n}拿起外套：「謝謝，今天……就這樣吧。」','{n} picks up their coat: "Thanks. I think… that is it for today."',[['送對方到門口：「外面風大，路上小心。」','See them to the door: "It is windy out there. Take care."'],['「記得給五星好評！」','"Remember to leave five stars!"'],['「就這樣？不多點兩碟嗎？」','"Is that all? No more plates?"']]],
- ['{n}的電話響了，看來要馬上離開……','{n}\'s phone rings. It looks like they must leave at once…',[['包好一份小食，讓對方帶在路上吃','Wrap up a little snack for them to take along'],['要求對方先吃完才可以走','Insist that they finish eating first'],['「你每次都這樣。」','"You always do this."']]]];
+ [`{n}邊收拾邊問：「下次我想帶朋友來包起半間店，可以嗎？」`,`{n}: "Next time, may I bring friends and take half the shop?"`,[
+  [`一口答應`,`Agree at once`,[34,4,-6,0,0]],
+  [`可以，但要挑平日`,`Yes, on a weekday`,[22,0,0,-4,0]],
+  [`說明對其他客人不公平`,`Say it would not be fair to others`,[-8,0,6,0,2]]]],
+ [`{n}輕輕嘆氣：「附近那家店比你便宜。」`,`{n} sighs: "The place nearby is cheaper than you."`,[
+  [`「以後給你熟客價。」`,`"You get a regular's price from now on."`,[34,-8,0,0,0]],
+  [`「我的魚值這個價，你嘗得出。」`,`"My fish is worth it, and you can taste it."`,[22,0,4,-5,0]],
+  [`「那家也不錯，你喜歡就去。」`,`"They are good too. Go if you like."`,[10,0,3,-8,3]]]],
+ [`{n}在門口停下：「老實說，今天的味道不及上次。」`,`{n} stops at the door: "Honestly, today was not as good as last time."`,[
+  [`馬上重做一份請對方`,`Remake it on the house right away`,[34,-7,0,0,0]],
+  [`坦白承認今天的魚一般`,`Admit today's fish was ordinary`,[26,0,-6,0,2]],
+  [`請對方再給一次機會，下次親手做`,`Ask for one more chance and promise to make it yourself`,[18,0,0,-3,-2]]]],
+ [`{n}忽然問：「我和其他客人，對你有分別嗎？」`,`{n} asks: "Am I any different to you from the other guests?"`,[
+  [`「有。你喜歡{f}，我一直記得。」`,`"You are. You love {f}, and I remember."`,[28,-2,0,0,0]],
+  [`「進門的每一位都一樣重要。」`,`"Everyone through that door matters the same."`,[12,0,6,-3,0]],
+  [`「你是最麻煩的那一位。」笑着說`,`"You are the most trouble of all," with a grin`,[34,0,-3,8,-3]]]],
+ [`{n}臨走時想給一大筆小費。`,`On the way out, {n} offers a very large tip.`,[
+  [`婉拒，請對方留着下次吃`,`Decline and tell them to save it for next time`,[34,-3,0,0,0]],
+  [`收下，分給員工`,`Accept it and share it with the staff`,[14,7,0,0,-2]],
+  [`收一半`,`Take half`,[18,3,-3,0,0]]]],
+ [`{n}接了電話要趕着走，還有兩件沒吃完。`,`{n} has to rush off after a call, with two pieces left.`,[
+  [`細心包好讓對方帶走，即使味道會打折扣`,`Wrap them up, though they will not travel well`,[26,0,-4,0,0]],
+  [`勸對方吃完這兩口才走`,`Urge them to finish first`,[18,0,4,-5,0]],
+  [`說下次補做新鮮的給對方`,`Promise fresh ones next time instead`,[34,-5,0,0,0]]]]];
 const RGT={good:[['你……竟然留意到了。','You… actually noticed.'],['心裏突然暖了起來……','That is so kind…'],['沒想到這裏的人這麼細心。','I did not expect anyone to be this thoughtful.'],['（露出了笑容）','(smiles)']],
  bad:[['……是嗎。','…I see.'],['（皺起了眉頭）','(frowns)'],['嗯，我明白了。','Right. I understand.'],['（低下頭，沒有說話）','(looks down and says nothing)']]};
 let storyOn=false;
 // one question per visit, spread over several visits: kind answers fill the guest's heart, and a full heart makes a regular
-const RGUP=34,RGDN=10;
+// what an answer's numbers are worth: money and fame grow with the shop, so a choice still matters later on
+function rgApply(st,e){const [a,m,f,h,rp]=e,cash=Math.round(m*Math.max(40,hapInc()*.04)/10)*10,fm=f*Math.max(3,Math.round(S.fame*.01)),res=rp*10;
+ st.a=clamp(st.a+a,0,100);
+ const dm=cash<0?-Math.min(Math.max(0,S.money),-cash):cash,df=Math.max(-S.fame,fm),dh=clamp((S.trend||0)+h,0,100)-(S.trend||0),dr=Math.max(-S.rp,res);
+ S.money+=dm;S.fame+=df;S.trend=(S.trend||0)+dh;S.rp+=dr;dirty=1;
+ const sg=v=>v>0?'+':'−',line=(zh,en,v,t)=>v?`<span class="${v>0?'inc':'cost'}">${T(zh,en)} ${sg(v)}${t}</span>`:'';
+ return[line('好感度','Affection',a,Math.abs(a)),line('資金','Money',dm,'¥'+fmt(Math.abs(dm))),line('人氣','Fame',Math.round(df),fmt(Math.round(Math.abs(df)))),line('熱度','Heat',Math.round(dh),Math.round(Math.abs(dh))),line('研究點','Research',dr,Math.abs(dr))].filter(Boolean).join(T('｜',' · '))}
 // regulars chat at most once every few days in total, and each one waits several visits between chats
 const RGGAP=3,dayNo=()=>((S.year*12+S.month)*MDAYS+S.day);
 const regDue=(r,st)=>(r.u==='v'||r.u==='c')&&!storyOn&&st.v>=(st.a==null?2:st.next||2)&&dayNo()-(S.rgd??-99)>=RGGAP;
-function regStory(r){const st=regSt(r);storyOn=true;S.rgd=dayNo();st.next=(st.v||0)+Math.round(needV(r)*.55);st.a=st.a||0;const n=st.tries=(st.tries||0)+1,last=st.a+RGUP>=100;
+function regStory(r){const st=regSt(r);storyOn=true;S.rgd=dayNo();st.next=(st.v||0)+Math.round(needV(r)*.55);st.a=st.a||0;const n=st.tries=(st.tries||0)+1,last=st.a>=66;
  if(r.u==='c'&&!st.x){const cand=S.staff.filter(s=>!s.owner);st.x=cand.length?sName(pick(cand)):T('主廚','the head chef')}
  let k=(r.id+n*5)%STORIES.length;if(k===7&&n<2)k=8;// nobody complains about "last time" on a first visit
  let j=(r.id+(n>>1))%3;if(r.lk&&r.lk.includes('yg')){if(k===6)k=3;if(curLoc()==='res'&&j===2)j=0}// students do not bring children
@@ -2310,13 +2415,13 @@ const rgCol=a=>a>=67?'#43c06a':a>=33?'#f2a33a':'#e0705a';
 function rgDraw(R,body,mood){const w=$('#rgW');if(!w)return;const a=Math.min(100,R.st.a),c=rgCol(a);
  w.innerHTML=`<div class="rgh"><div class="rgc ${mood||''}" style="--c:${c}">${spkCv(regLook(R.r))}</div><div><b>${regName(R.r)}</b><small>${regJob(R.r)}</small><div class="rgb"><i style="width:${R.pa??a}%;background:${c}"></i></div><small>${T('好感度','Affection')}</small></div></div>${deco(body)}`;
  w.querySelectorAll('canvas[data-spk]').forEach(paintSpk);paintIcons();const i=w.querySelector('.rgb i');R.pa=a;requestAnimationFrame(()=>requestAnimationFrame(()=>i.style.width=a+'%'))}
-function rgAsk(R){const r=R.r,q=R.q,op=q[2].map((o,i)=>({o,ok:i===0})).sort(()=>Math.random()-.5);let done=0;
+function rgAsk(R){const r=R.r,q=R.q,op=q[2].map(o=>({o})).sort(()=>Math.random()-.5);let done=0;
  rgDraw(R,`${R.last?'':`<p class="rgp">${R.n<2?T(`${r.n}第一次和你聊天。留下好印象吧！`,`Your first chat with ${r.ne}. Make a good impression!`):T(`${r.n}又來了！好好招呼對方吧。`,`${r.ne} is back! Look after them well.`)}</p>`}<p class="bub rgq">${rgFill(R,T(q[0],q[1]))}</p><div class="rgo">${op.map((x,i)=>`<button class="btn ghost" data-rg="${i}" disabled>${rgFill(R,T(x.o[0],x.o[1]))}</button>`).join('')}</div>`);
  const bt=[...$('#rgW').querySelectorAll('[data-rg]')];setTimeout(()=>bt.forEach(b=>b.disabled=false),350);
- bt.forEach((b,i)=>b.onclick=()=>{if(done)return;done=1;bt.forEach(o=>{o.disabled=true;if(o!==b)o.classList.add('dim')});b.classList.add(op[i].ok?'good':'bad');rgReact(R,op[i].ok)})}
+ bt.forEach((b,i)=>b.onclick=()=>{if(done)return;done=1;bt.forEach(o=>{o.disabled=true;if(o!==b)o.classList.add('dim')});const a=op[i].o[2][0];if(a>=20)b.classList.add('good');else if(a<0)b.classList.add('bad');rgReact(R,op[i].o[2])})}
 // the answer counts at once; the guest's face and the gauge show how it went
-async function rgReact(R,ok){const st=R.st,r=R.r,n=T(r.n,r.ne);st.a=ok?Math.min(100,st.a+RGUP):Math.max(0,st.a-RGDN);const win=ok&&R.last;save();await aucWait(700);if(!rgOn(R))return;
- rgDraw(R,`<p class="bub rgq">${T(...pick(ok?RGT.good:RGT.bad))}</p>${win?'':`<p class="rgp"><b class="${ok?'inc':'cost'}">${ok?T('好感度上升了！','Affection went up!'):T('好感度下跌了……','Affection went down…')}</b><br>${ok?T(`${n}下次光臨時，再好好招呼對方吧。好感度滿了，對方就會成為熟客。`,`Look after ${n} again next time. When the gauge is full, they become a regular.`):T('不要灰心，對方會再次光臨，下次好好把握機會！','Do not lose heart: they will come again. Make the most of it next time!')}</p><div class="acts"><button class="btn">${T('好的','OK')}</button></div>`}`,ok?'joy':'sad');
+async function rgReact(R,e){const st=R.st,r=R.r,n=T(r.n,r.ne),ok=e[0]>0,got=rgApply(st,e),win=st.a>=100;save();await aucWait(700);if(!rgOn(R))return;
+ rgDraw(R,`<p class="bub rgq">${T(...pick(ok?RGT.good:RGT.bad))}</p><p class="rgp">${got}</p>${win?'':`<p class="rgp">${T(`${n}下次光臨時，再好好招呼對方吧。好感度滿了，對方就會成為熟客。`,`Look after ${n} again next time. When the gauge is full, they become a regular.`)}</p><div class="acts"><button class="btn">${T('好的','OK')}</button></div>`}`,ok?'joy':'sad');
  if(ok){const q=$('#rgW .rgc').getBoundingClientRect();burstAt(q.left+q.width/2,q.top+q.height/2,14)}
  const end=()=>{$('#modal').classList.remove('on');storyOn=false};
  if(!win){$('#rgW .acts .btn').onclick=()=>{end();render();if(mq.length){const [h,bs]=mq.shift();modal(h,bs)}};return}
@@ -3965,7 +4070,7 @@ const HELP=[
   ['⭐','分數有甚麼用','What the score does',['80 分或以上：客人頭上出現心心，這一餐多付 15%。','高於 45 分：人氣上升，分數越高升得越快。低於 45 分：人氣下跌。','每位客人分開計算，只看為他做壽司和送餐的員工。只有一位高手並不足夠，整隊人都要好。'],['80 or more: a heart appears over the guest, who pays 15% extra for the meal.','Above 45: fame rises, faster for higher scores. Below 45: fame falls.','Each guest is counted separately, by the staff who made and carried that plate. One star is not enough: the whole team has to be good.']],
   ['🔪','五項能力的作用','What each ability does',['廚藝：廚師做得更快，客人更滿意；飲品員的飲品賣得更貴。','服務：侍應令客人更滿意、付更多錢，熟練之後更可以一次端幾碟壽司；飲品員的飲品亦賣得更貴。','速度：走路更快；廚師做壽司亦會更快。','清潔：清潔員清理得更快。','管理：只有升為店長後才有用，令全店收入增加。'],['Cooking: chefs work faster and please guests more; drinks staff sell drinks for more.','Service: waiters please guests more and earn more, and with practice they carry several plates at once; drinks staff also sell drinks for more.','Speed: everyone walks faster, and chefs also make sushi faster.','Cleaning: cleaners tidy up faster.','Management: only counts once promoted to manager, and raises the whole shop\'s income.']],
   ['💬','評語','Reviews',['客人離開時頭上會出現評語，可以從中知道哪方面需要改善，例如等太久或太骯髒。'],['Guests show a comment as they leave. It tells you what to fix, such as long waits or a dirty shop.']],
-  ['💬','熟客','Regulars',['有些客人會在用餐後和你聊天。回應得好，好感度會上升；回應得不好，好感度會下跌。','每次光臨最多聊一次。好感度滿了，客人就會成為熟客。進度可以在「熟客」頁查看。','亦有人因雜誌採訪、明星包場而成為熟客。','熟客會記錄在「熟客」頁，點擊即可查看他們的資料卡，包括本名、職業和最愛的壽司。'],['Some guests chat with you after their meal. A kind answer raises their affection; a poor one lowers it.','There is at most one chat per visit. When affection is full, the guest becomes a regular. See the progress in "Regulars".','Others become regulars through a magazine interview or a celebrity buy-out.','They are listed in "Regulars". Tap one to see their card: real name, job and favourite sushi.']]]],
+  ['💬','熟客','Regulars',['有些客人會在用餐後和你聊天。每個回應都有得有失：好感度、資金、人氣、熱度或研究點會有增有減，要想清楚哪一樣對你最重要。','每次光臨最多聊一次。好感度滿了，客人就會成為熟客。進度可以在「熟客」頁查看。','亦有人因雜誌採訪、明星包場而成為熟客。','熟客會記錄在「熟客」頁，點擊即可查看他們的資料卡，包括本名、職業和最愛的壽司。'],['Some guests chat with you after their meal. Every answer gains something and costs something: affection, money, fame, heat or research. Weigh what matters most.','There is at most one chat per visit. When affection is full, the guest becomes a regular. See the progress in "Regulars".','Others become regulars through a magazine interview or a celebrity buy-out.','They are listed in "Regulars". Tap one to see their card: real name, job and favourite sushi.']]]],
  ['店舖','Your shop',[
   ['🔨','放置傢俬','Placing furniture',['在「建設」按傢俬旁的價錢按鈕，再點擊淺綠色的格子即可放下。可以連續放置多件，完成後按「完成」。','放置前可以按「轉向」改變方向。','地上的傢俬（包括座墊和椅子）都會擋路。紅色格子是門口或唯一的通道，不能放置傢俬。'],['In "Shop", tap the price button next to an item, then tap a light green square. Keep tapping to place more, then tap "Done".','Tap "Turn" before placing to change its direction.','All furniture on the floor blocks the way, cushions and chairs included. Red squares are the door or the only way through, so nothing can go there.']],
   ['🏪','倉庫','Storage',['店內太擠、沒有位置重新擺放時，可以先把傢俬收起。點擊傢俬，再按「放入倉庫」，等級會保留，不收任何費用。','在「建設」按右邊的「倉庫」（木箱圖案），可以看到所有收起的傢俬，相同的會疊在一起，例如「x3」。點擊圖示就可以取出放置，或者賣出。'],['When the shop is too crowded to rearrange, put some furniture away first. Tap it, then "Store". It keeps its level and costs nothing.','The "Storage" button (a crate) in "Shop" shows everything you have put away, with identical pieces piled up, such as "x3". Tap a picture to place it again or sell it.']],
