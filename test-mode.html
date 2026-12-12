@@ -40,9 +40,9 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fame{margin-left:auto;font-weight:900;display:flex;align-items:center}
 .hmoney{font-weight:900;font-size:21px;line-height:1.25;display:flex;justify-content:flex-end;align-items:center;padding:4px 10px 0;white-space:nowrap}
 .hmoney.neg{color:#c0392b}
-.hsmall{display:flex;justify-content:flex-end;gap:12px;padding:2px 10px 7px;font-size:14px;font-weight:900;white-space:nowrap}.hsmall span[hidden]{display:none!important}.hsmall span{display:flex;align-items:center}.hsmall span.low{color:#e0322a}
+.hsmall{display:flex;justify-content:flex-end;gap:12px;padding:2px 10px 7px;font-size:14px;font-weight:900;white-space:nowrap}.hsmall span[hidden]{display:none!important}.hsmall span{display:flex;align-items:center}.hcard:has(.heat:not([hidden])) .hsmall{padding-bottom:2px}.heat{display:flex;align-items:center;gap:5px;line-height:14px;padding:0 10px 5px;font-size:13px;font-weight:900}.heat[hidden]{display:none}.heat i{flex:1;min-width:70px;height:10px;border-radius:5px;background:rgba(0,0,0,.18);position:relative;overflow:hidden}.heat b{position:absolute;left:0;top:0;bottom:0;background:#43a95a}.heat.mid b{background:#e8b32a}.heat.low b{background:#e0322a}.heat u{position:absolute;left:80%;top:0;bottom:0;width:2px;background:currentColor}.heat em{font-style:normal;min-width:34px;text-align:right}.heat.low em{color:#e0322a}
 /* tools under the cards */
-.tools{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 86px);max-width:760px;margin:auto;padding:0 calc(env(safe-area-inset-right) + 6px) 0 calc(env(safe-area-inset-left) + 6px);display:flex;justify-content:space-between;align-items:flex-start;gap:6px;pointer-events:none}
+.tools{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 96px);max-width:760px;margin:auto;padding:0 calc(env(safe-area-inset-right) + 6px) 0 calc(env(safe-area-inset-left) + 6px);display:flex;justify-content:space-between;align-items:flex-start;gap:6px;pointer-events:none}
 .lt{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .grp{display:flex;gap:4px;pointer-events:auto}
 .ib{min-width:40px;min-height:40px;border:0;border-radius:10px;background:rgba(20,25,20,.72);color:#fff;font-weight:900;font-size:14px;padding:0 8px}
@@ -261,7 +261,7 @@ tr.me td{font-weight:900;color:var(--salmon)}
   <canvas id="cv"></canvas>
   <header class="hud">
     <div class="hcard"><div class="hdate" id="hDate">第1年 1月 1日</div><div class="hrow"><span class="hshop" id="shopname"></span><span class="fame" id="hFame">人氣 0</span></div></div>
-    <div class="hcard"><div class="hmoney" id="hMoney">¥0</div><div class="hsmall"><span id="hTrend"></span><span id="hRp">研究點 0</span><span id="hPlates">金盤 0</span></div></div>
+    <div class="hcard"><div class="hmoney" id="hMoney">¥0</div><div class="hsmall"><span id="hRp">研究點 0</span><span id="hPlates">金盤 0</span></div><div class="heat" id="hHeat" hidden></div></div>
   </header>
   <div class="tools" id="tools">
     <div class="lt"><div class="grp" id="speed"><button class="ib" id="playBtn" aria-label="暫停">■</button></div><button class="limst" id="limSt"></button><div class="savest" id="saveSt"></div></div>
@@ -1601,7 +1601,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v173';
+const GAMEV='v174';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2788,9 +2788,17 @@ function heatStep(dt){const t=S.trend||0;if(!S.tabs.ad){S.trend=Math.max(t,100);
  if(S.trend<HEAT_MIN)S.trend=HEAT_MIN;
  const low=heatLow();if(low&&!S.heatWarn)log(T(`熱度只剩 ${Math.round(S.trend)}%，客人少了，到「廣告」頁宣傳吧`,`Heat is down to ${Math.round(S.trend)}% and guests are thinning out: advertise in the Ads tab`));S.heatWarn=low?1:0}
 const heatLow=()=>!!S.tabs.ad&&Math.round(S.trend||0)<=HEAT_LOW;
+// the heat gauge in the money card: green above 80, yellow from 40 to 80, red below 40; the notch marks 80
+function heatBar(){const e=$('#hHeat'),v=Math.round(S.trend||0);e.hidden=!S.tabs.ad;if(e.dataset.v!==String(v)){e.dataset.v=v;e.className='heat '+(v>80?'':v>=40?'mid':'low');e.innerHTML=`${IC.flame}<i><b style="width:${v}%"></b><u></u></i><em>${v}%</em>`}
+ const t=document.querySelector('#tabs [data-t="ad"]');if(t)t.classList.toggle('due',heatLow())}
+// below 40 the old master steps in, once each time it sinks that far
+function heatTalk(){if(!S.tabs.ad)return;if(S.trend>=50){S.heatTalk=0;return}
+ if(S.trend>=40||S.heatTalk||S.tut!==99||quiet()||S.buyout||$('#modal').classList.contains('on')||$('#aucFx')||placing||moving)return;S.heatTalk=1;save();
+ modal(`${spkBlock(MENTORW())}<p class="bub">${T('老闆，店裏冷清了不少……熱度跌到 40% 以下了。可以這樣把客人找回來：<br><br>・到「廣告」頁宣傳，熱度馬上回升，宣傳期間亦不會下跌<br>・快點上菜、做好壽司，客人的好評會帶來熱度<br>・熟客聊天和街坊活動，有時亦能讓店裏熱鬧起來<br><br>盡量保持在 <b>80%</b> 以上吧！','Boss, it has gone quiet… heat is below 40%. Here is how to bring people back:<br><br>・Advertise in the Ads tab: heat jumps at once and holds while the ad runs<br>・Serve quickly and make good sushi: good reviews add heat<br>・Chats with regulars and local events can liven the place up<br><br>Try to stay above <b>80%</b>!')}</p>`,
+  [{t:T('去宣傳','Go advertise'),fn:()=>{const b=document.querySelector('#tabs [data-t="ad"]');if(b&&!shOpen('ad'))b.click()}},{t:T('知道了','Got it'),ghost:1}])}
 function step(dt){
  S.t+=dt;if(S.t>=DAY){S.t-=DAY;newDay();dirty=1}
- heatStep(dt);
+ heatStep(dt);heatTalk();
  regT+=dt;if(regT>=DAY/12){regT-=DAY/12;if((S.regDay||0)<7&&Math.random()<.3)regPend=true}// each game hour: 30% chance a regular walks in, at most 7 a day
  // a buy-out clears the shop first: guests mid-meal pay and go, the rest leave, and the star walks in once it is empty
  if(S.buyout&&S.buyout.on){if(!S.buyout.done){for(const c of cust)if(!c.gone){if(dining(c))pay(c);leave(c)}if(!cust.length){S.buyout.done=1;spawn({star:S.buyout.reg})}}}
@@ -3871,7 +3879,7 @@ const IC={
  plate:'<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="11" rx="8.6" ry="5.6" fill="#e9b44c" stroke="#8a5a14" stroke-width="1.4"/><ellipse cx="10" cy="10.2" rx="5" ry="3" fill="#f8d985"/></svg>'};
 function hud(){
  $('#hMoney').innerHTML=IC.coin+fmt(S.money);$('#hMoney').classList.toggle('neg',S.money<0);
- $('#hFame').innerHTML=IC.star+fmt(S.fame);$('#hRp').innerHTML=IC.bulb+fmt(S.rp);$('#hPlates').innerHTML=IC.plate+S.plates;$('#hPlates').hidden=!S.tabs.fr&&!S.plates;$('#hTrend').innerHTML=IC.flame+Math.round(S.trend||0)+'%';$('#hTrend').classList.toggle('low',heatLow());{const e=document.querySelector('#tabs [data-t="ad"]');if(e)e.classList.toggle('due',heatLow())}$('#today').innerHTML=T('今日 ','Today ')+`<span class="inc">${IC.coin}+${fmt(S.dayRev||0)}</span>`;
+ $('#hFame').innerHTML=IC.star+fmt(S.fame);$('#hRp').innerHTML=IC.bulb+fmt(S.rp);$('#hPlates').innerHTML=IC.plate+S.plates;$('#hPlates').hidden=!S.tabs.fr&&!S.plates;heatBar();$('#today').innerHTML=T('今日 ','Today ')+`<span class="inc">${IC.coin}+${fmt(S.dayRev||0)}</span>`;
  $('#hDate').textContent=dateT();
  {const e=$('#limSt'),lw=limOn(),ll=!lw&&S.limL&&gDay()<S.limL.d,h=lw?`<b>${T(`極上${ingName(S.lim.i)}活動`,`Prime ${ingName(S.lim.i)} event`)}</b>${S.lim.d!=null?`<i>${T(`剩 ${S.lim.d-gDay()} 日`,`${S.lim.d-gDay()} days left`)}</i>`:''}`:ll?`<b>${T(`客人流向${T(...S.limL.r)}`,`Guests going to ${T(...S.limL.r)}`)}</b><i>${T(`剩 ${S.limL.d-gDay()} 日`,`${S.limL.d-gDay()} days left`)}</i>`:'';if(e._h!==h){e._h=h;e.innerHTML=h;e.className='limst'+(ll?' bad':'')}}
  $('#ev').innerHTML=S.ev?deco(evT(S.ev)):(S.speed?hapFx()?T(...hapFx().t):'':T('暫停中','Paused'));
@@ -4035,7 +4043,7 @@ const HELP=[
  ['入門','Getting started',[
   ['🍣','遊戲目標','The goal',['你由一間殘舊的路邊小攤開始，親手製作壽司、招待客人。','賺錢添置傢俬、學習新菜式、聘請員工，同一間店一步步擴建，由 4×3 的小攤變成全城最大的壽司店。'],['You start with a shabby roadside stall, making and serving sushi yourself.','Earn money for furniture, learn new dishes and hire staff. Extend the same shop step by step, from a 4×3 stall to the biggest sushi house in town.']],
   ['💬','畫面介紹','The screen',['左上角顯示日期和店名，點擊店名可以改名；右上角顯示資金、研究點和熱度，人氣在店名旁邊。','畫面底部是各個分頁，點擊即可打開清單；分頁上方的橫條會顯示最新消息和今日收入。'],['Top left shows the date and shop name (tap the name to rename). Top right shows money, research points and trend; fame is beside the shop name.','The tabs at the bottom open each list. The strip above them shows the latest news and today\'s takings.']],
-  ['⭐','人氣與熱度','Fame and trend',['人氣代表店舖的名聲，是擴建店舖和解鎖供應商的條件；人氣和氣氛越高，客人給的小費越多。滿意的客人會提升人氣。','熱度決定座位坐得多滿：100% 時座無虛席。熱度會慢慢下跌，跌到 80% 或以下會轉紅；廣告、報道和活動可以令熱度回升，宣傳期間熱度不會下跌。座位數目就是客人人數的上限。'],['Fame is your reputation. It is needed to extend the shop and unlock suppliers, and fame and mood make guests tip more. Happy guests raise it.','Heat decides how full your seats are: at 100% the shop is packed. It slowly cools and turns red at 80% or below. Ads, news and events bring it back, and it holds while an ad runs. The number of seats is the most guests you can have.']],
+  ['⭐','人氣與熱度','Fame and trend',['人氣代表店舖的名聲，是擴建店舖和解鎖供應商的條件；人氣和氣氛越高，客人給的小費越多。滿意的客人會提升人氣。','熱度決定座位坐得多滿：100% 時座無虛席。熱度條會慢慢下跌：80% 以上是綠色，40% 至 80% 是黃色，40% 以下是紅色；廣告、報道和活動可以令熱度回升，宣傳期間熱度不會下跌。座位數目就是客人人數的上限。'],['Fame is your reputation. It is needed to extend the shop and unlock suppliers, and fame and mood make guests tip more. Happy guests raise it.','Heat decides how full your seats are: at 100% the shop is packed. The bar slowly falls: green above 80%, yellow from 40% to 80%, red below 40%. Ads, news and events bring it back, and it holds while an ad runs. The number of seats is the most guests you can have.']],
   ['💡','研究點','Research points',['每賣出一件壽司得 1 研究點；達成成就亦有研究點。','研究點用來在「研究」學習新菜式、傢俬和營運技術。'],['Each sushi sold gives 1 research point. Achievements give points too.','Spend them in "Lab" on dishes, furniture and business skills.']],
   ['💾','時間與存檔','Time and saving',['每月有固定日數，月尾結算一次收支，十二個月為一年。左上方的按鈕可以暫停遊戲。','遊戲會自動儲存；關掉遊戲後，回來時會按離開的時間計算部分收入。'],['Each month has a set number of days and is settled at month end; twelve months make a year. The button at the top left pauses the game.','The game saves by itself. When you come back, part of the income for the time away is added.']],
   ['✏️','操作方法','Controls',['用雙指或滑鼠滾輪放大縮小，拖動畫面查看不同位置；按「全景」可以看到整間店。','點擊店內的傢俬可以升級、轉向或移位；點擊地上的垃圾可以親手清理。'],['Pinch or scroll to zoom and drag to look around. "Fit" shows the whole shop.','Tap furniture to upgrade, turn or move it. Tap rubbish on the floor to pick it up yourself.']]]],
