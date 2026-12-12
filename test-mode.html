@@ -40,7 +40,7 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fame{margin-left:auto;font-weight:900;display:flex;align-items:center}
 .hmoney{font-weight:900;font-size:21px;line-height:1.25;display:flex;justify-content:flex-end;align-items:center;padding:4px 10px 0;white-space:nowrap}
 .hmoney.neg{color:#c0392b}
-.hsmall{display:flex;justify-content:flex-end;gap:12px;padding:2px 10px 7px;font-size:14px;font-weight:900;white-space:nowrap}.hsmall span[hidden]{display:none!important}.hsmall span{display:flex;align-items:center}
+.hsmall{display:flex;justify-content:flex-end;gap:12px;padding:2px 10px 7px;font-size:14px;font-weight:900;white-space:nowrap}.hsmall span[hidden]{display:none!important}.hsmall span{display:flex;align-items:center}.hsmall span.low{color:#e0322a}
 /* tools under the cards */
 .tools{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 86px);max-width:760px;margin:auto;padding:0 calc(env(safe-area-inset-right) + 6px) 0 calc(env(safe-area-inset-left) + 6px);display:flex;justify-content:space-between;align-items:flex-start;gap:6px;pointer-events:none}
 .lt{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
@@ -818,7 +818,7 @@ const fresh=(keep={})=>({v:2,m118:1,fg:{s125:1},shop:0,money:800+(keep.plates||0
  items:[{id:1,k:'pstool',x:2,y:3,l:1,r:3},{id:2,k:'pstool',x:3,y:3,l:1,r:3},{id:3,k:'kcounter',x:0,y:1,l:1,r:1},{id:4,k:'freezer',x:2,y:0,l:1,r:1}],
  staff:[{id:5,r:'chef',n:'你（店主）',l:1,c:0,owner:1,ab:{cook:25,serve:20,speed:20,clean:15,mgmt:20},pt:{cook:150,serve:140,speed:140,clean:120,mgmt:150}}],cands:[],doorX:1,clean:100,branches:keep.branches||[],
  floor:'concrete',wall:'shabby',ownF:{concrete:1},ownW:{shabby:1},
- plates:keep.plates||0,fr:keep.fr||0,ach:keep.ach||{},reg:keep.reg||{},life:keep.life||{served:0,earned:0},rate:0,trend:0,ev:null,speed:1,saved:Date.now(),seen:keep.seen||0,acc:keep.acc||0,pix:keep.pix||0,tabs:keep.tabs||{build:1,menu:1,mkt:1,res:1,staff:1},sname:'',
+ plates:keep.plates||0,fr:keep.fr||0,ach:keep.ach||{},reg:keep.reg||{},life:keep.life||{served:0,earned:0},rate:0,trend:100,m172:1,ev:null,speed:1,saved:Date.now(),seen:keep.seen||0,acc:keep.acc||0,pix:keep.pix||0,tabs:keep.tabs||{build:1,menu:1,mkt:1,res:1,staff:1},sname:'',
  lang:keep.lang||(/^zh/i.test(navigator.language||'')?'zh':'en')});
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
@@ -984,17 +984,17 @@ const kCounters=()=>S.items.filter(i=>BK(i.k)==='kcounter').sort((a,b)=>a.x-b.x)
 const kitMax=()=>2*S.shop+Math.min(2,1+Math.floor((S.ext||0)/2));
 const chefCap=()=>Math.max(1,kCounters().length);
 const itemOk=k=>{const d=ITEM[k];return S.shop>=d.ms&&(BASE_ITEMS.includes(k)||S.unAll||has('i_'+k))};
-// the roadside stall gets extra guests at the start, so the first minutes are not a wait; it fades with every extension and is gone after the fifth
-const earlyFlow=()=>S.shop?1:1+.8*(1-(S.ext||0)/5);
-const spawnMult=()=>1.25*(1+S.plates*.05)*(1+adFx('g'));// advertising now lives only in the Ads tab (timed campaigns)
-// ---- ad campaigns: bought in the Ads tab, each runs for some days; g = more guests, s = happier guests (tastings), f = more fame per guest (press) ----
+
+
+// the roadside-stall bonus and the guest multiplier are gone: see wantSeats
+// ---- ad campaigns: bought in the Ads tab, each runs for some days; g = heat gained when it starts (and heat holds while it runs), s = happier guests (tastings), f = more fame per guest (press) ----
 const ADS=[
- {k:'flyer',n:'派傳單',e:'Hand out flyers',c:1200,dy:8,g:.2,ic:'flyer',d:'請人在街口派傳單，附近的人會多來一點。',de:'Someone hands out flyers at the corner. A few more locals drop by.'},
- {k:'sample',n:'派試食',e:'Free tastings',c:3200,dy:12,g:.15,s:5,d:'在門口請路人試食。客人會多一點，亦會更喜歡你的壽司。',de:'Passers-by get a free bite at the door. More guests come, and they like your sushi more.'},
- {k:'paper',n:'報紙廣告',e:'Newspaper ad',c:7200,dy:20,g:.3,ms:1,d:'在本地報紙刊登廣告，全區的人都會看到。',de:'An ad in the local paper. The whole district sees it.'},
- {k:'post',n:'社交媒體貼文',e:'Social media post',c:10000,dy:16,g:.4,ms:1,ic:'sns',d:'請人拍照寫貼文，年輕人會一傳十、十傳百。',de:'Photos and a post online. Young people share it with their friends.'},
- {k:'press',n:'請記者訪問',e:'Press interview',c:24000,dy:24,g:.2,f:.5,ms:2,d:'邀請記者來店採訪。客人會多一點，每位客人帶來的人氣亦更多。',de:'A reporter comes to write about the shop. More guests come, and each one brings more fame.'},
- {k:'board',n:'大型廣告牌',e:'Big billboard',c:60000,dy:40,g:.6,ms:3,d:'在大街租一塊大型廣告牌，整整四個月都有人看到。',de:'A huge billboard on the main road. People see it for four whole months.'}];
+ {k:'flyer',n:'派傳單',e:'Hand out flyers',c:1200,dy:8,g:20,ic:'flyer',d:'請人在街口派傳單，附近的人會多來一點。',de:'Someone hands out flyers at the corner. A few more locals drop by.'},
+ {k:'sample',n:'派試食',e:'Free tastings',c:3200,dy:12,g:15,s:5,d:'在門口請路人試食。客人會多一點，亦會更喜歡你的壽司。',de:'Passers-by get a free bite at the door. More guests come, and they like your sushi more.'},
+ {k:'paper',n:'報紙廣告',e:'Newspaper ad',c:7200,dy:20,g:30,ms:1,d:'在本地報紙刊登廣告，全區的人都會看到。',de:'An ad in the local paper. The whole district sees it.'},
+ {k:'post',n:'社交媒體貼文',e:'Social media post',c:10000,dy:16,g:40,ms:1,ic:'sns',d:'請人拍照寫貼文，年輕人會一傳十、十傳百。',de:'Photos and a post online. Young people share it with their friends.'},
+ {k:'press',n:'請記者訪問',e:'Press interview',c:24000,dy:24,g:20,f:.5,ms:2,d:'邀請記者來店採訪。客人會多一點，每位客人帶來的人氣亦更多。',de:'A reporter comes to write about the shop. More guests come, and each one brings more fame.'},
+ {k:'board',n:'大型廣告牌',e:'Big billboard',c:60000,dy:40,g:60,ms:3,d:'在大街租一塊大型廣告牌，整整四個月都有人看到。',de:'A huge billboard on the main road. People see it for four whole months.'}];
 // after a campaign ends, the same one needs three months to work again
 const AD_REST=3*MDAYS;
 const adCost=a=>Math.round(a.c*[1,1.6,2.6,4,6][Math.min(4,S.shop)]/10)*10,
@@ -1002,17 +1002,21 @@ const adCost=a=>Math.round(a.c*[1,1.6,2.6,4,6][Math.min(4,S.shop)]/10)*10,
  adFx=f=>ADS.reduce((s,a)=>s+(adOn(a.k)?(a[f]||0):0),0),
  adWait=k=>!!(S.ads&&S.ads[k]&&!adOn(k)&&S.ads[k]+AD_REST>gDay()),
  adEnd=(k,x=0)=>{const e=S.ads[k]+x-1;return T(`${Math.floor((e-1)/MDAYS)%12+1}月${(e-1)%MDAYS+1}日`,`${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Math.floor((e-1)/MDAYS)%12]} ${(e-1)%MDAYS+1}`)};
-function adBuy(k){const a=ADS.find(x=>x.k===k);if(!a||!adOk(a)||adOn(k)||adWait(k))return;const c=adCost(a);if(S.money<c)return;S.money-=c;S.ads=S.ads||{};S.ads[k]=gDay()+a.dy;
+function adBuy(k){const a=ADS.find(x=>x.k===k);if(!a||!adOk(a)||adOn(k)||adWait(k))return;const c=adCost(a);if(S.money<c)return;S.money-=c;S.ads=S.ads||{};S.ads[k]=gDay()+a.dy;boost(0,a.g);
  popEl('[data-act="ad"][data-k="'+k+'"]');log(T(`開始宣傳：${a.n}`,`Campaign started: ${a.e}`));save();render()}
 // kitchen furniture adds a little sushi quality; each upgrade level adds a quarter more (up to +20 in all)
 const kitQ=()=>Math.min(20,S.items.reduce((t,i)=>t+(ITEM[i.k].kq||0)*(1+.25*((i.l||1)-1)),0));
 const qBonus=()=>(has('rice')?5:0)+(has('master')?12:0)+kitQ();
 const cookMult=()=>1+(has('knife')?.2:0)+(has('ice')?.25:0);
 const incMult=()=>{const m=S.staff.find(s=>s.mgr);return(1+S.plates*.1)*(m?1.05+ab(m,'mgmt')/1500:1)};
-// customer flow %: heat (fire) sets it, the floor size caps it, and too few chefs and waiters cut it
-function flowNow(){const heat=Math.round(30+.7*(S.trend||0)),cap=Math.min(100,Math.round(40+COLS()*DEP()*1.2)),
-  need=Math.max(2,Math.ceil(seats().length/4)),have=S.staff.filter(s=>s.r==='chef'||s.r==='waiter').length,staffF=Math.min(1,have/need);
- return{heat,cap,need,have,pct:Math.round(Math.min(heat,cap)*(.4+.6*staffF))}}
+// heat (fire) is the share of seats the shop keeps filled: the seats are the ceiling, and too few chefs and waiters cut it
+const HEAT_MIN=30,HEAT_LOW=80,HEAT_DAY=2;
+function flowNow(){const heat=Math.round(S.trend||0),need=Math.max(2,Math.ceil(seats().length/4)),have=S.staff.filter(s=>s.r==='chef'||s.r==='waiter').length;
+ return{heat,need,have,staffF:.4+.6*Math.min(1,have/need)}}
+// how many seats should be taken right now
+const wantSeats=()=>{const n=seats().length;return Math.min(n,Math.max(1,Math.round(n*flowNow().heat/100*flowNow().staffF*(1+S.plates*.05)*evMult()*aucFlow()*hapFlow()*locHr()*(1-.3*looDirty()))))};
+// fame and the shop's mood no longer bring guests; they make each of them tip a little (at most 10% each)
+const fameTip=()=>.1*Math.min(1,Math.sqrt(S.fame/5000)),moodTip=()=>.1*Math.min(1,totalAp()/200);
 const evMult=()=>S.ev?({festival:2,rain:.6,tv:1.4}[S.ev.k]||1):1;
 // dishes stop at Lv20; Lv10 doubles the price
 const DMAX=20,mile=l=>l>=10?1:0;
@@ -1383,7 +1387,7 @@ function staffCard(s){if(!s)return;const P0=s.pi!=null?staffPool()[s.pi]:null,md
    +row(T('現在狀態','Mood now'),`<b style="color:${md[2]}">${L(md)}</b>${moodBoost(s)>1?T('，幹勁十足，工作表現更好',', fired up and working better'):''}${s.snk?T('，而且很想偷吃壽司',', and eyeing the sushi'):''}`);
  modal(`<div class="prof">${spkCv(staffLook(s))}<h2>${sName(s)}</h2>${body}</div>`,[{t:T('改名','Rename'),fn:()=>renameStaff(s)},{t:T('關閉','Close'),ghost:1}]);paintIcons()}
 // runs after every const exists (unlike migrateStaff, which runs while the save loads)
-function migrate2(){if(S.trash&&S.trash.length){const old=S.trash.slice(0,TRASH_MAX);S.trash=[];for(const t of old){if(!blockedT(Math.floor(t.x),Math.floor(t.y)))S.trash.push(t);else{const p=trashSpot(t.x,t.y);if(p)S.trash.push({...t,...p})}}}regMig();treeRefund();seatAnchor();seatFit();
+function migrate2(){if(S.trash&&S.trash.length){const old=S.trash.slice(0,TRASH_MAX);S.trash=[];for(const t of old){if(!blockedT(Math.floor(t.x),Math.floor(t.y)))S.trash.push(t);else{const p=trashSpot(t.x,t.y);if(p)S.trash.push({...t,...p})}}}regMig();treeRefund();if(!S.m172){S.m172=1;S.trend=100}seatAnchor();seatFit();
  // v127: take the v126 origins out of the quotes again (a signed price only ever goes down)
  if(!ORG_ON)for(const k in S.dlr||{}){const L=S.dlr[k],s=SUP.find(s=>s.k===k);if(!L.some(d=>d.o!=null))continue;if(!(S.sup&&S.sup[k])||!s){delete S.dlr[k];continue}
   for(const d of L){const O=ORG[orgI(s)],m=O&&d.o!=null?Math.max(1,ORGT[O[d.o%O.length].t].q):1;for(const f of ['q','q0','fl','oq','sq'])if(d[f])d[f]/=m;delete d.o}}
@@ -1597,7 +1601,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v171';
+const GAMEV='v172';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2359,7 +2363,7 @@ function rgApply(st,e){const [a,m,f,h,rp]=e,cash=Math.round(m*Math.max(40,hapInc
  const dm=cash<0?-Math.min(Math.max(0,S.money),-cash):cash,df=Math.max(-S.fame,fm),dh=clamp((S.trend||0)+h,0,100)-(S.trend||0),dr=Math.max(-S.rp,res);
  S.money+=dm;S.fame+=df;S.trend=(S.trend||0)+dh;S.rp+=dr;dirty=1;
  const sg=v=>v>0?'+':'−',line=(zh,en,v,t)=>v?`<span class="${v>0?'inc':'cost'}">${T(zh,en)} ${sg(v)}${t}</span>`:'';
- return[line('好感度','Affection',a,Math.abs(a)),line('資金','Money',dm,'¥'+fmt(Math.abs(dm))),line('人氣','Fame',Math.round(df),fmt(Math.round(Math.abs(df)))),line('熱度','Heat',Math.round(dh),Math.round(Math.abs(dh))),line('研究點','Research',dr,Math.abs(dr))].filter(Boolean).join(T('｜',' · '))}
+ return[line('好感度','Affection',a,Math.abs(a)),line('資金','Money',dm,'¥'+fmt(Math.abs(dm))),line('人氣','Fame',Math.round(df),fmt(Math.round(Math.abs(df)))),line('熱度','Heat',Math.round(dh),Math.round(Math.abs(dh))+'%'),line('研究點','Research',dr,Math.abs(dr))].filter(Boolean).join(T('｜',' · '))}
 // regulars chat at most once every few days in total, and each one waits several visits between chats
 const RGGAP=3,dayNo=()=>((S.year*12+S.month)*MDAYS+S.day);
 const regDue=(r,st)=>(r.u==='v'||r.u==='c')&&!storyOn&&st.v>=(st.a==null?2:st.next||2)&&dayNo()-(S.rgd??-99)>=RGGAP;
@@ -2501,7 +2505,7 @@ function pay(c){
  // the cook who made this plate and the person who carried it both count: poor service (under 40) takes points off
  const score=40+l*3+(c.cl||1)*2+(((c.wl||1)-1)*15-40)*.15+(it.l-1)*3+(ITEM[it.k].cm||0)+seatAp(it)*2+qBonus()+orgFx(d.k,'s',0);
  const sat=clamp(50+score+adFx('s')-expect()-Math.max(0,c.waitDone-10)*1.5-Math.min(20,(S.trash||[]).length*3)-(c.dmiss||0),5,100);
- let amt=price(d,l)*(1+.1*(it.l-1))*(1+seatTip(it))*incMult()*(sat>=80?1.15:1)*(1+.05*((c.wl||1)-1));
+ let amt=price(d,l)*(1+.1*(it.l-1))*(1+seatTip(it)+fameTip()+moodTip())*incMult()*(sat>=80?1.15:1)*(1+.05*((c.wl||1)-1));
 
  if(c.reg!=null){const R=REG[c.reg];if(regSt(R).u)amt*=1.25;if(d.k===R.fav)amt*=1.25;if(c.star&&c.fin)amt+=Math.round((3000+S.shop*8000)*(.6+sat/100))}
  if(c.disc)amt*=c.disc;
@@ -2517,7 +2521,7 @@ function pay(c){
  if(sat>=80)floats.push({x:c.x+.25,y:c.y-.25,z:c.seat.z+14,txt:'♥',col:'#ff7a8a',t:1});
 }
 // ---- reviews, news, TV and social media: pop-up cards that move fame and trend ----
-const fxTxt=(f,t)=>`<span>${IC.star}${f>0?'+':''}${f}</span><span>${IC.flame}${t>0?'+':''}${t}</span>`;
+const fxTxt=(f,t)=>`<span>${IC.star}${f>0?'+':''}${f}</span><span>${IC.flame}${t>0?'+':''}${t}%</span>`;
 function boost(f,t){S.fame=Math.max(0,S.fame+f);S.trend=clamp((S.trend||0)+t,0,100);dirty=1}
 const GOOD_REV=[['「{d}很新鮮，一定會再來！」','"The {d} was so fresh. Coming back for sure!"'],['「師傅手藝一流！」','"The chef really knows his craft!"'],['「價錢實惠，份量充足。」','"Great value for money."'],['「座位舒適，環境很有氣氛。」','"Comfy seats and a lovely vibe."'],['「上菜很快，服務很好！」','"Fast and friendly service!"']];
 const BAD_REV=[['「等了很久還沒有食物……」','"Waited forever and got nothing…"'],['「人太多，等得不耐煩。」','"Too busy, I gave up waiting."']];
@@ -2778,15 +2782,20 @@ function checkAch(){S.achR=S.achR||{};for(const a of ACH)if(!S.ach[a[0]]&&!S.ach
 function achDot(){const e=document.querySelector('#tabs [data-t="ach"]');if(e)e.classList.toggle('due',ACH.some(achReady))}
 function achGet(k){const a=ACH.find(x=>x[0]===k);if(!a||!achReady(a))return;S.ach[k]=1;delete S.achR[k];S.rp+=a[4];popEl('[data-act="achGet"][data-k="'+k+'"]');log(T(`成就解鎖：「${a[1]}」研究點 +${a[4]}`,`Achievement unlocked: "${achN(a)}" research +${a[4]}`));achDot();save();render()}
 
+// heat cools by HEAT_DAY a day once the Ads tab is there to answer it; it never drops below HEAT_MIN
+function heatStep(dt){const t=S.trend||0;if(!S.tabs.ad){S.trend=Math.max(t,100);return}
+ if(!ADS.some(a=>adOn(a.k)))S.trend=Math.max(Math.min(t,HEAT_MIN),t-dt*HEAT_DAY/DAY);
+ if(S.trend<HEAT_MIN)S.trend=HEAT_MIN;
+ const low=heatLow();if(low&&!S.heatWarn)log(T(`熱度只剩 ${Math.round(S.trend)}%，客人少了，到「廣告」頁宣傳吧`,`Heat is down to ${Math.round(S.trend)}% and guests are thinning out: advertise in the Ads tab`));S.heatWarn=low?1:0}
+const heatLow=()=>!!S.tabs.ad&&Math.round(S.trend||0)<=HEAT_LOW;
 function step(dt){
  S.t+=dt;if(S.t>=DAY){S.t-=DAY;newDay();dirty=1}
- S.trend=Math.max(0,(S.trend||0)-dt*.2);
- const rate=.06*earlyFlow()*(1+Math.sqrt(S.fame)/9)*(1+totalAp()/40)*spawnMult()*evMult()*aucFlow()*hapFlow()*locHr()*(1-.3*looDirty())*flowNow().pct/30;
+ heatStep(dt);
  regT+=dt;if(regT>=DAY/12){regT-=DAY/12;if((S.regDay||0)<7&&Math.random()<.3)regPend=true}// each game hour: 30% chance a regular walks in, at most 7 a day
  // a buy-out clears the shop first: guests mid-meal pay and go, the rest leave, and the star walks in once it is empty
  if(S.buyout&&S.buyout.on){if(!S.buyout.done){for(const c of cust)if(!c.gone){if(dining(c))pay(c);leave(c)}if(!cust.length){S.buyout.done=1;spawn({star:S.buyout.reg})}}}
  else if(S.tour)tourStep(dt);
- else{spawnAcc+=dt*rate;if(spawnAcc>=1){spawnAcc-=1;spawn()}}
+ else{const gap=wantSeats()-Object.keys(occ).length;spawnAcc=gap>0?spawnAcc+dt*Math.max(.15,gap/3):0;if(spawnAcc>=1){spawnAcc-=1;spawn()}}
  critStep(dt);
  if(S.limWin&&(S.limWin.t-=dt)<=0&&!$('#modal').classList.contains('on')){const o=S.limWin;S.limWin=null;limWinPop(o)}
  for(const c of cust){if(c.star)c.inT=(c.inT||0)+dt;
@@ -3814,7 +3823,7 @@ function render(){
  }
  if(tab==='ad'){
   h+=`<div class="ds">${T('每個宣傳活動都會維持一段日子，期間客人會多一點。不同的活動可以同時進行，效果會疊加；同一個活動結束後，要等三個月才可以再做。店舖越大，宣傳費亦越高。','Each campaign runs for a number of days and brings in more guests. Different campaigns can run at once and add up; once one ends, it can be run again after three months. Bigger shops pay more for promotion.')}</div>`;
-  for(const a of ADS){if(!adOk(a))continue;const on=adOn(a.k),wt=adWait(a.k),c=adCost(a),fx=[a.g?T(`客人 +${Math.round(a.g*100)}%`,`guests +${Math.round(a.g*100)}%`):'',a.s?T('客人更滿意','happier guests'):'',a.f?T('人氣增加更多','more fame'):''].filter(Boolean).join(T('｜',' · '));
+  for(const a of ADS){if(!adOk(a))continue;const on=adOn(a.k),wt=adWait(a.k),c=adCost(a),fx=[a.g?T(`熱度 +${a.g}%，期間不下跌`,`heat +${a.g}%, and it holds meanwhile`):'',a.s?T('客人更滿意','happier guests'):'',a.f?T('人氣增加更多','more fame'):''].filter(Boolean).join(T('｜',' · '));
    h+=`<div class="row ${on?'adon':''}"><div class="supic rico">${RICO['ad_'+a.k]||RICO[a.ic]||''}</div><div><div class="nm">${NM(a)}</div><div class="ds">${DS(a)}</div><div class="ds"><b>${fx}</b>${T(`｜維持 ${a.dy} 日`,` · lasts ${a.dy} days`)}</div>${on?`<div class="ds adst">${T(`宣傳中，到 ${adEnd(a.k)} 結束`,`Running until ${adEnd(a.k)}`)}</div>`:wt?`<div class="ds">${T(`效果已過，${adEnd(a.k,AD_REST)}之後可以再做`,`Over. Can run again after ${adEnd(a.k,AD_REST)}`)}</div>`:''}</div>${on?`<span class="done">${T('進行中','Running')}</span>`:wt?`<span class="done">${T('休息中','Resting')}</span>`:btn('ad',`¥${fmt(c)}`,c,`data-k="${a.k}"`)}</div>`}
   if(pmOpen())h+=pmHtml()}
  else if(tab==='reg')h+=codexHtml();
@@ -3862,7 +3871,7 @@ const IC={
  plate:'<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="11" rx="8.6" ry="5.6" fill="#e9b44c" stroke="#8a5a14" stroke-width="1.4"/><ellipse cx="10" cy="10.2" rx="5" ry="3" fill="#f8d985"/></svg>'};
 function hud(){
  $('#hMoney').innerHTML=IC.coin+fmt(S.money);$('#hMoney').classList.toggle('neg',S.money<0);
- $('#hFame').innerHTML=IC.star+fmt(S.fame);$('#hRp').innerHTML=IC.bulb+fmt(S.rp);$('#hPlates').innerHTML=IC.plate+S.plates;$('#hPlates').hidden=!S.tabs.fr&&!S.plates;$('#hTrend').innerHTML=IC.flame+Math.round(S.trend||0);$('#today').innerHTML=T('今日 ','Today ')+`<span class="inc">${IC.coin}+${fmt(S.dayRev||0)}</span>`;
+ $('#hFame').innerHTML=IC.star+fmt(S.fame);$('#hRp').innerHTML=IC.bulb+fmt(S.rp);$('#hPlates').innerHTML=IC.plate+S.plates;$('#hPlates').hidden=!S.tabs.fr&&!S.plates;$('#hTrend').innerHTML=IC.flame+Math.round(S.trend||0)+'%';$('#hTrend').classList.toggle('low',heatLow());{const e=document.querySelector('#tabs [data-t="ad"]');if(e)e.classList.toggle('due',heatLow())}$('#today').innerHTML=T('今日 ','Today ')+`<span class="inc">${IC.coin}+${fmt(S.dayRev||0)}</span>`;
  $('#hDate').textContent=dateT();
  {const e=$('#limSt'),lw=limOn(),ll=!lw&&S.limL&&gDay()<S.limL.d,h=lw?`<b>${T(`極上${ingName(S.lim.i)}活動`,`Prime ${ingName(S.lim.i)} event`)}</b>${S.lim.d!=null?`<i>${T(`剩 ${S.lim.d-gDay()} 日`,`${S.lim.d-gDay()} days left`)}</i>`:''}`:ll?`<b>${T(`客人流向${T(...S.limL.r)}`,`Guests going to ${T(...S.limL.r)}`)}</b><i>${T(`剩 ${S.limL.d-gDay()} 日`,`${S.limL.d-gDay()} days left`)}</i>`:'';if(e._h!==h){e._h=h;e.innerHTML=h;e.className='limst'+(ll?' bad':'')}}
  $('#ev').innerHTML=S.ev?deco(evT(S.ev)):(S.speed?hapFx()?T(...hapFx().t):'':T('暫停中','Paused'));
@@ -4026,7 +4035,7 @@ const HELP=[
  ['入門','Getting started',[
   ['🍣','遊戲目標','The goal',['你由一間殘舊的路邊小攤開始，親手製作壽司、招待客人。','賺錢添置傢俬、學習新菜式、聘請員工，同一間店一步步擴建，由 4×3 的小攤變成全城最大的壽司店。'],['You start with a shabby roadside stall, making and serving sushi yourself.','Earn money for furniture, learn new dishes and hire staff. Extend the same shop step by step, from a 4×3 stall to the biggest sushi house in town.']],
   ['💬','畫面介紹','The screen',['左上角顯示日期和店名，點擊店名可以改名；右上角顯示資金、研究點和熱度，人氣在店名旁邊。','畫面底部是各個分頁，點擊即可打開清單；分頁上方的橫條會顯示最新消息和今日收入。'],['Top left shows the date and shop name (tap the name to rename). Top right shows money, research points and trend; fame is beside the shop name.','The tabs at the bottom open each list. The strip above them shows the latest news and today\'s takings.']],
-  ['⭐','人氣與熱度','Fame and trend',['人氣代表店舖的名聲，人氣越高，來的客人越多，亦是擴建店舖和解鎖供應商的條件。滿意的客人會提升人氣。','熱度是短期的人流，報道、活動等會令熱度上升，之後會慢慢回落。'],['Fame is your reputation. More fame brings more guests, and it is needed to extend the shop and unlock suppliers. Happy guests raise it.','Trend is short-term buzz. News and events push it up, and it slowly falls again.']],
+  ['⭐','人氣與熱度','Fame and trend',['人氣代表店舖的名聲，是擴建店舖和解鎖供應商的條件；人氣和氣氛越高，客人給的小費越多。滿意的客人會提升人氣。','熱度決定座位坐得多滿：100% 時座無虛席。熱度會慢慢下跌，跌到 80% 或以下會轉紅；廣告、報道和活動可以令熱度回升，宣傳期間熱度不會下跌。座位數目就是客人人數的上限。'],['Fame is your reputation. It is needed to extend the shop and unlock suppliers, and fame and mood make guests tip more. Happy guests raise it.','Heat decides how full your seats are: at 100% the shop is packed. It slowly cools and turns red at 80% or below. Ads, news and events bring it back, and it holds while an ad runs. The number of seats is the most guests you can have.']],
   ['💡','研究點','Research points',['每賣出一件壽司得 1 研究點；達成成就亦有研究點。','研究點用來在「研究」學習新菜式、傢俬和營運技術。'],['Each sushi sold gives 1 research point. Achievements give points too.','Spend them in "Lab" on dishes, furniture and business skills.']],
   ['💾','時間與存檔','Time and saving',['每月有固定日數，月尾結算一次收支，十二個月為一年。左上方的按鈕可以暫停遊戲。','遊戲會自動儲存；關掉遊戲後，回來時會按離開的時間計算部分收入。'],['Each month has a set number of days and is settled at month end; twelve months make a year. The button at the top left pauses the game.','The game saves by itself. When you come back, part of the income for the time away is added.']],
   ['✏️','操作方法','Controls',['用雙指或滑鼠滾輪放大縮小，拖動畫面查看不同位置；按「全景」可以看到整間店。','點擊店內的傢俬可以升級、轉向或移位；點擊地上的垃圾可以親手清理。'],['Pinch or scroll to zoom and drag to look around. "Fit" shows the whole shop.','Tap furniture to upgrade, turn or move it. Tap rubbish on the floor to pick it up yourself.']]]],
@@ -4078,7 +4087,7 @@ const HELP=[
   ['✅','成就','Achievements',['達成成就可以得到研究點，例如服務指定人數、累積收入、擴建店舖或把壽司升至滿級。'],['Achievements give research points: serve a number of guests, earn a total, extend the shop, max out a dish and more.']]]],
  ['連鎖分店','Branches',[
   ['🏪','開設分店','Opening a branch',['手上有足夠現金（首間 ¥15 萬，其後逐間增加，不會扣除），而這間店有店長接手，就可以在「連鎖」打開地圖，在新地區開設分店。資金、人氣、研究和成就全部保留。','新分店由 7×5 的店面開始，同樣可以一直擴建。每個地區有自己的人流、租金、魚市場價錢、熟客和當地特色，在地圖點擊地區就可以比較。'],['Once you have enough cash in hand (¥150K for the first, more for each one after; it is not taken away) and this shop has a manager to take over, open the map in "Chain" and open a branch in a new district. Money, fame, research and achievements all carry over.','A new branch starts with a 7×5 floor and can be extended in the same way. Each district has its own crowd, rent, fish market prices, regulars and local character. Tap a district on the map to compare them.']],
-  ['⭐','金盤','Gold plates',['開分店會得到金盤。金盤越多，收入越高、客人越多。'],['Opening a branch gives gold plates. The more plates, the more income and guests you get.']],
+  ['⭐','金盤','Gold plates',['開分店會得到金盤。金盤越多，收入越高、座位越容易坐滿。'],['Opening a branch gives gold plates. The more plates, the more income and guests you get.']],
   ['🗺️','分店地圖','Branch map',['地圖就像一個中轉站：點擊其他店舖可以巡視（親自回去經營）、提取店長代管期間存下的收入，或者查看銷售圖表。','你不在的店舖由店長代管，每月存下平時約五成半至八成的利潤；沒有店長就只有約三成。'],['The map is your hub: tap another shop to visit it and run it yourself, collect what its manager banked, or see its sales chart.','Shops you are away from are run by their managers, who bank roughly 55% to 80% of the usual profit each month; without a manager it is about 30%.']]]],
  ['小貼士','Tips',[
   ['💡','開店初期','Early days',['先學玉子壽司，再添置座位和升級菜式；儲夠錢就與菜攤婆婆合作，學做青瓜卷。','儲到錢就盡快聘請員工，你便不用一個人做所有事；條件達到就擴建，店面越大，座位越多。'],['Learn Tamago Nigiri first, then add seats and upgrade dishes. Save up to sign with the vegetable stall and learn the Cucumber Roll.','Hire staff as soon as you can afford it so you are not doing everything alone, and extend whenever you meet the conditions: a bigger floor fits more seats.']],
@@ -4376,7 +4385,7 @@ function goShop(k,fresh){const C=chainOf();if(k===C.cur&&!fresh)return 0;
 function newShop(){const f=fresh(),o={};for(const key in f)if(!SHARED.has(key))o[key]=f[key];
  const dl={};for(const b of BASEDISH)if(S.dl[b])dl[b]=S.dl[b];if(!dl.tamago)dl.tamago=1;
  let id=S.nid;const it=(kk,x,y,r=1)=>({id:id++,k:kk,x,y,l:1,r});
- Object.assign(o,{shop:1,ext:0,extAt:mIdx(),extSv:S.life.served,dl,sup:{grocer:1},supSeen:{grocer:1},staff:[],cands:[],hist:[],reg:{},trend:25,sname:'',bank:0,doorX:4,m48:1,m49:1,
+ Object.assign(o,{shop:1,ext:0,extAt:mIdx(),extSv:S.life.served,dl,sup:{grocer:1},supSeen:{grocer:1},staff:[],cands:[],hist:[],reg:{},trend:100,sname:'',bank:0,doorX:4,m48:1,m49:1,
   floor:'wood',wall:'wood',ownF:{concrete:1,wood:1},ownW:{shabby:1,wood:1},
   items:[it('kcounter',2,1),it('freezer',0,0),it('fridge',5,0),it('stool',1,4),it('stool',2,4),it('stool',3,4),it('stool',5,4),it('toilet',6,2),it('sink',6,3)]});
  S.nid=id;return o}
