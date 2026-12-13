@@ -1601,7 +1601,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v180';
+const GAMEV='v181';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3774,7 +3774,7 @@ function render(){
   if(e<4){const x=extInfo(e+1),nc=COLS()+(x.row?0:1),nd=DEP()+(x.row?1:0),rq=extReq(e+1),okF=rq.every(r=>r.ok);
    h+=`<div class="ds">${T(`下一次擴建：${x.row?'加一行':'加一列'}，店面變成 ${nc}×${nd}，租金增加 15%。`,`Next extension: one more ${x.row?'row':'column'}, floor becomes ${nc}×${nd}, rent +15%.`)}</div><div class="ds">${T('擴建條件：','Requirements:')}</div>${[...rq,cashReq(x.cost)].map(r=>`<div class="ds" style="color:${r.ok?'#43a95a':'#e0554a'}">${r.ok?'✓':'✗'} ${r.t}</div>`).join('')}<div class="acts">${okF?btn('ext',T('擴建 ¥','Extend ¥')+fmt(x.cost),x.cost):''}</div></div>`}
   else h+=
-   (nx?`<div class="ds" style="margin-top:6px">${T(`下一次是大型擴建：加一列，店面變成 ${nx.cols}×${nx.depth}，同時解鎖新傢俬、員工名額和功能，每月租金變為 ¥${fmt(RENT[S.shop+1])}，員工月薪亦會跟隨店舖規模提高。店內傢俬全部保留在原位。`,`Next is a big extension: one more column, floor becomes ${nx.cols}×${nx.depth}, and new furniture, staff slots and features unlock. Rent becomes ¥${fmt(RENT[S.shop+1])}/month, and wages rise with the size of the shop. All your furniture stays where it is.`)}</div><div class="ds">${T('擴建條件：','Requirements:')}</div><div class="ds" style="color:${S.fame>=nx.fame?'#43a95a':'#e0554a'}">${S.fame>=nx.fame?'✓':'✗'} ${T(`人氣達到 ${nx.fame}（現在 ${Math.floor(S.fame)}）`,`Fame ${nx.fame} (now ${Math.floor(S.fame)})`)}</div><div class="ds" style="color:${cashReq(nx.cost).ok?'#43a95a':'#e0554a'}">${cashReq(nx.cost).ok?'✓':'✗'} ${cashReq(nx.cost).t}</div><div class="acts">${S.fame>=nx.fame?btn('shop',T('大型擴建 ¥','Big extension ¥')+fmt(nx.cost),nx.cost):''}</div>`:`<div class="ds" style="margin-top:6px">${T('店舖已經擴建到最大！下一步可以前往「連鎖」開設分店，建立壽司帝國。','Your shop is as big as it gets! Next, open branches in "Chain" to build an empire.')}</div>`)+`</div>`;
+   (nx?`<div class="ds" style="margin-top:6px">${T(`下一次是大型擴建：加一列，店面變成 ${nx.cols}×${nx.depth}，同時解鎖新傢俬、員工名額和功能，每月租金變為 ¥${fmt(RENT[S.shop+1])}，員工月薪亦會跟隨店舖規模提高。`,`Next is a big extension: one more column, floor becomes ${nx.cols}×${nx.depth}, and new furniture, staff slots and features unlock. Rent becomes ¥${fmt(RENT[S.shop+1])}/month, and wages rise with the size of the shop.`)}</div><div class="ds">${T('擴建條件：','Requirements:')}</div><div class="ds" style="color:${S.fame>=nx.fame?'#43a95a':'#e0554a'}">${S.fame>=nx.fame?'✓':'✗'} ${T(`人氣達到 ${nx.fame}（現在 ${Math.floor(S.fame)}）`,`Fame ${nx.fame} (now ${Math.floor(S.fame)})`)}</div><div class="ds" style="color:${cashReq(nx.cost).ok?'#43a95a':'#e0554a'}">${cashReq(nx.cost).ok?'✓':'✗'} ${cashReq(nx.cost).t}</div><div class="acts">${S.fame>=nx.fame?btn('shop',T('大型擴建 ¥','Big extension ¥')+fmt(nx.cost),nx.cost):''}</div>`:`<div class="ds" style="margin-top:6px">${T('店舖已經擴建到最大！下一步可以前往「連鎖」開設分店，建立壽司帝國。','Your shop is as big as it gets! Next, open branches in "Chain" to build an empire.')}</div>`)+`</div>`;
 
   // the shop card (rent, extension progress and requirements) only shows under the yellow Extend category
   const shopI=h.lastIndexOf('<div class="card shop">'),shopH=h.slice(shopI);h=h.slice(0,shopI);
@@ -3983,12 +3983,11 @@ const GUIDES=[
   {t:TG('老闆，擴建的條件都達到了，店舖可以加大！','Boss, you meet the conditions to extend: the shop can grow!'),btn:TEACH},
   {t:TG('先到「建設」。','First, go to "Shop".'),lb:['點擊「建設」','Tap "Shop"'],sel:[TT('build')],ok:()=>shOpen('build')},
   {t:TG('點擊黃色的「擴建」分類。','Tap the yellow "Extend" group.'),lb:['擴建','Extend'],sel:['[data-act="bcat"][data-k="ext"]'],ok:()=>bcat==='ext'&&shOpen('build')},
-  {t:TG('這裏寫明下一次擴建會加一行還是一列、費用和條件。儲夠錢就按「擴建」，店舖會在原址加大，傢俬全部保留在原位。','This shows whether the next extension adds a row or a column, what it costs and what it needs. Once you have the money, tap "Extend": the shop grows where it stands and all furniture stays put.'),lb:['擴建','Extend'],sel:['[data-act="ext"]','.card.shop'],btn:GOT,end:1}]},
+  {t:TG('這裏寫明下一次擴建會加一行還是一列、費用和條件。儲夠錢就按「擴建」。','This shows whether the next extension adds a row or a column, what it costs and what it needs. Once you have the money, tap "Extend": the shop grows.'),lb:['擴建','Extend'],sel:['[data-act="ext"]','.card.shop'],btn:GOT,end:1}]},
  {k:'rank',ok:()=>(S.ext||0)>=4&&!!nxShop()&&S.fame>=nxShop().fame,s:[
   {t:()=>['老闆，下一次是大型擴建，會解鎖新傢俬、員工名額和新功能！','Boss, the next one is a big extension: it unlocks new furniture, staff slots and features!'],btn:TEACH},
   {t:TG('先到「建設」。','First, go to "Shop".'),lb:['點擊「建設」','Tap "Shop"'],sel:[TT('build')],ok:()=>shOpen('build')},
-  {t:TG('點擊黃色的「擴建」分類。','Tap the yellow "Extend" group.'),lb:['擴建','Extend'],sel:['[data-act="bcat"][data-k="ext"]'],ok:()=>bcat==='ext'&&shOpen('build')},
-  {t:TG('儲夠錢就按「大型擴建」。店舖不用搬，傢俬全部保留。','Once you have the money, tap "Big extension". You do not move anywhere, and all furniture stays.'),lb:['大型擴建','Big extension'],sel:['[data-act="shop"]','.card.shop'],btn:GOT,end:1}]},
+  {t:TG('點擊黃色的「擴建」分類。','Tap the yellow "Extend" group.'),lb:['擴建','Extend'],sel:['[data-act="bcat"][data-k="ext"]'],ok:()=>bcat==='ext'&&shOpen('build')}]},
  {k:'goal',ok:()=>!!S.tabs.goal,s:[
   {t:TG('「營運」頁開放了。薪金、食材、舖租等每項支出都有自己的頁面。','The "Biz" tab is open. Wages, groceries, rent and every other cost have their own page.'),lb:['點擊「營運」','Tap "Biz"'],sel:[TT('goal')],ok:()=>shOpen('goal')},
   {t:TG('完成成就可以得到研究點，有空就到「成就」頁看看吧。','Achievements give research points, so drop by "Awards" now and then.'),btn:GOT,end:1}]},
@@ -4023,7 +4022,7 @@ const G_AT={};for(const g of GUIDES){g.a=TUT.length;TUT.push(...g.s);g.b=TUT.len
 function guideCheck(){if(!S||S.tut!==99||!S.sname||$('#modal').classList.contains('on')||$('#aucFx'))return;S.fg=S.fg||{};
  if(S.fgInit){for(const g of GUIDES)if(g.ok())S.fg[g.k]=1;delete S.fgInit;save();return}
  for(const g of GUIDES)if(!S.fg[g.k]&&g.ok()){S.fg[g.k]=1;S.gOn=g.k;S.tut=g.a;save();tutTick();return}}
-function tutTick(){if(hireShort()&&!$('#modal').classList.contains('on')){S.tut=99;S.htut=0;save()}
+function tutTick(){{const g=S.gOn&&G_AT[S.gOn];if(g&&S.tut!==99&&(S.tut>=g.b||S.tut<g.a)){tutEnd();return}}if(hireShort()&&!$('#modal').classList.contains('on')){S.tut=99;S.htut=0;save()}
  const on=S.sname&&typeof S.tut==='number'&&S.tut<TUT.length;
  document.querySelectorAll('.tutgl').forEach(e=>e.classList.remove('tutgl'));document.body.classList.toggle('tuton',!!on);tutEl=null;
  const box=$('#coach');if(!on){if(tutShown){box.classList.remove('on');tutShown=''}return}
@@ -4077,7 +4076,7 @@ const HELP=[
   ['🖼️','裝飾與氣氛','Decor and mood',['擺放在地上的裝飾會為附近 3×3 範圍內的座位增加氣氛，氣氛越高，客人越滿意。','招財貓、「福」字掛軸等還會令附近客人多付錢。'],['Floor decor adds mood to seats within its 3×3 area. More mood means happier guests.','Lucky cats, the fortune scroll and similar items also make nearby guests pay more.']],
   ['🖼️','牆上裝飾與假牆','Wall decor and partitions',['牆上裝飾掛在左面或右面牆上，同樣為附近座位增加氣氛。','假牆用來分隔地方，例如圍起洗手間。'],['Wall decor hangs on the left or right wall and adds mood to nearby seats.','Partitions divide the floor, for example around the toilet.']],
   ['🔪','廚師枱與廚師','Chef counters',['每位廚師需要一張廚師枱，而且只會站在枱後的一格。放置或點擊廚師枱時，半透明的廚師會顯示他站在哪裏。','站的位置被堵住，廚師就不能工作，枱上會有紅色標誌。按「轉向」可以換另一邊站；四個方向都不行，就要移位或者移開旁邊的傢俬。','黃色格子代表要先轉向才可以放。其他廚房設備亦可以轉向。'],['Every chef needs a counter, and stands only on the one square behind it. When you place or tap a counter, a see-through chef shows where that is.','If that square is blocked the chef cannot work and the counter shows a red sign. "Turn" moves the chef to another side; if no side works, move the counter or the furniture around it.','Yellow squares need a turn first. Other kitchen equipment can be turned too.']],
-  ['🔨','擴建','Extending',['你由頭到尾都經營同一間店，在原址一行一列地加大，不用搬遷，傢俬全部保留在原位。','在「建設」的「擴建」分類可以看到進度和條件：人氣、距離上次工程的時間、招待的客人和座位數目。每次擴建後租金會增加。','每第五次是「大型擴建」，會同時解鎖新傢俬、員工名額和功能。'],['You run one and the same shop from start to finish. It grows on the spot, a row or a column at a time: no moving, and all furniture stays where it is.','The "Extend" group in "Shop" shows your progress and what is needed: fame, time since the last works, guests served and seats. Each extension raises the rent.','Every fifth one is a "big extension", which also unlocks new furniture, staff slots and features.']],
+  ['🔨','擴建','Extending',['你由頭到尾都經營同一間店，一行一列地加大。','在「建設」的「擴建」分類可以看到進度和條件：人氣、距離上次工程的時間、招待的客人和座位數目。每次擴建後租金會增加。','每第五次是「大型擴建」，會同時解鎖新傢俬、員工名額和功能。'],['You run one and the same shop from start to finish. It grows a row or a column at a time.','The "Extend" group in "Shop" shows your progress and what is needed: fame, time since the last works, guests served and seats. Each extension raises the rent.','Every fifth one is a "big extension", which also unlocks new furniture, staff slots and features.']],
   ['⭐','擴建里程碑','Extension milestones',['擴建 5 次：開放「裝修」頁、網上招聘和清潔專位，客人開始需要洗手間。','擴建 10 次：可以調製酒類飲品，開放飲品專位、獵頭公司和宣傳活動。','擴建 15 次：開放星級人才中介。','再擴建下去還有甚麼？請老闆親自發掘！'],['5 extensions: the "Decor" tab, online job posts and a cleaner slot open, and guests start to need a toilet.','10 extensions: alcohol and mixed drinks, a drinks staff slot, headhunters and promotions.','15 extensions: the star talent agency.','And beyond that? Find out for yourself, Boss!']],
   ['🔨','門口','The door',['點擊門口可以選擇移位或旋轉。門口可以移到最前一行或最右一列，客人會從新門口出入。','淺綠色格子可以做門口。紅色格子不可以：可能有傢俬、是廚師站的位置，或者會令座位、洗手間、廚師枱等沒有路可以到達。'],['Tap the door to move or turn it. It can go anywhere on the front row or the right-hand column, and guests use the new door.','Light green squares work as a door. Red ones do not: there is furniture, a chef stands there, or some seat, toilet or counter would be cut off.']],
   ['🖼️','裝修','Decor tab',['擴建 5 次後會開放「裝修」頁，可以更換地板和牆身，為全店增加氣氛。'],['At 5 extensions the "Decor" tab opens. Change the floor and walls to add mood to the whole shop.']]]],
