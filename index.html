@@ -1603,7 +1603,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v187';
+const GAMEV='v188';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3504,9 +3504,9 @@ function draw(){
  // the square in front of a hand sink, where guests stand: blue when open, red when blocked
  {const it=!moving&&!placing&&sel&&isSink(sel.k)?sel:fcP&&hover&&inRoom(hover.x,hover.y)?{k:fcP,x:hover.x,y:hover.y,r:placing?placeRot:rot(moving)}:null;
   if(it){const [fx,fy]=frontOf(it),ok=it===sel?itemOK(it):canPlace(it.x,it.y,moving);if(inRoom(fx,fy)){tilePath(g,fx,fy,.12);g.fillStyle=ok?'rgba(90,180,240,.45)':'rgba(230,50,40,.45)';g.fill();g.strokeStyle=ok?'#3fa3d8':'#e0322a';g.lineWidth=2;g.stroke()}}}
- if(!wkP&&!kcP&&(placing||moving)&&hover){const hk=placing||moving.k,r0=placing?placeRot:rot(moving),hr=seatKind(hk)?seatSide(hover.x,hover.y,moving,hk,r0):r0,ok=canPlace(hover.x,hover.y,moving,hk,hr);
-  for(const [hx,hy] of cellsOf({k:hk,x:hover.x,y:hover.y,r:hr}))if(inRoom(hx,hy)){tilePath(g,hx,hy,.03);g.fillStyle=ok?'rgba(80,220,120,.4)':'rgba(230,70,60,.4)';g.fill()}
-  if(ok)itemParts(g,{k:placing||moving.k,x:hover.x,y:hover.y,l:1,pv:1,r:hr},clock).forEach(p=>parts.push({d:p.d,f:()=>{g.globalAlpha=.65;p.f();g.globalAlpha=1}}))}
+ if(!wkP&&!kcP&&(placing||moving)&&hover){const hk=placing||moving.k,r0=placing?placeRot:rot(moving),q=seatAt(hover,moving,hk,r0),hr=q.r,ok=q.ok;
+  for(const [hx,hy] of cellsOf({k:hk,x:q.x,y:q.y,r:hr}))if(inRoom(hx,hy)){tilePath(g,hx,hy,.03);g.fillStyle=ok?'rgba(80,220,120,.4)':'rgba(230,70,60,.4)';g.fill()}
+  if(ok)itemParts(g,{k:placing||moving.k,x:q.x,y:q.y,l:1,pv:1,r:hr},clock).forEach(p=>parts.push({d:p.d,f:()=>{g.globalAlpha=.65;p.f();g.globalAlpha=1}}))}
  for(const it of S.items)if(it!==moving)parts.push(...itemParts(g,it,clock));
  // no-entry sign over furniture that nobody can walk to
  // a selected boxed-in item: tint the furniture around it red, so you can see what is in the way
@@ -3584,7 +3584,7 @@ function cookOverlay(g,a){
 for(const k in ITEM){const v=ITEM[k].v;if(v&&ROTATES[v])ROTATES[k]=ROTATES[v]}
 // the piece whose range is shown: the one in hand (preview, pointer, or the one just put down), else the selected one
 function auraItem(){const k=placing||(moving&&moving.k);if(!k)return sel;
- const at=isKC(k)?ghost:ITEM[k].wall?wallHover:hover&&inRoom(hover.x,hover.y)?hover:null;if(at)return{id:moving?moving.id:Infinity,k,x:at.x,y:at.y,l:moving?moving.l:takeOut?takeOut.l:1,r:isKC(k)?placeRot:moving?rot(moving):placeRot};
+ const at=isKC(k)?ghost:ITEM[k].wall?wallHover:hover&&inRoom(hover.x,hover.y)?hover:null;if(at){const r0=isKC(k)?placeRot:moving?rot(moving):placeRot,q=onTable(k)?seatAt(at,moving,k,r0):{x:at.x,y:at.y,r:r0};return{id:moving?moving.id:Infinity,k,x:q.x,y:q.y,l:moving?moving.l:takeOut?takeOut.l:1,r:q.r}}
  return moving||(lastPut&&S.items.includes(lastPut)?lastPut:null)}
 // where the chefs (for kitchen equipment) or the seats (for decor and the rest) are that this kind of piece works on
 function auraTargets(k,mv){if(AURA[k])return S.items.filter(i=>isKC(i.k)&&i!==mv).map(standOf);
@@ -3912,6 +3912,11 @@ const nextRot=(k,r)=>(r+1)%(ROTATES[k]||1);
 // a seat on the floor only turns to a side where its table still fits
 function seatTurn(it){const N=ROTATES[it.k]||1;for(let k=1;k<N;k++){const r=(rot(it)+k)%N;if(canPlace(it.x,it.y,it,it.k,r))return r}return rot(it)}
 // for a seat: does any side fit here? Keeps the current one when it does
+// when a seat set is placed or moved, the square pointed at is its table: the stools follow, turning if they must
+const onTable=k=>seatKind(k)===1||seatKind(k)===2;
+function seatAt(t,mv,k,r0){const at=r=>onTable(k)?{x:t.x-DV4[r][0],y:t.y-DV4[r][1],r}:{x:t.x,y:t.y,r},N=seatKind(k)?ROTATES[k]||1:1;
+ for(let i=0;i<N;i++){const a=at((r0+i)%(ROTATES[k]||4));if(canPlace(a.x,a.y,mv,k,a.r))return{...a,ok:true}}
+ return{...at(r0),ok:false}}
 function seatSide(x,y,mv,k,r0){const N=ROTATES[k]||1;for(let i=0;i<N;i++){const r=(r0+i)%N;if(canPlace(x,y,mv,k,r))return r}return r0}
 function rotateSel(it){if(!ROTATES[it.k])return;it.r=seatKind(it.k)&&S.items.includes(it)?seatTurn(it):nextRot(it.k,rot(it));if(isKC(it.k)){syncStaff();reroute()}
  for(const c of cust)if(c.seat&&c.seat.it===it&&!c.gone){const d=seatDefs(it)[+c.seat.id.split(':')[1]];if(!d)continue;
@@ -4632,16 +4637,16 @@ function holdStart(p){unhold();if(placing||moving||doorMove||(S.tut!==99&&!S.gOn
   const say=(txt,col)=>floats.push({x:it.x+.5,y:it.y+.5,z:44,txt,col,t:1.8});
   if(!layM&&busy(it)){say(T('有客人坐着，暫時不能移動','Someone is sitting there'),'#ff8f80');drag=null;return}
   say(T('拿起了，拖去新位置','Picked up: drag it'),'#ffd75a');
-  const wall=!!ITEM[it.k].wall;lift={it,dx:wall?0:it.x-t.x,dy:wall?0:it.y-t.y,from:it.x+','+it.y,went:false};
+  const wall=!!ITEM[it.k].wall;const tb=onTable(it.k),f=DV4[rot(it)%4];lift={it,tb,dx:wall||tb?0:it.x-t.x,dy:wall||tb?0:it.y-t.y,from:tb?t.x+','+t.y:it.x+','+it.y,went:false};
   moving=it;sel=null;doorSel=false;placeMsg='';ghost=null;if(isKC(it.k)){placeRot=rot(it);ghost={x:it.x,y:it.y}}
-  hover={x:it.x,y:it.y};wallHover=wall?wh:null;cv.classList.add('drag');if(navigator.vibrate)navigator.vibrate(15);render()},HOLD)}
+  hover=tb?{x:it.x+f[0],y:it.y+f[1]}:{x:it.x,y:it.y};wallHover=wall?wh:null;cv.classList.add('drag');if(navigator.vibrate)navigator.vibrate(15);render()},HOLD)}
 // the square the held piece would take: it keeps the spot it was grabbed by
 function liftAt(p,L=lift){const wh=wallHit(p.x,p.y),t=tileAt(p.x,p.y);if(ITEM[L.it.k].wall)return wh&&{x:wh.x,y:wh.y,wh};return{x:t.x+L.dx,y:t.y+L.dy}}
 function liftMove(p){const a=liftAt(p);if(!a){wallHover=null;hover=null;return}if(a.x+','+a.y!==lift.from)lift.went=true;hover={x:a.x,y:a.y};wallHover=a.wh||null;
  if(isKC(lift.it.k)&&(!ghost||ghost.x!==a.x||ghost.y!==a.y)&&inRoom(a.x,a.y)){ghost={x:a.x,y:a.y};ghostCheck()}}
 // letting go puts it down; a square that will not take it leaves it in hand, to be tapped down or cancelled as before
 function liftDrop(p){const L=lift;lift=null;if(moving!==L.it)return;const a=liftAt(p,L);
- if(!a||!L.went||a.x+','+a.y===L.from){moving=null;ghost=null;hover=null;wallHover=null;sel=L.it;render();return}
+ if(!a||!L.went||(!L.tb&&a.x+','+a.y===L.from)){moving=null;ghost=null;hover=null;wallHover=null;sel=L.it;render();return}
  putMoved({x:a.x,y:a.y})}
 const liftCancel=()=>{if(!lift)return;if(moving===lift.it){moving=null;ghost=null;hover=null;wallHover=null;render()}lift=null};
 cv.style.webkitTouchCallout='none';cv.style.webkitUserSelect='none';
@@ -4693,19 +4698,19 @@ function openSet(){const on=v=>v?' on':'',mus=S.mus??1,vol=S.volP??[35,65,100][(
 $('#zset').onclick=openSet;
 // turn whatever is being placed or moved
 // on a touch screen nothing hovers, so show the piece see-through on a free square: that way turning it can be seen before it is put down
-function sampleSpot(){const k=placing||(moving&&moving.k);if(!k||isKC(k)||ITEM[k].wall||!ROTATES[k]||(hover&&canPlace(hover.x,hover.y,moving)))return;
+function sampleSpot(){const k=placing||(moving&&moving.k);if(!k||isKC(k)||ITEM[k].wall||!ROTATES[k]||(hover&&seatAt(hover,moving,k,moving?rot(moving):placeRot).ok))return;
  const c=moving||(lastPut&&S.items.includes(lastPut)?lastPut:{x:(COLS()-1)/2,y:(ROWS()-1)/2});let b=null,bd=1e9;
- for(let y=0;y<ROWS();y++)for(let x=0;x<COLS();x++){const d=Math.hypot(x-c.x,y-c.y);if(d<bd&&canPlace(x,y,moving)){b={x,y};bd=d}}
+ for(let y=0;y<ROWS();y++)for(let x=0;x<COLS();x++){const d=Math.hypot(x-c.x,y-c.y);if(d<bd&&seatAt({x,y},moving,k,moving?rot(moving):placeRot).ok){b={x,y};bd=d}}
  hover=b}
 // while placing, "Turn" turns the piece just put down (until a new square is chosen); the next piece then keeps that direction
 function turnPlan(){const kc=isKC(placing||moving.k);
  if(placing&&!kc&&turnLast&&lastPut&&S.items.includes(lastPut)&&ROTATES[lastPut.k]){rotateSel(lastPut);placeRot=rot(lastPut);hover=null;wallHover=null;placeMsg='';auraPop(lastPut);syncStaff();reroute();save();render();return}if(placing||kc)placeRot=kc?(placeRot+1)%4:nextRot(placing,placeRot);else moving.r=nextRot(moving.k,rot(moving));if(kc)ghostCheck();else{sampleSpot();render()}}
-function putMoved(p){if(seatKind(moving.k))moving.r=seatSide(p.x,p.y,moving,moving.k,rot(moving));if(!canPlace(p.x,p.y,moving)){whyNot(p.x,p.y,moving);return}
- moving.x=p.x;moving.y=p.y;if(isKC(moving.k))moving.r=placeRot;sel=moving;moving=null;ghost=null;placeMsg='';syncStaff();reroute();auraPop(sel);save();render()}
-function putNew(p){const d=ITEM[placing];if(seatKind(placing))placeRot=seatSide(p.x,p.y,null,placing,placeRot);if(!canPlace(p.x,p.y,null,placing)){whyNot(p.x,p.y);return}
+function putMoved(p){const q=onTable(moving.k)||seatKind(moving.k)?seatAt(p,moving,moving.k,rot(moving)):p;if(seatKind(moving.k))moving.r=q.r;if(!canPlace(q.x,q.y,moving)){const w=inRoom(q.x,q.y)?q:p;whyNot(w.x,w.y,moving);return}
+ moving.x=q.x;moving.y=q.y;if(isKC(moving.k))moving.r=placeRot;sel=moving;moving=null;ghost=null;placeMsg='';syncStaff();reroute();auraPop(sel);save();render()}
+function putNew(p){const d=ITEM[placing];const q=seatKind(placing)?seatAt(p,null,placing,placeRot):p;if(seatKind(placing))placeRot=q.r;if(!canPlace(q.x,q.y,null,placing)){const w=inRoom(q.x,q.y)?q:p;whyNot(w.x,w.y);return}
  if(takeOut){const e=stoPile(takeOut.k,takeOut.l)[0];if(!e){placing=null;render();return}
-  S.store.splice(S.store.indexOf(e),1);S.items.push({...e,id:S.nid++,x:p.x,y:p.y,r:placeRot})}
- else{if(S.money<d.cost)return;S.money-=d.cost;S.items.push({id:S.nid++,k:placing,x:p.x,y:p.y,l:1,r:placeRot})}placeN++;placeMsg='';hover=null;wallHover=null;ghost=null;lastPut=S.items[S.items.length-1];turnLast=1;syncStaff();reroute();auraPop(lastPut);
+  S.store.splice(S.store.indexOf(e),1);S.items.push({...e,id:S.nid++,x:q.x,y:q.y,r:placeRot})}
+ else{if(S.money<d.cost)return;S.money-=d.cost;S.items.push({id:S.nid++,k:placing,x:q.x,y:q.y,l:1,r:placeRot})}placeN++;placeMsg='';hover=null;wallHover=null;ghost=null;lastPut=S.items[S.items.length-1];turnLast=1;syncStaff();reroute();auraPop(lastPut);
  // stay in placing mode for the next one, unless the money or the counter limit has run out (or a lesson is waiting for its next step)
  // a lesson only ends placing when this very piece was what it was waiting for
  const poor=!takeOut&&S.money<d.cost,ls=S.tut<99?TUT[S.tut]:null;
