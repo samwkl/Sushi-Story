@@ -1603,7 +1603,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v186';
+const GAMEV='v187';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -1658,6 +1658,10 @@ function wantDrink(c){const own=DRINK.filter(dkOwn),can=own.filter(dkCan);if(can
  if(d.b==='f'){const f=dkFr().sort((a,b)=>Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y))[0];dup.push({c,d,it:f,m:dkUp(f.l)})}
  else dord.push({c,d});
  return true}
+// now and then a guest asks for something you could learn (every ingredient in) but have not: same upset as a missing drink
+const wishList=()=>S.tut!==99||!S.tabs.res?[]:RES.filter(r=>(r.k.startsWith('d_')||r.k.startsWith('b_')&&dkOpen())&&!resDone(r)&&resOk(r)&&resIngOk(r.k));
+function wishMiss(c){if(c.star||c.critic||Math.random()>=.08)return;const L=wishList();if(!L.length)return;const r=pick(L),d=r.k.startsWith('d_'),n=T(r.n,r.en[0]);
+ c.dmiss=(c.dmiss||0)+6;complain(c,d?T(`想吃${n}，可惜沒有……`,`I fancied ${n}, but there is none…`):T(`想喝${n}，可惜沒有……`,`I wanted ${n}, but there is none…`),.04,'nomenu')}
 function dkMiss(c){c.dmiss=6;complain(c,T('想喝飲品，可惜沒有……','I wanted a drink, but there is none…'),.04,'nodrink')}
 function dkServe(c,d,m){c.drink=d;c.dkM=m;c.st='drink';c.dt=8}
 function dkFail(c){dord=dord.filter(o=>o.c!==c);dup=dup.filter(o=>o.c!==c);c.dk=null;dkMiss(c);mealEnd(c)}
@@ -2534,9 +2538,10 @@ function review(good,d,cat){const r=pick(good?GOOD_REV:BAD_REV),gn=sName({n:pick
 // every 20 reviews, the press, social media or the neighbours sum up why people have been saying what they say
 function revLog(cat){S.revs=S.revs||[];S.revs.push(cat);if(S.revs.length>=20){const r=S.revs;S.revs=[];setTimeout(()=>revSummary(r),1500)}}
 const REV_CAT={tasty:[1,'大家都說這裏的壽司好吃，食材新鮮','everyone says the sushi is delicious and the fish is fresh'],fast:[1,'大家都稱讚這裏上菜快、服務周到','everyone praises the quick, attentive service'],prime:[1,'大家都在談論這裏閃閃發亮的極上壽司','everyone is talking about the sparkling prime sushi'],
+ nomenu:[0,'很多人想點的款式，餐牌上還沒有','many people want things that are not on the menu yet'],
  nodrink:[0,'很多人說吃完想喝飲品，店裏卻沒有供應','many people wanted a drink after eating, but there was none'],
  slow:[0,'很多人抱怨等太久，上菜太慢','many people complain the wait is far too long'],loo:[0,'很多人說洗手間又髒又臭','many people say the toilet is dirty and smelly'],noloo:[0,'很多人抱怨店裏竟然沒有洗手間','many people complain there is no toilet at all'],nosink:[0,'很多人說用完洗手間沒有地方洗手','many people say there is nowhere to wash their hands'],nowall:[0,'有人說洗手間沒有遮擋，十分尷尬','some say the toilet has no walls, which is awkward']};
-const REV_FIX={nodrink:['檢查飲品雪櫃、飲品櫃檯和飲品員是否齊備','Check that the drinks fridge, drinks counter and drinks staff are all in place'],slow:['多請廚師和侍應，或者添置更好的廚具','Hire more chefs and waiters, or get better kitchen gear'],loo:['多請清潔員，或者增加洗手間','Hire more cleaners or add toilets'],noloo:['在店內設置洗手間','Put in a toilet'],nosink:['在洗手間附近放一個洗手盆','Put a hand sink near the toilet'],nowall:['用屏風把洗手間圍起來','Put partitions around the toilet']};
+const REV_FIX={nomenu:['食材已齊的款式，到「研究」學會','Learn the ones whose ingredients you already have, in "Lab"'],nodrink:['檢查飲品雪櫃、飲品櫃檯和飲品員是否齊備','Check that the drinks fridge, drinks counter and drinks staff are all in place'],slow:['多請廚師和侍應，或者添置更好的廚具','Hire more chefs and waiters, or get better kitchen gear'],loo:['多請清潔員，或者增加洗手間','Hire more cleaners or add toilets'],noloo:['在店內設置洗手間','Put in a toilet'],nosink:['在洗手間附近放一個洗手盆','Put a hand sink near the toilet'],nowall:['用屏風把洗手間圍起來','Put partitions around the toilet']};
 function revSummary(list){const n={};list.forEach(k=>n[k]=(n[k]||0)+1);const isG=k=>REV_CAT[k]&&REV_CAT[k][0],good=list.filter(isG).length,bad=list.length-good,pos=good>=bad;
  const top=Object.keys(n).filter(k=>!!isG(k)===pos).sort((a,b)=>n[b]-n[a])[0]||(pos?'tasty':'slow'),C=REV_CAT[top],sh=shopN(),m=pick(MAGS);
  const src=pick([['reporter',T(`《${m[0]}》最新一期提到「${sh}」：`,`The latest "${m[1]}" mentions ${sh}: `),T(`《${m[0]}》記者`,`${m[1]} reporter`)],['reporter',T(`今天的報紙報道了「${sh}」：`,`Today's paper covers ${sh}: `),T('報館記者','Newspaper reporter')],['influencer',T(`社交媒體上不少人在討論「${sh}」：`,`Plenty of people on social media are discussing ${sh}: `),T('網上熱話','Trending online')],['neighbour',T(`附近的街坊最近都在議論「${sh}」：`,`The neighbours have been talking about ${sh}: `),T('街坊陳太','Mrs Carter next door')]]);
@@ -2822,7 +2827,7 @@ function step(dt){
  critStep(dt);
  if(S.limWin&&(S.limWin.t-=dt)<=0&&!$('#modal').classList.contains('on')){const o=S.limWin;S.limWin=null;limWinPop(o)}
  for(const c of cust){if(c.star)c.inT=(c.inT||0)+dt;
-  if(c.st==='in'){if(move(c,2.2,dt)){if(looTurn(c))continue;c.st='wait';const fv=c.reg!=null&&S.dl[REG[c.reg].fav]?DISH.find(d=>d.k===REG[c.reg].fav):null;c.dish=fv||(()=>{const L=DISH.filter(d=>S.dl[d.k]),P=L.filter(primeD),O=L.filter(d=>!primeD(d)),F=O.filter(d=>locLike(d.k));return P.length&&(!O.length||Math.random()<.4)?pick(P):F.length&&Math.random()<.35?pickLv(F):pickLv(O.length?O:L)})();orders.push({c,d:c.dish})}}
+  if(c.st==='in'){if(move(c,2.2,dt)){if(looTurn(c))continue;c.st='wait';const fv=c.reg!=null&&S.dl[REG[c.reg].fav]?DISH.find(d=>d.k===REG[c.reg].fav):null;c.dish=fv||(()=>{const L=DISH.filter(d=>S.dl[d.k]),P=L.filter(primeD),O=L.filter(d=>!primeD(d)),F=O.filter(d=>locLike(d.k));return P.length&&(!O.length||Math.random()<.4)?pick(P):F.length&&Math.random()<.35?pickLv(F):pickLv(O.length?O:L)})();orders.push({c,d:c.dish});wishMiss(c)}}
   else if(c.st==='wait'){c.wait+=dt;if(c.wait>(c.star?150:45))leave(c,1)}
   else if(c.st==='eat'){c.eatT-=dt;if(c.eatT<=0)afterMeal(c)}
   else if(dining(c))drinkStep(c,dt);
