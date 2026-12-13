@@ -35,7 +35,7 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .hud{position:absolute;top:0;left:0;right:0;max-width:760px;margin:auto;padding:calc(env(safe-area-inset-top) + 6px) calc(env(safe-area-inset-right) + 6px) 0 calc(env(safe-area-inset-left) + 6px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6px;pointer-events:none}
 .hcard{background:var(--wood);color:var(--ink2);border:2px solid #fffaf0;border-radius:12px;overflow:hidden;box-shadow:0 2px 0 #b98f55,0 6px 14px rgba(0,0,0,.28)}
 .hdate{background:var(--indigo);color:#fff;font-weight:900;font-size:14px;padding:2px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hcash{display:flex;flex-direction:column;justify-content:center;gap:4px}.hrow{display:flex;align-items:center;gap:6px;padding:4px 10px 0;font-size:14px;white-space:nowrap}
+.hcash{display:flex;flex-direction:column;justify-content:center;gap:3px}.hsmall.hrp{justify-content:flex-end;padding:0 10px;line-height:1.2}.hrow{display:flex;align-items:center;gap:6px;padding:4px 10px 0;font-size:14px;white-space:nowrap}
 .hshop{font-weight:900;color:var(--indigo);overflow:hidden;text-overflow:ellipsis}
 .fame{margin-left:auto;font-weight:900;display:flex;align-items:center}
 .hmoney{font-weight:900;font-size:21px;line-height:1.25;display:flex;justify-content:flex-end;align-items:center;padding:0 10px;white-space:nowrap}
@@ -260,8 +260,8 @@ tr.me td{font-weight:900;color:var(--salmon)}
 <div id="app">
   <canvas id="cv"></canvas>
   <header class="hud">
-    <div class="hcard"><div class="hdate" id="hDate">第1年 1月 1日</div><div class="hrow"><span class="hshop" id="shopname"></span></div><div class="hsmall"><span id="hFame">人氣 0</span><span id="hRp">研究點 0</span><span id="hPlates">金盤 0</span></div></div>
-    <div class="hcard hcash"><div class="hmoney" id="hMoney">¥0</div><div class="heat" id="hHeat" hidden></div></div>
+    <div class="hcard"><div class="hdate" id="hDate">第1年 1月 1日</div><div class="hrow"><span class="hshop" id="shopname"></span></div><div class="hsmall"><span id="hFame">人氣 0</span><span id="hPlates">金盤 0</span></div></div>
+    <div class="hcard hcash"><div class="hmoney" id="hMoney">¥0</div><div class="hsmall hrp"><span id="hRp">研究點 0</span></div><div class="heat" id="hHeat" hidden></div></div>
   </header>
   <div class="tools" id="tools">
     <div class="lt"><div class="grp" id="speed"><button class="ib" id="playBtn" aria-label="暫停">■</button></div><button class="limst" id="limSt"></button><div class="savest" id="saveSt"></div></div>
@@ -1601,7 +1601,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v176';
+const GAMEV='v177';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2791,7 +2791,9 @@ function heatStep(dt){const t=S.trend||0;if(!S.tabs.ad){S.trend=Math.max(t,100);
  const low=heatLow();if(low&&!S.heatWarn)log(T(`熱度只剩 ${Math.round(S.trend)}%，客人少了，到「廣告」頁宣傳吧`,`Heat is down to ${Math.round(S.trend)}% and guests are thinning out: advertise in the Ads tab`));S.heatWarn=low?1:0}
 const heatLow=()=>!!S.tabs.ad&&Math.round((S.trend||0)*100)<=HEAT_LOW*100;
 // the heat gauge in the money card: green above 80, yellow from 40 to 80, red below 40; the notch marks 80
-function heatBar(){const e=$('#hHeat'),n=Math.round((S.trend||0)*100)/100,v=n.toFixed(2);e.hidden=!S.tabs.ad;if(e.dataset.v!==v){e.dataset.v=v;e.className='heat '+(n>80?'':n>=40?'mid':'low');e.innerHTML=`${IC.flame}<i><b style="width:${v}%"></b><u></u><em>${v}%</em></i>`}
+// the gauge is redrawn every 10 seconds so the figure does not flicker; a jump of 5 or more (an ad, an event) shows at once
+let heatAt=0,heatSeen=-1;
+function heatBar(){const e=$('#hHeat'),n=Math.round((S.trend||0)*100)/100,v=n.toFixed(2),now=Date.now();e.hidden=!S.tabs.ad;if(e.dataset.v!==v&&(now-heatAt>=10000||Math.abs(n-heatSeen)>=5)){heatAt=now;heatSeen=n;e.dataset.v=v;e.className='heat '+(n>80?'':n>=40?'mid':'low');e.innerHTML=`${IC.flame}<i><b style="width:${v}%"></b><u></u><em>${v}%</em></i>`}
  const t=document.querySelector('#tabs [data-t="ad"]');if(t)t.classList.toggle('due',heatLow())}
 // below 40 the old master steps in, once each time it sinks that far
 function heatTalk(){if(!S.tabs.ad)return;if(S.trend>=50){S.heatTalk=0;return}
