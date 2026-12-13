@@ -40,7 +40,7 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fame{margin-left:auto;font-weight:900;display:flex;align-items:center}
 .hmoney{font-weight:900;font-size:21px;line-height:1.25;display:flex;justify-content:flex-end;align-items:center;padding:0 10px;white-space:nowrap}
 .hmoney.neg{color:#c0392b}
-.hsmall{display:flex;gap:12px;overflow:hidden;padding:2px 10px 6px;font-size:14px;font-weight:900;white-space:nowrap}.hsmall span[hidden]{display:none!important}.hsmall span{display:flex;align-items:center}.heat{display:flex;align-items:center;gap:5px;margin:0 7px;line-height:1}.heat[hidden]{display:none}.heat i{flex:1;min-width:0;height:19px;border-radius:10px;background:#6d5a45;position:relative;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.45)}.heat b{position:absolute;left:0;top:0;bottom:0;background:#38a152}.heat.mid b{background:#d99a12}.heat.low b{background:#d8332b}.heat u{position:absolute;left:80%;top:0;bottom:0;width:2px;background:#fff;opacity:.85}.heat em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:900;color:#fff;text-shadow:0 0 3px #000,0 1px 2px #000;z-index:1}
+.hsmall{display:flex;gap:12px;overflow:hidden;padding:2px 10px 6px;font-size:14px;font-weight:900;white-space:nowrap}.hsmall span[hidden]{display:none!important}#hWx{gap:5px}#hWx svg{width:19px;height:19px;flex:none}.hsmall span{display:flex;align-items:center}.heat{display:flex;align-items:center;gap:5px;margin:0 7px;line-height:1}.heat[hidden]{display:none}.heat i{flex:1;min-width:0;height:19px;border-radius:10px;background:#6d5a45;position:relative;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.45)}.heat b{position:absolute;left:0;top:0;bottom:0;background:#38a152}.heat.mid b{background:#d99a12}.heat.low b{background:#d8332b}.heat u{position:absolute;left:80%;top:0;bottom:0;width:2px;background:#fff;opacity:.85}.heat em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:900;color:#fff;text-shadow:0 0 3px #000,0 1px 2px #000;z-index:1}
 /* tools under the cards */
 .tools{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 96px);max-width:760px;margin:auto;padding:0 calc(env(safe-area-inset-right) + 6px) 0 calc(env(safe-area-inset-left) + 6px);display:flex;justify-content:space-between;align-items:flex-start;gap:6px;pointer-events:none}
 .lt{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
@@ -260,8 +260,8 @@ tr.me td{font-weight:900;color:var(--salmon)}
 <div id="app">
   <canvas id="cv"></canvas>
   <header class="hud">
-    <div class="hcard"><div class="hdate" id="hDate">第1年 1月 1日</div><div class="hrow"><span class="hshop" id="shopname"></span></div><div class="hsmall"><span id="hFame">人氣 0</span><span id="hPlates">金盤 0</span></div></div>
-    <div class="hcard hcash"><div class="hmoney" id="hMoney">¥0</div><div class="hsmall hrp"><span id="hRp">研究點 0</span></div><div class="heat" id="hHeat" hidden></div></div>
+    <div class="hcard"><div class="hdate" id="hDate">第1年 1月 1日</div><div class="hrow"><span class="hshop" id="shopname"></span></div><div class="hsmall"><span id="hWx"></span></div></div>
+    <div class="hcard hcash"><div class="hmoney" id="hMoney">¥0</div><div class="hsmall hrp"><span id="hFame">人氣 0</span><span id="hRp">研究點 0</span><span id="hPlates">金盤 0</span></div><div class="heat" id="hHeat" hidden></div></div>
   </header>
   <div class="tools" id="tools">
     <div class="lt"><div class="grp" id="speed"><button class="ib" id="playBtn" aria-label="暫停">■</button></div><button class="limst" id="limSt"></button><div class="savest" id="saveSt"></div></div>
@@ -1601,7 +1601,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v177';
+const GAMEV='v178';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2661,12 +2661,22 @@ function hapDraw(g,parts){const f=hapFx();if(!f)return;
   if(f.v==='rat'){ell(g,0,1,11,4,'rgba(0,0,0,.2)');line(g,[[-9,-4],[-15,-5+s],[-20,-2-s]],'#d69a9a',1.8);ell(g,-4,-1+s*.5,2,1.5,'#d69a9a');ell(g,5,-1-s*.5,2,1.5,'#d69a9a');ell(g,-1,-6,9.5,5.8,'#7c7c88',1.2);ell(g,8,-7,5.2,4.2,'#8a8a96',1.2);ell(g,5.5,-11.5,2.6,2.6,'#d69a9a',1);ell(g,9.5,-8.2,1.1,1.2,'#111');ell(g,13,-6.2,1.2,1.1,'#e07a8a')}
   else{ell(g,0,1,13,5,'rgba(0,0,0,.2)');line(g,[[-10,-8],[-16,-14+Math.sin(clock*3)*2],[-14,-21]],'#f0a04a',3.4);for(const [x,o] of [[-7,s],[-3,-s],[4,s],[8,-s]])rr(g,x-1.6,-5+o*.4,3.2,6,1.4,'#f0a04a',.9);ell(g,0,-9,11,6.5,'#f0a04a',1.2);line(g,[[-4,-15],[-5,-10]],'#c8702a',1.6);line(g,[[1,-15],[0,-10]],'#c8702a',1.6);
    poly(g,[[6,-20],[7,-27],[11,-22]],'#f0a04a',1.1);poly(g,[[13,-22],[17,-26],[17,-19]],'#f0a04a',1.1);ell(g,11.5,-16,7,6.3,'#f0a04a',1.2);ell(g,13,-13.5,3.8,2.8,'#fff3e0');ell(g,9.5,-17,1.2,1.6,'#1a1208');ell(g,15,-17,1.2,1.6,'#1a1208');ell(g,13,-14.8,1,.8,'#e07a8a')}g.restore()}})}
+// today's weather. Rain and typhoons come from the events that slow business, so the sky always agrees with them
+const WX={sun:['晴朗','Sunny','<circle cx="12" cy="12" r="5" fill="#ffc93c" stroke="#b9770e" stroke-width="1.4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="#e39b12" stroke-width="1.8" stroke-linecap="round"/>'],
+ cloud:['多雲','Partly cloudy','<circle cx="9" cy="9" r="4.500" fill="#ffc93c" stroke="#b9770e" stroke-width="1.2"/><path d="M8 19h9a3.500 3.500 0 0 0 .5-7 5 5 0 0 0-9.500-.5A3.800 3.800 0 0 0 8 19z" fill="#eef2f6" stroke="#77879a" stroke-width="1.3"/>'],
+ over:['陰天','Overcast','<path d="M6 19h11a4 4 0 0 0 .6-8 6 6 0 0 0-11.400-.6A4.400 4.400 0 0 0 6 19z" fill="#b9c3cf" stroke="#5f6e80" stroke-width="1.4"/>'],
+ rain:['下雨','Rain','<path d="M6 15h11a4 4 0 0 0 .6-8 6 6 0 0 0-11.400-.6A4.400 4.400 0 0 0 6 15z" fill="#aab6c4" stroke="#4f5f73" stroke-width="1.4"/><path d="M8 17.500l-1 3.500M12.500 17.500l-1 3.500M17 17.500l-1 3.500" stroke="#3b6fb6" stroke-width="1.8" stroke-linecap="round"/>'],
+ storm:['颱風','Typhoon','<path d="M6 15h11a4 4 0 0 0 .6-8 6 6 0 0 0-11.400-.6A4.400 4.400 0 0 0 6 15z" fill="#8794a6" stroke="#38465a" stroke-width="1.4"/><path d="M13 14l-4 5h3l-1 4 5-6h-3l1-3z" fill="#ffd34a" stroke="#8a6a10" stroke-width="1"/>']};
+const wxNow=()=>{const f=hapFx();return f&&f.v==='storm'?'storm':S.ev&&S.ev.k==='rain'?'rain':S.ev&&S.ev.k==='festival'?'sun':S.wx||'sun'};
+const wxRoll=()=>{const r=Math.random();return r<.6?'sun':r<.85?'cloud':'over'};
+function wxShow(){const e=$('#hWx'),k=wxNow(),v=k+T('z','e');if(e.dataset.v===v)return;e.dataset.v=v;const w=WX[k];e.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${w[2]}</svg>${T(w[0],w[1])}`}
 // power cut: the screen goes dark; typhoon: gloom and slanting rain
-function hapShade(g){const f=hapFx();if(!f||(f.v!=='dark'&&f.v!=='storm'))return;g.fillStyle=f.v==='dark'?'rgba(6,8,26,.62)':'rgba(20,32,52,.42)';g.fillRect(0,0,W,H);
+function hapShade(g){const f=hapFx();if(!f||(f.v!=='dark'&&f.v!=='storm')){const k=wxNow();if(k!=='rain'&&k!=='over')return;g.fillStyle=k==='rain'?'rgba(32,46,68,.3)':'rgba(60,72,90,.16)';g.fillRect(0,0,W,H);
+  if(k==='rain'){g.strokeStyle='rgba(200,225,255,.42)';g.lineWidth=1.2;g.beginPath();for(let i=0;i<55;i++){const x=(i*113+clock*-160)%(W+60),y=(i*71+clock*620)%(H+40),X=x<0?x+W+60:x;g.moveTo(X,y-20);g.lineTo(X-4,y-3)}g.stroke()}return}g.fillStyle=f.v==='dark'?'rgba(6,8,26,.62)':'rgba(20,32,52,.42)';g.fillRect(0,0,W,H);
  if(f.v==='dark'){const q=c=>{const p=P(c.x,c.y);return[(p.x-cam.x)*cam.z+W/2,(p.y-40-cam.y)*cam.z+H/2]},gl=(p,r)=>{const a=g.createRadialGradient(p[0],p[1],2,p[0],p[1],r);a.addColorStop(0,'rgba(255,190,90,.5)');a.addColorStop(1,'rgba(255,190,90,0)');g.fillStyle=a;g.fillRect(p[0]-r,p[1]-r,r*2,r*2)};for(const a of chefs.concat(waiters))gl(q(a),(70+Math.sin(clock*7+a.x)*5)*cam.z)}
  else{g.strokeStyle='rgba(200,225,255,.5)';g.lineWidth=1.4;g.beginPath();for(let i=0;i<70;i++){const x=(i*97+clock*-520)%(W+80),y=(i*61+clock*900)%(H+60);const X=x<0?x+W+80:x;g.moveTo(X,y-30);g.lineTo(X-12,y-4)}g.stroke()}}
 function newDay(){
- S.day++;S.dayRev=0;rankCheck();{const nk=chefs.find(a=>a.noK);if(nk&&kCounters().length>=roleCount('chef'))toast('',T('廚師枱沒有位置站','No room at the counter'),T('老闆，我的廚師枱後面被堵住了，我站不進去。請點擊那張廚師枱按「轉向」，或者移開旁邊的傢俬。','Boss, the space behind my counter is blocked, so I cannot get in. Please tap the counter and turn it, or move the furniture next to it.'),'',{n:sName(nk.s),l:staffLook(nk.s)});else if(nk)toast('',T('沒有廚師枱','No counter'),T('老闆，我還沒有廚師枱，沒法做壽司。可以為我添置一張嗎？','Boss, I still have no counter, so I cannot make sushi. Could you get me one?'),'',{n:sName(nk.s),l:staffLook(nk.s)})}{const nb=bars.find(a=>a.H&&!a.H.it);if(nb&&S.day%5===1)toast('',T('沒有飲品櫃檯','No drinks counter'),T('老闆，我還沒有飲品櫃檯，沒法調製飲品。可以在「建設」的「廚房」為我添置一張嗎？','Boss, I have no drinks counter to work at. Could you get me one in "Shop", under "Kitchen"?'),'',{n:sName(nb.s),l:staffLook(nb.s)})}S.regDay=0;checkTabs();moodDay();hireTutCheck();recArrive();satTalk();hapDay();pmDay();
+ S.day++;S.dayRev=0;S.wx=wxRoll();rankCheck();{const nk=chefs.find(a=>a.noK);if(nk&&kCounters().length>=roleCount('chef'))toast('',T('廚師枱沒有位置站','No room at the counter'),T('老闆，我的廚師枱後面被堵住了，我站不進去。請點擊那張廚師枱按「轉向」，或者移開旁邊的傢俬。','Boss, the space behind my counter is blocked, so I cannot get in. Please tap the counter and turn it, or move the furniture next to it.'),'',{n:sName(nk.s),l:staffLook(nk.s)});else if(nk)toast('',T('沒有廚師枱','No counter'),T('老闆，我還沒有廚師枱，沒法做壽司。可以為我添置一張嗎？','Boss, I still have no counter, so I cannot make sushi. Could you get me one?'),'',{n:sName(nk.s),l:staffLook(nk.s)})}{const nb=bars.find(a=>a.H&&!a.H.it);if(nb&&S.day%5===1)toast('',T('沒有飲品櫃檯','No drinks counter'),T('老闆，我還沒有飲品櫃檯，沒法調製飲品。可以在「建設」的「廚房」為我添置一張嗎？','Boss, I have no drinks counter to work at. Could you get me one in "Shop", under "Kitchen"?'),'',{n:sName(nb.s),l:staffLook(nb.s)})}S.regDay=0;checkTabs();moodDay();hireTutCheck();recArrive();satTalk();hapDay();pmDay();
  // news: random, but never more than 8 days without some coverage
  if(!quiet())S.newsCd=(S.newsCd||0)+1;
  if(!quiet()&&(S.newsCd>=8||Math.random()<.1+(S.trend>40?.05:0))){newsEvent();S.newsCd=0}
@@ -3883,7 +3893,7 @@ const IC={
  plate:'<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="11" rx="8.6" ry="5.6" fill="#e9b44c" stroke="#8a5a14" stroke-width="1.4"/><ellipse cx="10" cy="10.2" rx="5" ry="3" fill="#f8d985"/></svg>'};
 function hud(){
  $('#hMoney').innerHTML=IC.coin+fmt(S.money);$('#hMoney').classList.toggle('neg',S.money<0);
- $('#hFame').innerHTML=IC.star+fmt(S.fame);$('#hRp').innerHTML=IC.bulb+fmt(S.rp);$('#hPlates').innerHTML=IC.plate+S.plates;$('#hPlates').hidden=!S.tabs.fr&&!S.plates;heatBar();$('#today').innerHTML=T('今日 ','Today ')+`<span class="inc">${IC.coin}+${fmt(S.dayRev||0)}</span>`;
+ $('#hFame').innerHTML=IC.star+fmt(S.fame);$('#hRp').innerHTML=IC.bulb+fmt(S.rp);$('#hPlates').innerHTML=IC.plate+S.plates;$('#hPlates').hidden=!S.tabs.fr&&!S.plates;wxShow();heatBar();$('#today').innerHTML=T('今日 ','Today ')+`<span class="inc">${IC.coin}+${fmt(S.dayRev||0)}</span>`;
  $('#hDate').textContent=dateT();
  {const e=$('#limSt'),lw=limOn(),ll=!lw&&S.limL&&gDay()<S.limL.d,h=lw?`<b>${T(`極上${ingName(S.lim.i)}活動`,`Prime ${ingName(S.lim.i)} event`)}</b>${S.lim.d!=null?`<i>${T(`剩 ${S.lim.d-gDay()} 日`,`${S.lim.d-gDay()} days left`)}</i>`:''}`:ll?`<b>${T(`客人流向${T(...S.limL.r)}`,`Guests going to ${T(...S.limL.r)}`)}</b><i>${T(`剩 ${S.limL.d-gDay()} 日`,`${S.limL.d-gDay()} days left`)}</i>`:'';if(e._h!==h){e._h=h;e.innerHTML=h;e.className='limst'+(ll?' bad':'')}}
  $('#ev').innerHTML=S.ev?deco(evT(S.ev)):(S.speed?hapFx()?T(...hapFx().t):'':T('暫停中','Paused'));
