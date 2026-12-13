@@ -492,7 +492,7 @@ const BCAT=[['store','倉庫','Storage'],['kit','廚房','Kitchen'],['seat','枱
 let layM=null;
 const catOf=k=>{const d=ITEM[k];return d.cat||(d.seats?'seat':d.fac?'hyg':d.wall?'wall':BK(k)==='part'?'part':'deco')};
 const looCap=t=>Math.round(ITEM[t.k].cap||20);
-let bcat='seat',rcat='dish',gcat='rep',gm=0;// gm = how many months back the accounts are showing
+let mcat='dish',bcat='seat',rcat='dish',gcat='rep',gm=0;// gm = how many months back the accounts are showing
 // the Lab has four groups: food (dishes), drinks, build (furniture) and business (staff slots, ads, kitchen skills)
 // the staff skill tree was removed in v171: points spent on it go back once
 const TREE_COST={tip1:300,tip2:1500,tip3:7000,run1:300,run2:1500,run3:5000,grow1:350,grow2:1800,grow3:6000,tidy1:300,tidy2:1500,tidy3:5000};
@@ -1024,6 +1024,7 @@ const DMAX=20,mile=l=>l>=10?1:0;
 const price=(d,l)=>d.p*(1+.12*(l-1))*2**mile(l)*orgFx(d.k,'p',1);
 // guests order the sushi you have perfected more often, so a newly learned one does not push the good ones aside
 const pickLv=L=>{let r=Math.random()*L.reduce((a,d)=>a+3+(S.dl[d.k]||0),0);for(const d of L)if((r-=3+(S.dl[d.k]||0))<0)return d;return L[L.length-1]};
+const dkLv=d=>(S.kl&&S.kl[d.k])||1,dkPrice=(d,l=dkLv(d))=>Math.round(d.p*(1+.12*(l-1))*2**mile(l));
 const dishCost=(d,l)=>Math.round(d.p*6*1.17**(l-1)*(S.ev&&S.ev.k==='market'?.7:1));
 const itemCost=it=>Math.round(ITEM[it.k].cost*1.7**it.l);
 // ---- staff: five abilities (max 150), four roles, hiring through recruitment channels ----
@@ -1602,7 +1603,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v185';
+const GAMEV='v186';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2511,7 +2512,7 @@ function pay(c){
  if(c.reg!=null){const R=REG[c.reg];if(regSt(R).u)amt*=1.25;if(d.k===R.fav)amt*=1.25;if(c.star&&c.fin)amt+=Math.round((3000+S.shop*8000)*(.6+sat/100))}
  if(c.disc)amt*=c.disc;
  amt*=seasonMult(d.k)*locF().pay;
- if(c.drink){amt+=c.drink.p*(c.dkM||1)*incMult()*(c.disc||1);bookIng('d:'+c.drink.k,1,0,c.drink.p*.25,c.drink.p*.25)}
+ if(c.drink){amt+=dkPrice(c.drink)*(c.dkM||1)*incMult()*(c.disc||1);bookIng('d:'+c.drink.k,1,0,c.drink.p*.25,c.drink.p*.25)}
  bookDish(d);S.monthServed=(S.monthServed||0)+1;
  S.dayRev=(S.dayRev||0)+amt;S.money+=amt;S.runEarned+=amt;S.yearRev+=amt;S.monthRev+=amt;S.life.earned+=amt;incSec+=amt;S.life.served++;
  S.fame=Math.max(0,S.fame+(sat-45)/32*(sat>45?1+adFx('f'):1));S.rp+=1;
@@ -3796,18 +3797,19 @@ function render(){
   h+=`<h3>${T('倉庫','Storage')}</h3><div class="ds stoTip">${T('點擊店內的傢俬，再按「放入倉庫」就可以收起，等級會保留，不收任何費用。想用的時候，點擊下面的圖示取出。','Tap furniture in the shop, then "Store", to put it away. It keeps its level and costs nothing. Tap a picture below to take it out again.')}${S.chain&&Object.keys(S.chain.shops||{}).length?T('所有分店共用同一個倉庫。',' All your shops share this storage.'):''}</div>`
    +((S.store||[]).length?`<div class="stog">${stoBtns()}</div>`:`<div class="card"><div class="ds">${T('倉庫現在是空的。','The storage is empty.')}</div></div>`);
  }
- if(tab==='menu'){
+ if(tab==='menu'){if(!dkOpen())mcat='dish';else h+=`<div class="rcats" style="grid-template-columns:repeat(2,minmax(0,1fr))">${[['dish','食物','Food'],['drink','飲品','Drinks']].map(c=>`<button class="rcatb ${mcat===c[0]?'on':''}" data-act="mcat" data-k="${c[0]}"><span>${T(c[1],c[2])}</span></button>`).join('')}</div>`}
+ if(tab==='menu'&&mcat==='dish'){
   h+=`<div class="ds">${T(`客人期望質素 ${expect().toFixed(0)}｜人氣越高，客人越挑剔。升至 Lv10 售價翻倍，最高 Lv20。每款新菜式都比上一款稍為值錢。`,`Guests expect quality ${expect().toFixed(0)} · more fame means pickier guests. Price doubles at Lv10; max Lv20. Each new dish is worth a little more than the one before.`)}</div>`;
   for(const d of DISH.slice().sort((a,b)=>a.p-b.p)){const l=S.dl[d.k];
    if(!l){h+=`<div class="row lock">${icon('dish',d.k)}<div><div class="nm">${NM(d)}</div><div class="ds">${dishIng(d.k).map(i=>ingChip(i,1)).join('')}</div><span class="unl">🔒 ${resIngOk('d_'+d.k)?T('食材已齊，在「研究」學會即可解鎖','Ingredients ready: unlocks once learned in "Lab"'):T('集齊食材並在「研究」學會後解鎖','Unlocks once you have every ingredient and learn it in "Lab"')}</span></div><span></span></div>`;continue}
    const c=dishCost(d,l),nm=l<10?10:0;
    h+=`<div class="row">${icon('dish',d.k)}<div><div class="nm">${NM(d)} Lv${l}<button class="pen" data-act="rnD" data-k="${d.k}" aria-label="${T('改名','Rename')}">✏️</button></div><div class="ds">${T(`售價 ¥${fmt(price(d,l))}｜${d.t} 秒`,`Price ¥${fmt(price(d,l))} · ${d.t}s`)}${seasonTag(d.k)}${nm?T(`｜Lv${nm} 售價 x2`,` · Lv${nm} price x2`):''}</div>${orgK(d.k)?`<div class="ds">${orgN(orgK(d.k))}</div>`:''}</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:end">${l>=DMAX?`<span class="done">${T('已滿級','Max level')}</span>`:btn('dish',T('升級 ¥','Upgrade ¥')+fmt(c),c,`data-k="${d.k}"`)}</div></div>`}
  }
- if(tab==='menu'&&dkOpen()){
-  h+=`<h3>🍸 ${T('飲品','Drinks')}</h3><div class="ds">${T('部分客人吃完壽司後會想喝飲品。冷藏飲品放在「飲品雪櫃」，由員工拿給客人；酒類要有「飲品櫃檯」和飲品員。','Some guests fancy a drink after their sushi. Cold drinks go in the "Drinks Fridge" and staff bring them over; alcohol needs a "Drinks Counter" and drinks staff.')}</div>`;
+ if(tab==='menu'&&mcat==='drink'){
+  h+=`<div class="ds">${T('部分客人吃完壽司後會想喝飲品。冷藏飲品放在「飲品雪櫃」，由員工拿給客人；酒類要有「飲品櫃檯」和飲品員。飲品亦可以升級，Lv10 售價翻倍，最高 Lv20。','Some guests fancy a drink after their sushi. Cold drinks go in the "Drinks Fridge" and staff bring them over; alcohol needs a "Drinks Counter" and drinks staff. Drinks level up too: the price doubles at Lv10, max Lv20.')}</div>`;
   for(const d of DRINK){const own=dkOwn(d),can=own&&dkCan(d),r=RES.find(r=>r.k==='b_'+d.k);if(!own&&d.ms>S.shop+1)continue;
    const w=can?'':!own?`<span class="unl">🔒 ${S.shop<d.ms?stgLock(d.ms):T('在「研究」的「飲品」學會後解鎖','Unlocks once learned in "Lab", under "Drinks"')}</span>`:`<span class="unl">⚠️ ${d.b==='f'?T('需要一部飲品雪櫃','Needs a drinks fridge'):!dkCt().length?T('需要一張飲品櫃檯','Needs a drinks counter'):T('需要一位飲品員','Needs drinks staff')}</span>`;
-   h+=`<div class="row ${own?'':'lock'}">${icon('drink',d.k)}<div><div class="nm">${NM(d)}</div><div class="ds">${T(`售價 ¥${d.p}｜${d.b==='f'?'飲品雪櫃':'飲品櫃檯'}`,`Price ¥${d.p} · ${d.b==='f'?'drinks fridge':'drinks counter'}`)}</div>${w}</div>${can?`<span class="done">${T('供應中','On sale')}</span>`:'<span></span>'}</div>`}}
+   h+=`<div class="row ${own?'':'lock'}">${icon('drink',d.k)}<div><div class="nm">${NM(d)}${own?` Lv${dkLv(d)}`:''}</div><div class="ds">${T(`售價 ¥${fmt(dkPrice(d))}｜${d.b==='f'?'飲品雪櫃':'飲品櫃檯'}`,`Price ¥${fmt(dkPrice(d))} · ${d.b==='f'?'drinks fridge':'drinks counter'}`)}${own&&dkLv(d)<10?T('｜Lv10 售價 x2',' · Lv10 price x2'):''}</div>${w}</div>${!own?'<span></span>':dkLv(d)>=DMAX?`<span class="done">${T('已滿級','Max level')}</span>`:btn('drinkUp',T(`升級 ¥${fmt(dishCost(d,dkLv(d)))}`,`Upgrade ¥${fmt(dishCost(d,dkLv(d)))}`),dishCost(d,dkLv(d)),`data-k="${d.k}"`)}</div>`}}
  if(tab==='mkt'){
   const mi=S.mktIdx||1,ml=mi<.9?T('便宜','cheap'):mi>1.1?T('偏貴','pricey'):T('正常','normal');
   h+=`<div class="ds">${T(`由平價貨到貴價貨排列，新供應商會隨時間和人氣出現，大多供應兩至三種食材。由三文魚開始，每類食材都有幾間公司供應，打電話讓他們互相競價，再選一間簽約；入貨價越低，每月的食材開支越少。本月簽約市況：<b>${ml}</b>`,`Listed from cheap to expensive. New suppliers appear over time and as your fame grows, and most sell two or three ingredients. From salmon on, several companies sell the same goods: call them, let them compete, then sign with one. The lower the price, the smaller your monthly grocery bill. Signing fees this month: <b>${ml}</b>`)}</div>`;
@@ -4562,6 +4564,8 @@ const onAct=e=>{
  if(a==='pmo'){pmPick(k);return}
  if(a==='gcat'){gcat=k;$('#pane').scrollTop=0;render();return}
  if(a==='gm'){gm+=+k;render();return}
+ if(a==='mcat'){mcat=k;$('#pane').scrollTop=0;render();return}
+ if(a==='drinkUp'){const d=DRINK.find(d=>d.k===k),l=dkLv(d),c=dishCost(d,l);if(dkOwn(d)&&l<DMAX&&S.money>=c){S.money-=c;(S.kl=S.kl||{})[k]=l+1;upFx(`Lv${l+1}${l+1===10||l+1===DMAX?'！':''}`,`+¥${fmt(dkPrice(d,l+1)-dkPrice(d,l))}`,l+1===10||l+1===DMAX,b);if(l+1===10)log(T(`${d.n} 到 Lv10，售價翻倍！`,`${d.e} hit Lv10: price doubled!`));save();render()}return}
  if(a==='rcat'){rcat=k;$('#pane').scrollTop=0;render();return}
  if(a==='trainM'){if(S.tut<99)S.tutTr=1;trainBox(S.staff.find(s=>s.id==b.dataset.id));return}
 
