@@ -1601,7 +1601,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v182';
+const GAMEV='v183';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4614,9 +4614,13 @@ const ptrs=new Map();let drag=null,pinch=null;
 // ---- hold a piece for a moment, then drag it to its new place and let go ----
 const HOLD=300;let holdT=0,lift=null;
 const unhold=()=>{clearTimeout(holdT);holdT=0};
-function holdStart(p){unhold();if(placing||moving||doorMove||S.tut!==99)return;const t=tileAt(p.x,p.y),wh=wallHit(p.x,p.y),it=(wh&&wallAt(wh.x,wh.y))||itemAt(t.x,t.y);if(!it)return;
+// a piece stands up from its square, so a finger on its body lands behind it: look a little lower until something is found
+function pieceAt(p){const wh=wallHit(p.x,p.y),w=wh&&wallAt(wh.x,wh.y);for(const d of [0,14,28,42]){const t=tileAt(p.x,p.y+d*cam.z),it=itemAt(t.x,t.y);if(it)return{it,t}}return w?{it:w,t:tileAt(p.x,p.y),wh}:null}
+function holdStart(p){unhold();if(placing||moving||doorMove||(S.tut!==99&&!S.gOn))return;const hit=pieceAt(p);if(!hit)return;const{it,t,wh}=hit;
  holdT=setTimeout(()=>{holdT=0;if(!drag||drag.moved||!S.items.includes(it))return;
-  if(!layM&&busy(it)){log(T('有客人坐着，暫時不能移動','Someone is sitting there, so it cannot move yet'));drag=null;return}
+  const say=(txt,col)=>floats.push({x:it.x+.5,y:it.y+.5,z:44,txt,col,t:1.8});
+  if(!layM&&busy(it)){say(T('有客人坐着，暫時不能移動','Someone is sitting there'),'#ff8f80');drag=null;return}
+  say(T('拿起了，拖去新位置','Picked up: drag it'),'#ffd75a');
   const wall=!!ITEM[it.k].wall;lift={it,dx:wall?0:it.x-t.x,dy:wall?0:it.y-t.y,from:it.x+','+it.y,went:false};
   moving=it;sel=null;doorSel=false;placeMsg='';ghost=null;if(isKC(it.k)){placeRot=rot(it);ghost={x:it.x,y:it.y}}
   hover={x:it.x,y:it.y};wallHover=wall?wh:null;cv.classList.add('drag');if(navigator.vibrate)navigator.vibrate(15);render()},HOLD)}
@@ -4637,7 +4641,7 @@ cv.addEventListener('pointermove',e=>{const p=local(e);
  if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,p);
  if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y);zoomAt((a.x+b.x)/2,(a.y+b.y)/2,pinch.z*d/pinch.d/cam.z);bgTimer=performance.now()+250;return}
  if(lift){if(ptrs.has(e.pointerId))liftMove(p);return}
- if(drag){const dx=p.x-drag.sx,dy=p.y-drag.sy;if(Math.hypot(dx,dy)>6){unhold();drag.moved=true;cv.classList.add('drag')}if(drag.moved){cam.x=drag.cx-dx/cam.z;cam.y=drag.cy-dy/cam.z;clampCam()}}
+ if(drag){const dx=p.x-drag.sx,dy=p.y-drag.sy;if(Math.hypot(dx,dy)>(holdT?16:6)){unhold();drag.moved=true;cv.classList.add('drag')}if(drag.moved){cam.x=drag.cx-dx/cam.z;cam.y=drag.cy-dy/cam.z;clampCam()}}
  hover=tileAt(p.x,p.y);wallHover=wallHit(p.x,p.y)});
 function endPtr(e){const p=local(e);ptrs.delete(e.pointerId);cv.classList.remove('drag');unhold();
  if(lift){if(e.type==='pointerup')liftDrop(p);else liftCancel();drag=null;if(ptrs.size<2)pinch=null;return}
