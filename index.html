@@ -1601,7 +1601,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v179';
+const GAMEV='v180';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2803,8 +2803,7 @@ const heatLow=()=>!!S.tabs.ad&&Math.round((S.trend||0)*100)<=HEAT_LOW*100;
 // the heat gauge in the money card: green above 80, yellow from 40 to 80, red below 40; the notch marks 80
 // the gauge is redrawn every 10 seconds so the figure does not flicker; a jump of 5 or more (an ad, an event) shows at once
 let heatAt=0,heatSeen=-1;
-function heatBar(){const e=$('#hHeat'),n=Math.round((S.trend||0)*100)/100,v=n.toFixed(2),now=Date.now();e.hidden=!S.tabs.ad;if(e.dataset.v!==v&&(now-heatAt>=10000||Math.abs(n-heatSeen)>=5)){heatAt=now;heatSeen=n;e.dataset.v=v;e.className='heat '+(n>80?'':n>=40?'mid':'low');e.innerHTML=`${IC.flame}<i><b style="width:${v}%"></b><u></u><em>${v}%</em></i>`}
- const t=document.querySelector('#tabs [data-t="ad"]');if(t)t.classList.toggle('due',heatLow())}
+function heatBar(){const e=$('#hHeat'),n=Math.round((S.trend||0)*100)/100,v=n.toFixed(2),now=Date.now();e.hidden=!S.tabs.ad;if(e.dataset.v!==v&&(now-heatAt>=10000||Math.abs(n-heatSeen)>=5)){heatAt=now;heatSeen=n;e.dataset.v=v;e.className='heat '+(n>80?'':n>=40?'mid':'low');e.innerHTML=`${IC.flame}<i><b style="width:${v}%"></b><u></u><em>${v}%</em></i>`}}
 // below 40 the old master steps in, once each time it sinks that far
 function heatTalk(){if(!S.tabs.ad)return;if(S.trend>=50){S.heatTalk=0;return}
  if(S.trend>=40||S.heatTalk||S.tut!==99||quiet()||S.buyout||$('#modal').classList.contains('on')||$('#aucFx')||placing||moving)return;S.heatTalk=1;save();
