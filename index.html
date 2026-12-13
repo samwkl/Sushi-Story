@@ -1601,7 +1601,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v181';
+const GAMEV='v182';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4611,15 +4611,36 @@ const wallHit=(mx,my)=>{const w=toWorld(mx,my),rx=w.x-OX,ry=w.y-OY;
  let t=-rx/HW,z=t*HH-ry;if(t>=2&&t<ROWS()&&z>=6&&z<=WALL-2)return{x:0,y:Math.floor(t)};
  t=rx/HW;z=t*HH-ry;if(t>=0&&t<COLS()&&z>=6&&z<=WALL-2)return{x:Math.floor(t),y:0};return null};
 const ptrs=new Map();let drag=null,pinch=null;
+// ---- hold a piece for a moment, then drag it to its new place and let go ----
+const HOLD=300;let holdT=0,lift=null;
+const unhold=()=>{clearTimeout(holdT);holdT=0};
+function holdStart(p){unhold();if(placing||moving||doorMove||S.tut!==99)return;const t=tileAt(p.x,p.y),wh=wallHit(p.x,p.y),it=(wh&&wallAt(wh.x,wh.y))||itemAt(t.x,t.y);if(!it)return;
+ holdT=setTimeout(()=>{holdT=0;if(!drag||drag.moved||!S.items.includes(it))return;
+  if(!layM&&busy(it)){log(T('有客人坐着，暫時不能移動','Someone is sitting there, so it cannot move yet'));drag=null;return}
+  const wall=!!ITEM[it.k].wall;lift={it,dx:wall?0:it.x-t.x,dy:wall?0:it.y-t.y,from:it.x+','+it.y,went:false};
+  moving=it;sel=null;doorSel=false;placeMsg='';ghost=null;if(isKC(it.k)){placeRot=rot(it);ghost={x:it.x,y:it.y}}
+  hover={x:it.x,y:it.y};wallHover=wall?wh:null;cv.classList.add('drag');if(navigator.vibrate)navigator.vibrate(15);render()},HOLD)}
+// the square the held piece would take: it keeps the spot it was grabbed by
+function liftAt(p,L=lift){const wh=wallHit(p.x,p.y),t=tileAt(p.x,p.y);if(ITEM[L.it.k].wall)return wh&&{x:wh.x,y:wh.y,wh};return{x:t.x+L.dx,y:t.y+L.dy}}
+function liftMove(p){const a=liftAt(p);if(!a){wallHover=null;hover=null;return}if(a.x+','+a.y!==lift.from)lift.went=true;hover={x:a.x,y:a.y};wallHover=a.wh||null;
+ if(isKC(lift.it.k)&&(!ghost||ghost.x!==a.x||ghost.y!==a.y)&&inRoom(a.x,a.y)){ghost={x:a.x,y:a.y};ghostCheck()}}
+// letting go puts it down; a square that will not take it leaves it in hand, to be tapped down or cancelled as before
+function liftDrop(p){const L=lift;lift=null;if(moving!==L.it)return;const a=liftAt(p,L);
+ if(!a||!L.went||a.x+','+a.y===L.from){moving=null;ghost=null;hover=null;wallHover=null;sel=L.it;render();return}
+ putMoved({x:a.x,y:a.y})}
+const liftCancel=()=>{if(!lift)return;if(moving===lift.it){moving=null;ghost=null;hover=null;wallHover=null;render()}lift=null};
+cv.style.webkitTouchCallout='none';cv.style.webkitUserSelect='none';
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const p=local(e);ptrs.set(e.pointerId,p);
- if(ptrs.size===1)drag={sx:p.x,sy:p.y,cx:cam.x,cy:cam.y,moved:false};
- if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:cam.z};drag=null}});
+ if(ptrs.size===1){drag={sx:p.x,sy:p.y,cx:cam.x,cy:cam.y,moved:false};holdStart(p)}
+ if(ptrs.size===2){unhold();liftCancel();const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:cam.z};drag=null}});
 cv.addEventListener('pointermove',e=>{const p=local(e);
  if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,p);
  if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y);zoomAt((a.x+b.x)/2,(a.y+b.y)/2,pinch.z*d/pinch.d/cam.z);bgTimer=performance.now()+250;return}
- if(drag){const dx=p.x-drag.sx,dy=p.y-drag.sy;if(Math.hypot(dx,dy)>6){drag.moved=true;cv.classList.add('drag')}if(drag.moved){cam.x=drag.cx-dx/cam.z;cam.y=drag.cy-dy/cam.z;clampCam()}}
+ if(lift){if(ptrs.has(e.pointerId))liftMove(p);return}
+ if(drag){const dx=p.x-drag.sx,dy=p.y-drag.sy;if(Math.hypot(dx,dy)>6){unhold();drag.moved=true;cv.classList.add('drag')}if(drag.moved){cam.x=drag.cx-dx/cam.z;cam.y=drag.cy-dy/cam.z;clampCam()}}
  hover=tileAt(p.x,p.y);wallHover=wallHit(p.x,p.y)});
-function endPtr(e){const p=local(e);ptrs.delete(e.pointerId);cv.classList.remove('drag');
+function endPtr(e){const p=local(e);ptrs.delete(e.pointerId);cv.classList.remove('drag');unhold();
+ if(lift){if(e.type==='pointerup')liftDrop(p);else liftCancel();drag=null;if(ptrs.size<2)pinch=null;return}
  if(drag&&!drag.moved&&e.type==='pointerup')clickAt(tileAt(p.x,p.y),wallHit(p.x,p.y));
  if(ptrs.size<2)pinch=null;drag=null}
 cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
@@ -4638,7 +4659,7 @@ function openSet(){const on=v=>v?' on':'',mus=S.mus??1,vol=S.volP??[35,65,100][(
  <div class="setg"><div class="seth">${T('顯示','Display')}</div>
   <div class="setr"><span>${T('語言','Language')}</span><div class="seg"><button class="${EN()?'':'on'}" data-lang="zh">中文</button><button class="${EN()?'on':''}" data-lang="en">English</button></div></div>
 
-  <div class="setn">${T('雙指放大縮小，拖動畫面查看不同位置。','Pinch to zoom, drag to look around.')}</div></div>
+  <div class="setn">${T('雙指放大縮小，拖動畫面查看不同位置。按住傢俬拖動可以移位。','Pinch to zoom, drag to look around. Hold a piece and drag to move it.')}</div></div>
  <div class="setg"><div class="seth">${T('遊戲','Game')}</div>
   <button class="setb" id="sHelp"><span>${T('遊戲方式','How to play')}</span><em>›</em></button>
   <button class="setb" id="sSave"><span>${T('立即儲存','Save now')}</span><em>›</em></button>
@@ -4693,7 +4714,7 @@ function clickAt(p,wh){
  if(placing){putNew(p);return}
  sel=(wh&&wallAt(wh.x,wh.y))||itemAt(p.x,p.y)||null;$('#sheet').classList.remove('on');render();
 }
-cv.addEventListener('contextmenu',e=>{e.preventDefault();if(placing||moving){placing=null;moving=null;render()}});
+cv.addEventListener('contextmenu',e=>{e.preventDefault();if(!lift&&!holdT&&(placing||moving)){placing=null;moving=null;render()}});
 addEventListener('keydown',e=>{
  if(e.target.closest&&e.target.closest('input,textarea'))return;
  if(e.key==='Escape'){if(placing||sel||moving){placing=null;sel=null;moving=null;render()}else if($('#sheet').classList.contains('on'))sheet(false)}
