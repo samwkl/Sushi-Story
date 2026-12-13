@@ -1601,7 +1601,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v183';
+const GAMEV='v184';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2458,7 +2458,7 @@ function choiceEvent(fi){const opts=fi!=null?[CHOICES[fi]]:CHOICES.filter(c=>c.o
  const w=c.who?c.who(arg):who(c.w);
  modal(`${spkBlock(w)}<h2 style="text-align:center">${T(c.t[0],c.t[1])}</h2><p class="bub">${c.b(arg)}</p>`,[{t:T('接受','Accept'),fn:()=>{c.yes(arg);save();render()}},{t:T('拒絕','Decline'),fn:()=>{}}])}
 // after eating: some guests need the toilet (from the second shop on) and then wash their hands
-function complain(c,txt,revP,cat){floats.push({x:c.x,y:c.y,z:20,txt,col:'#ff8f80',t:1.8});if(Math.random()<revP){boost(-2,-4);toast('😠',T('食客投訴','Customer complaint'),txt,fxTxt(-2,-4));if(cat)revLog(cat)}}
+function complain(c,txt,revP,cat){floats.push({x:c.x,y:c.y,z:20,txt,col:'#ff8f80',t:1.8});if(Math.random()<revP){boost(-2,-.1);toast('😠',T('食客投訴','Customer complaint'),txt,fxTxt(-2,-.1));if(cat)revLog(cat)}}
 // someone on the toilet: drawn seated, then blurred behind a frosted square for privacy
 const looC=document.createElement('canvas'),looS=document.createElement('canvas');looC.width=80;looC.height=110;looS.width=16;looS.height=22;
 // a tour group takes the whole shop: everyone else pays and leaves, then the group files in, all in the same red jackets and caps
