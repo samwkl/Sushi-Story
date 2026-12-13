@@ -1603,7 +1603,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v188';
+const GAMEV='v189';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2799,7 +2799,8 @@ function endYear(){
 const achReady=a=>!S.ach[a[0]]&&!!(S.achR&&S.achR[a[0]]);
 function checkAch(){S.achR=S.achR||{};for(const a of ACH)if(!S.ach[a[0]]&&!S.achR[a[0]]&&a[3]()){S.achR[a[0]]=1;log(T(`成就可以解鎖：「${a[1]}」，到「成就」頁領取`,`Achievement ready: "${achN(a)}" — unlock it in "Awards"`));dirty=1}achDot()}
 function achDot(){const e=document.querySelector('#tabs [data-t="ach"]');if(e)e.classList.toggle('due',ACH.some(achReady))}
-function achGet(k){const a=ACH.find(x=>x[0]===k);if(!a||!achReady(a))return;S.ach[k]=1;delete S.achR[k];S.rp+=a[4];popEl('[data-act="achGet"][data-k="'+k+'"]');log(T(`成就解鎖：「${a[1]}」研究點 +${a[4]}`,`Achievement unlocked: "${achN(a)}" research +${a[4]}`));achDot();save();render()}
+function achGet(k){const a=ACH.find(x=>x[0]===k);if(!a||!achReady(a))return;S.ach[k]=1;delete S.achR[k];S.rp+=a[4];upFx(T('解鎖！','Unlocked!'),`+${a[4]}${T(' 研究點',' research pts')}`,true);
+ celebrate('<svg viewBox="0 0 48 48" width="72" height="72" aria-hidden="true"><path d="M14 6h20v10a10 10 0 0 1-20 0z" fill="#ffc93c" stroke="#9a6a0c" stroke-width="2"/><path d="M14 9H7v3a8 8 0 0 0 8 8M34 9h7v3a8 8 0 0 1-8 8" fill="none" stroke="#e0a41a" stroke-width="3"/><path d="M21 26h6v8h-6z" fill="#e0a41a"/><path d="M14 34h20v7H14z" fill="#8a5a2b" stroke="#5a3a18" stroke-width="2"/><path d="m24 9 2 4.500 5 .5-3.800 3.300 1.100 4.900-4.300-2.600-4.300 2.600 1.100-4.900L17 14l5-.5z" fill="#fff3c4"/></svg>',T('成就解鎖','Achievement unlocked'),`<span style="display:block;text-align:center"><b>${achN(a)}</b><br>${achD(a)}<br><br>${T('獎勵：','Reward: ')}<b>+${a[4]}${T(' 研究點',' research pts')}</b></span>`);log(T(`成就解鎖：「${a[1]}」研究點 +${a[4]}`,`Achievement unlocked: "${achN(a)}" research +${a[4]}`));achDot();save();render()}
 
 // heat cools by HEAT_DAY a day once the Ads tab is there to answer it; it never drops below HEAT_MIN
 function heatStep(dt){const t=S.trend||0;if(!S.tabs.ad){S.trend=Math.max(t,100);return}
@@ -3872,7 +3873,7 @@ function render(){
  }
  else if(tab==='ach'){
   h+=`<div class="card"><div class="nm">${T('已達成','Achieved')}：${Object.keys(S.ach).length}/${ACH.length}</div></div>`;
-  for(const a of [...ACH].sort((p,q)=>achReady(q)-achReady(p)))if(a[0]!=='fr1'||S.tabs.fr)h+=`<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><div><div class="nm">${achN(a)}</div><div class="ds">${achD(a)}${T('｜獎勵 ',' · reward ')}${a[4]}${T(' 研究點',' research pts')}</div></div>${S.ach[a[0]]?`<span class="done">${T('達成','Done')}</span>`:achReady(a)?btn('achGet',T('解鎖','Unlock'),0,`data-k="${a[0]}"`):`<span class="ds">${T('未達成','Not yet')}</span>`}</div>`;
+  for(const a of [...ACH].sort((p,q)=>achReady(q)-achReady(p)))if(a[0]!=='fr1'||S.tabs.fr)h+=`<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><div><div class="nm">${achN(a)}</div><div class="ds">${achD(a)}${T('｜獎勵 ',' · reward ')}${a[4]}${T(' 研究點',' research pts')}</div></div>${S.ach[a[0]]?`<span class="done">${T('達成','Done')}</span>`:achReady(a)?btn('achGet',T('解鎖','Unlock'),null,`data-k="${a[0]}"`):`<span class="ds">${T('未達成','Not yet')}</span>`}</div>`;
   h+=`<h3>${T('總紀錄','All-time records')}</h3><div class="ds">${T(`總共服務 ${fmt(S.life.served)} 位客人｜總收入 ¥${fmt(S.life.earned)}`,`Guests served ${fmt(S.life.served)} · total income ¥${fmt(S.life.earned)}`)}${S.tabs.fr?T(`｜開設過 ${S.fr} 間分店`,` · branches opened ${S.fr}`):''}</div>`;
  }
  if(tab==='fr'){const C=chainOf(),n=1+Object.keys(C.shops).length,rq=brReq();
@@ -3888,7 +3889,7 @@ function render(){
  if(window.tutR&&S.tut<99)tutTick();
 }
 function refresh(){
- document.querySelectorAll('#pane [data-cost],#placeBar [data-cost]').forEach(b=>b.disabled=S.money<+b.dataset.cost);
+ document.querySelectorAll('#pane [data-cost],#placeBar [data-cost]').forEach(b=>b.disabled=+b.dataset.cost>0&&S.money<+b.dataset.cost);
  document.querySelectorAll('#pane [data-rp]').forEach(b=>b.disabled=S.rp<+b.dataset.rp);
  document.querySelectorAll('#pane [data-rp]').forEach(b=>b.disabled=S.rp<+b.dataset.rp);
 }
