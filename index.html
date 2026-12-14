@@ -1043,7 +1043,11 @@ const ab=(s,k)=>s&&s.ab?s.ab[k]||0:0;
 const absum=s=>ABK.reduce((a,k)=>a+ab(s,k),0);
 const roleMain=s=>ROLES[s.r][3].reduce((a,k)=>a+ab(s,k),0)/2;
 // every person has a hidden ceiling (potential) for each ability: work and training can only reach it
-function grow(s,k,v){if(s&&s.ab){const c=potOf(s,k),o=s.ab[k]||0;s.ab[k]=Math.max(o,Math.min(c,o+v))}}
+// every finished job is experience; a level costs nothing and makes the worker clearly better at their job
+const XPMAX=10,xpNeed=l=>Math.round(30*1.45**(l-1)/5)*5,stLv=s=>s.lv||1;
+function xpUp(s){if(stLv(s)>=XPMAX)return;s.xp=(s.xp||0)+1;if(s.xp<xpNeed(stLv(s)))return;s.xp=0;s.lv=stLv(s)+1;dirty=1;
+ toast('',T('員工升級','Level up'),T(`${sName(s)} 累積夠經驗，升到 Lv${s.lv}！做事更快、更好了。`,`${sName(s)} reached Lv${s.lv} through experience, and now works faster and better.`),'',{n:sName(s),l:staffLook(s)})}
+function grow(s,k,v){if(s&&s.ab){const c=potOf(s,k),o=s.ab[k]||0;s.ab[k]=Math.max(o,Math.min(c,o+v));if(v>=.05&&v<1&&ROLES[s.r][3][0]===k)xpUp(s)}}
 const potOf=(s,k)=>s&&s.pt&&s.pt[k]!=null?s.pt[k]:150;
 const POTR=[['C','#8a9aa6'],['B','#4f9a8a'],['A','#3a7ad8'],['S','#e0932a']];
 const potG=s=>{const a=ABK.reduce((t,k)=>t+potOf(s,k),0)/5;return a>=125?3:a>=100?2:a>=75?1:0};
@@ -1117,7 +1121,7 @@ const moodTarget=s=>clamp(60+((s.wm||1)-1)*80+(cleanPct()-80)*.3+(s.rk||0)*3,10,
 // a very happy worker (80+) works 5% to 10% better for as long as the mood lasts
 const moodBoost=s=>{const m=s&&!s.owner?s.md??60:0;return m>=80?1.05+(m-80)/20*.05:1};
 const trayN=s=>1+(ab(s,'serve')>=50?1:0)+(ab(s,'serve')>=100?1:0);
-const abw=(s,k)=>ab(s,k)*moodBoost(s);
+const abw=(s,k)=>ab(s,k)*moodBoost(s)+(s&&ROLES[s.r]&&ROLES[s.r][3].includes(k)?((s.lv||1)-1)*8:0);
 function moodDay(){let asked=false;for(const s of S.staff){if(s.owner)continue;s.md=clamp((s.md??60)+(Math.random()*14-7)+(moodTarget(s)-(s.md??60))*.08,5,100);s.snk=Math.random()<.08?1:0;
  // three bad days in a row: a rival shop starts sounding them out (at most once a month per worker, one at a time)
  s.lowD=s.md<30?(s.lowD||0)+1:0;
@@ -1670,7 +1674,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v194';
+const GAMEV='v195';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3944,7 +3948,7 @@ function render(){
    <div class="slots rl">${Object.keys(ROLES).filter(r=>r!=='bar'||dkOpen()).map(r=>{const n=roleCount(r),m=roleMax(r),lk=r==='bar'&&S.shop<2;return`<div class="sl ${lk?'lk':n<m?'op':''}"><i>${emo(ROLES[r][2])}</i><b>${lk?'🔒':`${n}／${m}`}</b><span>${roleN(r)}</span></div>`}).join('')}</div><div class="ds">${slotTip()}</div>
    <div class="ds">🧹 ${T('清潔度','Cleanliness')} <b>${cl}%</b></div>`;
   for(const s of S.staff){const main=ROLES[s.r][3],tw=trainWait(s),full=ABK.every(k=>ab(s,k)>=potOf(s,k)),ca=chefs.find(a=>a.s===s),au=ca&&ca.H&&ca.H.kc?chefAura(ca.H.kc):null;
-   h+=`<div class="row"><button class="pcard" data-act="sCard" data-id="${s.id}" aria-label="${T('員工卡','Staff card')}">${icon('staff',s.id)}</button><div><div class="nm">${sName(s)}${grTag(s)}${s.el?`<span class="pg" style="background:#b8862a">${T('名廚','Star')}</span>`:''}<button class="pen" data-act="rnS" data-id="${s.id}" aria-label="${T('改名','Rename')}">✏️</button></div><div class="ds">${s.mgr?`<b class="mgrn">${rankName(s)}</b>`:ROLES[s.r][2]+' '+(s.owner?roleN(s.r):rankName(s))}${s.owner?'':T('｜月薪 ¥',' · wage ¥')+fmt(salary(s))}</div>
+   h+=`<div class="row"><button class="pcard" data-act="sCard" data-id="${s.id}" aria-label="${T('員工卡','Staff card')}">${icon('staff',s.id)}</button><div><div class="nm">${sName(s)}${grTag(s)}${s.el?`<span class="pg" style="background:#b8862a">${T('名廚','Star')}</span>`:''}<button class="pen" data-act="rnS" data-id="${s.id}" aria-label="${T('改名','Rename')}">✏️</button></div><div class="ds">${s.mgr?`<b class="mgrn">${rankName(s)}</b>`:ROLES[s.r][2]+' '+(s.owner?roleN(s.r):rankName(s))}${s.owner?'':T('｜月薪 ¥',' · wage ¥')+fmt(salary(s))}</div><div class="ds"><b>Lv${stLv(s)}</b> ${stLv(s)>=XPMAX?T('經驗已滿','Fully experienced'):T(`經驗 ${s.xp||0}/${xpNeed(stLv(s))}`,`XP ${s.xp||0}/${xpNeed(stLv(s))}`)}</div><div style="height:8px;border-radius:5px;background:rgba(128,128,128,.3);overflow:hidden;margin:3px 0"><div style="height:100%;width:${stLv(s)>=XPMAX?100:Math.round((s.xp||0)/xpNeed(stLv(s))*100)}%;background:#e0a41a"></div></div>
     <div class="abs">${ABK.map(k=>`<div class="ab"><span>${T(...ABN[k])}</span><b>${Math.floor(ab(s,k))}${au&&au[k]?` <em style="color:#6fd36a;font-style:normal">+${au[k]}</em>`:''}${s.mx&&s.mx[k]?' <em class="mx">Max</em>':''}</b><i><u style="width:${ab(s,k)/1.5}%"></u></i></div>`).join('')}</div>
     ${promoOk(s)?`<div class="ds">${T('能力已達標，並已在職滿一年，可以升為店長。','Able enough and a full year in the job: ready to become manager.')}</div>`:promoAb(s)?`<div class="ds">${T(`能力已足夠成為店長，在職滿一年就有機會（現在：${workT(s)}）。`,`Able enough to be manager, once they have worked here a full year (now: ${workT(s)}).`)}</div>`:''}</div>
     <div style="display:flex;gap:6px;flex-direction:column;align-items:stretch">${btn('trainM',T('培訓','Train'),null,`data-id="${s.id}"`)}${btn('role',T('轉職','Role'),null,`data-id="${s.id}"`,'alt')}${promoOk(s)?btn('promo',T('升店長 ¥','Promote ¥')+fmt(promoCost()),promoCost(),`data-id="${s.id}"`):''}${s.owner?'':btn('fire',T('辭退','Fire'),null,`data-id="${s.id}"`,'ghost')}</div></div>`}
