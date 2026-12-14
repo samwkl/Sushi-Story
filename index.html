@@ -991,7 +991,7 @@ for(const k in SEAT_TB)if(ITEM[k]&&!ITEM[k].tb)ITEM[k].tb=SEAT_TB[k];
 for(const k in SEAT_XT)if(ITEM[k]){ITEM[k].xt=SEAT_XT[k];ITEM[k].ms=Math.floor(SEAT_XT[k]/4)}
 function seatNews(){const n=extTot();if(S.seatX==null||n<S.seatX){S.seatX=n;return}if(n===S.seatX||$('#modal').classList.contains('on'))return;
  const nw=Object.keys(ITEM).filter(k=>ITEM[k].seats&&ITEM[k].xt>S.seatX&&ITEM[k].xt<=n);S.seatX=n;if(nw.length&&!quiet())toast('',T('傢俬店新貨','New furniture'),T(`老闆，店舖大了，傢俬店有更講究的枱凳：${nw.map(k=>ITEM[k].n).join('、')}。可以到「建設」看看！`,`Boss, now that the shop is bigger there are finer seats: ${nw.map(k=>NM(ITEM[k])).join(', ')}. Have a look in "Shop"!`),'',who('builder'))}
-const itemOk=k=>{const d=ITEM[k];if(d.seats&&d.xt!=null)return extTot()>=d.xt||!!S.unAll||has('i_'+k);returnS.shop>=d.ms&&(BASE_ITEMS.includes(k)||S.unAll||has('i_'+k))};
+const itemOk=k=>{const d=ITEM[k];if(d.seats&&d.xt!=null)return extTot()>=d.xt||!!S.unAll||has('i_'+k);return S.shop>=d.ms&&(BASE_ITEMS.includes(k)||S.unAll||has('i_'+k))};
 
 
 // the roadside-stall bonus and the guest multiplier are gone: see wantSeats
@@ -1674,7 +1674,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v197';
+const GAMEV='v198';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
