@@ -285,7 +285,7 @@ tr.me td{font-weight:900;color:var(--salmon)}
 {
 // open the page with ?test=1 for the hidden test mode: own save slot, no cloud save, test panel
 const TEST=/[?&]test=1/.test(location.search);
-const HW=32,HH=16,WALL=96,DAY=20,MDAYS=25,KEY=TEST?'sushi-ya-v2-test':'sushi-ya-v2';
+const HW=32,HH=16,WALL=96,DAY=36,MDAYS=25,KEY=TEST?'sushi-ya-v2-test':'sushi-ya-v2';
 let W=656,H=440;let OX=0,OY=0;
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');let DPR=2;
@@ -1674,7 +1674,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v196';
+const GAMEV='v197';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
