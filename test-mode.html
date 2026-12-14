@@ -1020,11 +1020,11 @@ const wantSeats=()=>{const n=seats().length;return Math.min(n,Math.max(1,Math.ro
 const fameTip=()=>.1*Math.min(1,Math.sqrt(S.fame/5000)),moodTip=()=>.1*Math.min(1,totalAp()/200);
 const evMult=()=>S.ev?({festival:2,rain:.6,tv:1.4}[S.ev.k]||1):1;
 // dishes stop at Lv20; Lv10 doubles the price
-const DMAX=20,mile=l=>l>=10?1:0;
-const price=(d,l)=>d.p*(1+.12*(l-1))*2**mile(l)*orgFx(d.k,'p',1);
+const DMAX=20,mile=l=>l>=20?2:l>=10?1.5:1,dkMile=l=>l>=10?2:1;
+const price=(d,l)=>d.p*(1+.12*(l-1))*mile(l)*orgFx(d.k,'p',1);
 // guests order the sushi you have perfected more often, so a newly learned one does not push the good ones aside
 const pickLv=L=>{let r=Math.random()*L.reduce((a,d)=>a+3+(S.dl[d.k]||0),0);for(const d of L)if((r-=3+(S.dl[d.k]||0))<0)return d;return L[L.length-1]};
-const dkLv=d=>(S.kl&&S.kl[d.k])||1,dkPrice=(d,l=dkLv(d))=>Math.round(d.p*(1+.12*(l-1))*2**mile(l));
+const dkLv=d=>(S.kl&&S.kl[d.k])||1,dkPrice=(d,l=dkLv(d))=>Math.round(d.p*(1+.12*(l-1))*dkMile(l));
 const dishCost=(d,l)=>Math.round(d.p*6*1.17**(l-1)*(S.ev&&S.ev.k==='market'?.7:1));
 const itemCost=it=>Math.round(ITEM[it.k].cost*1.7**it.l);
 // ---- staff: five abilities (max 150), four roles, hiring through recruitment channels ----
@@ -1610,7 +1610,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v192';
+const GAMEV='v193';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2623,7 +2623,9 @@ const hapFame=f=>{const n=Math.round(f);boost(n,0);return T(`人氣 +${n}`,`Fame
 const hapSet=(days,m,t,o)=>{S.hap.fx={d:gDay()+days,m,t,lc:curLoc(),...o}};
 const hapTile=()=>{const C=COLS(),D=DOOR(),R=[...reachSet()].filter(t=>t!==D.y*C+D.x),t=R.length?pick(R):0;return{x:t%C+.5,y:Math.floor(t/C)+.5}};
 // everyone inside gets up and leaves without paying
-function hapClear(cry){let n=0;for(const c of cust)if(!c.gone){c.lpen=0;if(n++<4)floats.push({x:c.x,y:c.y,z:c.seat.z,txt:T(...cry),col:'#ffb0a0',t:2.4});leave(c)}}
+let hapQ=null;
+function hapClear(cry){hapQ=cry}
+function hapGo(){const cry=hapQ;if(!cry)return;hapQ=null;S.lull=10;let n=0;for(const c of cust)if(!c.gone){c.lpen=0;if(n++<4)floats.push({x:c.x,y:c.y,z:c.seat.z,txt:T(...cry),col:'#ffb0a0',t:2.4});leave(c)}}
 const hapCrew=()=>{const c=aucCrew();return c?{n:sName(c),l:staffLook(c)}:who('helper')};
 const DAYOFF=()=>T('今天不會再有客人','No more guests today');
 const HAPS=[
@@ -2700,7 +2702,7 @@ function hapDay(){const h=S.hap=S.hap||{},di=(S.month-1)*MDAYS+S.day;if(h.fx&&gD
   const good=h.b||Math.random()<.5?1:0,ok=HAPS.filter(x=>!!x.g===!!good&&(!x.lc||x.lc===curLoc())&&(!x.ok||x.ok()));h.u=h.u||[];let L=ok.filter(x=>!h.u.includes(x.k));if(!L.length){h.u=h.u.filter(k=>!ok.some(x=>x.k===k));L=ok}
   const e=pick(L.flatMap(x=>x.lc||locF().hap.includes(x.k)?[x,x,x]:[x]));h.u.push(e.k);if(!good)h.b=1;hapRun(e.k)};setTimeout(go,900)}
 function hapRun(k){const e=HAPS.find(x=>x.k===k);S.hap=S.hap||{};const r=e.run();dirty=1;save();log(T(...e.t));
- modal(`${spkBlock(r.w)}<h2 style="text-align:center">${T(...e.t)}</h2><p class="bub">${r.b}</p>${r.it?`<div style="text-align:center">${`<canvas class="hapit" width="96" height="96" data-item="${r.it}"></canvas>`}</div>`:''}<ul class="hapl ${e.g?'g':'b'}">${r.f.map(x=>`<li>${x}</li>`).join('')}</ul>`,[{t:e.g?T('太好了！','Wonderful!'):T('唉，知道了','Oh no… understood'),cls:e.g?'shine':''}]);paintIcons();
+ modal(`${spkBlock(r.w)}<h2 style="text-align:center">${T(...e.t)}</h2><p class="bub">${r.b}</p>${r.it?`<div style="text-align:center">${`<canvas class="hapit" width="96" height="96" data-item="${r.it}"></canvas>`}</div>`:''}<ul class="hapl ${e.g?'g':'b'}">${r.f.map(x=>`<li>${x}</li>`).join('')}</ul>`,[{t:e.g?T('太好了！','Wonderful!'):T('唉，知道了','Oh no… understood'),cls:e.g?'shine':'',fn:hapGo}]);paintIcons();
  if(e.g)setTimeout(()=>burstAt(innerWidth/2,innerHeight*.35,26),60)}
 // the rat or kitten that wanders around the shop
 let crit=null;
@@ -2873,6 +2875,7 @@ function step(dt){
  // a buy-out clears the shop first: guests mid-meal pay and go, the rest leave, and the star walks in once it is empty
  if(S.buyout&&S.buyout.on){if(!S.buyout.done){for(const c of cust)if(!c.gone){if(dining(c))pay(c);leave(c)}if(!cust.length){S.buyout.done=1;spawn({star:S.buyout.reg})}}}
  else if(S.tour)tourStep(dt);
+ else if(S.lull>0)S.lull-=dt;
  else{const gap=wantSeats()-Object.keys(occ).length;spawnAcc=gap>0?spawnAcc+dt*Math.max(.15,gap/3):0;if(spawnAcc>=1){spawnAcc-=1;spawn()}}
  critStep(dt);
  if(S.limWin&&(S.limWin.t-=dt)<=0&&!$('#modal').classList.contains('on')){const o=S.limWin;S.limWin=null;limWinPop(o)}
@@ -3854,11 +3857,11 @@ function render(){
  }
  if(tab==='menu'){if(!dkOpen())mcat='dish';else h+=`<div class="rcats" style="grid-template-columns:repeat(2,minmax(0,1fr))">${[['dish','食物','Food'],['drink','飲品','Drinks']].map(c=>`<button class="rcatb ${mcat===c[0]?'on':''}" data-act="mcat" data-k="${c[0]}"><span>${T(c[1],c[2])}</span></button>`).join('')}</div>`}
  if(tab==='menu'&&mcat==='dish'){
-  h+=`<div class="ds">${T(`客人期望質素 ${expect().toFixed(0)}｜人氣越高，客人越挑剔。升至 Lv10 售價翻倍，最高 Lv20。每款新菜式都比上一款稍為值錢。`,`Guests expect quality ${expect().toFixed(0)} · more fame means pickier guests. Price doubles at Lv10; max Lv20. Each new dish is worth a little more than the one before.`)}</div>`;
+  h+=`<div class="ds">${T(`客人期望質素 ${expect().toFixed(0)}｜人氣越高，客人越挑剔。升至 Lv10 售價 1.5 倍，Lv20 2 倍。每款新菜式都比上一款稍為值錢。`,`Guests expect quality ${expect().toFixed(0)} · more fame means pickier guests. Price doubles at Lv10; max Lv20. Each new dish is worth a little more than the one before.`)}</div>`;
   for(const d of DISH.slice().sort((a,b)=>a.p-b.p)){const l=S.dl[d.k];
    if(!l){h+=`<div class="row lock">${icon('dish',d.k)}<div><div class="nm">${NM(d)}</div><div class="ds">${dishIng(d.k).map(i=>ingChip(i,1)).join('')}</div><span class="unl">🔒 ${resIngOk('d_'+d.k)?T('食材已齊，在「研究」學會即可解鎖','Ingredients ready: unlocks once learned in "Lab"'):T('集齊食材並在「研究」學會後解鎖','Unlocks once you have every ingredient and learn it in "Lab"')}</span></div><span></span></div>`;continue}
-   const c=dishCost(d,l),nm=l<10?10:0;
-   h+=`<div class="row">${icon('dish',d.k)}<div><div class="nm">${NM(d)} Lv${l}<button class="pen" data-act="rnD" data-k="${d.k}" aria-label="${T('改名','Rename')}">✏️</button></div><div class="ds">${T(`售價 ¥${fmt(price(d,l))}｜${d.t} 秒`,`Price ¥${fmt(price(d,l))} · ${d.t}s`)}${seasonTag(d.k)}${nm?T(`｜Lv${nm} 售價 x2`,` · Lv${nm} price x2`):''}</div>${orgK(d.k)?`<div class="ds">${orgN(orgK(d.k))}</div>`:''}</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:end">${l>=DMAX?`<span class="done">${T('已滿級','Max level')}</span>`:btn('dish',T('升級 ¥','Upgrade ¥')+fmt(c),c,`data-k="${d.k}"`)}</div></div>`}
+   const c=dishCost(d,l),nm=l<10?10:l<20?20:0;
+   h+=`<div class="row">${icon('dish',d.k)}<div><div class="nm">${NM(d)} Lv${l}<button class="pen" data-act="rnD" data-k="${d.k}" aria-label="${T('改名','Rename')}">✏️</button></div><div class="ds">${T(`售價 ¥${fmt(price(d,l))}｜${d.t} 秒`,`Price ¥${fmt(price(d,l))} · ${d.t}s`)}${seasonTag(d.k)}${nm?T(`｜Lv${nm} 售價 x${mile(nm)}`,` · Lv${nm} price x${mile(nm)}`):''}</div>${orgK(d.k)?`<div class="ds">${orgN(orgK(d.k))}</div>`:''}</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:end">${l>=DMAX?`<span class="done">${T('已滿級','Max level')}</span>`:btn('dish',T('升級 ¥','Upgrade ¥')+fmt(c),c,`data-k="${d.k}"`)}</div></div>`}
  }
  if(tab==='menu'&&mcat==='drink'){
   h+=`<div class="ds">${T('部分客人吃完壽司後會想喝飲品。冷藏飲品放在「飲品雪櫃」，由員工拿給客人；酒類要有「飲品櫃檯」和飲品員。飲品亦可以升級，Lv10 售價翻倍，最高 Lv20。','Some guests fancy a drink after their sushi. Cold drinks go in the "Drinks Fridge" and staff bring them over; alcohol needs a "Drinks Counter" and drinks staff. Drinks level up too: the price doubles at Lv10, max Lv20.')}</div>`;
@@ -3996,7 +3999,7 @@ const TUT=[
  {t:()=>['關上清單，等客人上門。','Close the list and wait for guests.'],lb:['關閉','Close'],sel:['#sheetX'],ok:()=>!$('#sheet').classList.contains('on')||S.life.served>0},
  {t:()=>['客人坐下後，你會自動做壽司送上。','When a guest sits down, you make the sushi and serve it.'],ok:()=>S.life.served>0},
  {t:()=>['收到錢了！升級菜式，每碟可以賣得更貴。','You got paid! Upgrade a dish so each plate sells for more.'],lb:['點擊「餐牌」','Tap "Menu"'],sel:[TT('menu')],ok:()=>shOpen('menu')||(S.dl.tamago||0)>=2},
- {t:()=>{const c=dishCost(DISH.find(d=>d.k==='tamago'),S.dl.tamago||1);return S.money<c?[`儲夠 ¥${fmt(c)} 就可以升級玉子壽司。`,`Save up ¥${fmt(c)} to upgrade Tamago Nigiri.`]:['升級玉子壽司：每升一級，每碟售價提高約 12%；升到 Lv10 售價更會翻倍，最高 Lv20。','Upgrade Tamago Nigiri: each level raises the price per plate by about 12%, Lv10 doubles it, and the top is Lv20.']},lb:['升級','Upgrade'],sel:['[data-act="dish"][data-k="tamago"]',TT('menu')],ok:()=>(S.dl.tamago||0)>=2},
+ {t:()=>{const c=dishCost(DISH.find(d=>d.k==='tamago'),S.dl.tamago||1);return S.money<c?[`儲夠 ¥${fmt(c)} 就可以升級玉子壽司。`,`Save up ¥${fmt(c)} to upgrade Tamago Nigiri.`]:['升級玉子壽司：每升一級，每碟售價提高約 12%；升到 Lv10 售價更會變成 1.5 倍，最高的 Lv20 是 2 倍。','Upgrade Tamago Nigiri: each level raises the price per plate by about 12%, Lv10 multiplies it by 1.5 and the top, Lv20, by 2.']},lb:['升級','Upgrade'],sel:['[data-act="dish"][data-k="tamago"]',TT('menu')],ok:()=>(S.dl.tamago||0)>=2},
  {t:()=>['想做新壽司，要先買食材。','To make new sushi, you need ingredients first.'],lb:['點擊「市場」','Tap "Market"'],sel:[TT('mkt')],ok:()=>shOpen('mkt')||S.sup.veg},
  {t:()=>{const c=supCost(SUP.find(s=>s.k==='veg'));return S.money<c?[`儲夠 ¥${fmt(c)}，再與菜攤婆婆合作，就有青瓜了。`,`Save up ¥${fmt(c)}, then sign with the vegetable stall for cucumbers.`]:['與菜攤婆婆合作，就有青瓜了。','Sign with the vegetable stall to get cucumbers.']},lb:['合作','Sign'],sel:['[data-act="sup"][data-k="veg"]',TT('mkt')],ok:()=>S.sup.veg},
  {t:()=>['有青瓜了，可以學做青瓜卷。','You have cucumbers. Now learn the Cucumber Roll.'],lb:['點擊「研究」','Tap "Lab"'],sel:[TT('res')],ok:()=>shOpen('res')||has('d_kappa')},
@@ -4147,7 +4150,7 @@ const HELP=[
   ['🖼️','裝修','Decor tab',['擴建 5 次後會開放「裝修」頁，可以更換地板和牆身，為全店增加氣氛。'],['At 5 extensions the "Decor" tab opens. Change the floor and walls to add mood to the whole shop.']]]],
  ['菜式與食材','Dishes and ingredients',[
   ['🍣','餐牌','The menu',['學會的壽司會自動加入餐牌，客人會隨機點選。','在「餐牌」可以為壽司改名。'],['Sushi you learn goes on the menu automatically, and guests choose at random.','You can rename a dish in "Menu".']],
-  ['🍣','升級菜式','Upgrading dishes',['在「餐牌」按「升級」可以提高壽司的售價和品質，最高 Lv20。','升至 Lv10 時售價翻倍，越高級的壽司升級越貴。'],['Tap "Upgrade" in "Menu" to raise a dish\'s price and quality, up to Lv20.','At Lv10 the price doubles. Fancier sushi costs more to upgrade.']],
+  ['🍣','升級菜式','Upgrading dishes',['在「餐牌」按「升級」可以提高壽司的售價和品質，最高 Lv20。','升至 Lv10 時售價 1.5 倍，Lv20 時 2 倍，越高級的壽司升級越貴。'],['Tap "Upgrade" in "Menu" to raise a dish\'s price and quality, up to Lv20.','The price is x1.5 at Lv10 and x2 at Lv20. Fancier sushi costs more to upgrade.']],
   ['🍸','飲品','Drinks',['在「研究」的「飲品」學會綠茶，再放置一部飲品雪櫃，就可以開始賣飲品。客人吃完壽司後想喝的話，員工會去雪櫃拿給他，喝完才結帳。','酒類要在飲品櫃檯調製：擴建 10 次後，研究並添置櫃檯，再聘請一位飲品員。調好的飲品會放在櫃檯，由侍應送到客人面前；沒有侍應時，飲品員會自己送。飲品員能力越高，賣得越貴。','開始賣飲品之後，想喝卻沒有飲品的客人會有點失望，滿意度會稍為下降。夏天特別多人想喝飲品。'],['Learn Green Tea in "Lab", under "Drinks", and place a drinks fridge to start selling drinks. When a guest is thirsty after their sushi, staff fetch a drink from the fridge; guests pay when they finish.','Alcohol is made at a drinks counter: from 10 extensions, research and buy one, then hire drinks staff. Finished drinks wait on the counter for a waiter; without waiters, drinks staff carry them over. The better your drinks staff, the more each one sells for.','Once you sell drinks, guests who want one and find none are a little let down, and their satisfaction dips. Summer makes everyone thirstier.']],
   ['🏪','市場與供應商','Market and suppliers',['「市場」由平價貨到貴價貨排列。大多供應商供應兩至三種食材，合作後就會一直供應。','新供應商會隨經營時間和人氣逐個出現，簽約費每月隨市況改變。','由三文魚開始，每種食材有兩至三間公司供應。打電話後，所有公司會同時在線，聽到你的還價就會互相競價。比較後才決定與哪一間簽約，之後亦可以轉用另一間。','入貨價越低，每月的食材開支越少。壓價太狠，對方會生氣，甚至離開群組；報了最後價錢的公司也不會一直等你。離開的公司要到下個月才肯再接電話。','如果合作中的供應商離開，合約仍然有效，但那一年會回復最初的報價。','每間公司每年可以重新講價一次，合作中的供應商也可以。'],['From salmon on, two or three companies sell each ingredient. When you call, every company is on the line at once: name a price and they compete with each other. Compare, then decide who to sign with. You can switch later.','The lower the price, the smaller your monthly grocery bill. Push too hard and they get angry or even leave the group, and a company that gave its final price will not wait for ever. Those who leave only take calls again next month.','If the supplier you work with leaves, the contract stands, but at the first price of that year.','You can bargain with each company once a year, including the one you work with.','Each supplier offers different ingredients. Sign with one in "Market" and they supply you from then on.','New suppliers appear with time and fame. Fees change each month with the market.']],
   ['🐟','食材與新菜式','Ingredients and new dishes',['每款壽司需要指定食材，缺少食材時，「研究」會寫明欠缺甚麼和由哪個供應商提供。','集齊食材後，用研究點學習，新壽司就會加入餐牌。'],['Each sushi needs certain ingredients. "Lab" shows what is missing and which supplier has it.','With all ingredients, spend research points to learn it and it joins the menu.']],
@@ -4614,7 +4617,7 @@ const onAct=e=>{
  if(a==='useF')S.floor=k;
  if(a==='buyW'&&S.money>=WALLS[k].cost){S.money-=WALLS[k].cost;S.ownW[k]=1;S.wall=k;log(T(`換上新牆身：${WALLS[k].n}`,`New walls: ${WALLS[k].e}`))}
  if(a==='useW')S.wall=k;
- if(a==='dish'){const d=DISH.find(d=>d.k===k),c=dishCost(d,S.dl[k]);if(S.dl[k]<DMAX&&S.money>=c){S.money-=c;S.dl[k]++;dishFx(b,d,S.dl[k]);if(S.dl[k]===10)log(T(`${d.n} 到 Lv${S.dl[k]}，售價翻倍！`,`${d.e} hit Lv${S.dl[k]}: price doubled!`))}}
+ if(a==='dish'){const d=DISH.find(d=>d.k===k),c=dishCost(d,S.dl[k]);if(S.dl[k]<DMAX&&S.money>=c){S.money-=c;S.dl[k]++;dishFx(b,d,S.dl[k]);if(S.dl[k]===10||S.dl[k]===20)log(T(`${d.n} 到 Lv${S.dl[k]}，售價 ${mile(S.dl[k])} 倍！`,`${d.e} hit Lv${S.dl[k]}: price x${mile(S.dl[k])}!`))}}
  if(a==='rnD'){renameDish(k);return}
  if(a==='rnS'){renameStaff(S.staff.find(s=>s.id==b.dataset.id));return}
  if(a==='rnShop'){renameShop();return}
