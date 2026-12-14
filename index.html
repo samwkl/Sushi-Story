@@ -1554,7 +1554,7 @@ const nearMood=it=>{const d=ITEM[it.k];if(d.seats)return 0;if(d.fac==='toilet')r
  const b=isKC(it.k)?KCNA[it.k]||1:(d.fac==='sink'||BK(it.k)==='part')&&!d.ap?1:0;return b*(1+.25*((it.l||1)-1))};
 const inAura=(it,x,y)=>{const e=effP(it);return Math.abs(e.x-x)<=1&&Math.abs(e.y-y)<=1};
 // everything the equipment around a counter adds to its chef
-const chefAura=kc=>{const o={cook:0,speed:0};if(kc){const [x,y]=standOf(kc);for(const i of S.items)if(AURA[i.k]&&inAura(i,x,y)){const a=auraOf(i);for(const k in a)o[k]+=a[k]}}return o};
+const chefAura=kc=>{const o={cook:0,speed:0};if(kc){const [x,y]=standOf(kc);for(const i of S.items)if(AURA[i.k]&&!i.leak&&inAura(i,x,y)){const a=auraOf(i);for(const k in a)o[k]+=a[k]}}return o};
 const N1=v=>String(+v.toFixed(1)),sg=v=>(v>=0?'+':'')+N1(v);
 const auTxt=o=>Object.keys(o).filter(k=>o[k]).map(k=>`${T(...ABN[k])} ${sg(o[k])}`).join(T('、',', '));
 const dkUp=l=>1+.1*((l||1)-1);// each level of the drinks fridge or counter adds 10% to the price of its drinks
@@ -1674,7 +1674,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v195';
+const GAMEV='v196';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -1714,7 +1714,7 @@ function syncStaff(){
  waiters.forEach((a,i)=>{a.hx=.5;a.hy=2.5+i*.8;a.hk=''});
 }
 // ---- drinks: after the meal about half the guests fancy one (more in summer, fewer in winter). Cold drinks come out of the fridge, the rest is made at the counter by drinks staff; staff bring both to the guest ----
-const dkOwn=d=>has('b_'+d.k),dkFr=()=>S.items.filter(i=>i.k==='dfridge'&&i!==moving&&itemOK(i)),dkCt=()=>S.items.filter(i=>i.k==='dcounter'&&i!==moving&&itemOK(i));
+const dkOwn=d=>has('b_'+d.k),dkFr=()=>dkFr0().filter(i=>!i.leak),dkFr0=()=>S.items.filter(i=>i.k==='dfridge'&&i!==moving&&itemOK(i)),dkCt=()=>S.items.filter(i=>i.k==='dcounter'&&i!==moving&&itemOK(i));
 const dkCan=d=>dkOwn(d)&&(d.b==='f'?dkFr().length>0:bars.some(a=>a.H&&a.H.it&&S.items.includes(a.H.it)));
 // the free square next to a piece, trying its sides in the given order (0 front, 2 back)
 function sideSpot(it,ord){const R=reachSet(),C=COLS();for(const o of ord){const v=DV[(rot(it)+o)%4],x=it.x+v[0],y=it.y+v[1];if(x>=0&&x<C&&y>=0&&y<ROWS()&&R.has(y*C+x))return{x:it.x+.5+v[0]*.7,y:it.y+.5+v[1]*.7,dir:DV.findIndex(w=>w[0]===-v[0]&&w[1]===-v[1]),it}}return null}
@@ -1807,7 +1807,7 @@ function move(o,spd,dt){
 }
 function spawn(opt={}){
  if(!DISH.some(d=>S.dl[d.k]))return;
- const free=useSeats().filter(s=>!occ[s.id]);if(!free.length)return;
+ const free=useSeats().filter(s=>!occ[s.id]&&(opt.star||!s.it.dirty));if(!free.length)return;
  const D=doorOut(),s=pick(free),c={x:D.x,y:D.y,path:route(D.x,D.y,s.x,s.y),st:'in',seat:s,dir:3,seed:Math.random(),
   pen:0,needLoo:Math.random()<.3,wash:Math.random()<.7,look:{body:pick(BODY),pants:pick(PANTS),hair:pick(HAIR),hs:Math.floor(Math.random()*5),skin:pick(SKIN),skirt:Math.random()<.35,eye:pick(EYES)},wait:0,critic};
  if(critic&&!opt.star&&!S.tour){critic=false;c.critic=true;c.look={body:'#222',pants:'#222',hair:'#9a9a9a',hs:0,skin:SKIN[0],glasses:1};log(T('食評家來了！要好好招待。','A food critic walked in! Treat them well.'))}
@@ -2556,11 +2556,24 @@ function starNext(c){const L=DISH.filter(d=>S.dl[d.k]),nw=L.filter(d=>!c.ate.inc
 function afterMeal(c){
  if(c.star){c.ate=c.ate||[];c.ate.push(c.dish.k);c.fin=new Set(c.ate).size>=Math.min(10,DISH.filter(d=>S.dl[d.k]).length)&&c.ate.length>=10&&(c.inT||0)>=DAY;pay(c);if(!c.fin){starNext(c);return}leave(c);return}
  if(!wantDrink(c))mealEnd(c)}
+// a seat left dirty, or a fridge or hand sink that leaks, is out of use until someone cleans it
+const canLeak=i=>ITEM[i.k].fac==='sink'||BK(i.k)==='fridge'||BK(i.k)==='dfridge';
+function messSay(){if(S.messTold)return;S.messTold=1;toast('',T('清潔','Cleaning'),T('老闆，有東西弄髒了或者漏水了！清潔員會去處理，你亦可以直接點一下它來清潔。弄好之前，枱凳不能坐客人，雪櫃和洗手盆亦用不到。','Boss, something is dirty or leaking! A cleaner will see to it, or you can tap it to clean it yourself. Until then nobody can sit there, and a fridge or sink cannot be used.'),'',who('helper'))}
+function cleanMess(i){delete i.dirty;delete i.leak;dirty=1;floats.push({x:i.x+.5,y:i.y+.5,z:30,txt:T('清潔好了','All clean'),col:'#8ee07a',t:1.2});save()}
+function leakDay(){if(quiet())return;for(const i of S.items)if(!i.leak&&canLeak(i)&&Math.random()<.025){i.leak=1;messSay()}}
+function messDraw(g,parts){for(const i of S.items){if(!i.dirty&&!i.leak||i===moving)continue;parts.push({d:1e6,f:()=>{const q=P(i.x+.5,i.y+.5);
+ if(i.leak){ell(g,q.x,q.y+9,15,5.5,'rgba(70,160,225,.7)');ell(g,q.x+13,q.y+13,6,2.4,'rgba(70,160,225,.7)');ell(g,q.x-4,q.y+8,4,1.4,'rgba(255,255,255,.6)')}
+ else for(const [x,y] of cellsOf(i)){const c=P(x+.5,y+.5);ell(g,c.x-4,c.y-13,5,2.2,'rgba(120,78,30,.85)');ell(g,c.x+6,c.y-9,2.6,1.4,'rgba(120,78,30,.85)');ell(g,c.x+2,c.y-16,1.4,1,'#d8b070')}
+ const by=q.y-50;ell(g,q.x,by,11,11,'#fff');ell(g,q.x,by,9,9,i.leak?'#e3f2fd':'#fbe9d0');
+ if(i.leak){poly(g,[[q.x,by-7],[q.x+4.5,by+1],[q.x-4.5,by+1]],'#2f8fd8',0);ell(g,q.x,by+1.5,4.5,4,'#2f8fd8')}else{ell(g,q.x-1,by+1,5,3.6,'#8a5a22');ell(g,q.x+4,by-3,2,1.7,'#8a5a22');ell(g,q.x-4,by-4,1.4,1.2,'#8a5a22')}}})}}
 function mealEnd(c){
+ if(!c.star&&c.seat.it&&!quiet()&&Math.random()<.05){c.seat.it.dirty=1;messSay()}
  pay(c);// guests pay at their seat; the toilet trip earns nothing
  if(S.shop>=1&&c.needLoo){const ts=facsR('toilet');
   if(!ts.length){c.lpen=15;complain(c,T('這裏竟然沒有洗手間！','There is no toilet here!'),.3,'noloo');leave(c);return}
-  const t=ts.sort((a,b)=>(a.uses||0)-(b.uses||0))[0];if(occ[c.seat.id]===c)delete occ[c.seat.id];c.looIt=t;c.st='toLoo';c.path=route(c.x,c.y,t.x+.5,t.y+.5);return}
+  const free=ts.filter(t=>!cust.some(o=>o!==c&&!o.gone&&o.looIt===t&&(o.st==='toLoo'||o.st==='inLoo')));
+  if(!free.length){c.lpen=(c.lpen||0)+8;complain(c,T('洗手間有人，等不到便走了……','The toilet is taken. I cannot wait…'),.25,'loobusy');leave(c);return}
+  const t=free.sort((a,b)=>(a.uses||0)-(b.uses||0))[0];if(occ[c.seat.id]===c)delete occ[c.seat.id];c.looIt=t;c.st='toLoo';c.path=route(c.x,c.y,t.x+.5,t.y+.5);return}
  leave(c)}
 // a little litter, on the nearest open floor square (not under furniture) so it is easy to tap
 const TRASH_MAX=6;
@@ -2650,10 +2663,11 @@ function review(good,d,cat){const r=pick(good?GOOD_REV:BAD_REV),gn=sName({n:pick
 // every 20 reviews, the press, social media or the neighbours sum up why people have been saying what they say
 function revLog(cat){S.revs=S.revs||[];S.revs.push(cat);if(S.revs.length>=20){const r=S.revs;S.revs=[];setTimeout(()=>revSummary(r),1500)}}
 const REV_CAT={tasty:[1,'大家都說這裏的壽司好吃，食材新鮮','everyone says the sushi is delicious and the fish is fresh'],fast:[1,'大家都稱讚這裏上菜快、服務周到','everyone praises the quick, attentive service'],prime:[1,'大家都在談論這裏閃閃發亮的極上壽司','everyone is talking about the sparkling prime sushi'],
+ loobusy:[0,'很多人抱怨洗手間總是有人','many people say the toilet is always taken'],
  nomenu:[0,'很多人想點的款式，餐牌上還沒有','many people want things that are not on the menu yet'],
  nodrink:[0,'很多人說吃完想喝飲品，店裏卻沒有供應','many people wanted a drink after eating, but there was none'],
  slow:[0,'很多人抱怨等太久，上菜太慢','many people complain the wait is far too long'],loo:[0,'很多人說洗手間又髒又臭','many people say the toilet is dirty and smelly'],noloo:[0,'很多人抱怨店裏竟然沒有洗手間','many people complain there is no toilet at all'],nosink:[0,'很多人說用完洗手間沒有地方洗手','many people say there is nowhere to wash their hands'],nowall:[0,'有人說洗手間沒有遮擋，十分尷尬','some say the toilet has no walls, which is awkward']};
-const REV_FIX={nomenu:['食材已齊的款式，到「研究」學會','Learn the ones whose ingredients you already have, in "Lab"'],nodrink:['檢查飲品雪櫃、飲品櫃檯和飲品員是否齊備','Check that the drinks fridge, drinks counter and drinks staff are all in place'],slow:['多請廚師和侍應，或者添置更好的廚具','Hire more chefs and waiters, or get better kitchen gear'],loo:['多請清潔員，或者增加洗手間','Hire more cleaners or add toilets'],noloo:['在店內設置洗手間','Put in a toilet'],nosink:['在洗手間附近放一個洗手盆','Put a hand sink near the toilet'],nowall:['用屏風把洗手間圍起來','Put partitions around the toilet']};
+const REV_FIX={loobusy:['多添置一個洗手間','Add another toilet'],nomenu:['食材已齊的款式，到「研究」學會','Learn the ones whose ingredients you already have, in "Lab"'],nodrink:['檢查飲品雪櫃、飲品櫃檯和飲品員是否齊備','Check that the drinks fridge, drinks counter and drinks staff are all in place'],slow:['多請廚師和侍應，或者添置更好的廚具','Hire more chefs and waiters, or get better kitchen gear'],loo:['多請清潔員，或者增加洗手間','Hire more cleaners or add toilets'],noloo:['在店內設置洗手間','Put in a toilet'],nosink:['在洗手間附近放一個洗手盆','Put a hand sink near the toilet'],nowall:['用屏風把洗手間圍起來','Put partitions around the toilet']};
 function revSummary(list){const n={};list.forEach(k=>n[k]=(n[k]||0)+1);const isG=k=>REV_CAT[k]&&REV_CAT[k][0],good=list.filter(isG).length,bad=list.length-good,pos=good>=bad;
  const top=Object.keys(n).filter(k=>!!isG(k)===pos).sort((a,b)=>n[b]-n[a])[0]||(pos?'tasty':'slow'),C=REV_CAT[top],sh=shopN(),m=pick(MAGS);
  const src=pick([['reporter',T(`《${m[0]}》最新一期提到「${sh}」：`,`The latest "${m[1]}" mentions ${sh}: `),T(`《${m[0]}》記者`,`${m[1]} reporter`)],['reporter',T(`今天的報紙報道了「${sh}」：`,`Today's paper covers ${sh}: `),T('報館記者','Newspaper reporter')],['influencer',T(`社交媒體上不少人在討論「${sh}」：`,`Plenty of people on social media are discussing ${sh}: `),T('網上熱話','Trending online')],['neighbour',T(`附近的街坊最近都在議論「${sh}」：`,`The neighbours have been talking about ${sh}: `),T('街坊陳太','Mrs Carter next door')]]);
@@ -2814,8 +2828,9 @@ function newDay(){
   if(!quiet()){const own=new Set();for(const s of SUP)if(S.sup[s.k])s.ings.forEach(i=>own.add(i));const sz=[...own].filter(inSeason);
    if(sz.length)toast('',T('當造食材','In season'),T(`老闆，這個月${sz.map(ingName).join('、')}當造，用它們做的壽司售價會提高。`,`Boss, ${sz.map(ingName).join(', ')} ${sz.length>1?'are':'is'} in season this month. Sushi made with ${sz.length>1?'them':'it'} sells for more.`))
    // the fish market auction runs on some months, once you buy from a few suppliers
-   if(aucDue())setTimeout(auction,2200)}}
- crDay();
+   if(aucDue())S.aucP={m:monthsNow(),d:13+Math.floor(Math.random()*12)}}}
+ if(S.aucP&&(S.aucP.m!==monthsNow()||S.day>=S.aucP.d)){const now=S.aucP.m===monthsNow();delete S.aucP;if(now&&!quiet())setTimeout(auction,900)}
+ crDay();leakDay();
  if(!S.ev&&!quiet()&&Math.random()<.12){const e=pick(['festival','rain','tv','market',...locF().ev.filter(x=>x!=='critic')]);
   const days={festival:2,rain:1,tv:2,critic:1,market:1}[e];
   S.ev={k:e,days,t:EN_TXT.ev[e][0]};log(evT(S.ev));
@@ -2950,7 +2965,7 @@ function step(dt){
   else if(dining(c))drinkStep(c,dt);
   else if(c.st==='toLoo'){if(move(c,2.2,dt)){c.st='inLoo';c.lt=2.5;const t=c.looIt;t.uses=(t.uses||0)+1;
    if(t.uses>looCap(t)){c.lpen=(c.lpen||0)+12;complain(c,T('洗手間很髒！','The toilet is filthy!'),.25,'loo')}else if(!looWalled(t)){c.lpen=(c.lpen||0)+4;complain(c,T('洗手間沒有遮擋……','The toilet has no walls…'),.1,'nowall')}}}
-  else if(c.st==='inLoo'){c.lt-=dt;if(c.lt<=0){const sk=facsR('sink');if(c.wash&&sk.length){const n=s=>cust.filter(o=>o.washIt===s&&!o.gone&&(o.st==='toSink'||o.st==='wash')).length,m=Math.min(...sk.map(n)),s=pick(sk.filter(s=>n(s)===m)),f=DV[rot(s)];c.washIt=s;c.washR=rot(s);c.st='toSink';c.path=route(c.x,c.y,s.x+.5+f[0]*.72,s.y+.5+f[1]*.72)}else{if(c.wash){c.lpen=(c.lpen||0)+6;complain(c,T('沒有洗手盆！','No sink to wash my hands!'),.15,'nosink')}leave(c)}}}
+  else if(c.st==='inLoo'){c.lt-=dt;if(c.lt<=0){const sk=facsR('sink').filter(s=>!s.leak);if(c.wash&&sk.length){const n=s=>cust.filter(o=>o.washIt===s&&!o.gone&&(o.st==='toSink'||o.st==='wash')).length,m=Math.min(...sk.map(n)),s=pick(sk.filter(s=>n(s)===m)),f=DV[rot(s)];c.washIt=s;c.washR=rot(s);c.st='toSink';c.path=route(c.x,c.y,s.x+.5+f[0]*.72,s.y+.5+f[1]*.72)}else{if(c.wash){c.lpen=(c.lpen||0)+6;complain(c,T('沒有洗手盆！','No sink to wash my hands!'),.15,'nosink')}leave(c)}}}
   else if(c.st==='toSink'){const s=c.washIt,f=DV[c.washR];
    if(move(c,2.2,dt)){if(S.items.includes(s)&&Math.hypot(s.x+.5+f[0]*.72-c.x,s.y+.5+f[1]*.72-c.y)<.1&&rot(s)===c.washR){c.st='wash';c.lt=2;c.dir=(c.washR+2)%4}else leave(c)}}
   else if(c.st==='wash'){c.lt-=dt;if(c.lt<=0)leave(c)}
@@ -2992,12 +3007,14 @@ function step(dt){
  }
  // cleaners wander the dining room with a mop; the shop slowly gets cleaner
  for(const a of cleaners){const sp=1.4*(1+abw(a.s,'speed')*.006),taken=j=>cleaners.some(o=>o!==a&&o.job&&o.job.o===j);
-  if(a.work>0){a.work-=dt;if(a.work<=0&&a.job){if(a.job.t==='loo')a.job.o.uses=0;else{const o=a.job.o;if(S.trash.includes(o)){S.trash=S.trash.filter(t=>t!==o);S.money+=8;floats.push({x:o.x,y:o.y,z:4,txt:'+8',col:'#8ee07a',t:1.2,coin:1})}}grow(a.s,'clean',.4);a.job=null}continue}
-  if(a.job&&(a.job.t==='trash'?!S.trash.includes(a.job.o):!S.items.includes(a.job.o)))a.job=null;
+  if(a.work>0){a.work-=dt;if(a.work<=0&&a.job){if(a.job.t==='loo')a.job.o.uses=0;else if(a.job.t==='mess')cleanMess(a.job.o);else{const o=a.job.o;if(S.trash.includes(o)){S.trash=S.trash.filter(t=>t!==o);S.money+=8;floats.push({x:o.x,y:o.y,z:4,txt:'+8',col:'#8ee07a',t:1.2,coin:1})}}grow(a.s,'clean',.4);a.job=null}continue}
+  if(a.job&&(a.job.t==='trash'?!S.trash.includes(a.job.o):!S.items.includes(a.job.o)||a.job.t==='mess'&&!a.job.o.dirty&&!a.job.o.leak))a.job=null;
   if(!a.job){const dl=facsR('toilet').find(t=>(t.uses||0)>=looCap(t)&&!taken(t));
    if(dl){a.job={t:'loo',o:dl};a.path=route(a.x,a.y,dl.x+.5,dl.y+.5)}
-   else{const tr=(S.trash||[]).filter(t=>!taken(t)).sort((p,q)=>Math.hypot(p.x-a.x,p.y-a.y)-Math.hypot(q.x-a.x,q.y-a.y))[0];if(tr){a.job={t:'trash',o:tr};a.path=route(a.x,a.y,tr.x,tr.y)}}}
-  if(move(a,sp,dt)){if(a.job){a.work=a.job.t==='loo'?3/(1+abw(a.s,'clean')*.006):.8/(1+abw(a.s,'clean')*.006)}else{a.rest-=dt;if(a.rest<=0){const R=[...reachSet()];if(R.length){const t=pick(R);a.path=route(a.x,a.y,t%COLS()+.5,Math.floor(t/COLS())+.5)}a.rest=1.5+Math.random()*2}}}}
+   else{const ms=S.items.find(i=>(i.dirty||i.leak)&&!taken(i));
+    if(ms){a.job={t:'mess',o:ms};a.path=route(a.x,a.y,ms.x+.5,ms.y+.5)}
+    else{const tr=(S.trash||[]).filter(t=>!taken(t)).sort((p,q)=>Math.hypot(p.x-a.x,p.y-a.y)-Math.hypot(q.x-a.x,q.y-a.y))[0];if(tr){a.job={t:'trash',o:tr};a.path=route(a.x,a.y,tr.x,tr.y)}}}}
+  if(move(a,sp,dt)){if(a.job){a.work=a.job.t!=='trash'?(a.job.t==='loo'?3:2)/(1+abw(a.s,'clean')*.006):.8/(1+abw(a.s,'clean')*.006)}else{a.rest-=dt;if(a.rest<=0){const R=[...reachSet()];if(R.length){const t=pick(R);a.path=route(a.x,a.y,t%COLS()+.5,Math.floor(t/COLS())+.5)}a.rest=1.5+Math.random()*2}}}}
  bars.forEach((a,i)=>barStep(a,i,dt));
  for(const f of floats){f.t-=dt;f.z+=dt*22}floats=floats.filter(f=>f.t>0);
  secAcc+=dt;if(secAcc>=1){secAcc-=1;S.rate=S.rate*.95+incSec*.05;incSec=0;checkAch()}
@@ -3672,7 +3689,7 @@ function draw(){
    poly(g,[[p0.x,p0.y-hh+6],[p1.x,p1.y-hh+6],[p1.x+sw,p1.y-hh+6+len],[p0.x+sw,p0.y-hh+6+len]],lv?'#1d3557':'#6b7a90',1)}
   const m={x:(a.x+b.x)/2+sw/2,y:(a.y+b.y)/2-hh+21};g.fillStyle=lv?'#fff':'#dde';g.font='900 11px "Noto Sans HK",sans-serif';g.textAlign='center';g.fillText('鮨',m.x,m.y);
   if(lv===0){g.save();g.translate(b.x+10,b.y-30);g.rotate(.08);rr(g,-12,-9,26,18,1,'#c9a67a',.8);g.fillStyle='#2a1d14';g.font='700 7px "Noto Sans HK",sans-serif';g.fillText(T('營業中','OPEN'),1,3);g.restore()}}});
- hapDraw(g,parts);
+ hapDraw(g,parts);messDraw(g,parts);
  parts.sort((a,b)=>a.d-b.d).forEach(p=>p.f());
  if(!layM)for(const c of cust){const q=P(c.x,c.y),zz=c.seat.z;
   if(c.st==='dWait'){const x=q.x,y=q.y-c.seat.z-59;poly(g,[[x-4,y+7],[x+4,y+7],[x,y+14]],'#fff',1);rr(g,x-12,y-12,24,21,8,'#fff',1.2);drinkPic(g,x,y+6,c.dk,.95)}
@@ -4115,6 +4132,13 @@ const GUIDES=[
   {t:TG('老闆，洗手間髒了！客人會不高興，甚至投訴。要有清潔員打理才行，我教你怎樣安排。','Boss, the toilet is dirty! Guests will be unhappy and may complain. We need a cleaner: let me show you.'),btn:TEACH},
   {t:TG('到「員工」頁。','Go to "Staff".'),lb:['點擊「員工」','Tap "Staff"'],sel:[TT('staff')],ok:()=>shOpen('staff')},
   {t:TG('有兩個辦法：按某位員工的「轉職」，改做清潔員；或者招聘一位新人做清潔員。人手不夠調動時，就請人吧。','Two ways: tap "Change role" on someone and make them a cleaner, or hire a new person for the job. If nobody can be spared, hire.'),sel:['[data-act="role"]','[data-act="recruit"]'],btn:GOT,end:1}]},
+ {k:'dcounter',ok:()=>dkOpen()&&S.shop>=2&&!S.items.some(i=>i.k==='dcounter'),s:[
+  {t:TG('老闆，想賣清酒和雞尾酒，就要有「飲品櫃檯」。我帶你去找。','Boss, to sell sake and cocktails we need a "Drinks Counter". Let me show you where to find it.'),btn:TEACH},
+  {t:TG('飲品櫃檯要先研究。到「研究」頁。','It has to be researched first. Go to "Lab".'),lb:['點擊「研究」','Tap "Lab"'],sel:[TT('res')],ok:()=>shOpen('res')||itemOk('dcounter')},
+  {t:TG('點擊「建設」分類。','Tap the "Build" group.'),lb:['建設','Build'],sel:['[data-act="rcat"][data-k="build"]'],ok:()=>(rcat==='build'&&shOpen('res'))||itemOk('dcounter')},
+  {t:TG('學習「飲品櫃檯」。研究點不夠的話，儲夠了再回來學。','Research the "Drinks Counter". If you are short of research points, come back once you have saved enough.'),sel:['[data-act="res"][data-k="i_dcounter"]'],btn:GOT,ok:()=>itemOk('dcounter')},
+  {t:TG('學會後，到「建設」頁購買。','Once learned, buy it in "Shop".'),lb:['點擊「建設」','Tap "Shop"'],sel:[TT('build')],ok:()=>shOpen('build')||placing==='dcounter'},
+  {t:TG('點擊「廚房」分類，購買飲品櫃檯，放下後再安排一位飲品員。','Tap the "Kitchen" group, buy the Drinks Counter, put it down, then give it a drinks staff member.'),sel:['[data-act="place"][data-k="dcounter"]','[data-act="bcat"][data-k="kit"]'],btn:GOT,end:1}]},
  {k:'ext',ok:()=>(S.ext||0)<4&&extReq((S.ext||0)+1).every(r=>r.ok),s:[
   {t:TG('老闆，擴建的條件都達到了，店舖可以加大！','Boss, you meet the conditions to extend: the shop can grow!'),btn:TEACH},
   {t:TG('先到「建設」。','First, go to "Shop".'),lb:['點擊「建設」','Tap "Shop"'],sel:[TT('build')],ok:()=>shOpen('build')},
@@ -4521,7 +4545,7 @@ function extendShop(){const e=S.ext||0;if(e>=4)return;const x=extInfo(e+1);if(S.
  celebrate('🔨',T('擴建完成！','Extension done!'),T(`店面${x.row?'加了一行':'加了一列'}，現在是 ${COLS()}×${DEP()}。每月租金變為 ¥${fmt(rentNow())}。`,`Your shop gained a ${x.row?'row':'column'} and is now ${COLS()}×${DEP()}. Rent is now ¥${fmt(rentNow())}/month.`)+(S.ext>=4?'<br>'+T('下一次是大型擴建，會解鎖更多傢俬和功能！','Next is a big extension, with more furniture and features!'):''),
   [T(`人氣達到 ${x.fame}`,`Reached ${x.fame} fame`),T('上次工程後已營業 2 個月','2 months since the last works'),T('招待了足夠的客人，座位亦已善用','Served enough guests and used the seats well'),T(`支付 ¥${fmt(x.cost)} 擴建費`,`Paid ¥${fmt(x.cost)} for the work`),T('新的地方會閃動數秒','The new floor flashes for a few seconds')])}
 // ===== chain: every shop sits on one map; you run one at a time, and managers keep the others going =====
-const SHARED=new Set(['seatX','crv','crNext','crSaid','mdays','v','fg','fgInit','money','fame','rp','day','month','year','t','res','nid','plates','fr','ach','life','speed','saved','seen','acc','pix','tabs','lang','achR','tut','tutEnd','htut','hired','tutTr','chain','gOn','yearRev','runEarned','newsCd','mktIdx','satTut','hap','uq','branches','dname','aucM','aucMs','ev','store']);
+const SHARED=new Set(['seatX','crv','crNext','crSaid','mdays','v','fg','fgInit','money','fame','rp','day','month','year','t','res','nid','plates','fr','ach','life','speed','saved','seen','acc','pix','tabs','lang','achR','tut','tutEnd','htut','hired','tutTr','chain','gOn','yearRev','runEarned','newsCd','mktIdx','satTut','hap','uq','branches','dname','aucM','aucMs','aucP','messTold','ev','store']);
 // each new branch asks for more cash in hand; the money is only checked, never taken
 const BR_CASH=[150000,200000,300000,450000],brNeed=()=>BR_CASH[Math.min(3,Object.keys(chainOf().shops).length)],brGain=()=>Math.max(1,Math.floor(Math.sqrt(S.runEarned/30000)));
 const chainOf=()=>S.chain||(S.chain={cur:'home',shops:{}}),ownedLoc=k=>curLoc()===k||!!chainOf().shops[k],locN=k=>T(...LOC[k].n);
@@ -4844,6 +4868,7 @@ function clickAt(p,wh){
  hover=p;wallHover=wh||null;turnLast=0;
  if(doorMove){if(doorOk(p.x,p.y)){setDoor(p.x,p.y);reroute();doorMove=false;doorSel=false;doorMsg='';save();render()}else doorSay(p.x,p.y);return}
  // the player can pick up food scraps by tapping them
+ if(!placing&&!moving){const it=itemAt(p.x,p.y);if(it&&(it.dirty||it.leak)){cleanMess(it);return}}
  if(!placing&&!moving&&p.fx!=null){const t=(S.trash||[]).map(t=>[t,Math.hypot(t.x-p.fx,t.y-p.fy)]).filter(a=>a[1]<.7).sort((a,b)=>a[1]-b[1])[0];if(t){pickTrash(t[0]);return}}
  if(!layM&&!placing&&!moving&&p.fx!=null){const c=custAt(p.fx,p.fy);if(c){sel=null;guestCard(c);return}}
  {const D=DOOR();if(!placing&&!moving&&p.x===D.x&&p.y===D.y&&!itemAt(p.x,p.y)){doorSel=true;sel=null;$('#sheet').classList.remove('on');render();return}}
