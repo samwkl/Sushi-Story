@@ -285,7 +285,7 @@ tr.me td{font-weight:900;color:var(--salmon)}
 {
 // open the page with ?test=1 for the hidden test mode: own save slot, no cloud save, test panel
 const TEST=/[?&]test=1/.test(location.search);
-const HW=32,HH=16,WALL=96,DAY=20,MDAYS=10,KEY=TEST?'sushi-ya-v2-test':'sushi-ya-v2';
+const HW=32,HH=16,WALL=96,DAY=20,MDAYS=25,KEY=TEST?'sushi-ya-v2-test':'sushi-ya-v2';
 let W=656,H=440;let OX=0,OY=0;
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');let DPR=2;
@@ -1389,7 +1389,14 @@ function staffCard(s){if(!s)return;const P0=s.pi!=null?staffPool()[s.pi]:null,md
    +row(T('現在狀態','Mood now'),`<b style="color:${md[2]}">${L(md)}</b>${moodBoost(s)>1?T('，幹勁十足，工作表現更好',', fired up and working better'):''}${s.snk?T('，而且很想偷吃壽司',', and eyeing the sushi'):''}`);
  modal(`<div class="prof">${spkCv(staffLook(s))}<h2>${sName(s)}</h2>${body}</div>`,[{t:T('改名','Rename'),fn:()=>renameStaff(s)},{t:T('關閉','Close'),ghost:1}]);paintIcons()}
 // runs after every const exists (unlike migrateStaff, which runs while the save loads)
-function migrate2(){if(S.trash&&S.trash.length){const old=S.trash.slice(0,TRASH_MAX);S.trash=[];for(const t of old){if(!blockedT(Math.floor(t.x),Math.floor(t.y)))S.trash.push(t);else{const p=trashSpot(t.x,t.y);if(p)S.trash.push({...t,...p})}}}regMig();treeRefund();if(!S.m172){S.m172=1;S.trend=100}seatAnchor();seatFit();
+// saves from the 10-day months: stored day counts move so the days still to run stay the same
+function mdayMig(){if(S.mdays===MDAYS)return;if(S.year){const d=MDAYS-10,o=((S.year-1)*12+S.month-1)*d,mv=(x,k)=>{if(x&&typeof x[k]==='number')x[k]+=o};
+ for(const k in S.ads||{})S.ads[k]+=o;for(const t of S.staff||[])if(t.trd)t.trd+=o;
+ mv(S.lim,'d');mv(S.limL,'d');mv(S.pmo,'d');mv(S.pendRec,'d');mv(S.hap&&S.hap.fx,'d');mv(S,'tutEnd');
+ if(typeof S.rgd==='number')S.rgd+=(S.year*12+S.month)*d;
+ if(S.hap&&S.hap.ds)S.hap.ds=S.hap.ds.map(x=>Math.floor((x-1)/10)*MDAYS+(x-1)%10+1)}
+ S.mdays=MDAYS}
+function migrate2(){mdayMig();if(S.trash&&S.trash.length){const old=S.trash.slice(0,TRASH_MAX);S.trash=[];for(const t of old){if(!blockedT(Math.floor(t.x),Math.floor(t.y)))S.trash.push(t);else{const p=trashSpot(t.x,t.y);if(p)S.trash.push({...t,...p})}}}regMig();treeRefund();if(!S.m172){S.m172=1;S.trend=100}seatAnchor();seatFit();
  // v127: take the v126 origins out of the quotes again (a signed price only ever goes down)
  if(!ORG_ON)for(const k in S.dlr||{}){const L=S.dlr[k],s=SUP.find(s=>s.k===k);if(!L.some(d=>d.o!=null))continue;if(!(S.sup&&S.sup[k])||!s){delete S.dlr[k];continue}
   for(const d of L){const O=ORG[orgI(s)],m=O&&d.o!=null?Math.max(1,ORGT[O[d.o%O.length].t].q):1;for(const f of ['q','q0','fl','oq','sq'])if(d[f])d[f]/=m;delete d.o}}
@@ -1603,7 +1610,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v190';
+const GAMEV='v191';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2646,7 +2653,7 @@ function pmDone(o){const p=PMO.find(p=>p.k===o.k),d=DISH.find(d=>d.k===o.s),sc=(
  if(t)setTimeout(()=>{if($('.pmr'))burstAt(innerWidth/2,innerHeight*.5,t*16+10)},2300)}
 // each year picks two days, one early and one late; a surprise waits if the day is already busy with something else
 function hapDay(){const h=S.hap=S.hap||{},di=(S.month-1)*MDAYS+S.day;if(h.fx&&gDay()>=h.fx.d)h.fx=null;
- if(h.y!==S.year){h.y=S.year;h.b=0;h.ds=[14+Math.floor(Math.random()*44),66+Math.floor(Math.random()*48)].filter(d=>d>=di)}
+ if(h.y!==S.year){h.y=S.year;h.b=0;h.ds=[35+Math.floor(Math.random()*110),165+Math.floor(Math.random()*120)].filter(d=>d>=di)}
  if(!h.ds.length||di<h.ds[0]||S.day===1||S.day>MDAYS||quiet()||S.life.served<30||S.buyout||S.tour||S.ev||hapFx()||hapW)return;
  hapW=1;const go=()=>{if($('#modal').classList.contains('on')||$('#aucFx')||storyOn||placing||moving||S.tut<99){setTimeout(go,800);return}hapW=0;h.ds.shift();h.ds=h.ds.map(d=>Math.max(d,di+20));
   const good=h.b||Math.random()<.5?1:0,ok=HAPS.filter(x=>!!x.g===!!good&&(!x.lc||x.lc===curLoc())&&(!x.ok||x.ok()));h.u=h.u||[];let L=ok.filter(x=>!h.u.includes(x.k));if(!L.length){h.u=h.u.filter(k=>!ok.some(x=>x.k===k));L=ok}
@@ -2787,7 +2794,7 @@ function endMonth(){
  paintIcons();S.monthRev=0;S.monthIng=0;S.monthServed=0;S.monthVis=0;S.ingM={};gm=0;chainMonth();
 }
 function endYear(){
- const y=S.year,rows=RIVALS.map((r,i)=>({n:rivalN(i),v:r[1]*2.2**(y-1)})).concat({n:T('你的店舖','Your shop'),v:S.yearRev,me:1}).sort((a,b)=>b.v-a.v);
+ const y=S.year,rows=RIVALS.map((r,i)=>({n:rivalN(i),v:r[1]*MDAYS/10*2.2**(y-1)})).concat({n:T('你的店舖','Your shop'),v:S.yearRev,me:1}).sort((a,b)=>b.v-a.v);
  const rank=rows.findIndex(r=>r.me)+1,rew=[0,[.08,80],[.05,40],[.03,20]][rank]||[0,5];
  const m=Math.round(S.yearRev*rew[0]),rp=Math.round(rew[1]*y);S.money+=m;S.rp+=rp;
  const tbl=`<table>${rows.map((r,i)=>`<tr class="${r.me?'me':''}"><td>${i+1}. ${r.n}</td><td class="n">¥${fmt(r.v)}</td></tr>`).join('')}</table>`;
@@ -3867,7 +3874,7 @@ function render(){
    h+=H.bd?`<div class="bls pg1">${bkLines(k,H)}</div>`:`<div class="ds">${T('這個月沒有細項紀錄。更新後的月份會逐項記錄。','No details were kept for this month. Newer months record every item.')}</div>`;
    h+=costChart(k,B)}
   else{
-  const rows=RIVALS.map((r,i)=>({n:rivalN(i),v:r[1]*2.2**(S.year-1)*((S.month-1)*MDAYS+S.day)/120})).concat({n:T('你的店舖','Your shop'),v:S.yearRev,me:1}).sort((a,b)=>b.v-a.v);
+  const rows=RIVALS.map((r,i)=>({n:rivalN(i),v:r[1]*MDAYS/10*2.2**(S.year-1)*((S.month-1)*MDAYS+S.day)/(12*MDAYS)})).concat({n:T('你的店舖','Your shop'),v:S.yearRev,me:1}).sort((a,b)=>b.v-a.v);
   h+=bookTable(H)+salesChart();
   h+=`<h3>${T(`第${S.year}年 營業額排名（即時）`,`Year ${S.year} sales ranking (live)`)}</h3><table>${rows.map((r,i)=>`<tr class="${r.me?'me':''}"><td>${i+1}. ${r.n}</td><td class="n">¥${fmt(r.v)}</td></tr>`).join('')}</table>`}
  }
@@ -4400,7 +4407,7 @@ function extendShop(){const e=S.ext||0;if(e>=4)return;const x=extInfo(e+1);if(S.
  celebrate('🔨',T('擴建完成！','Extension done!'),T(`店面${x.row?'加了一行':'加了一列'}，現在是 ${COLS()}×${DEP()}。每月租金變為 ¥${fmt(rentNow())}。`,`Your shop gained a ${x.row?'row':'column'} and is now ${COLS()}×${DEP()}. Rent is now ¥${fmt(rentNow())}/month.`)+(S.ext>=4?'<br>'+T('下一次是大型擴建，會解鎖更多傢俬和功能！','Next is a big extension, with more furniture and features!'):''),
   [T(`人氣達到 ${x.fame}`,`Reached ${x.fame} fame`),T('上次工程後已營業 2 個月','2 months since the last works'),T('招待了足夠的客人，座位亦已善用','Served enough guests and used the seats well'),T(`支付 ¥${fmt(x.cost)} 擴建費`,`Paid ¥${fmt(x.cost)} for the work`),T('新的地方會閃動數秒','The new floor flashes for a few seconds')])}
 // ===== chain: every shop sits on one map; you run one at a time, and managers keep the others going =====
-const SHARED=new Set(['v','fg','fgInit','money','fame','rp','day','month','year','t','res','nid','plates','fr','ach','life','speed','saved','seen','acc','pix','tabs','lang','achR','tut','tutEnd','htut','hired','tutTr','chain','gOn','yearRev','runEarned','newsCd','mktIdx','satTut','hap','uq','branches','dname','aucM','aucMs','ev','store']);
+const SHARED=new Set(['mdays','v','fg','fgInit','money','fame','rp','day','month','year','t','res','nid','plates','fr','ach','life','speed','saved','seen','acc','pix','tabs','lang','achR','tut','tutEnd','htut','hired','tutTr','chain','gOn','yearRev','runEarned','newsCd','mktIdx','satTut','hap','uq','branches','dname','aucM','aucMs','ev','store']);
 // each new branch asks for more cash in hand; the money is only checked, never taken
 const BR_CASH=[150000,200000,300000,450000],brNeed=()=>BR_CASH[Math.min(3,Object.keys(chainOf().shops).length)],brGain=()=>Math.max(1,Math.floor(Math.sqrt(S.runEarned/30000)));
 const chainOf=()=>S.chain||(S.chain={cur:'home',shops:{}}),ownedLoc=k=>curLoc()===k||!!chainOf().shops[k],locN=k=>T(...LOC[k].n);
