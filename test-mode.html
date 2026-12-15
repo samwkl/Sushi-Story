@@ -697,7 +697,7 @@ const EN_TXT={
  floor:{concrete:'Concrete',wood:'Wood Floor',tatami:'Tatami',stone:'Flagstone',ebony:'Ebony'},
  wall:{shabby:'Shabby Plaster',wood:'Wood Wall',shoji:'Shoji Lattice',indigo:'Indigo Waves',gold:'Gold Leaf'},
  res:{d_kappa:['Cucumber Roll Recipe'],kit1:['Kitchen Expansion I','Chef counter limit +1'],kit2:['Kitchen Expansion II','Chef counter limit +1'],kit3:['Kitchen Expansion III','Chef counter limit +1'],rice:['Secret Sushi Rice','All sushi quality +5'],knife:['Master Knives','Sushi speed +20%'],ice:['Flash Freezing','Sushi speed +25%'],master:['Way of the Master','All sushi quality +12']},
- ach:{s10:['First Regulars','Serve 10 guests'],s100:['Local Favourite','Serve 100 guests'],s1k:['Endless Queue','Serve 1,000 guests'],s10k:['Legendary Shop','Serve 10,000 guests'],m10k:['First Pot of Gold','Earn ¥10K in total'],m100k:['Booming Business','Earn ¥100K in total'],m1m:['Millionaire','Earn ¥1M in total'],m100m:['Sushi Empire','Earn ¥100M in total'],f100:['Getting Known','Reach 100 fame'],f1k:['Talk of the Town','Reach 1,000 fame'],f5k:['Star of Food','Reach 5,000 fame'],sh1:['Goodbye Stall','Reach 2 extensions'],sh2:['Growing Fast','Reach 4 extensions'],sh4:['Known Far and Wide','Reach 8 extensions'],l10:['Practice Makes Perfect','Any sushi to Lv10'],l25:['Pure Mastery','Any sushi to Lv20 (max)'],l50:['God of Sushi','Every sushi to Lv20 (max)'],st6:['Big Family','Have 6 staff at once'],deco:['Interior Designer','Use a floor and wall other than wood'],all:['Full Menu','Unlock every sushi'],fr1:['First Branch','Open your first branch']},
+ ach:{sv1:['Local Favourite','Serve 200 guests'],sv2:['Endless Queue','Serve 1,000 guests'],sv3:['Known to All','Serve 5,000 guests'],sv4:['Legendary Shop','Serve 20,000 guests'],mn1:['First Pot of Gold','Earn ¥50K in total'],mn2:['Booming Business','Earn ¥500K in total'],mn3:['Money Rolling In','Earn ¥5M in total'],mn4:['Sushi Empire','Earn ¥200M in total'],fm1:['Getting Known','Reach 500 fame'],fm2:['Talk of the Town','Reach 2,500 fame'],fm3:['Star of Food','Reach 9,000 fame'],ex2:['Goodbye Stall','Complete 2 extensions'],ex5:['Growing Fast','Complete 5 extensions'],ex10:['Known Far and Wide','Complete all 10 extensions'],l10:['Practice Makes Perfect','Any sushi to Lv10'],l25:['Pure Mastery','Any sushi to Lv20 (max)'],l50:['God of Sushi','Every sushi to Lv20 (max)'],rg1:['First Regular','Have 1 regular'],rg10:['First Regulars','Have 10 regulars'],rg30:['Well Liked','Have 30 regulars'],rg60:['Friends Everywhere','Have 60 regulars'],y2:['One Year In','Run the shop for 1 year'],y5:['Five-Year Shop','Run the shop for 5 years'],st6:['Big Family','Have 6 staff at once'],deco:['Interior Designer','Use a floor and wall other than wood'],all:['Full Menu','Unlock every sushi'],fr1:['First Branch','Open your first branch']},
  rival:['Sushi Taisho','Kaisen Maru','Uogashi','Kaiten Ichiban'],
  names:['Ben Harding','Amy Foster','Jack Winslow','Katie Walsh','David Porter','Grace Ellis','Ryan Bramwell','Lily Marsh','Tom Barlow','Megan Reed','Ethan Brooks','Alice Dawson','Sam Griffin','Chloe Webb','Peter Lawson','Hannah Doyle','Luke Palmer','Sarah Quinn'],
  ev:{festival:['夏日祭典！客人 x2（2 日）','Summer festival! Guests x2 (2 days)'],rain:['大雨，客人減少（1 日）','Heavy rain, fewer guests (1 day)'],tv:['電視台前來採訪！人氣 +30，客人增加（2 日）','A TV crew visits! Fame +30, more guests (2 days)'],critic:['聽說今天會有食評家光臨……','Word is a food critic is coming today…'],market:['魚市場特價！壽司升級 7 折（1 日）','Fish market sale! Sushi upgrades 30% off (1 day)']},
@@ -780,28 +780,35 @@ const sName=s=>s.cn?(s.owner?s.cn:nameNow(s.cn)):s.owner?T('你（店主）','Yo
 const evT=e=>e.k&&EN_TXT.ev[e.k]?T(EN_TXT.ev[e.k][0],EN_TXT.ev[e.k][1]):e.t;
 const monN=m=>T(m+'月',EN_TXT.mon[m-1]);
 const dateT=()=>T(`第${S.year}年 ${S.month}月 ${S.day}日`,`Year ${S.year} · ${EN_TXT.mon[S.month-1]} ${S.day}`);
+// [key, name, description, condition, [research points, money, one-of-a-kind item]]
 const ACH=[
- ['s10','第一批熟客','服務 10 位客人',()=>S.life.served>=10,10],
- ['s100','街坊名店','服務 100 位客人',()=>S.life.served>=100,30],
- ['s1k','人龍不斷','服務 1,000 位客人',()=>S.life.served>=1000,150],
- ['s10k','傳說之店','服務 10,000 位客人',()=>S.life.served>=1e4,1000],
- ['m10k','第一桶金','累積收入 ¥1萬',()=>S.life.earned>=1e4,20],
- ['m100k','生意興隆','累積收入 ¥10萬',()=>S.life.earned>=1e5,80],
- ['m1m','百萬富翁','累積收入 ¥100萬',()=>S.life.earned>=1e6,300],
- ['m100m','壽司帝國','累積收入 ¥1億',()=>S.life.earned>=1e8,3000],
- ['f100','小有名氣','人氣達到 100',()=>S.fame>=100,30],
- ['f1k','城中熱話','人氣達到 1,000',()=>S.fame>=1000,200],
- ['f5k','美食之星','人氣達到 5,000',()=>S.fame>=5000,1000],
- ['sh1','告別路邊攤','完成 5 次擴建',()=>S.shop>=1,20],
- ['sh2','越做越大','完成 10 次擴建',()=>S.shop>=2,80],
- ['sh4','遠近馳名','完成 20 次擴建',()=>S.shop>=4,1000],
- ['l10','熟能生巧','任何壽司升至 Lv10',()=>Object.values(S.dl).some(v=>v>=10),40],
- ['l25','爐火純青','任何壽司升至 Lv20（滿級）',()=>Object.values(S.dl).some(v=>v>=20),200],
- ['l50','壽司之神','所有壽司升至 Lv20（滿級）',()=>DISH.every(d=>(S.dl[d.k]||0)>=20),1000],
- ['st6','大家庭','同時擁有 6 名員工',()=>S.staff.length>=6,60],
- ['deco','室內設計師','換上木以外的地板和牆身',()=>!['concrete','wood'].includes(S.floor)&&!['shabby','wood'].includes(S.wall),100],
- ['all','全餐牌','解鎖所有壽司',()=>DISH.every(d=>S.dl[d.k]),500],
- ['fr1','第一間分店','首次開設連鎖分店',()=>S.fr>=1,500],
+ ['sv1','街坊名店','服務 200 位客人',()=>S.life.served>=200,[15,500]],
+ ['sv2','人龍不斷','服務 1,000 位客人',()=>S.life.served>=1000,[60,3000]],
+ ['sv3','全城皆知','服務 5,000 位客人',()=>S.life.served>=5000,[200,20000]],
+ ['sv4','傳說之店','服務 20,000 位客人',()=>S.life.served>=2e4,[800,100000]],
+ ['mn1','第一桶金','累積收入 ¥5萬',()=>S.life.earned>=5e4,[20,1000]],
+ ['mn2','生意興隆','累積收入 ¥50萬',()=>S.life.earned>=5e5,[80,8000]],
+ ['mn3','財源滾滾','累積收入 ¥500萬',()=>S.life.earned>=5e6,[300,50000,'udaruma']],
+ ['mn4','壽司帝國','累積收入 ¥2億',()=>S.life.earned>=2e8,[1500,500000]],
+ ['fm1','小有名氣','人氣達到 500',()=>S.fame>=500,[30,1500]],
+ ['fm2','城中熱話','人氣達到 2,500',()=>S.fame>=2500,[150,10000]],
+ ['fm3','美食之星','人氣達到 9,000',()=>S.fame>=9000,[600,80000,'usign']],
+ ['ex2','告別路邊攤','完成 2 次擴建',()=>extTot()>=2,[25,2000]],
+ ['ex5','越做越大','完成 5 次擴建',()=>extTot()>=5,[100,15000]],
+ ['ex10','遠近馳名','完成全部 10 次擴建',()=>extTot()>=10,[800,150000,'ufish']],
+ ['l10','熟能生巧','任何壽司升至 Lv10',()=>Object.values(S.dl).some(v=>v>=10),[40,2000]],
+ ['l25','爐火純青','任何壽司升至 Lv20（滿級）',()=>Object.values(S.dl).some(v=>v>=20),[200,20000]],
+ ['l50','壽司之神','所有壽司升至 Lv20（滿級）',()=>DISH.every(d=>(S.dl[d.k]||0)>=20),[1000,200000,'ushell']],
+ ['rg1','第一位熟客','有 1 位熟客',()=>Object.values(S.reg).filter(v=>v&&v.u).length>=1,[20,1000]],
+ ['rg10','第一批熟客','有 10 位熟客',()=>Object.values(S.reg).filter(v=>v&&v.u).length>=10,[80,8000]],
+ ['rg30','人緣極佳','有 30 位熟客',()=>Object.values(S.reg).filter(v=>v&&v.u).length>=30,[300,40000]],
+ ['rg60','半城皆友','有 60 位熟客',()=>Object.values(S.reg).filter(v=>v&&v.u).length>=60,[900,150000]],
+ ['y2','開業一週年','經營滿 1 年',()=>S.year>=2,[40,3000]],
+ ['y5','五年老店','經營滿 5 年',()=>S.year>=6,[300,40000]],
+ ['st6','大家庭','同時擁有 6 名員工',()=>S.staff.length>=6,[60,5000]],
+ ['deco','室內設計師','換上木以外的地板和牆身',()=>!['concrete','wood'].includes(S.floor)&&!['shabby','wood'].includes(S.wall),[30,3000]],
+ ['all','全餐牌','解鎖所有壽司',()=>DISH.every(d=>S.dl[d.k]),[400,30000]],
+ ['fr1','第一間分店','首次開設連鎖分店',()=>S.fr>=1,[500,50000]],
 ];
 const RIVALS=[['鮨大將',90000],['海鮮丸',55000],['魚河岸',30000],['迴轉一番',15000]];
 const ONAMES=['Ming','Mei','Keung','Kayan','Chiwai','Wingsze','Kaho','Hiulam','Chunkit','Meiling','Tszhin','Waiman','Waiyip','Hoikei','Kwokwah','Ngating','Houyin','Chingyi'];
@@ -1676,7 +1683,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v204';
+const GAMEV='v205';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2929,10 +2936,15 @@ function endYear(){
 }
 // meeting a condition only makes the achievement ready (and it stays ready); the player unlocks it in the Awards tab
 const achReady=a=>!S.ach[a[0]]&&!!(S.achR&&S.achR[a[0]]);
-function checkAch(){S.achR=S.achR||{};for(const a of ACH)if(!S.ach[a[0]]&&!S.achR[a[0]]&&a[3]()){S.achR[a[0]]=1;log(T(`成就可以解鎖：「${a[1]}」，到「成就」頁領取`,`Achievement ready: "${achN(a)}" — unlock it in "Awards"`));dirty=1}achDot()}
+// the awards list was rebuilt in v204: old pending ones that no longer hold are dropped
+function checkAch(){S.achR=S.achR||{};if(!S.m204){S.m204=1;for(const k of Object.keys(S.achR)){const a=ACH.find(x=>x[0]===k);if(!a||!a[3]())delete S.achR[k]}}
+ for(const a of ACH)if(!S.ach[a[0]]&&!S.achR[a[0]]&&a[3]()){S.achR[a[0]]=1;if(S.tabs.ach)log(T(`成就可以解鎖：「${a[1]}」，到「成就」頁領取`,`Achievement ready: "${achN(a)}" — unlock it in "Awards"`));dirty=1}achDot()}
+// reward text: research points, money and sometimes a one-of-a-kind piece that goes to storage
+const achItem=a=>{const k=a[4][2];return k&&!(S.uq||[]).includes(k)?k:null};
+const achRw=a=>{const o=[`${a[4][0]}${T(' 研究點',' research pts')}`,`¥${fmt(a[4][1])}`];if(a[4][2]){const k=achItem(a);o.push(k?NM(ITEM[k]):`¥${fmt(5000)}`)}return o.join(T('、',', '))};
 function achDot(){const e=document.querySelector('#tabs [data-t="ach"]');if(e)e.classList.toggle('due',ACH.some(achReady))}
-function achGet(k){const a=ACH.find(x=>x[0]===k);if(!a||!achReady(a))return;S.ach[k]=1;delete S.achR[k];S.rp+=a[4];upFx(T('解鎖！','Unlocked!'),`+${a[4]}${T(' 研究點',' research pts')}`,true);
- celebrate('<svg viewBox="0 0 48 48" width="72" height="72" aria-hidden="true"><path d="M14 6h20v10a10 10 0 0 1-20 0z" fill="#ffc93c" stroke="#9a6a0c" stroke-width="2"/><path d="M14 9H7v3a8 8 0 0 0 8 8M34 9h7v3a8 8 0 0 1-8 8" fill="none" stroke="#e0a41a" stroke-width="3"/><path d="M21 26h6v8h-6z" fill="#e0a41a"/><path d="M14 34h20v7H14z" fill="#8a5a2b" stroke="#5a3a18" stroke-width="2"/><path d="m24 9 2 4.500 5 .5-3.800 3.300 1.100 4.900-4.300-2.600-4.300 2.600 1.100-4.900L17 14l5-.5z" fill="#fff3c4"/></svg>',T('成就解鎖','Achievement unlocked'),`<span style="display:block;text-align:center"><b>${achN(a)}</b><br>${achD(a)}<br><br>${T('獎勵：','Reward: ')}<b>+${a[4]}${T(' 研究點',' research pts')}</b></span>`);log(T(`成就解鎖：「${a[1]}」研究點 +${a[4]}`,`Achievement unlocked: "${achN(a)}" research +${a[4]}`));achDot();save();render()}
+function achGet(k){const a=ACH.find(x=>x[0]===k);if(!a||!achReady(a))return;S.ach[k]=1;delete S.achR[k];const ik=achItem(a),rw=achRw(a);S.rp+=a[4][0];S.money+=a[4][1];if(a[4][2]){if(ik){(S.uq=S.uq||[]).push(ik);(S.store=S.store||[]).push({k:ik,l:1,r:1})}else S.money+=5000}upFx(T('解鎖！','Unlocked!'),`+${a[4][0]}${T(' 研究點',' research pts')}`,true);
+ celebrate('<svg viewBox="0 0 48 48" width="72" height="72" aria-hidden="true"><path d="M14 6h20v10a10 10 0 0 1-20 0z" fill="#ffc93c" stroke="#9a6a0c" stroke-width="2"/><path d="M14 9H7v3a8 8 0 0 0 8 8M34 9h7v3a8 8 0 0 1-8 8" fill="none" stroke="#e0a41a" stroke-width="3"/><path d="M21 26h6v8h-6z" fill="#e0a41a"/><path d="M14 34h20v7H14z" fill="#8a5a2b" stroke="#5a3a18" stroke-width="2"/><path d="m24 9 2 4.500 5 .5-3.800 3.300 1.100 4.900-4.300-2.600-4.300 2.600 1.100-4.900L17 14l5-.5z" fill="#fff3c4"/></svg>',T('成就解鎖','Achievement unlocked'),`<span style="display:block;text-align:center"><b>${achN(a)}</b><br>${achD(a)}<br><br>${T('獎勵：','Reward: ')}<b>${rw}</b>${ik?`<br><span class="ds">${T('飾物已放入「建設」的「倉庫」','The piece is in "Storage" under "Shop"')}</span>`:''}</span>`);log(T(`成就解鎖：「${a[1]}」`,`Achievement unlocked: "${achN(a)}"`));achDot();save();render()}
 
 // heat cools by HEAT_DAY a day once the Ads tab is there to answer it; it never drops below HEAT_MIN
 function heatStep(dt){const t=S.trend||0;if(!S.tabs.ad){S.trend=Math.max(t,100);return}
@@ -4006,8 +4018,8 @@ function render(){
  }
  else if(tab==='rv'){h+=crHtml()}
  else if(tab==='ach'){
-  h+=`<div class="card"><div class="nm">${T('已達成','Achieved')}：${Object.keys(S.ach).length}/${ACH.length}</div></div>`;
-  for(const a of [...ACH].sort((p,q)=>achReady(q)-achReady(p)))if(a[0]!=='fr1'||S.tabs.fr)h+=`<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><div><div class="nm">${achN(a)}</div><div class="ds">${achD(a)}${T('｜獎勵 ',' · reward ')}${a[4]}${T(' 研究點',' research pts')}</div></div>${S.ach[a[0]]?`<span class="done">${T('達成','Done')}</span>`:achReady(a)?btn('achGet',T('解鎖','Unlock'),null,`data-k="${a[0]}"`):`<span class="ds">${T('未達成','Not yet')}</span>`}</div>`;
+  h+=`<div class="card"><div class="nm">${T('已達成','Achieved')}：${ACH.filter(a=>S.ach[a[0]]).length}/${ACH.length}</div></div>`;
+  for(const a of [...ACH].sort((p,q)=>achReady(q)-achReady(p)))if(a[0]!=='fr1'||S.tabs.fr)h+=`<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><div><div class="nm">${achN(a)}</div><div class="ds">${achD(a)}${T('｜獎勵 ',' · reward ')}${achRw(a)}</div></div>${S.ach[a[0]]?`<span class="done">${T('達成','Done')}</span>`:achReady(a)?btn('achGet',T('解鎖','Unlock'),null,`data-k="${a[0]}"`):`<span class="ds">${T('未達成','Not yet')}</span>`}</div>`;
   h+=`<h3>${T('總紀錄','All-time records')}</h3><div class="ds">${T(`總共服務 ${fmt(S.life.served)} 位客人｜總收入 ¥${fmt(S.life.earned)}`,`Guests served ${fmt(S.life.served)} · total income ¥${fmt(S.life.earned)}`)}${S.tabs.fr?T(`｜開設過 ${S.fr} 間分店`,` · branches opened ${S.fr}`):''}</div>`;
  }
  if(tab==='fr'){const C=chainOf(),n=1+Object.keys(C.shops).length,rq=brReq();
