@@ -40,7 +40,7 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fame{margin-left:auto;font-weight:900;display:flex;align-items:center}
 .hmoney{font-weight:900;font-size:21px;line-height:1.25;display:flex;justify-content:flex-end;align-items:center;padding:0 10px;white-space:nowrap}
 .hmoney.neg{color:#c0392b}
-.hsmall{display:flex;gap:12px;overflow:hidden;padding:2px 10px 6px;font-size:14px;font-weight:900;white-space:nowrap}.hcash{display:flex;flex-direction:column;gap:4px;padding-bottom:5px}.hdate,.hcash .hmoney{height:28px;line-height:28px}.hcash .hmoney{justify-content:center;background:var(--indigo);color:#fff;padding:0 6px}.hcash .hmoney.neg{color:#ff9a8a}.hsmall.hrp{gap:5px;margin:0 6px;padding:0;line-height:20px}.hsmall.hrp span{flex:1 1 0;justify-content:center;gap:3px;background:rgba(130,95,50,.16);border-radius:8px;padding:1px 4px}.hsmall span[hidden]{display:none!important}#hWx{gap:5px}#hWx svg{width:19px;height:19px;flex:none}.hsmall span{display:flex;align-items:center}.heat{display:flex;align-items:center;gap:5px;margin:0 6px;line-height:1}.heat[hidden]{display:none}.heat i{flex:1;min-width:0;height:19px;border-radius:10px;background:#6d5a45;position:relative;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.45)}.heat b{position:absolute;left:0;top:0;bottom:0;background:#38a152}.heat.mid b{background:#d99a12}.heat.low b{background:#d8332b}.heat u{position:absolute;left:80%;top:0;bottom:0;width:2px;background:#fff;opacity:.85}.heat em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:900;color:#fff;text-shadow:0 0 3px #000,0 1px 2px #000;z-index:1}
+.hsmall{display:flex;gap:12px;overflow:hidden;padding:2px 10px 6px;font-size:14px;font-weight:900;white-space:nowrap}.hcash{display:flex;flex-direction:column;gap:4px;padding-bottom:5px}.hdate,.hcash .hmoney{height:28px;line-height:28px}.hcash .hmoney{justify-content:center;background:var(--indigo);color:#fff;padding:0 6px}.hcash .hmoney.neg{color:#ff9a8a}.hsmall.hrp{gap:5px;margin:0 6px;padding:0;line-height:20px}.hsmall.hrp span{flex:1 1 auto;min-width:0;overflow:hidden;justify-content:center;gap:2px;background:rgba(130,95,50,.16);border-radius:8px;padding:1px 3px}.hsmall.hrp svg{flex:none}.hsmall.hrp.t3{font-size:12.5px;gap:3px}.hsmall span[hidden]{display:none!important}#hWx{gap:5px}#hWx svg{width:19px;height:19px;flex:none}.hsmall span{display:flex;align-items:center}.heat{display:flex;align-items:center;gap:5px;margin:0 6px;line-height:1}.heat[hidden]{display:none}.heat i{flex:1;min-width:0;height:19px;border-radius:10px;background:#6d5a45;position:relative;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.45)}.heat b{position:absolute;left:0;top:0;bottom:0;background:#38a152}.heat.mid b{background:#d99a12}.heat.low b{background:#d8332b}.heat u{position:absolute;left:80%;top:0;bottom:0;width:2px;background:#fff;opacity:.85}.heat em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:900;color:#fff;text-shadow:0 0 3px #000,0 1px 2px #000;z-index:1}
 /* tools under the cards */
 .tools{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 96px);max-width:760px;margin:auto;padding:0 calc(env(safe-area-inset-right) + 6px) 0 calc(env(safe-area-inset-left) + 6px);display:flex;justify-content:space-between;align-items:flex-start;gap:6px;pointer-events:none}
 .lt{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
@@ -139,7 +139,7 @@ h3{margin:16px 0 4px;font-size:17px}
 .sug{border:0;border-radius:14px;padding:5px 10px;font:inherit;font-size:14px;background:light-dark(#f3e4c9,#30271e);color:var(--ink);cursor:pointer}
 .chart{background:light-dark(#fff3dc,#2c241b);border-radius:10px;padding:8px 10px;margin:8px 0}.chart svg{display:block;margin:4px 0;color:var(--ink)}
 .abs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:4px}
-.ab{font-size:11px;line-height:1.2;color:var(--muted)}.ab b{display:block;font-size:13px;color:var(--ink)}.ab i{display:block;height:4px;border-radius:2px;background:light-dark(#e6d6b8,#3a3027);overflow:hidden}.ab u{display:block;height:100%;background:#8a9aa6}
+.ab{font-size:11px;line-height:1.2;color:var(--muted)}.ab span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ab b{display:block;font-size:13px;color:var(--ink)}.ab i{display:block;height:4px;border-radius:2px;background:light-dark(#e6d6b8,#3a3027);overflow:hidden}.ab u{display:block;height:100%;background:#8a9aa6}
 .ab i{position:relative}.ab s{position:absolute;left:0;top:0;bottom:0;background:rgba(240,160,50,.7);text-decoration:none}.ab u{position:relative}
 .mx{font-style:normal;font-weight:900;color:#e0932a;font-size:11px}
 .trows{display:flex;flex-direction:column;gap:8px;margin-top:10px}
@@ -183,7 +183,7 @@ h3{margin:16px 0 4px;font-size:17px}
 .rgp{text-align:center;margin:8px 0}#mbox .rgq{font-size:17px;margin:10px 0}.rgp b{font-size:17px}.rgw{text-align:center;font-size:23px;font-weight:900;margin:34px 0;animation:rgin .5s}@keyframes rgin{0%{opacity:0}}
 .cxb{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;margin:4px 6px 2px}.cxb i{display:block;height:100%}
 .rgo{display:grid;gap:8px}.rgo .btn{justify-content:center;text-align:center;min-height:50px;white-space:normal;border-width:2px;opacity:1;font-weight:500}.rgo .btn.dim{opacity:.3}.rgo .btn.good{background:#2e9a48;border-color:#6fd36a;color:#fff}.rgo .btn.bad{background:#a8322a;border-color:#ff7a6a;color:#fff}
-.dlst.rg{font-size:clamp(24px,7.4vw,32px);letter-spacing:1px}#mbox .rgo .btn{font-weight:500}.dlst.won{color:#ffd65a;border-color:#f2b33d}.rgj canvas{box-shadow:0 0 0 4px #ffd65a,0 0 26px #ffd65a;border-radius:50%}
+.dlst.rg{font-size:clamp(24px,7.4vw,32px);letter-spacing:1px;margin:18px auto 20px}.en .abs .ab span{font-size:9px;letter-spacing:0}#mbox .rgo .btn{font-weight:500}.dlst.won{color:#ffd65a;border-color:#f2b33d}.rgj canvas{box-shadow:0 0 0 4px #ffd65a,0 0 26px #ffd65a;border-radius:50%}
 @media(prefers-reduced-motion:reduce){.rgc,.rgw{animation:none!important}}
 #mbox .acts.dlp{display:block}#mbox .acts.dlp .trow{padding:8px 12px}#mbox .acts.dlp .trow{margin-bottom:8px}.trow small.inc,.trow small.cost{display:block}
 /* a soft glow, no shaking: shaking chats made the player dizzy */
@@ -290,6 +290,7 @@ let W=656,H=440;let OX=0,OY=0;
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');let DPR=2;
 // up to 6 digits in full; bigger numbers drop three zeros for K, six for M
+const fmtC=n=>{n=Math.floor(n);return n>=1e5?Math.floor(n/1e3)+'K':n>=1e4?(Math.floor(n/100)/10)+'K':fmt(n)};
 const fmt=n=>{n=Math.floor(n);const a=Math.abs(n);if(a>=1e9)return Math.floor(n/1e6).toLocaleString('en')+'M';if(a>=1e6)return Math.floor(n/1e3).toLocaleString('en')+'K';return n.toLocaleString('en')};
 const fmtOld=n=>{n=Math.floor(n);const a=Math.abs(n);if(a>=1e8)return parseFloat((n/1e8).toFixed(2))+'億';if(a>=1e4)return parseFloat((n/1e4).toFixed(a>=1e6?0:1))+'萬';return n.toLocaleString('en')};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -1045,6 +1046,7 @@ const dishCost=(d,l)=>Math.round(d.p*6*1.17**(l-1)*(S.ev&&S.ev.k==='market'?.7:1
 const itemCost=it=>Math.round(ITEM[it.k].cost*1.7**it.l);
 // ---- staff: five abilities (max 150), four roles, hiring through recruitment channels ----
 const ABK=['cook','serve','speed','clean','mgmt'];
+const abS=k=>EN()?({cook:"Cook",serve:"Serv",speed:"Spd",clean:"Hyg",mgmt:"Mgt"})[k]:ABN[k][0];
 const ABN={cook:['廚藝','Cooking'],serve:['服務','Service'],speed:['速度','Speed'],clean:['清潔','Cleaning'],mgmt:['管理','Management']};
 const ROLES={chef:['廚師','Chef','🔪',['cook','speed']],waiter:['侍應','Waiter','🍽️',['serve','speed']],clean:['清潔員','Cleaner','🧹',['clean','speed']],bar:['飲品員','Drinks staff','🍸',['serve','cook']]};
 const ab=(s,k)=>s&&s.ab?s.ab[k]||0:0;
@@ -1074,7 +1076,7 @@ const SKP=[0,0,.1,.2,.3,.3,.3];// chance a candidate of each grade (E to SS) has
 const skFit=(s,k)=>{const r=SKL[k].r;return r==='any'||r.includes(s.r)};
 const skOn=(s,k)=>!!s&&s.sk===k&&!!SKL[k]&&stLv(s)>=10&&skFit(s,k);
 const skTag=s=>{if(!s||!s.sk||!SKL[s.sk])return'';const k=s.sk,on=stLv(s)>=10&&skFit(s,k);return`<span class="sk" style="background:${SKL[k].c};${on?'':'opacity:.5'}">${T(...SKL[k].n)}</span>`};
-const skLine=s=>{if(!s||!s.sk||!SKL[s.sk])return'';const k=s.sk;return`<div class="ds"><b>${T(...SKL[k].n)}</b>：${T(...SKL[k].d)}${stLv(s)<10?T('（Lv10 突破後覺醒）','  (wakes at Lv10)'):skFit(s,k)?'':T('（職位不符，暫時無效）','  (wrong job, inactive for now)')}</div>`};
+const skLine=s=>{if(!s||!s.sk||!SKL[s.sk])return'';const k=s.sk;return`<div class="ds"><b>${T(...SKL[k].n)}</b>${T('：',': ')}${T(...SKL[k].d)}${stLv(s)<10?T('（Lv10 突破後覺醒）','  (wakes at Lv10)'):skFit(s,k)?'':T('（職位不符，暫時無效）','  (wrong job, inactive for now)')}</div>`};
 const abPct=(s,k)=>Math.min(100,ab(s,k)/Math.max(1.5,Math.max(...ABK.map(q=>potOf(s,q)))/100));
 function xpUp(s){if(stLv(s)>=XPMAX)return;s.xp=(s.xp||0)+(skOn(s,'learn')?1.5:1);if(s.xp<xpNeed(stLv(s)))return;s.xp=0;s.lv=stLv(s)+1;dirty=1;
  const brk=s.lv%10===0,add=brk?staffBrk(s):0;
@@ -1708,7 +1710,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v210';
+const GAMEV='v211';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4005,7 +4007,7 @@ function render(){
    <div class="ds">🧹 ${T('清潔度','Cleanliness')} <b>${cl}%</b></div>`;
   for(const s of S.staff)staffBrk(s);for(const s of S.staff){const main=ROLES[s.r][3],tw=trainWait(s),full=ABK.every(k=>ab(s,k)>=potOf(s,k)),ca=chefs.find(a=>a.s===s),au=ca&&ca.H&&ca.H.kc?chefAura(ca.H.kc):null;
    h+=`<div class="row"><button class="pcard" data-act="sCard" data-id="${s.id}" aria-label="${T('員工卡','Staff card')}">${icon('staff',s.id)}</button><div><div class="nm">${sName(s)}${grTag(s)}${skTag(s)}${s.el?`<span class="pg" style="background:#b8862a">${T('名廚','Star')}</span>`:''}<button class="pen" data-act="rnS" data-id="${s.id}" aria-label="${T('改名','Rename')}">✏️</button></div><div class="ds">${s.mgr?`<b class="mgrn">${rankName(s)}</b>`:ROLES[s.r][2]+' '+(s.owner?roleN(s.r):rankName(s))}${s.owner?'':T('｜月薪 ¥',' · wage ¥')+fmt(salary(s))}</div><div class="ds"><b>Lv${stLv(s)}</b> ${stLv(s)>=XPMAX?T('經驗已滿','Fully experienced'):T(`經驗 ${s.xp||0}/${xpNeed(stLv(s))}`,`XP ${s.xp||0}/${xpNeed(stLv(s))}`)}</div><div style="height:8px;border-radius:5px;background:rgba(128,128,128,.3);overflow:hidden;margin:3px 0"><div style="height:100%;width:${stLv(s)>=XPMAX?100:Math.round((s.xp||0)/xpNeed(stLv(s))*100)}%;background:#e0a41a"></div></div>
-    ${skLine(s)}<div class="abs">${ABK.map(k=>`<div class="ab"><span>${T(...ABN[k])}</span><b>${Math.floor(ab(s,k))}${au&&au[k]?` <em style="color:#6fd36a;font-style:normal">+${au[k]}</em>`:''}${s.mx&&s.mx[k]?' <em class="mx">Max</em>':''}</b><i><u style="width:${abPct(s,k)}%"></u></i></div>`).join('')}</div>
+    ${skLine(s)}<div class="abs">${ABK.map(k=>`<div class="ab"><span>${abS(k)}</span><b>${Math.floor(ab(s,k))}${au&&au[k]?` <em style="color:#6fd36a;font-style:normal">+${au[k]}</em>`:''}${s.mx&&s.mx[k]?' <em class="mx">Max</em>':''}</b><i><u style="width:${abPct(s,k)}%"></u></i></div>`).join('')}</div>
     ${promoOk(s)?`<div class="ds">${T('能力已達標，並已在職滿一年，可以升為店長。','Able enough and a full year in the job: ready to become manager.')}</div>`:promoAb(s)?`<div class="ds">${T(`能力已足夠成為店長，在職滿一年就有機會（現在：${workT(s)}）。`,`Able enough to be manager, once they have worked here a full year (now: ${workT(s)}).`)}</div>`:''}</div>
     <div style="display:flex;gap:6px;flex-direction:column;align-items:stretch">${btn('trainM',T('培訓','Train'),null,`data-id="${s.id}"`)}${btn('role',T('轉職','Role'),null,`data-id="${s.id}"`,'alt')}${promoOk(s)?btn('promo',T('升店長 ¥','Promote ¥')+fmt(promoCost()),promoCost(),`data-id="${s.id}"`):''}${s.owner?'':btn('fire',T('辭退','Fire'),null,`data-id="${s.id}"`,'ghost')}</div></div>`}
   h+=`<h3>${T('招聘','Recruit')}</h3><div class="ds">${T('選擇招聘渠道，每次會有 1 至 4 位應徵者。再次招聘會取代現有應徵者。','Pick a channel: each brings 1 to 4 candidates. Recruiting again replaces the current ones.')}</div>`;
@@ -4013,7 +4015,7 @@ function render(){
    const lk=S.shop<CHMS[k];h+=`<div class="row ${lk?'lock':''}"><div class="supic">${ch[0]}</div><div><div class="nm">${T(ch[1],ch[2])}</div><div class="ds">${T(`${a===b?a:a+' 至 '+b} 位應徵者｜${ch[6]}`,`${a===b?a:a+' to '+b} candidates · ${ch[7]}`)}</div>${lk?`<span class="unl">🔒 ${stgLock(CHMS[k])}</span>`:''}</div>${lk?'':S.pendRec?(S.pendRec.k===k?`<span class="done">${T('等候回覆','Waiting')}</span>`:''):btn('recruit',T('招聘 ¥','Post ¥')+fmt(c),c,`data-k="${k}"`)}</div>`}
   if(S.cands.length){h+=`<h3>${T('應徵者','Candidates')}</h3>`;
    for(const s of S.cands){const sal=salary(s);
-    h+=`<div class="row">${icon('staff','cand'+s.id)}<div><div class="nm">${sName(s)}${grTag(s)}${skTag(s)}${s.el?`<span class="pg" style="background:#b8862a">${T('名廚','Star')}</span>`:''}</div><div class="ds">${T('期望月薪 ¥','Wants ¥')}${fmt(sal)}${T('',' /month')}</div>${skLine(s)}<div class="abs">${ABK.map(k=>`<div class="ab"><span>${T(...ABN[k])}</span><b>${ab(s,k)}</b><i><u style="width:${abPct(s,k)}%"></u></i></div>`).join('')}</div></div>${btn('hireC',T('聘請 ¥','Hire ¥')+fmt(sal),sal,`data-id="${s.id}"`)}</div>`}}
+    h+=`<div class="row">${icon('staff','cand'+s.id)}<div><div class="nm">${sName(s)}${grTag(s)}${skTag(s)}${s.el?`<span class="pg" style="background:#b8862a">${T('名廚','Star')}</span>`:''}</div><div class="ds">${T('期望月薪 ¥','Wants ¥')}${fmt(sal)}${T('',' /month')}</div>${skLine(s)}<div class="abs">${ABK.map(k=>`<div class="ab"><span>${abS(k)}</span><b>${ab(s,k)}</b><i><u style="width:${abPct(s,k)}%"></u></i></div>`).join('')}</div></div>${btn('hireC',T('聘請 ¥','Hire ¥')+fmt(sal),sal,`data-id="${s.id}"`)}</div>`}}
  }
  if(tab==='res'){
   h+=`<div class="ds">${T('每賣出一件壽司 +1 研究點。','Each sushi sold gives +1 research point.')}</div>`;
@@ -4075,7 +4077,7 @@ const IC={
  plate:'<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="11" rx="8.6" ry="5.6" fill="#e9b44c" stroke="#8a5a14" stroke-width="1.4"/><ellipse cx="10" cy="10.2" rx="5" ry="3" fill="#f8d985"/></svg>'};
 function hud(){
  $('#hMoney').innerHTML=IC.coin+fmt(S.money);$('#hMoney').classList.toggle('neg',S.money<0);
- $('#hFame').innerHTML=IC.star+fmt(S.fame);$('#hRp').innerHTML=IC.bulb+fmt(S.rp);$('#hPlates').innerHTML=IC.plate+S.plates;$('#hPlates').hidden=!S.tabs.fr&&!S.plates;wxShow();heatBar();$('#today').innerHTML=T('今日 ','Today ')+`<span class="inc">${IC.coin}+${fmt(S.dayRev||0)}</span>`;
+ $('#hFame').innerHTML=IC.star+fmtC(S.fame);$('#hRp').innerHTML=IC.bulb+fmtC(S.rp);$('#hPlates').innerHTML=IC.plate+S.plates;$('#hPlates').hidden=!S.tabs.fr&&!S.plates;$('#hPlates').parentNode.classList.toggle('t3',!$('#hPlates').hidden);wxShow();heatBar();$('#today').innerHTML=T('今日 ','Today ')+`<span class="inc">${IC.coin}+${fmt(S.dayRev||0)}</span>`;
  $('#hDate').textContent=dateT();
  {const e=$('#limSt'),lw=limOn(),ll=!lw&&S.limL&&gDay()<S.limL.d,h=lw?`<b>${T(`極上${ingName(S.lim.i)}活動`,`Prime ${ingName(S.lim.i)} event`)}</b>${S.lim.d!=null?`<i>${T(`剩 ${S.lim.d-gDay()} 日`,`${S.lim.d-gDay()} days left`)}</i>`:''}`:ll?`<b>${T(`客人流向${T(...S.limL.r)}`,`Guests going to ${T(...S.limL.r)}`)}</b><i>${T(`剩 ${S.limL.d-gDay()} 日`,`${S.limL.d-gDay()} days left`)}</i>`:'';if(e._h!==h){e._h=h;e.innerHTML=h;e.className='limst'+(ll?' bad':'')}}
  $('#ev').innerHTML=S.ev?deco(evT(S.ev)):(S.speed?hapFx()?T(...hapFx().t):'':T('暫停中','Paused'));
@@ -4938,7 +4940,7 @@ new ResizeObserver(()=>document.documentElement.style.setProperty('--ch',$('#coa
 new ResizeObserver(()=>document.documentElement.style.setProperty('--bot',$('#bottom').offsetHeight+'px')).observe($('#bottom'));
 function setPix(){S.pix=0;DPR=S.pix?.5:Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cv.classList.toggle('pix',!!S.pix);bgC=null;vig=null;}
 // put the chosen language on the fixed page text, then redraw
-function applyLang(){
+function applyLang(){document.body.classList.toggle("en",EN());
  document.documentElement.lang=EN()?'en':'zh-HK';
  document.querySelectorAll('#tabs button').forEach(b=>b.textContent=T(...EN_TXT.tabs[b.dataset.t]));
  $('#zfit').textContent=T('全景','Fit');
