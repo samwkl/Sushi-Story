@@ -1683,7 +1683,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v207';
+const GAMEV='v208';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2449,7 +2449,7 @@ function rgApply(st,e){const [a,m,f,h,rp]=e,cash=Math.round(m*Math.max(40,hapInc
  const dm=cash<0?-Math.min(Math.max(0,S.money),-cash):cash,df=Math.max(-S.fame,fm),dh=clamp((S.trend||0)+h,0,100)-(S.trend||0),dr=Math.max(-S.rp,res);
  S.money+=dm;S.fame+=df;S.trend=(S.trend||0)+dh;S.rp+=dr;dirty=1;
  const sg=v=>v>0?'+':'−',line=(zh,en,v,t)=>v?`<span class="${v>0?'inc':'cost'}">${T(zh,en)} ${sg(v)}${t}</span>`:'';
- return[line('好感度','Affection',a,Math.abs(a)),line('資金','Money',dm,'¥'+fmt(Math.abs(dm))),line('人氣','Fame',Math.round(df),fmt(Math.round(Math.abs(df)))),line('熱度','Heat',Math.round(dh),Math.round(Math.abs(dh))+'%'),line('研究點','Research',dr,Math.abs(dr))].filter(Boolean).join(T('｜',' · '))}
+ return[line('好感度','Affection',a,Math.abs(a)),line('資金','Money',dm,'¥'+fmt(Math.abs(dm))),line('人氣','Fame',Math.round(df),fmt(Math.round(Math.abs(df)))),heatOn()?line('熱度','Heat',Math.round(dh),Math.round(Math.abs(dh))+'%'):'',line('研究點','Research',dr,Math.abs(dr))].filter(Boolean).join(T('｜',' · '))}
 // regulars chat at most once every few days in total, and each one waits several visits between chats
 const RGGAP=3,dayNo=()=>((S.year*12+S.month)*MDAYS+S.day);
 const regDue=(r,st)=>(r.u==='v'||r.u==='c')&&!storyOn&&st.v>=(st.a==null?2:st.next||2)&&dayNo()-(S.rgd??-99)>=RGGAP;
@@ -2516,11 +2516,11 @@ const CHOICES=[
   yes:r=>{S.buyout={reg:r.id,wait:1};toast('⭐',T('已接受包場','Buy-out accepted'),T(`太好了！明天${r.n}會準時到，麻煩你們了。`,`Wonderful! ${r.ne} will be there tomorrow. Thank you!`),'',who('agent',{n:T(`${r.n}的經理人`,`${r.ne}'s manager`)}))}},
  {ok:()=>S.fame>=20,cost:()=>ccost(150),ic:'📱',t:['網紅試食邀請','Influencer tasting'],
   w:'influencer',b:c=>T(`老闆你好！我是美食網紅，想來免費試食並拍片介紹你的店，招待費用大約 ¥${fmt(c)}。可以嗎？`,`Hi! I'm a food influencer. I'd love a free tasting to film a video about your shop. Hosting would cost about ¥${fmt(c)}. Is that OK?`),
-  hint:c=>T(`接受：支付 ¥${fmt(c)}，熱度大幅上升｜拒絕：沒有變化`,`Accept: pay ¥${fmt(c)} for a big trend boost · Decline: nothing changes`),
+  hint:c=>heatOn()?T(`接受：支付 ¥${fmt(c)}，熱度大幅上升｜拒絕：沒有變化`,`Accept: pay ¥${fmt(c)} for a big trend boost · Decline: nothing changes`):T(`接受：支付 ¥${fmt(c)}，客人會增加｜拒絕：沒有變化`,`Accept: pay ¥${fmt(c)} for more guests · Decline: nothing changes`),
   yes:c=>{S.money-=c;boost(4,35);toast('📱',T('影片爆紅','Video goes viral'),T('我的試食影片爆紅了！大家都在留言問你的店在哪裏～','My tasting video went viral! Everyone is asking where your shop is~'),fxTxt(4,35))}},
  {ok:()=>S.shop>=1,cost:()=>ccost(300),ic:'🎆',t:['街坊節贊助','Neighbourhood festival'],
   w:'community',b:c=>T(`你好，我是社區中心的幹事。今年的街坊節正在尋找贊助商，贊助費 ¥${fmt(c)}，不知道老闆有沒有興趣？`,`Hello, I'm from the community centre. This year's neighbourhood festival is looking for sponsors, at ¥${fmt(c)}. Would you be interested?`),
-  hint:c=>T(`接受：支付 ¥${fmt(c)}，人氣及熱度上升｜拒絕：沒有變化`,`Accept: pay ¥${fmt(c)}, fame and trend rise · Decline: nothing changes`),
+  hint:c=>heatOn()?T(`接受：支付 ¥${fmt(c)}，人氣及熱度上升｜拒絕：沒有變化`,`Accept: pay ¥${fmt(c)}, fame and trend rise · Decline: nothing changes`):T(`接受：支付 ¥${fmt(c)}，人氣上升｜拒絕：沒有變化`,`Accept: pay ¥${fmt(c)}, fame rises · Decline: nothing changes`),
   yes:c=>{S.money-=c;const f=8+S.shop*4;boost(f,15);toast('🎆',T('街坊節','Festival'),T('多謝你的贊助！今年街坊節辦得很成功，街坊都認識你的店了。','Thank you for sponsoring! The festival was a big success, and now the whole neighbourhood knows your shop.'),fxTxt(f,15))}},
  {ok:()=>true,ic:'💡',t:['學校參觀','School visit'],
   w:'teacher',b:()=>T('你好，我是附近小學的老師。我們想帶學生參觀你的廚房，認識壽司文化，請問方便嗎？','Hello, I teach at the primary school nearby. Could we bring our pupils to see your kitchen and learn about sushi?'),
@@ -2622,7 +2622,8 @@ function pay(c){
  if(sat>=80)floats.push({x:c.x+.25,y:c.y-.25,z:c.seat.z+14,txt:'♥',col:'#ff7a8a',t:1});
 }
 // ---- reviews, news, TV and social media: pop-up cards that move fame and trend ----
-const fxTxt=(f,t)=>`<span>${IC.star}${f>0?'+':''}${f}</span><span>${IC.flame}${t>0?'+':''}${t}%</span>`;
+const heatOn=()=>!!(S&&S.tabs&&S.tabs.ad);
+const fxTxt=(f,t)=>`<span>${IC.star}${f>0?'+':''}${f}</span>${heatOn()?`<span>${IC.flame}${t>0?'+':''}${t}%</span>`:''}`;
 // ---- the food critic's column: a visit every second month, and what they saw each time ----
 function crDay(){if(quiet()||S.life.served<30)return;if(S.crNext==null)S.crNext=Math.max(3,mIdx());
  if(mIdx()<S.crNext||S.day<3||S.buyout||S.tour||cust.some(c=>c.critic&&!c.gone))return;critic=true;
@@ -2725,7 +2726,7 @@ const HAPS=[
  {k:'lotto',g:1,t:['彩票中獎','A winning lottery ticket'],run:()=>({w:{n:T('常客陳伯','Old Mr Porter'),l:{body:'#8a6a4a',pants:'#3a3a3a',hair:'#d8d8d8',hs:0}},b:T('老闆！我昨天吃完你的壽司，順路買了張彩票，竟然中獎了！一定是你的壽司帶來好運。來，這份是給你的，千萬別客氣！','Boss! I bought a lottery ticket after eating your sushi yesterday, and I won! Your sushi must have brought me luck. Here, this share is for you. I insist!'),f:[hapGain(.35)]})},
  {k:'gift',g:1,t:['神秘禮物','A mysterious gift'],ok:()=>Object.keys(ITEM).some(k=>ITEM[k].uq&&!(S.uq||[]).includes(k)),run:()=>{const L=Object.keys(ITEM).filter(k=>ITEM[k].uq&&!(S.uq||[]).includes(k)),k=pick(L.length?L:Object.keys(ITEM).filter(k=>ITEM[k].uq)),n=NM(ITEM[k]);(S.uq=S.uq||[]).push(k);(S.store=S.store||[]).push({k,l:1,r:1});
   return{it:k,w:{n:T('神秘老人','Mysterious old man'),l:{body:'#4a4a6a',pants:'#2a2a3a',hair:'#f0f0f0',hs:0,glasses:1}},b:T(`我走遍天下，很久沒有吃過這麼有心思的壽司了。這件「${n}」陪了我大半生，世上只有一件。我想把它送給你，請好好珍惜。`,`I have travelled the world, and it is a long time since I had sushi made with such care. This "${n}" has been with me most of my life, and there is only one. I want you to have it.`),f:[T(`得到獨一無二的「${n}」`,`Received the one and only "${n}"`),T('已放入「建設」的「倉庫」，可以隨時取出擺放','It is in "Storage" under "Shop", ready to be placed')]}}},
- {k:'chop',g:1,t:['筷子挑戰爆紅','The chopstick challenge'],run:()=>{hapSet(5,1.8,['筷子挑戰爆紅中','Chopstick challenge craze']);boost(0,50);return{w:{n:T('中學生小傑','Teenager Jake'),l:{body:'#3fa3d8',pants:'#2a3a5a',hair:'#2b2118',hs:2}},b:T('老闆，你上網看看！我們在你店裏拍的「用筷子頂着壽司不准掉」挑戰爆紅了，全城的學生都在模仿！大家都說要親身來這裏挑戰！','Boss, look online! Our "balance the sushi on your chopsticks" challenge, filmed right here, has gone viral! Every student in town is copying it, and they all want to try it here!'),f:[T('熱度大幅上升','Trend soars'),T('未來 5 日，客人會多很多','Far more guests for 5 days')]}}},
+ {k:'chop',g:1,t:['筷子挑戰爆紅','The chopstick challenge'],run:()=>{hapSet(5,1.8,['筷子挑戰爆紅中','Chopstick challenge craze']);boost(0,50);return{w:{n:T('中學生小傑','Teenager Jake'),l:{body:'#3fa3d8',pants:'#2a3a5a',hair:'#2b2118',hs:2}},b:T('老闆，你上網看看！我們在你店裏拍的「用筷子頂着壽司不准掉」挑戰爆紅了，全城的學生都在模仿！大家都說要親身來這裏挑戰！','Boss, look online! Our "balance the sushi on your chopsticks" challenge, filmed right here, has gone viral! Every student in town is copying it, and they all want to try it here!'),f:[(heatOn()?T('熱度大幅上升','Trend soars'):''),T('未來 5 日，客人會多很多','Far more guests for 5 days')]}}},
  {k:'wallet',g:1,t:['失主的謝禮','A grateful owner'],run:()=>({w:{n:T('富商','Wealthy businessman'),l:{body:'#1f2430',pants:'#151820',hair:'#5a5a5a',hs:3,glasses:1}},b:T('上星期我在這裏遺失了錢包，你們原封不動地送還給我，連一張鈔票都沒有少。現在這樣誠實的店真難得，這是我的一點心意。','Last week I lost my wallet here, and you returned it with every note still inside. Honest shops like this are rare. Please accept this token of thanks.'),f:[hapGain(.15),hapFame(5+S.shop*4)]})},
  {k:'notes',g:1,t:['退休名廚的筆記','A retired chef\'s notebook'],run:()=>{const p=20+S.shop*25;S.rp+=p;return{w:{n:T('退休名廚','Retired master chef'),l:{kind:'chef',body:'#f7f7f7',hair:'#c8c8c8'}},b:T('年輕人，你握壽司的手勢，令我想起年輕時的自己。這本筆記寫滿了我四十年的心得，我已經用不着了，就傳給你吧。','Young one, the way you shape sushi reminds me of myself. This notebook holds forty years of what I learned. I no longer need it, so it is yours.'),f:[T(`研究點 +${p}`,`Research points +${p}`)]}}},
  {k:'wedding',g:1,t:['婚宴大訂單','A wedding order'],run:()=>({w:{n:T('準新娘','Bride-to-be'),l:{body:'#fff5f8',pants:'#f2d6de',hair:'#3a2a1a',hs:4,skirt:1}},b:T('我們第一次約會就是在這裏！下個月結婚，想請你為婚宴準備壽司，全部賓客都要吃到。這是全數費用，拜託你了！','Our first date was right here! We are getting married and want your sushi at the wedding, enough for every guest. Here is the full payment. We are counting on you!'),f:[hapGain(.2),hapFame(8+S.shop*6)]})},
@@ -2738,7 +2739,7 @@ const HAPS=[
  {k:'thief',t:['食材被偷','Stolen ingredients'],run:()=>({w:hapCrew(),b:T('老闆，昨晚有小偷從後門溜了進來，把雪櫃裏最貴的海鮮全部偷走了！只剩下一條青瓜……我們要立刻重新入貨。','Boss, a thief sneaked in through the back door last night and took all our most expensive seafood! They left one cucumber… We need to restock right away.'),f:[hapLoss(.15)]})},
  {k:'dark',t:['大停電','Power cut'],run:()=>{hapSet(1,.3,['停電中','Power cut'],{v:'dark'});return{w:hapCrew(),b:T('老闆，整條街突然停電了！店裏黑漆漆的，只能點蠟燭。有客人說很浪漫，不過大部分人都直接回家了……','Boss, the whole street lost power! It is pitch dark and we only have candles. One guest called it romantic, but most people just went home…'),f:[T('停電一整天，客人會大減','No power all day: far fewer guests')]}}},
  {k:'pipe',t:['水管爆裂','Burst pipe'],run:()=>{const f=hapLoss(.08);hapSet(2,.6,['水管維修中','Pipe being repaired'],{v:'wet',ps:[0,1,2,3,4].map(hapTile)});return{w:who('builder'),b:T('老闆，你的水管爆了，水浸滿地！我已經盡快趕來，不過要兩天才可以完全修好。地面濕滑，請大家小心。','Boss, your pipe burst and the floor is flooded! I came as fast as I could, but a full repair takes two days. Mind your step, it is slippery.'),f:[f,T('維修 2 日，客人會減少','Repairs take 2 days: fewer guests')]}}},
- {k:'fake',t:['網上造謠','Fake reviews online'],run:()=>{const f=hapDrop(.08);hapSet(3,.75,['網上謠言流傳中','False rumours online']);boost(0,-40);return{w:{n:T('街坊','Neighbour'),l:SPK.neighbour.l},b:T('老闆，你得罪了誰嗎？網上一夜之間多了幾十個差評，說你用隔夜魚，還附上根本不是你店的照片！好多人都信以為真了。','Boss, have you upset someone? Dozens of bad reviews appeared overnight saying you use old fish, with photos that are not even your shop! Plenty of people believe it.'),f:[f,T('熱度大幅下跌','Trend drops sharply'),T('未來 3 日，客人會減少','Fewer guests for 3 days')]}}},
+ {k:'fake',t:['網上造謠','Fake reviews online'],run:()=>{const f=hapDrop(.08);hapSet(3,.75,['網上謠言流傳中','False rumours online']);boost(0,-40);return{w:{n:T('街坊','Neighbour'),l:SPK.neighbour.l},b:T('老闆，你得罪了誰嗎？網上一夜之間多了幾十個差評，說你用隔夜魚，還附上根本不是你店的照片！好多人都信以為真了。','Boss, have you upset someone? Dozens of bad reviews appeared overnight saying you use old fish, with photos that are not even your shop! Plenty of people believe it.'),f:[f,(heatOn()?T('熱度大幅下跌','Trend drops sharply'):''),T('未來 3 日，客人會減少','Fewer guests for 3 days')]}}},
  {k:'dash',t:['有人吃霸王餐','Dine and dash'],run:()=>({w:hapCrew(),b:T('老闆！剛才那十幾個人點了滿桌最貴的壽司，說要出去抽口煙，結果一個接一個全部跑掉了！我追了三條街都追不到……','Boss! That big group ordered a whole table of our priciest sushi, said they were popping out for air, and one by one they all ran off! I chased them for three streets…'),f:[T('沒有收到這一餐的錢','That meal was never paid for'),hapLoss(.1)]})},
  {k:'road',t:['門外掘路','Roadworks outside'],run:()=>{hapSet(4,.6,['門外掘路中','Roadworks outside']);return{w:{n:T('工程人員','Road worker'),l:{body:'#f28c2a',pants:'#3a4a5a',hair:'#2b2118',hs:0,hat:{t:'H',c:'#f2c12e'}}},b:T('不好意思，我們要緊急維修地底的電纜，門口這段路會封四天。噪音和灰塵難免會有一點，請多多包涵！','Sorry, we have to repair an underground cable urgently. This stretch of road will be closed for four days. There will be some noise and dust, so please bear with us!'),f:[T('未來 4 日，客人會減少','Fewer guests for 4 days')]}}},
  {k:'storm',t:['颱風來襲','Typhoon'],run:()=>{const f=hapLoss(.08);hapClear(['快回家！','Get home!']);hapSet(1,0,['颱風來襲，休息一天','Typhoon: closed today'],{v:'storm'});return{w:who('community'),b:T('各位街坊請注意，颱風正在迫近，風勢非常猛烈！請大家立即回家。老闆，你的招牌剛剛被吹飛了，人沒事就好！','Attention everyone, a typhoon is closing in and the wind is fierce! Please go home at once. Boss, your sign just blew away, but at least nobody is hurt!'),f:[DAYOFF(),f]}}},
@@ -2789,7 +2790,7 @@ function hapDay(){const h=S.hap=S.hap||{},di=(S.month-1)*MDAYS+S.day;if(h.fx&&gD
   const good=h.b||Math.random()<.5?1:0,ok=HAPS.filter(x=>!!x.g===!!good&&(!x.lc||x.lc===curLoc())&&(!x.ok||x.ok()));h.u=h.u||[];let L=ok.filter(x=>!h.u.includes(x.k));if(!L.length){h.u=h.u.filter(k=>!ok.some(x=>x.k===k));L=ok}
   const e=pick(L.flatMap(x=>x.lc||locF().hap.includes(x.k)?[x,x,x]:[x]));h.u.push(e.k);if(!good)h.b=1;hapRun(e.k)};setTimeout(go,900)}
 function hapRun(k){const e=HAPS.find(x=>x.k===k);S.hap=S.hap||{};const r=e.run();dirty=1;save();log(T(...e.t));
- modal(`${spkBlock(r.w)}<h2 style="text-align:center">${T(...e.t)}</h2><p class="bub">${r.b}</p>${r.it?`<div style="text-align:center">${`<canvas class="hapit" width="96" height="96" data-item="${r.it}"></canvas>`}</div>`:''}<ul class="hapl ${e.g?'g':'b'}">${r.f.map(x=>`<li>${x}</li>`).join('')}</ul>`,[{t:e.g?T('太好了！','Wonderful!'):T('唉，知道了','Oh no… understood'),cls:e.g?'shine':'',fn:hapGo}]);paintIcons();
+ modal(`${spkBlock(r.w)}<h2 style="text-align:center">${T(...e.t)}</h2><p class="bub">${r.b}</p>${r.it?`<div style="text-align:center">${`<canvas class="hapit" width="96" height="96" data-item="${r.it}"></canvas>`}</div>`:''}<ul class="hapl ${e.g?'g':'b'}">${r.f.filter(Boolean).map(x=>`<li>${x}</li>`).join('')}</ul>`,[{t:e.g?T('太好了！','Wonderful!'):T('唉，知道了','Oh no… understood'),cls:e.g?'shine':'',fn:hapGo}]);paintIcons();
  if(e.g)setTimeout(()=>burstAt(innerWidth/2,innerHeight*.35,26),60)}
 // the rat or kitten that wanders around the shop
 let crit=null;
