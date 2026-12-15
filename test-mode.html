@@ -1004,7 +1004,7 @@ const itemOk=k=>{const d=ITEM[k];if(d.seats&&d.xt!=null)return extTot()*2>=d.xt|
 
 
 // the roadside-stall bonus and the guest multiplier are gone: see wantSeats
-// ---- ad campaigns: bought in the Ads tab, each runs for some days; g = heat gained when it starts (and heat holds while it runs), s = happier guests (tastings), f = more fame per guest (press) ----
+// ---- ad campaigns: bought in the Ads tab, each runs for some days; g = heat gained gradually over the first half of the run (and heat holds while it runs), s = happier guests (tastings), f = more fame per guest (press) ----
 const ADS=[
  {k:'flyer',n:'派傳單',e:'Hand out flyers',c:15,dy:8,g:20,ic:'flyer',d:'請人在街口派傳單，附近的人會多來一點。',de:'Someone hands out flyers at the corner. A few more locals drop by.'},
  {k:'sample',n:'派試食',e:'Free tastings',c:30,dy:12,g:15,s:5,d:'在門口請路人試食。客人會多一點，亦會更喜歡你的壽司。',de:'Passers-by get a free bite at the door. More guests come, and they like your sushi more.'},
@@ -1020,7 +1020,7 @@ const adCost=a=>Math.round(a.c*[1,1.5,2,3,4][Math.min(4,S.shop)]),// paid in res
  adFx=f=>ADS.reduce((s,a)=>s+(adOn(a.k)?(a[f]||0):0),0),
  adWait=k=>!!(S.ads&&S.ads[k]&&!adOn(k)&&S.ads[k]+AD_REST>gDay()),
  adEnd=(k,x=0)=>{const e=S.ads[k]+x-1;return T(`${Math.floor((e-1)/MDAYS)%12+1}月${(e-1)%MDAYS+1}日`,`${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Math.floor((e-1)/MDAYS)%12]} ${(e-1)%MDAYS+1}`)};
-function adBuy(k){const a=ADS.find(x=>x.k===k);if(!a||!adOk(a)||adOn(k)||adWait(k))return;const c=adCost(a);if(S.rp<c)return;S.rp-=c;S.ads=S.ads||{};S.ads[k]=gDay()+a.dy;boost(0,a.g);
+function adBuy(k){const a=ADS.find(x=>x.k===k);if(!a||!adOk(a)||adOn(k)||adWait(k))return;const c=adCost(a);if(S.rp<c)return;S.rp-=c;S.ads=S.ads||{};S.ads[k]=gDay()+a.dy;
  popEl('[data-act="ad"][data-k="'+k+'"]');log(T(`開始宣傳：${a.n}`,`Campaign started: ${a.e}`));save();render()}
 // kitchen furniture adds a little sushi quality; each upgrade level adds a quarter more (up to +20 in all)
 const kitQ=()=>Math.min(20,S.items.reduce((t,i)=>t+(ITEM[i.k].kq||0)*(1+.25*((i.l||1)-1)),0));
@@ -1710,7 +1710,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v211';
+const GAMEV='v212';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2978,6 +2978,8 @@ function achGet(k){const a=ACH.find(x=>x[0]===k);if(!a||!achReady(a))return;S.ac
 // heat cools by HEAT_DAY a day once the Ads tab is there to answer it; it never drops below HEAT_MIN
 function heatStep(dt){const t=S.trend||0;if(!S.tabs.ad){S.trend=Math.max(t,100);return}
  if(!ADS.some(a=>adOn(a.k)))S.trend=Math.max(Math.min(t,HEAT_MIN),t-dt*HEAT_DAY/DAY);
+ // a campaign lifts the heat gradually over its first half, then holds it until the campaign ends
+ for(const a of ADS)if(adOn(a.k)&&S.ads[a.k]-gDay()>a.dy/2)S.trend=Math.min(100,(S.trend||0)+a.g/(a.dy/2*DAY)*dt);
  if(S.trend<HEAT_MIN)S.trend=HEAT_MIN;
  const low=heatLow();if(low&&!S.heatWarn)log(T(`熱度只剩 ${Math.round(S.trend)}%，客人少了，到「廣告」頁宣傳吧`,`Heat is down to ${Math.round(S.trend)}% and guests are thinning out: advertise in the Ads tab`));S.heatWarn=low?1:0}
 const heatLow=()=>!!S.tabs.ad&&Math.round((S.trend||0)*100)<=HEAT_LOW*100;
@@ -2988,7 +2990,7 @@ function heatBar(){const e=$('#hHeat'),n=Math.round((S.trend||0)*100)/100,v=n.to
 // below 40 the old master steps in, once each time it sinks that far
 function heatTalk(){if(!S.tabs.ad)return;if(S.trend>=50){S.heatTalk=0;return}
  if(S.trend>=40||S.heatTalk||S.tut!==99||quiet()||S.buyout||$('#modal').classList.contains('on')||$('#aucFx')||placing||moving)return;S.heatTalk=1;save();
- modal(`${spkBlock(MENTORW())}<p class="bub">${T('老闆，店裏冷清了不少……熱度跌到 40% 以下了。可以這樣把客人找回來：<br><br>・到「廣告」頁宣傳，熱度馬上回升，宣傳期間亦不會下跌<br>・快點上菜、做好壽司，客人的好評會帶來熱度<br>・熟客聊天和街坊活動，有時亦能讓店裏熱鬧起來<br><br>盡量保持在 <b>80%</b> 以上吧！','Boss, it has gone quiet… heat is below 40%. Here is how to bring people back:<br><br>・Advertise in the Ads tab: heat jumps at once and holds while the ad runs<br>・Serve quickly and make good sushi: good reviews add heat<br>・Chats with regulars and local events can liven the place up<br><br>Try to stay above <b>80%</b>!')}</p>`,
+ modal(`${spkBlock(MENTORW())}<p class="bub">${T('老闆，店裏冷清了不少……熱度跌到 40% 以下了。可以這樣把客人找回來：<br><br>・到「廣告」頁宣傳，熱度會慢慢回升，宣傳期間亦不會下跌<br>・快點上菜、做好壽司，客人的好評會帶來熱度<br>・熟客聊天和街坊活動，有時亦能讓店裏熱鬧起來<br><br>盡量保持在 <b>80%</b> 以上吧！','Boss, it has gone quiet… heat is below 40%. Here is how to bring people back:<br><br>・Advertise in the Ads tab: heat climbs steadily and holds while the ad runs<br>・Serve quickly and make good sushi: good reviews add heat<br>・Chats with regulars and local events can liven the place up<br><br>Try to stay above <b>80%</b>!')}</p>`,
   [{t:T('去宣傳','Go advertise'),fn:()=>{const b=document.querySelector('#tabs [data-t="ad"]');if(b&&!shOpen('ad'))b.click()}},{t:T('知道了','Got it'),ghost:1}])}
 function step(dt){
  S.t+=dt;if(S.t>=DAY){S.t-=DAY;newDay();dirty=1}
@@ -4027,7 +4029,7 @@ function render(){
  }
  if(tab==='ad'){
   h+=`<div class="ds">${T('每個宣傳活動都會維持一段日子，期間熱度上升。宣傳要用研究點支付。不同的活動可以同時進行，效果會疊加；同一個活動結束後，要等三個月才可以再做。店舖越大，需要的研究點亦越多。','Each campaign runs for a number of days and raises the heat. Campaigns are paid with research points. Different campaigns can run at once and add up; once one ends, it can be run again after three months. Bigger shops need more points.')}</div>`;
-  for(const a of ADS){if(!adOk(a))continue;const on=adOn(a.k),wt=adWait(a.k),c=adCost(a),fx=[a.g?T(`熱度 +${a.g}%，期間不下跌`,`heat +${a.g}%, and it holds meanwhile`):'',a.s?T('客人更滿意','happier guests'):'',a.f?T('人氣增加更多','more fame'):''].filter(Boolean).join(T('｜',' · '));
+  for(const a of ADS){if(!adOk(a))continue;const on=adOn(a.k),wt=adWait(a.k),c=adCost(a),fx=[a.g?T(`熱度慢慢上升 ${a.g}%，期間不下跌`,`heat slowly rises by ${a.g}%, and it holds meanwhile`):'',a.s?T('客人更滿意','happier guests'):'',a.f?T('人氣增加更多','more fame'):''].filter(Boolean).join(T('｜',' · '));
    h+=`<div class="row ${on?'adon':''}"><div class="supic rico">${RICO['ad_'+a.k]||RICO[a.ic]||''}</div><div><div class="nm">${NM(a)}</div><div class="ds">${DS(a)}</div><div class="ds"><b>${fx}</b>${T(`｜維持 ${a.dy} 日`,` · lasts ${a.dy} days`)}</div>${on?`<div class="ds adst">${T(`宣傳中，到 ${adEnd(a.k)} 結束`,`Running until ${adEnd(a.k)}`)}</div>`:wt?`<div class="ds">${T(`效果已過，${adEnd(a.k,AD_REST)}之後可以再做`,`Over. Can run again after ${adEnd(a.k,AD_REST)}`)}</div>`:''}</div>${on?`<span class="done">${T('進行中','Running')}</span>`:wt?`<span class="done">${T('休息中','Resting')}</span>`:btn('ad',`${IC.bulb}${fmt(c)}`,null,`data-k="${a.k}" data-rp="${c}"`)}</div>`}
   if(pmOpen())h+=pmHtml()}
  else if(tab==='reg')h+=codexHtml();
