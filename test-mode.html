@@ -1674,7 +1674,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v199';
+const GAMEV='v200';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2558,14 +2558,14 @@ function afterMeal(c){
  if(!wantDrink(c))mealEnd(c)}
 // a seat left dirty, or a fridge or hand sink that leaks, is out of use until someone cleans it
 const canLeak=i=>ITEM[i.k].fac==='sink'||BK(i.k)==='fridge'||BK(i.k)==='dfridge';
-function messSay(){if(S.messTold)return;S.messTold=1;toast('',T('清潔','Cleaning'),T('老闆，有東西弄髒了或者漏水了！清潔員會去處理，你亦可以直接點一下它來清潔。弄好之前，枱凳不能坐客人，雪櫃和洗手盆亦用不到。','Boss, something is dirty or leaking! A cleaner will see to it, or you can tap it to clean it yourself. Until then nobody can sit there, and a fridge or sink cannot be used.'),'',who('helper'))}
+function messSay(){const has=roleCount('clean')>0,k=has?1:2;if((S.messTold||0)>=k)return;S.messTold=k;toast('',T('清潔','Cleaning'),has?T('老闆，有東西弄髒了或者漏水了！清潔員會去處理，你亦可以直接點一下它來清潔。弄好之前，枱凳不能坐客人，雪櫃和洗手盆亦用不到。','Boss, something is dirty or leaking! A cleaner will see to it, or you can tap it to clean it yourself. Until then nobody can sit there, and a fridge or sink cannot be used.'):T('老闆，有枱凳弄髒了（有污跡和黃色海綿標記）！你可以直接點一下它來清潔；想長遠不用自己做，請到「員工」頁招聘清潔員，或者將員工轉職。弄好之前，那個位置不能坐客人。','Boss, a seat got dirty (look for the stain and the yellow sponge mark). Tap it to clean it yourself. To stop doing this by hand, open Staff and recruit a cleaner, or retrain someone. Nobody can sit there until it is cleaned.'),'',who('helper'))}
 function cleanMess(i){delete i.dirty;delete i.leak;dirty=1;floats.push({x:i.x+.5,y:i.y+.5,z:30,txt:T('清潔好了','All clean'),col:'#8ee07a',t:1.2});save()}
 function leakDay(){if(quiet())return;for(const i of S.items)if(!i.leak&&canLeak(i)&&Math.random()<.025){i.leak=1;messSay()}}
 function messDraw(g,parts){for(const i of S.items){if(!i.dirty&&!i.leak||i===moving)continue;parts.push({d:1e6,f:()=>{const q=P(i.x+.5,i.y+.5);
  if(i.leak){ell(g,q.x,q.y+9,15,5.5,'rgba(70,160,225,.7)');ell(g,q.x+13,q.y+13,6,2.4,'rgba(70,160,225,.7)');ell(g,q.x-4,q.y+8,4,1.4,'rgba(255,255,255,.6)')}
- else for(const [x,y] of cellsOf(i)){const c=P(x+.5,y+.5);ell(g,c.x-4,c.y-13,5,2.2,'rgba(120,78,30,.85)');ell(g,c.x+6,c.y-9,2.6,1.4,'rgba(120,78,30,.85)');ell(g,c.x+2,c.y-16,1.4,1,'#d8b070')}
+ else for(const [x,y] of cellsOf(i)){const c=P(x+.5,y+.5);ell(g,c.x,c.y-12,13,5,'rgba(170,160,135,.38)');ell(g,c.x-3,c.y-12,8,3,'rgba(190,180,150,.45)');ell(g,c.x+7,c.y-17,2.4,2.4,'rgba(255,255,255,.7)');ell(g,c.x-8,c.y-9,1.8,1.8,'rgba(255,255,255,.7)')}
  const by=q.y-50;ell(g,q.x,by,11,11,'#fff');ell(g,q.x,by,9,9,i.leak?'#e3f2fd':'#fbe9d0');
- if(i.leak){poly(g,[[q.x,by-7],[q.x+4.5,by+1],[q.x-4.5,by+1]],'#2f8fd8',0);ell(g,q.x,by+1.5,4.5,4,'#2f8fd8')}else{ell(g,q.x-1,by+1,5,3.6,'#8a5a22');ell(g,q.x+4,by-3,2,1.7,'#8a5a22');ell(g,q.x-4,by-4,1.4,1.2,'#8a5a22')}}})}}
+ if(i.leak){poly(g,[[q.x,by-7],[q.x+4.5,by+1],[q.x-4.5,by+1]],'#2f8fd8',0);ell(g,q.x,by+1.5,4.5,4,'#2f8fd8')}else{rr(g,q.x-6,by-4,12,8,2,'#f3d34a',1);rr(g,q.x-6,by-4,12,3,2,'#e0b830',1);ell(g,q.x-2,by+1,1,1,'#b8941c');ell(g,q.x+2,by+2,1,1,'#b8941c');ell(g,q.x+6,by-7,2.4,2.4,'#bfe6f6');ell(g,q.x-7,by-6,1.6,1.6,'#bfe6f6')}}})}}
 function mealEnd(c){
  if(!c.star&&c.seat.it&&!quiet()&&Math.random()<.05){c.seat.it.dirty=1;messSay()}
  pay(c);// guests pay at their seat; the toilet trip earns nothing
@@ -4807,6 +4807,7 @@ cv.addEventListener('pointermove',e=>{const p=local(e);
  hover=tileAt(p.x,p.y);wallHover=wallHit(p.x,p.y)});
 function endPtr(e){const p=local(e);ptrs.delete(e.pointerId);cv.classList.remove('drag');unhold();
  if(lift){if(e.type==='pointerup')liftDrop(p);else liftCancel();drag=null;if(ptrs.size<2)pinch=null;return}
+ if(drag&&!drag.moved&&e.type==='pointerup'&&!placing&&!moving&&!doorMove){let m=null;for(const d of [-10,0,14,28,42,56,70,84]){const t=tileAt(p.x,p.y+d*cam.z),it=itemAt(t.x,t.y);if(it&&(it.dirty||it.leak)){m=it;break}}if(m){cleanMess(m);ptrs.delete(e.pointerId);drag=null;if(ptrs.size<2)pinch=null;return}}
  if(drag&&!drag.moved&&e.type==='pointerup')clickAt(tileAt(p.x,p.y),wallHit(p.x,p.y));
  if(ptrs.size<2)pinch=null;drag=null}
 cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
