@@ -1676,7 +1676,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v203';
+const GAMEV='v204';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4089,7 +4089,7 @@ const TUT=[
  {t:()=>['買一張破木凳。','Buy a broken wooden stool.'],lb:['破木凳','Stool'],sel:['[data-act="place"][data-k="pstool"]','[data-act="bcat"][data-k="seat"]',TT('build')],ok:()=>placing==='pstool'||seatN()>1},
  {t:()=>['點擊店內淺綠色的格子，把木凳放下。','Tap a light green square in the shop to put it down.'],ok:()=>seatN()>1},
  {t:()=>['員工可以上課，提升能力。','Staff can take courses to improve.'],lb:['點擊「員工」','Tap "Staff"'],sel:[TT('staff')],ok:()=>shOpen('staff')||S.tutTr},
- {t:()=>['員工有五項能力，數值越高，做得越好。培訓哪一項，就提升哪一項。','Staff have five abilities. The higher the number, the better they work. Each course raises one of them.'],btn:['明白','Got it']},
+ {t:()=>['員工有五項能力，數值越高，做得越好。培訓哪一項，就提升哪一項。','Staff have five abilities. The higher the number, the better they work. Each course raises one of them.'],sel:['#pane .abs'],btn:['明白','Got it']},
  {t:()=>['點擊「培訓」。','Tap "Train".'],lb:['培訓','Train'],sel:['[data-act="trainM"]',TT('staff')],ok:()=>S.tutTr},
  {t:()=>['我已經把所有東西都傳授給你了，是時候讓你好好發揮。不明白的話，可以看「設定」裏的「遊戲方式」。我們有緣再見！','I have taught you everything I know. Now it is your turn to shine. If you get stuck, see "How to play" in Settings. Until we meet again!'],btn:['謝謝師傅！','Thank you, Master!'],end:1}];
 // the old master comes back to show you how to hire your first staff member
