@@ -1708,7 +1708,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v209';
+const GAMEV='v210';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4215,7 +4215,11 @@ const GUIDES=[
  {k:'pmo',ok:()=>pmOpen()&&!!S.fg.drink&&!S.pmo&&!!S.tabs.ad,s:[
   {t:TG('老闆，店舖有點名氣了，可以考慮花錢舉辦宣傳活動，讓更多人認識我們！','Boss, the shop is making a name for itself. We could pay for an event so that more people get to know us!'),btn:TEACH},
   {t:TG('先到「廣告」。','First, go to "Ads".'),lb:['點擊「廣告」','Tap "Ads"'],sel:[TT('ad')],ok:()=>shOpen('ad')},
-  {t:TG('在這裏選擇活動，再選一款招牌壽司。壽司做得越好，反應自然越熱烈；當造的食材也很受歡迎。','Choose an event here, then a star sushi. The better you make it, the warmer the response, and people love what is in season.'),sel:['[data-act="pmo"]'],btn:GOT,end:1}]}];
+  {t:TG('在這裏選擇活動，再選一款招牌壽司。壽司做得越好，反應自然越熱烈；當造的食材也很受歡迎。','Choose an event here, then a star sushi. The better you make it, the warmer the response, and people love what is in season.'),sel:['[data-act="pmo"]'],btn:GOT,end:1}]},
+ {k:'heat',ok:()=>!!S.tabs.ad,s:[
+  {t:TG('老闆，錢旁邊多了一條火焰條，那是「熱度」。熱度決定座位坐得多滿：100% 時座無虛席。','Boss, a flame bar has appeared next to the money. That is the heat. It decides how full your seats are: at 100% the shop is packed.'),lb:['熱度','Heat'],sel:['#hHeat'],ar:1,btn:GOT},
+  {t:TG('熱度會慢慢下跌。綠色（80% 以上）最理想；變成黃色，客人就開始少了；低於 40% 變紅色，店裏會很冷清。','The heat slowly falls. Green (80% and up) is ideal. At yellow guests start to thin out, and below 40% it turns red and the shop goes quiet.'),lb:['熱度','Heat'],sel:['#hHeat'],ar:1,btn:GOT},
+  {t:TG('想把熱度提升，就到「廣告」宣傳，宣傳期間熱度亦不會下跌。另外，客人的好評、熟客的聊天和特別活動也會增加熱度。','To lift the heat, advertise in "Ads": it does not fall while a campaign runs. Good reviews, chats with regulars and special events add heat too.'),lb:['點擊「廣告」','Tap "Ads"'],sel:[TT('ad')],btn:GOT,end:1}]}];
 const G_AT={};for(const g of GUIDES){g.a=TUT.length;TUT.push(...g.s);g.b=TUT.length;G_AT[g.k]=g}
 function guideCheck(){if(!S||S.tut!==99||!S.sname||$('#modal').classList.contains('on')||$('#aucFx'))return;S.fg=S.fg||{};
  if(S.fgInit){for(const g of GUIDES)if(g.ok())S.fg[g.k]=1;delete S.fgInit;save();return}
@@ -4234,7 +4238,7 @@ function tutTick(){if(S&&!S.m205){S.m205=1;if(S.gOn){S.gOn=0;S.tut=99}else if(ty
  if(st.sel&&!mo){const so=$('#sheet').classList.contains('on');let e=null;
   for(const q of st.sel){const c=document.querySelector(q);if(c&&(!c.closest('#pane')||so)){e=c;break}}
   // the arrow only points at things that can be tapped right now; anything else just gets the ring
-  if(e){e.classList.add('tutgl');tutEl=e.matches('button,[data-act]')&&!e.disabled?e:null;tutLb=e.matches(st.sel[0])&&st.lb?T(...st.lb):e.closest('#tabs')||e.matches('.cat,.rcatb')?T(`點擊「${e.textContent}」`,`Tap "${e.textContent}"`):T('點擊這裏','Tap here');
+  if(e){e.classList.add('tutgl');tutEl=(st.ar||e.matches('button,[data-act]'))&&!e.disabled?e:null;tutLb=e.matches(st.sel[0])&&st.lb?T(...st.lb):e.closest('#tabs')||e.matches('.cat,.rcatb')?T(`點擊「${e.textContent}」`,`Tap "${e.textContent}"`):T('點擊這裏','Tap here');
    if(tutScr!==S.tut&&so&&e.closest('#pane')){tutScr=S.tut;setTimeout(()=>e.isConnected&&e.scrollIntoView({block:'center',behavior:'smooth'}),300)}}}}
 $('#coach').onclick=e=>{const b=e.target.closest('[data-tut]');if(!b)return;if(b.dataset.tut==='skip')tutEnd();else{const st=TUT[S.tut];S.tut++;save();if(st.end||S.tut>=TUT.length||(S.gOn&&G_AT[S.gOn]&&S.tut>=G_AT[S.gOn].b))tutEnd();else tutTick()}};
 // the arrow follows its button every frame, so it stays put while the list scrolls
