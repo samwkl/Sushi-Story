@@ -701,7 +701,7 @@ const EN_TXT={
  ach:{sv1:['Local Favourite','Serve 200 guests'],sv2:['Endless Queue','Serve 1,000 guests'],sv3:['Known to All','Serve 5,000 guests'],sv4:['Legendary Shop','Serve 20,000 guests'],mn1:['First Pot of Gold','Earn ¥50K in total'],mn2:['Booming Business','Earn ¥500K in total'],mn3:['Money Rolling In','Earn ¥5M in total'],mn4:['Sushi Empire','Earn ¥200M in total'],fm1:['Getting Known','Reach 500 fame'],fm2:['Talk of the Town','Reach 2,500 fame'],fm3:['Star of Food','Reach 9,000 fame'],ex2:['Goodbye Stall','Complete 2 extensions'],ex5:['Growing Fast','Complete 5 extensions'],ex10:['Known Far and Wide','Complete all 10 extensions'],l10:['Practice Makes Perfect','Any sushi to Lv10'],l25:['Pure Mastery','Any sushi to Lv20 (max)'],l50:['God of Sushi','Every sushi to Lv20 (max)'],rg1:['First Regular','Have 1 regular'],rg10:['First Regulars','Have 10 regulars'],rg30:['Well Liked','Have 30 regulars'],rg60:['Friends Everywhere','Have 60 regulars'],y2:['One Year In','Run the shop for 1 year'],y5:['Five-Year Shop','Run the shop for 5 years'],st6:['Big Family','Have 6 staff at once'],deco:['Interior Designer','Use a floor and wall other than wood'],all:['Full Menu','Unlock every sushi'],fr1:['First Branch','Open your first branch']},
  rival:['Sushi Taisho','Kaisen Maru','Uogashi','Kaiten Ichiban'],
  names:['Ben Harding','Amy Foster','Jack Winslow','Katie Walsh','David Porter','Grace Ellis','Ryan Bramwell','Lily Marsh','Tom Barlow','Megan Reed','Ethan Brooks','Alice Dawson','Sam Griffin','Chloe Webb','Peter Lawson','Hannah Doyle','Luke Palmer','Sarah Quinn'],
- ev:{festival:['夏日祭典！客人 x2（2 日）','Summer festival! Guests x2 (2 days)'],rain:['大雨，客人減少（1 日）','Heavy rain, fewer guests (1 day)'],tv:['電視台前來採訪！人氣 +30，客人增加（2 日）','A TV crew visits! Fame +30, more guests (2 days)'],critic:['聽說今天會有食評家光臨……','Word is a food critic is coming today…'],market:['魚市場特價！壽司升級 7 折（1 日）','Fish market sale! Sushi upgrades 30% off (1 day)']},
+ ev:{festival:['夏日祭典！客人 x2（2 日）','Summer festival! Guests x2 (2 days)'],rain:['大雨，客人減少（1 日）','Heavy rain, fewer guests (1 day)'],tv:['電視台前來採訪！人氣 +5%，客人增加（2 日）','A TV crew visits! Fame +5%, more guests (2 days)'],critic:['聽說今天會有食評家光臨……','Word is a food critic is coming today…'],market:['魚市場特價！壽司升級 7 折（1 日）','Fish market sale! Sushi upgrades 30% off (1 day)']},
  mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
  tabs:{ad:['廣告','Ads'],build:['建設','Shop'],deco:['裝修','Decor'],menu:['餐牌','Menu'],mkt:['市場','Market'],staff:['員工','Staff'],res:['研究','Lab'],goal:['營運','Biz'],fr:['連鎖','Chain'],reg:['熟客','Regulars'],ach:['成就','Awards'],rv:['評論','Reviews']}
 };
@@ -1710,7 +1710,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v212';
+const GAMEV='v213';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2555,8 +2555,8 @@ const CHOICES=[
   yes:()=>{const p=15+S.shop*12;S.rp+=p;boost(3,4);toast('💡',T('學校參觀','School visit'),T(`同學們今天學到很多，謝謝你！他們的提問也帶給你不少靈感吧？（研究點 +${p}）`,`The pupils learned so much today, thank you! I hope their questions gave you some ideas too. (Research points +${p})`),fxTxt(3,4))}},
  {ok:()=>S.shop>=2,cost:()=>ccost(800),ic:'📺',t:['電視節目邀請','TV show invitation'],
   w:'tv',b:c=>T(`你好，我是電視台烹飪節目的監製。我們想邀請你上節目示範製作壽司，不過準備及交通費用 ¥${fmt(c)} 需要自付。你有興趣嗎？`,`Hello, I produce a cooking show. We'd like you to demonstrate sushi on air, though you'd cover ¥${fmt(c)} for preparation and travel. Interested?`),
-  hint:c=>T(`接受：支付 ¥${fmt(c)}，人氣大幅上升｜拒絕：沒有變化`,`Accept: pay ¥${fmt(c)} for a big fame boost · Decline: nothing changes`),
-  yes:c=>{S.money-=c;const f=25+S.shop*8;boost(f,25);toast('📺',T('節目播出','Show aired'),T('節目播出後反應非常好，觀眾都讚你的手藝一流！','The show aired and viewers loved it. Everyone is praising your skills!'),fxTxt(f,25))}},
+  hint:c=>T(`接受：支付 ¥${fmt(c)}，人氣小幅上升｜拒絕：沒有變化`,`Accept: pay ¥${fmt(c)} for a small fame boost · Decline: nothing changes`),
+  yes:c=>{S.money-=c;const f=tvF();boost(f,TVH);toast('📺',T('節目播出','Show aired'),T('節目播出後反應非常好，觀眾都讚你的手藝一流！','The show aired and viewers loved it. Everyone is praising your skills!'),fxTxt(f,TVH))}},
  {ok:()=>true,cost:()=>ccost(200),ic:'🍣',t:['慈善捐贈','Charity donation'],
   w:'charity',b:c=>T(`你好，我是慈善團體的義工。我們想為長者中心送上壽司餐盒，成本大約 ¥${fmt(c)}，請問你願意捐贈嗎？`,`Hello, I volunteer with a charity. We'd like to bring sushi boxes to an elderly centre. It would cost about ¥${fmt(c)}. Would you donate?`),
   hint:c=>T(`接受：支付 ¥${fmt(c)}，人氣上升｜拒絕：沒有變化`,`Accept: pay ¥${fmt(c)}, fame rises · Decline: nothing changes`),
@@ -2713,9 +2713,11 @@ function revSummary(list){const n={};list.forEach(k=>n[k]=(n[k]||0)+1);const isG
  modal(`${spkBlock(who(src[0],{n:src[2]}))}<h2>${pos?T('最近評價很好','Reviews are glowing'):T('最近評價欠佳','Reviews have soured')}</h2><p class="bub">${src[1]}${T(C[1],C[2])}${T('。','.')}</p><p>${T(`最近 ${list.length} 個評價：好評 ${good} 個，差評 ${bad} 個。`,`Last ${list.length} reviews: ${good} good, ${bad} bad.`)}${pos?T('店舖的口碑因此上升。','Word of mouth is lifting the shop.'):T('店舖的口碑因此下降。','Word of mouth is hurting the shop.')}</p>${!pos&&REV_FIX[top]?`<p class="ds">${T('改善方法：','How to fix it: ')}${T(...REV_FIX[top])}</p>`:''}<p>${fxTxt(f,t)}</p>`,[{t:T('知道了','Understood')}])}
 function newsEvent(){const sh=shopN(),m=pick(MAGS),opts=[['reporter',T('飲食雜誌報道','Magazine feature'),T(`你好，我是《${m[0]}》的記者。我們剛刊登了介紹「${sh}」的文章，讀者反應非常熱烈！`,`Hello, I'm a reporter from "${m[1]}". We just ran a piece on ${sh} and readers love it!`),12,15,T(`《${m[0]}》記者`,`${m[1]} reporter`)]];
  if(S.fame>=30)opts.push(['influencer',T('網紅打卡','Influencer visit'),T('我昨天在你店裏拍的相片爆紅了！現在很多人都在問地址呢～','The photos I took at your shop yesterday went viral! Everyone is asking for the address~'),8,25]);
- if(S.fame>=150)opts.push(['tv',T('電視節目推介','TV spotlight'),T(`我們的美食節目剛剛介紹了「${sh}」的招牌壽司，收視很不錯！`,`Our food show just featured ${sh}'s signature sushi. The ratings were great!`),25,30]);
+ if(S.fame>=150)opts.push(['tv',T('電視節目推介','TV spotlight'),T(`我們的美食節目剛剛介紹了「${sh}」的招牌壽司，收視很不錯！`,`Our food show just featured ${sh}'s signature sushi. The ratings were great!`),tvF(),TVH]);
  if(S.fame>=60)opts.push(['reporter',T('報紙專訪','Newspaper interview'),T('多謝你接受訪問！你由路邊攤起家的故事，今天登上了報紙。','Thank you for the interview! Your story, from street stall to today, is in the paper.'),15,12,T('報館記者','Newspaper reporter')]);
  const o=pick(opts);boost(o[3],o[4]);toast('',o[1],o[2],fxTxt(o[3],o[4]),who(o[0],o[5]?{n:o[5]}:null))}
+// everything TV does for the shop is capped: fame up by 5% of what you have, heat up by 5 points
+const tvF=()=>Math.max(1,Math.round(S.fame*.05)),TVH=5;
 const toastQ=[];let toastOn=false;
 // w: who says it, a speaker key or {n,l}; without one, the icon picks the speaker
 function toast(icon,title,text,fx,w){if(S.tut<99&&!S.gOn)return;if(!w||typeof w==='string')w=who(w||ICOSPK[icon]||'neighbour');toastQ.push({title,text,fx,w});if(toastQ.length>4)toastQ.shift();if(!toastOn)nextToast()}
@@ -2874,10 +2876,10 @@ function newDay(){
   S.ev={k:e,days,t:EN_TXT.ev[e][0]};log(evT(S.ev));
   const say={festival:['community',T('今天開始舉行夏日祭典，街上人山人海，客人會多一倍（2 日）！','The summer festival starts today. The streets are packed, so expect twice the guests (2 days)!')],
    rain:['neighbour',T('外面下大雨，今天出門的人少了，客人會減少（1 日）。','It is pouring outside. Fewer people are out today, so expect fewer guests (1 day).')],
-   tv:['tv',T('你好！我們電視台今天來採訪，節目播出後客人會增加（人氣 +30，2 日）。','Hello! Our TV crew is filming here today. More guests will come after it airs (fame +30, 2 days).')],
+   tv:['tv',T('你好！我們電視台今天來採訪，節目播出後客人會增加（人氣 +5%，2 日）。','Hello! Our TV crew is filming here today. More guests will come after it airs (fame +5%, 2 days).')],
    critic:['helper',T('老闆，聽說今天會有食評家光臨，大家要提起精神！','Boss, word is a food critic is coming today. Everyone stay sharp!')],
    market:['supplier',T('今天魚市場大特價，壽司升級一律七折（1 日）！','Big sale at the fish market today: sushi upgrades are 30% off (1 day)!')]}[e];
-  toast('',T('今日消息','Today'),say[1],'',who(say[0],e==='market'?{n:T('魚市場職員','Fish market staff')}:null));if(e==='tv')S.fame+=30;if(e==='critic')critic=true}
+  toast('',T('今日消息','Today'),say[1],'',who(say[0],e==='market'?{n:T('魚市場職員','Fish market staff')}:null));if(e==='tv')S.fame+=tvF();if(e==='critic')critic=true}
 }
 // monthly bills by shop level: rent, electricity, water and gas
 const RENT=[200,1600,6000,20000,50000],POWER=[50,200,500,1200,2500],WATER=[30,150,350,800,1600];
