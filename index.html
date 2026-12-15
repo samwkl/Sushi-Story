@@ -1674,7 +1674,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v200';
+const GAMEV='v201';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4169,7 +4169,7 @@ const GUIDES=[
   {t:TG('老闆，店內的傢俬越來越多，想重新擺放也沒有位置。我替你準備了一個倉庫！','Boss, the shop is filling up and there is no room to rearrange things. I have set up a storage room for you!'),btn:TEACH},
   {t:TG('先到「裝修」，倉庫就在下面。','First, go to "Decor". The storage is at the bottom.'),lb:['點擊「裝修」','Tap "Decor"'],sel:[TT('deco')],ok:()=>shOpen('deco')},
   {t:TG('點擊店內任何傢俬，按「放入倉庫」就可以收起。之後在這裏點擊圖示，隨時可以取出，不用再付錢。','Tap any furniture in the shop, then "Store", to put it away. Tap its picture here to take it out whenever you like, free of charge.'),sel:['.stoTip'],btn:GOT,end:1}]},
- {k:'tea',ok:()=>S.shop*4+(S.ext||0)>=1&&!DRINK.some(dkOwn)&&S.rp>=DRINK[0].rc&&S.money>=ITEM.dfridge.cost+300,s:[
+ {k:'tea',ok:()=>S.shop*4+(S.ext||0)>=2&&!DRINK.some(dkOwn)&&S.rp>=DRINK[0].rc&&S.money>=ITEM.dfridge.cost+300,s:[
   {t:TG('客人吃完壽司會口渴。我們開始賣飲品吧！','Sushi makes people thirsty. Let us start selling drinks!'),btn:TEACH},
   {t:TG('在「研究」的「飲品」學習綠茶。','Learn Green Tea in "Lab", under "Drinks".'),lb:['學習','Learn'],sel:['[data-act="res"][data-k="b_tea"]','[data-act="rcat"][data-k="drink"]',TT('res')],ok:()=>has('b_tea')},
   {t:TG('到「建設」的「廚房」買一部飲品雪櫃，放在員工走得到的地方。','In "Shop", under "Kitchen", buy a drinks fridge and place it where staff can reach it.'),lb:['飲品雪櫃','Drinks fridge'],sel:['[data-act="place"][data-k="dfridge"]','[data-act="bcat"][data-k="kit"]',TT('build')],ok:()=>S.items.some(i=>i.k==='dfridge')},
