@@ -1055,7 +1055,7 @@ const roleMain=s=>ROLES[s.r][3].reduce((a,k)=>a+ab(s,k),0)/2;
 // every person has a hidden ceiling (potential) for each ability: work and training can only reach it
 // special skills: only grade C and above may have one; it works from the day they join
 // one-off migration: levels and experience are gone, their bonus is folded into the main abilities
-function dropLv(){if(!S||S.m213)return;S.m213=1;for(const s of S.staff||[]){const L=s.lv||1;if(L>1&&s.ab&&s.pt&&ROLES[s.r]){const b=8*(Math.min(L,10)-1)+2*Math.max(0,L-10);for(const k of ROLES[s.r][3])s.ab[k]=Math.min(potOf(s,k),(s.ab[k]||0)+b)}delete s.lv;delete s.xp;delete s.bk}}
+function dropLv(){if(!S||S.m213)return;try{for(const s of S.staff||[]){const L=s.lv||1;if(L>1&&s.ab&&s.pt&&ROLES[s.r]){const b=8*(Math.min(L,10)-1)+2*Math.max(0,L-10);for(const k of ROLES[s.r][3])s.ab[k]=Math.min(potOf(s,k),(s.ab[k]||0)+b)}delete s.lv;delete s.xp;delete s.bk}S.m213=1}catch(e){}}// may run before the rest of the script is defined at load: it just tries again later
 const SKL={
  swift:{n:['快如閃電','Swift'],c:'#d8443a',r:'any',d:['走路速度 1.5 倍','Walks 1.5 times as fast']},
  two:{n:['一舉兩得','Dexterous'],c:'#3a9a4a',r:['waiter','bar'],d:['一次多拿一份壽司或飲品','Carries one more plate or drink at a time']},
@@ -1701,7 +1701,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v214';
+const GAMEV='v215';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4997,7 +4997,7 @@ const nameSelf=()=>{const o=S.staff.find(s=>s.owner);modal(`<h2 style="text-alig
  [{t:T('下一頁','Next'),fn:()=>{const v=$('#rnIn').value.replace(/[<>&"'`\\]/g,'').trim().slice(0,EN()?20:12);if(!v||!o){nameSelf();return}o.cn=v;save();render();welcome()}},{t:EN()?'中文':'English',fn:()=>{S.lang=EN()?'zh':'en';applyLang();save();nameSelf()}}])};
 const masterHello=()=>modal(`${spkBlock({n:T(...MENTOR.n),l:MENTOR.l})}<p class="bub">${T('年輕人，看你一臉疑惑的樣子。我在這條街做了五十年壽司，就讓我來教你怎樣經營吧！<br><br>不過開店之前，先為你的店舖起一個名字。','Young one, you look rather lost. I have made sushi on this street for fifty years, so let me teach you how to run a shop!<br><br>But before you open, give your shop a name.')}</p>`,
  [{t:T('好，為店舖命名','OK, name my shop'),fn:()=>renameShop(1)}]);
-if(!S.seen){S.seen=1;nameSelf()}else{if(!S.sname){const o=S.staff.find(s=>s.owner);if(o&&!o.cn)nameSelf();else renameShop(1)}}
+dropLv();if(!S.seen){S.seen=1;nameSelf()}else{if(!S.sname){const o=S.staff.find(s=>s.owner);if(o&&!o.cn)nameSelf();else renameShop(1)}}
 log(DISH.some(d=>S.dl[d.k])?T('今天開業，加油！','Open for business. Good luck!'):T('請先到「研究」學習製作玉子壽司！','First, learn Tamago Nigiri in "Lab"!'));
 // ---- hidden test panel (only with ?test=1) ----
 function testPanel(){const B=(k,zh,en)=>`<button class="btn alt" data-tst="${k}">${T(zh,en)}</button>`,G=a=>`<div class="tgrid">${a.join('')}</div>`;
