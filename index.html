@@ -849,7 +849,10 @@ const COLS=()=>4+extTot()+(S.gC||0),DEP=()=>3+extTot()+(S.gD||0),ROWS=()=>DEP()+
 const EXTCOST=[600,20000,40000,120000,200000,700000,1000000,3000000,4000000,5000000],EXTFAME=[75,150,600,1050,2475,3900,5550,7200,8100,9600];
 const extMaxS=()=>S.shop<4?1:2,isBig=()=>(S.ext||0)>=extMaxS()&&S.shop<4;
 // fame cannot climb past what the next extension asks for; it keeps growing only after you extend (what you already have is kept)
-function fameClamp(){const c=extTot()>=EXTMAX?1/0:EXTFAME[extTot()];if(S.fame>c)S.fame=Math.max(c,Math.min(S.fame,S._fp==null?S.fame:S._fp));S._fp=S.fame}
+const fameCap=()=>extTot()>=EXTMAX?1/0:EXTFAME[extTot()],fameFull=()=>S.fame>=fameCap();
+// paid offers that only raise fame are not worth offering while fame is already at the cap (the heat part still counts once heat is open)
+const fameWorth=()=>!fameFull()||heatOn();
+function fameClamp(){const c=fameCap();if(S.fame>c)S.fame=Math.max(c,Math.min(S.fame,S._fp==null?S.fame:S._fp));S._fp=S.fame}
 function extInfo(){const n=extTot()+1;return{cost:EXTCOST[n-1],fame:EXTFAME[n-1],n,big:isBig()}}
 const mIdx=()=>(S.year-1)*12+S.month;
 // one long run of extensions on the same site: every second one also lifts the shop to the next rank
@@ -1703,7 +1706,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v218';
+const GAMEV='v219';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2534,11 +2537,11 @@ const CHOICES=[
   b:r=>T(`你好，我是${r.zh}「${r.n}」的經理人。${r.n}很喜歡貴店的壽司，希望明天包場用餐。包場當日只會招待這一位客人，不過費用絕對不會令你失望。請問可以安排嗎？`,`Hello, I manage ${r.ne} (${r.en}). ${r.ne} loves your sushi and would like to book the whole shop tomorrow. You would serve only this one guest all day, but the bill will not disappoint. Can you arrange it?`),
   hint:()=>T('接受：明天只有一位客人，但帳單非常可觀，對方更會成為熟客｜拒絕：照常營業','Accept: one guest tomorrow, a very big bill, and they become a regular · Decline: business as usual'),
   yes:r=>{S.buyout={reg:r.id,wait:1};toast('⭐',T('已接受包場','Buy-out accepted'),T(`太好了！明天${r.n}會準時到，麻煩你們了。`,`Wonderful! ${r.ne} will be there tomorrow. Thank you!`),'',who('agent',{n:T(`${r.n}的經理人`,`${r.ne}'s manager`)}))}},
- {ok:()=>S.fame>=20,cost:()=>ccost(150),ic:'📱',t:['網紅試食邀請','Influencer tasting'],
+ {ok:()=>S.fame>=20&&fameWorth(),cost:()=>ccost(150),ic:'📱',t:['網紅試食邀請','Influencer tasting'],
   w:'influencer',b:c=>T(`老闆你好！我是美食網紅，想來免費試食並拍片介紹你的店，招待費用大約 ¥${fmt(c)}。可以嗎？`,`Hi! I'm a food influencer. I'd love a free tasting to film a video about your shop. Hosting would cost about ¥${fmt(c)}. Is that OK?`),
   hint:c=>heatOn()?T(`接受：支付 ¥${fmt(c)}，熱度大幅上升｜拒絕：沒有變化`,`Accept: pay ¥${fmt(c)} for a big trend boost · Decline: nothing changes`):T(`接受：支付 ¥${fmt(c)}，客人會增加｜拒絕：沒有變化`,`Accept: pay ¥${fmt(c)} for more guests · Decline: nothing changes`),
   yes:c=>{S.money-=c;boost(4,35);toast('📱',T('影片爆紅','Video goes viral'),T('我的試食影片爆紅了！大家都在留言問你的店在哪裏～','My tasting video went viral! Everyone is asking where your shop is~'),fxTxt(4,35))}},
- {ok:()=>S.shop>=1,cost:()=>ccost(300),ic:'🎆',t:['街坊節贊助','Neighbourhood festival'],
+ {ok:()=>S.shop>=1&&fameWorth(),cost:()=>ccost(300),ic:'🎆',t:['街坊節贊助','Neighbourhood festival'],
   w:'community',b:c=>T(`你好，我是社區中心的幹事。今年的街坊節正在尋找贊助商，贊助費 ¥${fmt(c)}，不知道老闆有沒有興趣？`,`Hello, I'm from the community centre. This year's neighbourhood festival is looking for sponsors, at ¥${fmt(c)}. Would you be interested?`),
   hint:c=>heatOn()?T(`接受：支付 ¥${fmt(c)}，人氣及熱度上升｜拒絕：沒有變化`,`Accept: pay ¥${fmt(c)}, fame and trend rise · Decline: nothing changes`):T(`接受：支付 ¥${fmt(c)}，人氣上升｜拒絕：沒有變化`,`Accept: pay ¥${fmt(c)}, fame rises · Decline: nothing changes`),
   yes:c=>{S.money-=c;const f=8+S.shop*4;boost(f,15);toast('🎆',T('街坊節','Festival'),T('多謝你的贊助！今年街坊節辦得很成功，街坊都認識你的店了。','Thank you for sponsoring! The festival was a big success, and now the whole neighbourhood knows your shop.'),fxTxt(f,15))}},
@@ -2546,11 +2549,11 @@ const CHOICES=[
   w:'teacher',b:()=>T('你好，我是附近小學的老師。我們想帶學生參觀你的廚房，認識壽司文化，請問方便嗎？','Hello, I teach at the primary school nearby. Could we bring our pupils to see your kitchen and learn about sushi?'),
   hint:()=>T('接受：獲得研究點，人氣略升｜拒絕：沒有變化','Accept: research points and a little fame · Decline: nothing changes'),
   yes:()=>{const p=15+S.shop*12;S.rp+=p;boost(3,4);toast('💡',T('學校參觀','School visit'),T(`同學們今天學到很多，謝謝你！他們的提問也帶給你不少靈感吧？（研究點 +${p}）`,`The pupils learned so much today, thank you! I hope their questions gave you some ideas too. (Research points +${p})`),fxTxt(3,4))}},
- {ok:()=>S.shop>=2,cost:()=>ccost(800),ic:'📺',t:['電視節目邀請','TV show invitation'],
+ {ok:()=>S.shop>=2&&fameWorth(),cost:()=>ccost(800),ic:'📺',t:['電視節目邀請','TV show invitation'],
   w:'tv',b:c=>T(`你好，我是電視台烹飪節目的監製。我們想邀請你上節目示範製作壽司，不過準備及交通費用 ¥${fmt(c)} 需要自付。你有興趣嗎？`,`Hello, I produce a cooking show. We'd like you to demonstrate sushi on air, though you'd cover ¥${fmt(c)} for preparation and travel. Interested?`),
   hint:c=>T(`接受：支付 ¥${fmt(c)}，人氣小幅上升｜拒絕：沒有變化`,`Accept: pay ¥${fmt(c)} for a small fame boost · Decline: nothing changes`),
   yes:c=>{S.money-=c;const f=tvF();boost(f,TVH);toast('📺',T('節目播出','Show aired'),T('節目播出後反應非常好，觀眾都讚你的手藝一流！','The show aired and viewers loved it. Everyone is praising your skills!'),fxTxt(f,TVH))}},
- {ok:()=>true,cost:()=>ccost(200),ic:'🍣',t:['慈善捐贈','Charity donation'],
+ {ok:()=>fameWorth(),cost:()=>ccost(200),ic:'🍣',t:['慈善捐贈','Charity donation'],
   w:'charity',b:c=>T(`你好，我是慈善團體的義工。我們想為長者中心送上壽司餐盒，成本大約 ¥${fmt(c)}，請問你願意捐贈嗎？`,`Hello, I volunteer with a charity. We'd like to bring sushi boxes to an elderly centre. It would cost about ¥${fmt(c)}. Would you donate?`),
   hint:c=>T(`接受：支付 ¥${fmt(c)}，人氣上升｜拒絕：沒有變化`,`Accept: pay ¥${fmt(c)}, fame rises · Decline: nothing changes`),
   yes:c=>{S.money-=c;const f=6+S.shop*3;boost(f,6);toast('🍣',T('善舉','Good deed'),T('長者們收到壽司都很開心，十分感謝你的心意！','The elderly were so happy with the sushi. Thank you for your kindness!'),fxTxt(f,6))}},
