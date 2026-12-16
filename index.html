@@ -1497,7 +1497,7 @@ function tabNews(k){const tn=T(...EN_TXT.tabs[k]),M={
 const SPK={
  helper:{n:['店員','Staff']},guest:{n:['食客','Guest']},
  neighbour:{n:['街坊','Neighbour'],l:{body:'#a8b8c8',pants:'#4a4a5a',hair:'#8a8a8a',hs:4,skirt:1}},
- reporter:{n:['記者','Reporter'],l:{body:'#7a6a9a',pants:'#33334a',hair:'#3a2a1a',hs:2,glasses:1}},
+ reporter:{n:['記者','Reporter'],l:{body:'#28304a',pants:'#28304a',hair:'#3a2a1a',hs:2,glasses:1,top:1,tie:'#b8323a',mic:1}},
  tv:{n:['電視台監製','TV producer'],l:{body:'#2f2f3a',pants:'#22222a',hair:'#1a1410',hs:3,glasses:1}},
  influencer:{n:['美食網紅','Food influencer'],l:{body:'#ff8fb1',pants:'#3a3a5a',hair:'#c98a4a',hs:1,skirt:1}},
  community:{n:['社區中心幹事','Community officer'],l:{body:'#4a8a5a',pants:'#3a3a3a',hair:'#2b2118',hs:0}},
@@ -1707,7 +1707,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v221';
+const GAMEV='v222';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2591,7 +2591,7 @@ const IVQ=[
  [`最後，您將來有甚麼計劃？`,`Finally, what are your plans for the future?`,[[`繼續把店做好，讓更多人認識壽司的好。`,`Keep improving the shop so more people can enjoy good sushi.`],[`想把店面再擴大一點。`,`I would like to make the shop a little bigger.`],[`賺夠了就收工退休。`,`Earn enough, then retire.`]]]];
 // the call: asked at most every two months, and only once heat is open
 function ivAsk(){S.ivNext=gDay()+2*MDAYS;
- modal(`${spkBlock(who('reporter'))}<p class="bub">${T('老闆你好，我是報館的記者。我們想在 10 日後到店裏做一個採訪，大約會佔用你半日的時間，店裏的客人會少一半左右，生意多少會受到影響。方便嗎？','Hello, I am a reporter. We would like to interview you at the shop in 10 days. It would take about half a day, and about half your guests would be away, so business will take a small hit. Is that all right?')}</p><p class="ds"><b>${T('同意：10 日後採訪，答得好熱度可以升到 100%｜婉拒：沒有變化','Accept: interview in 10 days, and good answers can lift heat to 100% · Decline: nothing changes')}</b></p>`,
+ modal(`${spkBlock(who('reporter'))}<p class="bub">${T('老闆你好，我是報館的記者。我們想在 10 日後到店裏做一個採訪，大約會佔用你半日的時間，店裏的客人會少一半左右，生意多少會受到影響。方便嗎？','Hello, I am a reporter. We would like to interview you at the shop in 10 days. It would take about half a day, and about half your guests would be away, so business will take a small hit. Is that all right?')}</p>`,
   [{t:T('同意採訪','Accept'),fn:()=>{S.iv={at:gDay()+10};log(T('已答應記者採訪，10 日後到店。','You agreed to an interview in 10 days.'));save()}},{t:T('婉拒','Decline'),ghost:1}])}
 function ivDay(){if(!heatOn()||quiet())return;
  if(S.iv){if(!ivRun&&gDay()>=S.iv.at&&!S.buyout&&!S.tour&&!cust.some(c=>c.critic&&!c.gone)&&!$('#modal').classList.contains('on'))ivStart();return}
@@ -3247,7 +3247,7 @@ function person(g,sx,sy,o){
 
  else if(front){
   if(top===0){g.beginPath();g.arc(1.5,-27.2,3.2,.15,Math.PI-.15);g.strokeStyle=dk;g.lineWidth=1;g.stroke()}
-  else if(top===1){poly(g,[[-2.5,-27.3],[1.5,-24.5],[-.5,-22.8]],lt,.7);poly(g,[[5.5,-27.3],[1.5,-24.5],[3.5,-22.8]],lt,.7);for(const by of [-21,-17.8])ell(g,1.5,by,.7,.7,dk)}
+  else if(top===1){poly(g,[[-2.5,-27.3],[1.5,-24.5],[-.5,-22.8]],lt,.7);poly(g,[[5.5,-27.3],[1.5,-24.5],[3.5,-22.8]],lt,.7);for(const by of [-21,-17.8])ell(g,1.5,by,.7,.7,dk);if(o.tie)poly(g,[[.7,-26.6],[2.3,-26.6],[2.9,-19.5],[1.5,-17.5],[.1,-19.5]],o.tie,.7)}
   else if(top===2){line(g,[[0,-26],[-.5,-21]],'#eee',.9);line(g,[[3,-26],[3.5,-21]],'#eee',.9);rr(g,-3.5,-18.6,9,4.4,1.5,dk,.6)}
   else{rr(g,-1,-27,5,14.2,1,'#f2f2f2',.6);line(g,[[-1,-27],[-2.6,-21]],dk,1.3);line(g,[[4,-27],[5.6,-21]],dk,1.3)}}
  else if(top===3)line(g,[[0,-26.5],[0,-13]],dk,.8);
@@ -3311,6 +3311,7 @@ function person(g,sx,sy,o){
  if(o.hat)hatDraw(g,hx,hy,o.hat,front);
  if(o.eat&&front&&!o.carry&&o.cook==null)eatArm();
  if(o.sip&&front)sipArm();
+ if(o.mic){seg(g,[[SR,-24.5],[11.2,-20],[10.6,-24.5]],body,4.2);rr(g,9.7,-31,1.9,7,.9,'#2a2a2e',.9);ell(g,10.6,-32.4,3.2,3.2,'#8f949c',1);ell(g,9.8,-33.3,1,1,'#d8dce2')}// a reporter's microphone
  g.restore();
 }
 
