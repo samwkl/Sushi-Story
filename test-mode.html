@@ -218,6 +218,7 @@ h3{margin:16px 0 4px;font-size:17px}
 .bub{background:#fff;color:#2a1d14;border:1.5px solid #e2cfa9;border-radius:10px;padding:5px 9px;margin-top:3px}
 .spkm{display:flex;flex-direction:column;align-items:center;gap:4px}.spkm .spk{width:88px;height:88px}.spkm b{font-size:14px}
 #mbox .bub{font-size:15px;line-height:1.6;padding:8px 11px}
+.ivbar{height:16px;border-radius:9px;background:rgba(128,128,128,.3);overflow:hidden;margin:6px 0 12px}.ivbar i{display:block;height:100%;background:#e0652a;border-radius:9px;transition:width .7s ease}
 .hshop{cursor:pointer}
 .hagt{display:flex;gap:10px;align-items:flex-start;background:#fffaf0;color:#2a1d14;border:3px solid #f2a33a;border-radius:14px;padding:8px 10px;margin:0 0 10px;text-align:left}.hagt canvas{width:56px;height:56px;flex:none;margin:0}.hagt b{display:block;font-size:13px;color:#a8601a}.hagt p{margin:2px 0 0;font-size:15px;line-height:1.45;min-height:5.8em}.hagc.bad{color:#e0322a}
 .coach{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 122px);margin:auto;width:min(94%,440px);display:none;gap:10px;align-items:flex-start;background:#fffaf0;color:#2a1d14;border-radius:14px;padding:10px 12px;border:3px solid #f2a33a;box-shadow:0 8px 22px rgba(0,0,0,.35);z-index:6}
@@ -490,7 +491,7 @@ DRINK.sort((a,b)=>a.ms-b.ms||a.rc-b.rc);
 const BCAT=[['store','倉庫','Storage'],['kit','廚房','Kitchen'],['seat','枱凳','Seating'],['hyg','衛生','Hygiene'],['deco','裝飾','Decor'],['wall','牆上裝飾','Wall decor'],['part','假牆','Partitions']],
  BCAT2=[['wallp','牆身','Walls'],['floor','地板','Floors']];// shop-wide styles, listed after the furniture groups in "Shop"
 // layout mode: time stops and guests and staff step out of sight, so furniture can be moved, turned and stored freely; Save keeps it, Cancel puts everything back
-let layM=null;
+let layM=null,ivRun=null;
 const catOf=k=>{const d=ITEM[k];return d.cat||(d.seats?'seat':d.fac?'hyg':d.wall?'wall':BK(k)==='part'?'part':'deco')};
 const looCap=t=>Math.round(ITEM[t.k].cap||20);
 let mcat='dish',bcat='seat',rcat='dish',gcat='rep',gm=0;// gm = how many months back the accounts are showing
@@ -1706,7 +1707,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v219';
+const GAMEV='v220';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -1814,7 +1815,7 @@ function drinkPic(g,x,y,d,s=1){g.save();g.translate(x,y);g.scale(s,s);const k=d.
 // waiters rest by the left wall; if furniture stands there (or seals it off), they use the nearest open square
 function waiterHome(w,i){const R=reachSet(),C=COLS(),k=reachK+i;if(w.hk===k)return;w.hk=k;const x=.5,y=2.5+i*.8;w.hx=x;w.hy=y;if(R.has(Math.floor(y)*C+Math.floor(x)))return;
  let bd=Infinity;for(const t of R){const tx=t%C+.5,ty=Math.floor(t/C)+.5,d=Math.hypot(tx-x,ty-y);if(d<bd){bd=d;w.hx=tx;w.hy=ty}}}
-function resetRuntime(){dord=[];dup=[];reachK='';reachBad=0;blockFx=null;cleaners=[];bars=[];cust=[];chefs=[];waiters=[];orders=[];ready=[];floats=[];occ={};placing=null;moving=null;sel=null;syncStaff();bgC=null;fitCam()}
+function resetRuntime(){ivRun=null;dord=[];dup=[];reachK='';reachBad=0;blockFx=null;cleaners=[];bars=[];cust=[];chefs=[];waiters=[];orders=[];ready=[];floats=[];occ={};placing=null;moving=null;sel=null;syncStaff();bgC=null;fitCam()}
 
 // staff bringing food stop on a free square beside the guest's seat and face them, instead of walking onto the seat
 // plates go on the table: stand beside it (at a free end for a booth) and face it
@@ -1840,14 +1841,14 @@ function move(o,spd,dt){
 function spawn(opt={}){
  if(!DISH.some(d=>S.dl[d.k]))return;
  const free=useSeats().filter(s=>!occ[s.id]&&!s.it.dirty);if(!free.length)return;
- const D=doorOut(),s=pick(free),c={x:D.x,y:D.y,path:route(D.x,D.y,s.x,s.y),st:'in',seat:s,dir:3,seed:Math.random(),
+ const D=doorOut(),s=opt.iv?ivSeat(free,opt):pick(free),c={x:D.x,y:D.y,path:route(D.x,D.y,s.x,s.y),st:'in',seat:s,dir:3,seed:Math.random(),
   pen:0,needLoo:Math.random()<.3,wash:Math.random()<.7,look:{body:pick(BODY),pants:pick(PANTS),hair:pick(HAIR),hs:Math.floor(Math.random()*5),skin:pick(SKIN),skirt:Math.random()<.35,eye:pick(EYES)},wait:0,critic};
- if(critic&&!opt.star&&!S.tour){critic=false;c.critic=true;c.look={body:'#222',pants:'#222',hair:'#9a9a9a',hs:0,skin:SKIN[0],glasses:1};log(T('食評家來了！要好好招待。','A food critic walked in! Treat them well.'))}
+ if(critic&&!opt.star&&!S.tour&&!opt.iv){critic=false;c.critic=true;c.look={body:'#222',pants:'#222',hair:'#9a9a9a',hs:0,skin:SKIN[0],glasses:1};log(T('食評家來了！要好好招待。','A food critic walked in! Treat them well.'))}
  if(opt.star!=null){const r=REG[opt.star];c.reg=r.id;c.star=1;c.look=regLook(r);regSt(r).seen=1;
   toast('⭐',T('包場貴賓到店','The VIP has arrived'),T(`老闆你好，${r.n}已經到了。今天全店只招待${r.n}一位，就拜託各位了！`,`Hello! ${r.ne} has arrived. The whole shop is theirs today, so please look after them!`),'',who('agent',{n:T(`${r.n}的經理人`,`${r.ne}'s manager`)}))}
- else if(regPend&&!c.critic){const r=pickReg();if(r){regPend=false;regArrive(c,r)}}
- if(c.reg==null&&!c.critic)gstName(c);
- occ[s.id]=c;cust.push(c);S.monthVis=(S.monthVis||0)+1;return c;
+ else if(regPend&&!c.critic&&!opt.iv){const r=pickReg();if(r){regPend=false;regArrive(c,r)}}
+ if(opt.iv){c.iv=opt.iv;c.look={...c.look,...(opt.iv==='rep'?SPK.reporter.l:{body:'#3a6a4a',pants:'#2a2a30',hair:'#1e1610',hs:1,hat:{t:'C',c:'#2a2a30'}}),skirt:false};c.nm=opt.iv==='rep'?['記者','Reporter']:['攝影師','Photographer'];c.job=opt.iv==='rep'?['報館記者','Newspaper reporter']:['報館攝影師','Newspaper photographer']}else if(c.reg==null&&!c.critic)gstName(c);
+ occ[s.id]=c;cust.push(c);if(!opt.iv)S.monthVis=(S.monthVis||0)+1;return c;
 }
 // ---- every guest can be tapped: who they are, how they feel, and what they think of the shop ----
 const GN_ZH='子晴,家朗,思穎,俊希,凱晴,梓軒,雅琪,浩賢,心怡,卓謙,樂瑤,志朗,穎彤,天佑,詩雅,健朗,欣妍,國樑,美琪,嘉俊,曉彤,永康,佩珊,澤宇'.split(','),
@@ -1859,7 +1860,7 @@ function custAt(fx,fy){let b=null,bd=9;for(const c of cust){if(c.gone||c.st==='o
 function gstSat(c){const it=c.seat.it,l=c.dish?S.dl[c.dish.k]||1:Math.max(1,...DISH.filter(d=>S.dl[d.k]).map(d=>S.dl[d.k]));
  const w=c.waitDone??c.wait??0,score=40+l*3+(c.cl||1)*2+(((c.wl||1)-1)*15-40)*.15+(it.l-1)*3+(ITEM[it.k].cm||0)+seatAp(it)*2+qBonus();
  return clamp(50+score-expect()-Math.max(0,w-10)*1.5-Math.min(20,(S.trash||[]).length*3),5,100)}
-function gstMood(c){const w=c.wait||0,dn=c.dish?NM(c.dish):'',s=gstSat(c);
+function gstMood(c){if(c.iv)return[c.iv==='rep'?T('正在等候採訪','Waiting for the interview'):T('準備拍照','Getting the camera ready'),.8];const w=c.wait||0,dn=c.dish?NM(c.dish):'',s=gstSat(c);
  if(c.st==='in')return[T('剛進門，正在找座位','Just walked in, looking for a seat'),.8];
  if(c.st==='wait')return w<10?[T(`滿心期待${dn}`,`Looking forward to the ${dn}`),.9]:w<25?[T(`等${dn}等得有點不耐煩`,`Getting impatient for the ${dn}`),.5]:[T('等太久了，快要發脾氣','Waited far too long and about to lose it'),.15];
  if(c.st==='eat')return[s>=80?T(`正在享用${dn}，吃得很開心`,`Enjoying the ${dn} very much`):s>=55?T(`正在享用${dn}`,`Eating the ${dn}`):T(`正在吃${dn}，但不太滿意`,`Eating the ${dn}, but not very pleased`),s/100];
@@ -2575,6 +2576,52 @@ function tourStep(dt){const T0=S.tour;
  if(!T0.clear){for(const c of cust)if(!c.gone&&!c.tour){if(dining(c))pay(c);leave(c)}if(!cust.some(c=>!c.tour)){T0.clear=1;toast('🚚',T('旅行團到達','Tour group arrives'),T(`各位團友，這邊請！一共 ${T0.n} 位，請跟着小旗子入座。`,`This way, everyone! ${T0.n} of us, please follow the little flag to your seats.`),'',who('tour'))}return}
  if(T0.left>0){T0.cd-=dt;if(T0.cd<=0){const c=spawn();if(c){T0.left--;T0.cd=.35;c.tour=1;c.disc=.8;c.look={...c.look,body:'#d62828',pants:'#3a2626',skirt:false,hat:{t:'C',c:'#d62828'}}}else T0.cd=.5}return}
  if(!cust.some(c=>c.tour&&!c.del))S.tour=null}
+// ---- media interview: every two months a reporter asks to visit. Ten days later half the guests leave, the crew sits down and asks eight questions;
+//      each answer moves the heat bar, and a full bar lifts heat to 100% for 20 days ----
+
+const IVV=[12,5,-8];// a warm answer, a plain one, a poor one
+const IVQ=[
+ [`您為甚麼想開一間壽司店？`,`Why did you want to open a sushi shop?`,[[`因為我熱愛壽司，也想讓客人吃得開心。`,`I love sushi, and I want guests to leave happy.`],[`機緣巧合，就做起來了。`,`It just happened, and I went with it.`],[`這一行賺錢比較快。`,`This line of work pays quickly.`]]],
+ [`店裏最讓您自豪的是甚麼？`,`What are you proudest of in the shop?`,[[`每位客人都能吃到新鮮的魚。`,`Every guest eats fresh fish.`],[`我們的價錢相當實惠。`,`Our prices are very fair.`],[`我們是全城最好的，沒有人比得上。`,`We are the best in town and nobody comes close.`]]],
+ [`有客人說等得太久，您怎麼看？`,`Some guests say they waited too long. What do you think?`,[[`我們會努力改進，也歡迎客人提出意見。`,`We will keep improving, and we welcome the feedback.`],[`客人多的時候，等一等也是正常的。`,`When it is busy, a short wait is normal.`],[`不想等的話，可以不來。`,`If they do not want to wait, they need not come.`]]],
+ [`經營上最大的困難是甚麼？`,`What is the hardest part of running the shop?`,[[`人手和成本，但有員工一起撐着，就不那麼難了。`,`Staff and costs, but with my team beside me it is not so hard.`],[`資金一直都很緊張。`,`Money has always been tight.`],[`同行太多，競爭太煩人了。`,`Too many rivals. The competition is a nuisance.`]]],
+ [`您怎樣看待店裏的員工？`,`How do you see the people who work for you?`,[[`他們是店裏最重要的夥伴。`,`They are the most important partners the shop has.`],[`做好自己的工作就可以了。`,`As long as they do their jobs.`],[`人手很容易找，走了一個再請就是。`,`Staff are easy to find. If one leaves, I hire another.`]]],
+ [`對想入行的年輕人，您有甚麼建議？`,`Any advice for young people who want to join this trade?`,[[`先學好基本功，不要怕辛苦。`,`Learn the basics first, and do not fear hard work.`],[`先想清楚自己是不是真的喜歡。`,`First be sure you truly like it.`],[`不要入行，太辛苦了。`,`Do not. It is far too hard.`]]],
+ [`食評家有時會批評您的壽司，您怎麼面對？`,`Critics sometimes pick on your sushi. How do you take it?`,[[`好的壞的，都是進步的機會。`,`Praise or criticism, both help me improve.`],[`有些意見我不太同意，但會聽一聽。`,`I do not agree with all of it, but I listen.`],[`他們根本不懂壽司。`,`They simply do not understand sushi.`]]],
+ [`最後，您將來有甚麼計劃？`,`Finally, what are your plans for the future?`,[[`繼續把店做好，讓更多人認識壽司的好。`,`Keep improving the shop so more people can enjoy good sushi.`],[`想把店面再擴大一點。`,`I would like to make the shop a little bigger.`],[`賺夠了就收工退休。`,`Earn enough, then retire.`]]]];
+// the call: asked at most every two months, and only once heat is open
+function ivAsk(){S.ivNext=gDay()+2*MDAYS;
+ modal(`${spkBlock(who('reporter'))}<p class="bub">${T('老闆你好，我是報館的記者。我們想在 10 日後到店裏做一個採訪，大約會佔用你半日的時間，店裏的客人會少一半左右，生意多少會受到影響。方便嗎？','Hello, I am a reporter. We would like to interview you at the shop in 10 days. It would take about half a day, and about half your guests would be away, so business will take a small hit. Is that all right?')}</p><p class="ds"><b>${T('同意：10 日後採訪，答得好熱度可以升到 100%｜婉拒：沒有變化','Accept: interview in 10 days, and good answers can lift heat to 100% · Decline: nothing changes')}</b></p>`,
+  [{t:T('同意採訪','Accept'),fn:()=>{S.iv={at:gDay()+10};log(T('已答應記者採訪，10 日後到店。','You agreed to an interview in 10 days.'));save()}},{t:T('婉拒','Decline'),ghost:1}])}
+function ivDay(){if(!heatOn()||quiet())return;
+ if(S.iv){if(!ivRun&&gDay()>=S.iv.at&&!S.buyout&&!S.tour&&!cust.some(c=>c.critic&&!c.gone)&&!$('#modal').classList.contains('on'))ivStart();return}
+ if(S.ivNext==null){S.ivNext=gDay()+15;return}
+ if(gDay()>=S.ivNext&&S.life.served>=60&&!S.buyout&&!S.tour&&!$('#modal').classList.contains('on'))ivAsk()}
+function ivStart(){ivRun={ph:'clear',t:0,ord:[]};log(T('記者和攝影師到了，店裏的客人先請到一旁。','The reporter and photographer have arrived. Half the guests step aside.'))}
+function ivStop(){if(!ivRun)return;for(const c of[ivRun.rep,ivRun.cam])if(c&&!c.gone)leave(c);ivRun=null;S.iv=null;S.lull=DAY/4}
+function ivStep(dt){const R=ivRun;R.t+=dt;
+ if(R.ph==='clear'){const L=cust.filter(c=>!c.gone&&!c.iv).sort(()=>Math.random()-.5);L.forEach((c,i)=>{if(i<Math.ceil(L.length/2)){if(dining(c))pay(c);leave(c)}});R.ph='come';R.cd=.6}
+ else if(R.ph==='come'){R.cd-=dt;if(R.cd>0)return;
+  if(!R.rep){const c=spawn({iv:'rep'});if(c)R.rep=c;R.cd=c?1.4:.5}
+  else if(!R.cam){const c=spawn({iv:'cam',near:R.rep.seat});if(c)R.cam=c;R.cd=.5}
+  else R.ph='arrive'}
+ else if(R.ph==='arrive'){if(R.rep.st==='ivSit'&&R.cam.st==='ivCam'){R.ph='pose';R.cd=2.5}}
+ else if(R.ph==='pose'){R.cd-=dt;if(R.cd<=0){R.ph='q';ivQ(0,20)}}
+ else if(R.ph==='end'){if(!cust.includes(R.rep)&&!cust.includes(R.cam)){ivRun=null;S.iv=null;S.lull=DAY/4;S.ivN=(S.ivN||0)+1}}
+ if(R.t>120&&R.ph!=='q'&&R.ph!=='end')ivStop()}
+function ivQ(n,bar,d){const R=ivRun;if(!R)return;if(n>=IVQ.length){ivDone(bar);return}
+ const q=IVQ[n],ord=R.ord[n]||(R.ord[n]=[0,1,2].sort(()=>Math.random()-.5)),prev=R.shown==null?bar:R.shown;R.shown=bar;
+ modal(`${spkBlock(who('reporter'))}<div class="ds" style="margin-top:6px"><b>${T('熱度','Heat')} ${Math.round(bar)}%</b>${d?` <span>${T('（上一題 ','(last answer ')}${d>0?'+':'−'}${Math.abs(d)}${T('）',')')}</span>`:''}</div><div class="ivbar"><i style="width:${Math.round(prev)}%"></i></div><h2>${T(`第 ${n+1}／${IVQ.length} 題`,`Question ${n+1} of ${IVQ.length}`)}</h2><p class="bub">${T(q[0],q[1])}</p>`,
+  ord.map(i=>({t:T(...q[2][i]),ghost:1,fn:()=>ivQ(n+1,clamp(bar+IVV[i],0,100),IVV[i])})));
+ setTimeout(()=>{const e=document.querySelector('#mbox .ivbar i');if(e)e.style.width=Math.round(bar)+'%'},60)}
+function ivDone(bar){const R=ivRun;if(!R)return;let f,h,tx;
+ if(bar>=100){h=100-Math.round(S.trend||0);f=Math.max(2,Math.round(S.fame*.05));S.ivHold=gDay()+20;tx=T('太精彩了！報道一定會很受歡迎。你的熱度升到 100%，而且會維持 20 日。','Wonderful! The story is sure to be popular. Heat jumps to 100% and holds for 20 days.')}
+ else if(bar>=60){h=Math.round((bar-50)/2);f=Math.round(S.fame*.02);tx=T('訪問很順利，稿件這幾天就會刊出，謝謝你！','It went smoothly. The article runs in a few days. Thank you!')}
+ else{h=Math.round((bar-50)/2);f=0;tx=T('謝謝你抽空接受訪問。稿件我們會盡量寫好……','Thank you for your time. We will do our best with the article…')}
+ boost(f,h);R.ph='end';leave(R.rep);leave(R.cam);R.shown=null;
+ modal(`${spkBlock(who('reporter'))}<div class="ds" style="margin-top:6px"><b>${T('熱度','Heat')} ${Math.round(bar)}%</b></div><div class="ivbar"><i style="width:${Math.round(bar)}%"></i></div><p class="bub">${tx}</p><p class="ds" style="display:flex;gap:12px;justify-content:center">${fxTxt(f,h)}</p>`,[{t:T('好的','OK')}])}
+function camPic(g,x,y){rr(g,x-7,y-34,14,10,2,'#2a2a2e',1.2);ell(g,x,y-29,3.4,3.4,'#9fdcf5',1);rr(g,x-3,y-37,6,3.5,1,'#2a2a2e',1)}
+function ivSeat(free,opt){const p=opt.iv==='cam'?opt.near:(chefs.find(a=>a.s&&a.s.owner)||chefs[0]||{x:0,y:0});return free.slice().sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0]}
 function looPerson(g,c){const t=c.looIt;if(!t)return;const q=P(t.x+.5,t.y+.5),lg=looC.getContext('2d'),sg=looS.getContext('2d');lg.setTransform(1,0,0,1,0,0);lg.clearRect(0,0,80,110);
  person(lg,40,92,{...c.look,dir:1,sit:true,low:false,z:10,moving:false,ph:0});sg.clearRect(0,0,16,22);sg.imageSmoothingEnabled=true;sg.drawImage(looC,0,0,16,22);
  g.save();g.imageSmoothingEnabled=true;g.drawImage(looS,q.x-40,q.y-90,80,110);g.restore();
@@ -2848,6 +2895,7 @@ function hapShade(g){const f=hapFx();if(!f||(f.v!=='dark'&&f.v!=='storm')){const
  else{g.strokeStyle='rgba(200,225,255,.5)';g.lineWidth=1.4;g.beginPath();for(let i=0;i<70;i++){const x=(i*97+clock*-520)%(W+80),y=(i*61+clock*900)%(H+60);const X=x<0?x+W+80:x;g.moveTo(X,y-30);g.lineTo(X-12,y-4)}g.stroke()}}
 function newDay(){
  S.day++;S.dayRev=0;S.wx=wxRoll();rankCheck();{const nk=chefs.find(a=>a.noK);if(nk&&kCounters().length>=roleCount('chef'))toast('',T('廚師枱沒有位置站','No room at the counter'),T('老闆，我的廚師枱後面被堵住了，我站不進去。請點擊那張廚師枱按「轉向」，或者移開旁邊的傢俬。','Boss, the space behind my counter is blocked, so I cannot get in. Please tap the counter and turn it, or move the furniture next to it.'),'',{n:sName(nk.s),l:staffLook(nk.s)});else if(nk)toast('',T('沒有廚師枱','No counter'),T('老闆，我還沒有廚師枱，沒法做壽司。可以為我添置一張嗎？','Boss, I still have no counter, so I cannot make sushi. Could you get me one?'),'',{n:sName(nk.s),l:staffLook(nk.s)})}{const nb=bars.find(a=>a.H&&!a.H.it);if(nb&&S.day%5===1)toast('',T('沒有飲品櫃檯','No drinks counter'),T('老闆，我還沒有飲品櫃檯，沒法調製飲品。可以在「建設」的「廚房」為我添置一張嗎？','Boss, I have no drinks counter to work at. Could you get me one in "Shop", under "Kitchen"?'),'',{n:sName(nb.s),l:staffLook(nb.s)})}S.regDay=0;checkTabs();moodDay();hireTutCheck();recArrive();satTalk();hapDay();pmDay();
+ ivDay();
  // news: random, but never more than 8 days without some coverage
  if(!quiet())S.newsCd=(S.newsCd||0)+1;
  if(!quiet()&&(S.newsCd>=8||Math.random()<.1+(S.trend>40?.05:0))){newsEvent();S.newsCd=0}
@@ -2978,6 +3026,7 @@ function heatStep(dt){const t=S.trend||0;if(!S.tabs.ad){S.trend=Math.max(t,100);
  if(!ADS.some(a=>adOn(a.k)))S.trend=Math.max(Math.min(t,HEAT_MIN),t-dt*HEAT_DAY/DAY);
  // a campaign lifts the heat gradually over its first half, then holds it until the campaign ends
  for(const a of ADS)if(adOn(a.k)&&S.ads[a.k]-gDay()>a.dy/2)S.trend=Math.min(100,(S.trend||0)+a.g/(a.dy/2*DAY)*dt);
+ if((S.ivHold||0)>gDay())S.trend=100;// a full interview bar: heat stays at 100% for 20 days
  if(S.trend<HEAT_MIN)S.trend=HEAT_MIN;
  const low=heatLow();if(low&&!S.heatWarn)log(T(`熱度只剩 ${Math.round(S.trend)}%，客人少了，到「廣告」頁宣傳吧`,`Heat is down to ${Math.round(S.trend)}% and guests are thinning out: advertise in the Ads tab`));S.heatWarn=low?1:0}
 const heatLow=()=>!!S.tabs.ad&&Math.round((S.trend||0)*100)<=HEAT_LOW*100;
@@ -2997,11 +3046,13 @@ function step(dt){
  // a buy-out clears the shop first: guests mid-meal pay and go, the rest leave, and the star walks in once it is empty
  if(S.buyout&&S.buyout.on){if(!S.buyout.done){for(const c of cust)if(!c.gone){if(dining(c))pay(c);leave(c)}if(!cust.length){S.buyout.done=1;spawn({star:S.buyout.reg})}}}
  else if(S.tour)tourStep(dt);
+ else if(ivRun)ivStep(dt);
  else if(S.lull>0)S.lull-=dt;
  else{const gap=wantSeats()-Object.keys(occ).length;spawnAcc=gap>0?spawnAcc+dt*Math.max(.15,gap/3):0;if(spawnAcc>=1){spawnAcc-=1;spawn()}}
  critStep(dt);
  if(S.limWin&&(S.limWin.t-=dt)<=0&&!$('#modal').classList.contains('on')){const o=S.limWin;S.limWin=null;limWinPop(o)}
  for(const c of cust){if(c.star)c.inT=(c.inT||0)+dt;
+  if(c.iv&&c.st!=='out'){if(c.st==='in'&&move(c,2.2,dt)){c.st=c.iv==='rep'?'ivSit':'ivCam';c.dir=c.seat.f}continue}
   if(c.st==='in'){if(move(c,2.2,dt)){if(looTurn(c))continue;c.st='wait';const fv=c.reg!=null&&S.dl[REG[c.reg].fav]?DISH.find(d=>d.k===REG[c.reg].fav):null;c.dish=fv||(()=>{const L=DISH.filter(d=>S.dl[d.k]),P=L.filter(primeD),O=L.filter(d=>!primeD(d)),F=O.filter(d=>locLike(d.k));return P.length&&(!O.length||Math.random()<.4)?pick(P):F.length&&Math.random()<.35?pickLv(F):pickLv(O.length?O:L)})();orders.push({c,d:c.dish});wishMiss(c)}}
   else if(c.st==='wait'){c.wait+=dt;if(c.wait>(c.star?150:45))leave(c,1)}
   else if(c.st==='eat'){c.eatT-=dt;if(c.eatT<=0)afterMeal(c)}
@@ -3703,10 +3754,10 @@ function draw(){
  for(const c of cust){if(c.st==='eat'){const it=c.seat.it,F=DV4[c.seat.f],px=c.seat.x+F[0]*(seatKind(it.k)===3?.66:.72),py=c.seat.y+F[1]*(seatKind(it.k)===3?.66:.72),hh=tblH(it.k),left=Math.ceil(c.eatT/c.eatMax*3),d=c.dish;
   parts.push({d:seatKind(it.k)===3?it.x+it.y+2.01:Math.floor(px)+Math.floor(py)+1.01,f:()=>{const m=P(px,py);ell(g,m.x,m.y-hh,6.5,3,'#fff',1);for(let i=0;i<left;i++)sushi(g,m.x-3.5+i*3.4,m.y-hh-1.5,d,.24);if(primeD(d))primeSpark(g,m.x,m.y-hh-3,9)}})}
   if(c.st==='inLoo'){parts.push({d:c.x+c.y+.02,f:()=>looPerson(g,c)});continue}
-  const seated=['wait','eat','dWait','drink'].includes(c.st);
+  const seated=c.st==='ivSit'||['wait','eat','dWait','drink'].includes(c.st);
 
   parts.push({d:c.x+c.y+.005,f:()=>{const q=P(c.x,c.y),zz=seated?c.seat.z:0,gl=c.reg!=null&&(c.star||regSt(REG[c.reg]).u);if(gl)regGlow(g,q.x,q.y-zz,c);
-  person(g,q.x,q.y-zz,{...c.look,dir:seated?c.seat.f:c.dir,sit:seated,low:zz<8,z:zz,tbl:seated,moving:!seated&&c.st!=='wash',carry:c.st==='wash',ph:clock*12,sip:c.st==='drink'&&c.dk?{up:Math.max(0,Math.sin(c.dt*2.6)),d:c.dk}:null,eat:c.st==='eat'?{p:1-c.eatT/c.eatMax,dish:c.dish,seed:c.seed}:null});if(gl)regStar(g,q.x,q.y-zz,c);}})}
+  person(g,q.x,q.y-zz,{...c.look,dir:seated?c.seat.f:c.dir,sit:seated,low:zz<8,z:zz,tbl:seated,moving:!seated&&c.st!=='wash',carry:c.st==='wash',ph:clock*12,sip:c.st==='drink'&&c.dk?{up:Math.max(0,Math.sin(c.dt*2.6)),d:c.dk}:null,eat:c.st==='eat'?{p:1-c.eatT/c.eatMax,dish:c.dish,seed:c.seed}:null});if(c.iv==='cam')camPic(g,q.x,q.y-zz);if(gl)regStar(g,q.x,q.y-zz,c);}})}
  for(const w of waiters)parts.push({d:w.x+w.y+.005,f:()=>{const q=P(w.x,w.y),cr=w.o&&w.st==='go',mv=w.path.length>0;
   person(g,q.x,q.y,{...staffLook(w.s),eye:EYES[(w.s.c+4)%6],dir:w.dir,moving:mv,ph:clock*12,carry:cr||dkCarry(w)});if(dkCarry(w))dkHand(g,w,q);
   if(cr){const fx=(w.dir===1||w.dir===2)?-13:13;// one plate, or a long tray with everything for this trip side by side
@@ -3803,7 +3854,7 @@ function layOut(keep){if(!layM)return;const L=layM;layM=null;sel=null;moving=nul
   for(const c of cust){if(c.gone||!c.seat||!c.seat.it)continue;const it=c.seat.it;
    if(!S.items.includes(it)){if(occ[c.seat.id]===c)delete occ[c.seat.id];c.gone=true;c.st='out';c.path=[];c.x=DOOR().x+.5;c.y=DOOR().y+.5;continue}
    const d=seatDefs(it)[+c.seat.id.split(':')[1]];if(!d)continue;Object.assign(c.seat,{x:it.x+d.dx,y:it.y+d.dy,f:d.f,z:d.z});
-   if(['wait','eat','dWait','drink'].includes(c.st)){c.x=c.seat.x;c.y=c.seat.y}else if(c.st==='in')c.path=route(c.x,c.y,c.seat.x,c.seat.y)}
+   if(['wait','eat','dWait','drink','ivSit','ivCam'].includes(c.st)){c.x=c.seat.x;c.y=c.seat.y}else if(c.st==='in')c.path=route(c.x,c.y,c.seat.x,c.seat.y)}
   for(let i=cust.length-1;i>=0;i--)if(cust[i].gone&&!cust[i].path.length)cust.splice(i,1);
   for(const t of S.trash||[])if(blockedT(Math.floor(t.x),Math.floor(t.y))){const p=trashSpot(t.x,t.y);if(p){t.x=p.x;t.y=p.y}}}
  doorChanged();syncStaff();reroute();save();render()}
@@ -4096,7 +4147,7 @@ function seatAt(t,mv,k,r0){const at=r=>onTable(k)?{x:t.x-DV4[r][0],y:t.y-DV4[r][
 function seatSide(x,y,mv,k,r0){const N=ROTATES[k]||1;for(let i=0;i<N;i++){const r=(r0+i)%N;if(canPlace(x,y,mv,k,r))return r}return r0}
 function rotateSel(it){if(!ROTATES[it.k])return;it.r=seatKind(it.k)&&S.items.includes(it)?seatTurn(it):nextRot(it.k,rot(it));if(isKC(it.k)){syncStaff();reroute()}
  for(const c of cust)if(c.seat&&c.seat.it===it&&!c.gone){const d=seatDefs(it)[+c.seat.id.split(':')[1]];if(!d)continue;
-  Object.assign(c.seat,{x:it.x+d.dx,y:it.y+d.dy,f:d.f,z:d.z});if(['wait','eat','dWait','drink'].includes(c.st)){c.x=c.seat.x;c.y=c.seat.y}else if(c.st==='in'&&c.path.length)c.path[c.path.length-1]={x:c.seat.x,y:c.seat.y}}
+  Object.assign(c.seat,{x:it.x+d.dx,y:it.y+d.dy,f:d.f,z:d.z});if(['wait','eat','dWait','drink','ivSit','ivCam'].includes(c.st)){c.x=c.seat.x;c.y=c.seat.y}else if(c.st==='in'&&c.path.length)c.path[c.path.length-1]={x:c.seat.x,y:c.seat.y}}
  save();render()}
 // big unlock pop-up that says what you did to earn it
 // rename pop-up: input pre-filled with a suggestion, tap a chip to use another
