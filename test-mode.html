@@ -846,7 +846,7 @@ const COLS=()=>4+extTot()+(S.gC||0),DEP=()=>3+extTot()+(S.gD||0),ROWS=()=>DEP()+
 // the last four works only ask you to stay famous (a little under what the biggest shop itself took): money, months and guests set the pace there
 // every extension costs more than the one before; the big ones in between are SHOP[n].cost (5,000 / 28,000 / 220,000 / 1,000,000)
 // ten extensions in all, each one adds a row and a column; every second one (the big ones) also lifts the shop to the next rank
-const EXTCOST=[600,5000,6500,28000,35000,220000,250000,1000000,1100000,1400000],EXTFAME=[75,150,600,1050,2475,3900,5550,7200,8100,9600];
+const EXTCOST=[600,20000,40000,120000,200000,700000,1000000,3000000,4000000,5000000],EXTFAME=[75,150,600,1050,2475,3900,5550,7200,8100,9600];
 const extMaxS=()=>S.shop<4?1:2,isBig=()=>(S.ext||0)>=extMaxS()&&S.shop<4;
 function extInfo(){const n=extTot()+1;return{cost:EXTCOST[n-1],fame:EXTFAME[n-1],n,big:isBig()}}
 const mIdx=()=>(S.year-1)*12+S.month;
@@ -1701,7 +1701,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v216';
+const GAMEV='v217';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
