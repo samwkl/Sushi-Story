@@ -850,7 +850,7 @@ const COLS=()=>4+extTot()+(S.gC||0),DEP=()=>3+extTot()+(S.gD||0),ROWS=()=>DEP()+
 const EXTCOST=[600,20000,40000,120000,200000,700000,1000000,3000000,4000000,5000000],EXTFAME=[75,150,600,1050,2475,3900,5550,7200,8100,9600];
 const extMaxS=()=>S.shop<4?1:2,isBig=()=>(S.ext||0)>=extMaxS()&&S.shop<4;
 // fame cannot climb past what the next extension asks for; it keeps growing only after you extend (what you already have is kept)
-const fameCap=()=>extTot()>=EXTMAX?1/0:EXTFAME[extTot()],fameFull=()=>S.fame>=fameCap();
+const fameCap=()=>S.noCap||extTot()>=EXTMAX?1/0:EXTFAME[extTot()],fameFull=()=>S.fame>=fameCap();
 // paid offers that only raise fame are not worth offering while fame is already at the cap (the heat part still counts once heat is open)
 const fameWorth=()=>!fameFull()||heatOn();
 function fameClamp(){const c=fameCap();if(S.fame>c)S.fame=Math.max(c,Math.min(S.fame,S._fp==null?S.fame:S._fp));S._fp=S.fame}
@@ -1707,7 +1707,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v220';
+const GAMEV='v221';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -5058,6 +5058,7 @@ log(DISH.some(d=>S.dl[d.k])?T('今天開業，加油！','Open for business. Goo
 // ---- hidden test panel (only with ?test=1) ----
 function testPanel(){const B=(k,zh,en)=>`<button class="btn alt" data-tst="${k}">${T(zh,en)}</button>`,G=a=>`<div class="tgrid">${a.join('')}</div>`;
  modal(`<h2>${T('測試面板','Test panel')}</h2><p class="ds">${T('只在網址加上 ?test=1 時出現。使用獨立存檔，不會影響正式進度。','Only appears with ?test=1 in the address. Uses a separate save, so real progress is untouched.')}</p>
+ <h3>${T('新功能','New features')}</h3>${G([B('tabsAll','開放全部分頁（含廣告／熱度）','Open every tab (incl. Ads and heat)'),B('gdReset','重播新功能教學','Replay the new-feature guides'),B('ivAsk','記者來電：邀請採訪','Reporter calls: interview invitation'),B('ivGo','立即開始採訪（需有座位）','Start the interview now (needs seats)'),B('ivHold0','取消 20 日滿熱度','Cancel the 20-day full heat'),B('capOff','人氣上限：開／關','Fame cap on / off'),B('extReady','擴建條件全部達成','Meet every extension requirement'),B('skills','員工全部獲得技能','Give every staff a skill'),B('achAll','成就全部可領取','Make every achievement claimable'),B('heatLow','熱度跌到 30（冷清提示）','Heat down to 30 (quiet-shop tip)'),B('day10','快進 10 日','Skip 10 days')])}
  <h3>${T('資源','Resources')}</h3>${G([B('money','資金 +¥1,000,000','Money +¥1,000,000'),B('fm','人氣 +500','Fame +500'),B('rp','研究點 +500','Research +500'),B('td','熱度 100','Trend 100')])}
  <h3>${T('店舖','Shop')}</h3>${G([0,1,2,3,4].map(i=>B('shop'+i,`擴建 ${i*2} 次`,`${i*2} extensions`)).concat(B('ext','擴建 +1','Extend +1'),B('all','解鎖全部研究及供應商','Unlock all research and suppliers'),B('staff','員工能力全滿','Max staff abilities'),B('items','解鎖全部傢俬','Unlock all furniture')))}
  <h3>${T('事件','Events')}</h3>${G(CHOICES.map((c,i)=>B('ch'+i,c.t[0],c.t[1])).concat(B('buyNow','今日立即包場','Buy-out today'),B('critic','食評家到店','Critic visits'),B('news','新聞報道','News story')))}
@@ -5070,7 +5071,7 @@ function testPanel(){const B=(k,zh,en)=>`<button class="btn alt" data-tst="${k}"
  <h3>${T('時間','Time')}</h3>${G([B('day','下一日','Next day'),B('month','跳到月尾結算','Jump to month end'),B('sp1','正常速度','Normal speed'),B('sp5','5 倍速度','5× speed')])}
  <h3>${T('存檔','Save')}</h3>${G([B('reset','重設測試存檔','Reset test save')])}`,[{t:T('關閉','Close')}])}
 function testAct(k){const closeP=()=>$('#modal').classList.remove('on');let msg=T('完成','Done');
- if(k==='money')S.money+=1e6;if(k==='fm')S.fame+=500;if(k==='rp')S.rp+=500;if(k==='td')S.trend=100;
+ if(k==='money')S.money+=1e6;if(k==='fm'){S.fame+=500;S._fp=S.fame}if(k==='rp')S.rp+=500;if(k==='td')S.trend=100;
  if(k.startsWith('shop')){S.shop=+k.slice(4);S.ext=0;if(S.shop>=1){S.ownF.wood=1;S.ownW.wood=1}S.items=S.items.filter(i=>ITEM[i.k].wall?i.y<ROWS():inRoom(i.x,i.y));streetC=null;bgC=null;syncStaff();fitCam();msg=NM(SH())}
  if(k==='ext'&&extTot()<10){if(isBig()){S.shop++;S.ext=0;if(S.shop>=1){S.ownF.wood=1;S.ownW.wood=1}syncStaff()}else S.ext=(S.ext||0)+1;streetC=null;bgC=null;fitCam();extFx={end:clock+6}}
  if(k==='all'){RES.forEach(r=>{S.res[r.k]=1;if(r.k.startsWith('d_'))S.dl[r.k.slice(2)]=S.dl[r.k.slice(2)]||1});SUP.forEach(s=>{S.sup[s.k]=1;S.supSeen[s.k]=1});syncStaff()}
@@ -5081,6 +5082,17 @@ function testAct(k){const closeP=()=>$('#modal').classList.remove('on');let msg=
  if(k==='buyNow'){const r=lockedReg('s')||REG.find(r=>r.u==='s');S.buyout={reg:r.id,wait:0,on:1};msg=T('今日由'+r.n+'包場','Buy-out by '+r.ne)}
  if(k==='critic'){critic=true;spawn()}
  if(k==='news')newsEvent();
+ if(k==='tabsAll'){for(const t of ['ad','build','deco','menu','mkt','staff','res','goal','fr','reg','ach','rv'])S.tabs[t]=1;applyTabs()}
+ if(k==='gdReset'){S.fg={s125:1};S.gOn=0;msg=T('新功能教學會在條件達成時再次出現','Guides will appear again when their conditions are met')}
+ if(k==='ivAsk'){S.tabs.ad=1;applyTabs();S.ivNext=gDay();S.iv=null;closeP();ivAsk();return}
+ if(k==='ivGo'){S.tabs.ad=1;applyTabs();if(!useSeats().length||useSeats().length<2)msg=T('請先放置至少兩個座位','Place at least two seats first');else{closeP();ivRun=null;S.iv={at:gDay()};ivStart();return}}
+ if(k==='ivHold0'){S.ivHold=0;msg=T('已取消','Cancelled')}
+ if(k==='capOff'){S.noCap=!S.noCap;msg=S.noCap?T('人氣上限：已關閉','Fame cap: OFF'):T('人氣上限：已開啟','Fame cap: ON')}
+ if(k==='extReady'&&extTot()<EXTMAX){const x=extInfo();S.noCap=0;S.fame=Math.max(S.fame,x.fame);S._fp=S.fame;S.extAt=mIdx()-9;S.extSv=S.life.served-50*x.n;S.money+=x.cost;msg=T('已滿足條件，座位不足請自行擺放','Requirements met; place more seats yourself if the seat rule is not met')}
+ if(k==='skills'){const ks=Object.keys(SKL);S.staff.filter(s=>!s.owner).forEach((s,i)=>{const f=ks.filter(k=>skFit(s,k));s.sk=f[i%f.length]});msg=S.staff.some(s=>!s.owner)?T('已分配技能','Skills given'):T('請先聘請員工','Hire someone first')}
+ if(k==='achAll'){S.achR=S.achR||{};ACH.forEach(a=>{if(!S.ach[a[0]])S.achR[a[0]]=1});S.tabs.ach=1;applyTabs()}
+ if(k==='heatLow'){S.tabs.ad=1;applyTabs();S.trend=30;S.heatTalk=0;S.heatWarn=0}
+ if(k==='day10'){closeP();for(let i=0;i<10;i++)newDay();save();render();return}
  if(k==='reg'){regPend=true;spawn()}
  if(k==='regU'){const l=REG.filter(r=>r.st<=S.shop&&!regSt(r).u);if(l.length){closeP();unlockReg(pick(l),pick(['v','m','c']),sName(S.staff[0]));return}}
  if(k==='regAll')REG.forEach(r=>{const st=regSt(r);st.u=1;st.seen=1;st.why=st.why||r.u;st.x=st.x||sName(S.staff[0])});
