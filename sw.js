@@ -1,9 +1,9 @@
 // Offline support. The game page is fetched from the network first, so a new version
 // shows up on the next open; the cached copy is only used when there is no connection.
-const CACHE = 'sushi-game-v17-sprites';
+const CACHE = 'sushi-game-v18-sprites';
 const SPRITES = [].concat(
   [1,7,5,3].flatMap(k => [0,1,2,3,4,5,6,7,8].map(i => 'char_make_' + k + '_' + i).concat([0,1,2,3,4,5,6,7,8].map(i => 'char_slice_' + k + '_' + i)).concat([0,1,2,3,4,5,6,7,8].map(i => 'char_hold_' + k + '_' + i)).concat([0,1,2,3,4,5,6,7,8].map(i => 'char_ws_' + k + '_' + i)).concat([0,1,2,3,4,5,6,7].map(i => 'char_chefwalk_' + k + '_' + i))),
-  [1,7,5,3].flatMap(k => Array.from({length: (k === 1 || k === 7) ? 11 : 9}, (_, i) => 'char_eat_' + k + '_' + i).concat(Array.from({length: 9}, (_, i) => 'char_chew_' + k + '_' + i)).concat(['char_tb_' + k + '_0', 'char_tb_' + k + '_1'])),
+  [1,7,5,3].flatMap(k => Array.from({length: (k === 1 || k === 7) ? 11 : 9}, (_, i) => 'char_eat_' + k + '_' + i).concat(Array.from({length: 9}, (_, i) => 'char_chew_' + k + '_' + i))),
   [1,7,5,3].flatMap(k => [0,1,2,3,4,5,6,7].map(i => 'char_walk_' + k + '_' + i)),
   [0,1,2,3,4,5,6,7].map(i => 'char_idle_dir' + i)
 ).map(n => 'assets/sprites/' + n + '.png');
