@@ -3205,6 +3205,8 @@ function pixelArt(key,w,h,draw,ox=0,oy=0,ol=true){let c=PXC[key];if(!c){c=docume
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=(j*w+i)*4;if(o[k+3]>110){a[k+3]=255;for(let q=0;q<3;q++)a[k+q]=Math.min(255,Math.round(o[k+q]/28)*28)}else{a[k+3]=0;let n=false;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const x2=i+dx,y2=j+dy;if(x2>=0&&y2>=0&&x2<w&&y2<h&&o[(y2*w+x2)*4+3]>110)n=true}if(n&&ol){a[k]=42;a[k+1]=26;a[k+2]=20;a[k+3]=255}}}
   x.putImageData(im,0,0);PXC[key]=c}return c}
 function pxPlate(g,x,y){const c=pixelArt('plate',22,12,t=>{ell(t,0,0,7,3.4,'#e6dccb',1);ell(t,0,-.5,6,2.6,'#fffaf0');ell(t,0,-.4,4.2,1.7,'#f1eadb')});g.save();g.imageSmoothingEnabled=false;g.drawImage(c,Math.round(x-11),Math.round(y-6));g.restore()}
+// a plate of three pieces, the same look wherever it is held or put down (x,y is the plate centre)
+function trio(g,x,y,d){for(let i=0;i<3;i++)sushi(g,x-3.5+i*3.4,y-1.5,d,.24)}
 function sushi(g,cx,cy,d,s=1){const w=Math.ceil(46*s)+4,h=Math.ceil(36*s)+4,c=pixelArt('s|'+d.k+'|'+(d.c||'')+'|'+s.toFixed(2),w,h,x=>sushiV(x,0,0,d,s),0,Math.round(h*.1),s>=.4);g.save();g.imageSmoothingEnabled=false;g.drawImage(c,Math.round(cx-w/2),Math.round(cy-h/2-h*.1));g.restore()}
 function sushiV(g,cx,cy,d,s=1){
  if(ORGD[d.k]&&ORGD[d.k]!=='avocado'){const o=orgK(d.k);if(o)d={...d,c:o.c}}
@@ -3365,7 +3367,7 @@ function person(g,sx,sy,o){
    walkArm=(x,k)=>{const a=x<0?.12:-.12,m=1+.24*k;arm(g,x,-25,a,a-.3,x<0?far:body,hand,5*m,5.5*m)},// arms swing toward and away from the viewer, so the hand gets longer or shorter instead of waving sideways
    hang=(x,a)=>arm(g,x,-25,a,a-.3,x<0?far:body,hand),reach=(sx,ty)=>{const lx=scr(sx),near=lx>0?SR:SL;ikArm(g,near,-25,lx,ty,near<0?far:body,hand);return near<0?SR:SL};
   if(plateArm){// one hand holds the plate in front of the chest, the other uses the chopsticks
-   ikArm(g,SL,-25,-.5,-19.5,far,hand);const d=o.eat.dish,left=Math.ceil((1-o.eat.p)*3);ell(g,1.5,-19,7.5,3,'#fff',1);for(let i=0;i<left;i++)sushi(g,-1.5+i*3.2,-20.5,d,.26)}
+   ikArm(g,SL,-25,-.5,-19.5,far,hand);const d=o.eat.dish,left=Math.ceil((1-o.eat.p)*3);pxPlate(g,1.5,-19);for(let i=0;i<left;i++)sushi(g,-1.5+i*3.4,-20.5,d,.24)}
   else if(o.eat)hang(SL,front?-.45:.12);
   else if(o.sip)(o.sit&&front)?ikArm(g,SL,-25,-9.8,-14.6,far,hand,5.5,6.2,0,3.7):hang(SL,front?-.2:.12);
   else if(o.carry){o.moving?walkArm(SL,front?p:-p):hang(SL,.1+sa*.6);ikArm(g,SR,-25,12,-21,body,hand)}
@@ -3859,11 +3861,11 @@ function draw(){
  for(const a of chefs){parts.push({d:a.x+a.y+.005,f:()=>{const q=P(a.x,a.y),mv=a.path.length>0,cooking=a.st==='cook';
    personW(g,q.x,q.y,{key:a,...staffLook(a.s),eye:EYES[(a.s.c+2)%6],dir:a.dir,moving:mv,ph:clock*12,cook:cooking?1-a.t/a.T:null,dish:a.o&&a.o.d,carry:a.st==='deliver'||dkCarry(a)});if(dkCarry(a))dkHand(g,a,q);
    if(a.noK){const by=q.y-58+Math.sin(clock*3)*1.5,bx=q.x+15;rr(g,bx-8,by,16,16,8,'#fff',1.2);g.fillStyle='#c0392b';g.font='900 12px sans-serif';g.textAlign='center';g.fillText('?',bx,by+12.5)}
-   if(a.st==='deliver'){const fx=(a.dir===1||a.dir===2)?-13:13;const px=USE_SPRITES&&a._hx!=null?a._hx:q.x+fx,py=USE_SPRITES&&a._hy!=null?a._hy+2:q.y-23;ell(g,px,py,9,4,'#fff',1);sushi(g,px,py-3,a.o.d,.55);if(primeD(a.o.d))primeSpark(g,px,py-5,11)}
+   if(a.st==='deliver'){const fx=(a.dir===1||a.dir===2)?-13:13;const px=USE_SPRITES&&a._hx!=null?a._hx:q.x+fx,py=USE_SPRITES&&a._hy!=null?a._hy+2:q.y-23;pxPlate(g,px,py);trio(g,px,py,a.o.d);if(primeD(a.o.d))primeSpark(g,px,py-5,11)}
    if(cooking){rr(g,q.x-14,q.y-76,28,6,3,'rgba(0,0,0,.35)');rr(g,q.x-14,q.y-76,28*(1-a.t/a.T),6,3,'#6fd36a')}
    if(tags)nameTag(g,q.x,q.y-80-(cooking?8:0),sName(a.s))}});
   if(a.st==='cook')parts.push({d:(a.H?a.H.kd:Math.floor(a.x)+1)+1.03,f:()=>cookOverlay(g,a)});}
- for(const o of ready)if(!o.c.gone)parts.push({d:(o.kd??Math.floor(o.x)+1)+1.01,f:()=>{const q=P(o.x,o.y??1.66);ell(g,q.x,q.y-24,11,5,'#fff',1);sushi(g,q.x,q.y-27,o.d,.6);if(primeD(o.d))primeSpark(g,q.x,q.y-29,12)}});
+ for(const o of ready)if(!o.c.gone)parts.push({d:(o.kd??Math.floor(o.x)+1)+1.01,f:()=>{const q=P(o.x,o.y??1.66);pxPlate(g,q.x,q.y-24);trio(g,q.x,q.y-24,o.d);if(primeD(o.d))primeSpark(g,q.x,q.y-29,12)}});
  for(const c of cust){if(c.st==='eat'){const it=c.seat.it,F=DV4[c.seat.f],px=c.seat.x+F[0]*(isCh(it.k)?.78:seatKind(it.k)===3?.66:.72),py=c.seat.y+F[1]*(isCh(it.k)?.78:seatKind(it.k)===3?.66:.72),hh=isCh(it.k)&&(tableOf(it)||{}).k==='otable'?FO_H:tblH(it.k),left=Math.ceil(c.eatT/c.eatMax*3),d=c.dish;
   parts.push({d:seatKind(it.k)===3?it.x+it.y+2.01:Math.floor(px)+Math.floor(py)+1.01,f:()=>{const m=P(px,py);pxPlate(g,m.x,m.y-hh);for(let i=0;i<left;i++)sushi(g,m.x-3.5+i*3.4,m.y-hh-1.5,d,.24);if(primeD(d))primeSpark(g,m.x,m.y-hh-3,9)}})}
   if(c.st==='inLoo'){parts.push({d:c.x+c.y+.02,f:()=>looPerson(g,c)});continue}
@@ -3874,8 +3876,8 @@ function draw(){
  for(const w of waiters)parts.push({d:w.x+w.y+.005,f:()=>{const q=P(w.x,w.y),cr=w.o&&w.st==='go',mv=w.path.length>0;
   personW(g,q.x,q.y,{key:w,...staffLook(w.s),eye:EYES[(w.s.c+4)%6],dir:w.dir,moving:mv,ph:clock*12,carry:cr||dkCarry(w)});if(dkCarry(w))dkHand(g,w,q);
   if(cr){const fx=(w.dir===1||w.dir===2)?-13:13;// one plate, or a long tray with everything for this trip side by side
-   const L=[w.o,...(w.q||[])],n=L.length-1,sd=fx<0?-1:1;ell(g,q.x+fx+sd*n*5.5,q.y-23,9+n*6,4+n*.4,n?'#b5713d':'#fff',1);
-   L.forEach((o,i)=>sushi(g,q.x+fx+sd*i*11,q.y-26,o.d,.55));if(primeD(w.o.d))primeSpark(g,q.x+fx,q.y-28,11)}
+   const L=[w.o,...(w.q||[])],n=L.length-1,sd=fx<0?-1:1;if(n)ell(g,q.x+fx+sd*n*7,q.y-23,9+n*8,4+n*.4,'#b5713d',1);
+   L.forEach((o,i)=>{if(!n)pxPlate(g,q.x+fx,q.y-23);trio(g,q.x+fx+sd*i*14,q.y-23,o.d)});if(primeD(w.o.d))primeSpark(g,q.x+fx,q.y-28,11)}
   if(tags)nameTag(g,q.x,q.y-64,sName(w.s))}});
  for(const w of cleaners)parts.push({d:w.x+w.y+.005,f:()=>{const q=P(w.x,w.y),mv=w.path.length>0,sw=Math.sin(clock*(w.work>0?14:5))*4;
   personW(g,q.x,q.y,{key:w,...staffLook(w.s),eye:EYES[(w.s.c+1)%6],dir:w.dir,moving:mv,ph:clock*12});
@@ -3929,12 +3931,12 @@ function pixFish(g,cx,cy,s){const K='#000004';g.save();g.translate(Math.round(cx
 function cookOverlay(g,a){
  const H=a.H||{fx:0,fy:1},bx=a.x+H.fx*.48,by=a.y+H.fy*.48;
  const h=S.shop?24:22,pr=1-a.t/a.T,d=a.o?a.o.d:DISH[0],q=P(a.x,a.y),SPB=USE_SPRITES&&a.s.owner,body=SPB?'#f4f4f8':a.s.owner?'#5a6b7a':'#f7f7f7',skin=SPB?'#fcb884':'#f7d4ae';
- if(!(SPB&&pr<.5))boxC(g,bx-.34,by-.16,.6,.32,h,2.5,'#f0d6a8','#c9a46e','#a8854f',.8);
+ if(!(SPB&&pr<.5)){const BW=50,BH=36,oy=Math.round(h+2),bc=pixelArt('board|'+h,BW,BH,x=>{x.translate(-P(0,0).x,-P(0,0).y);boxC(x,-.34,-.16,.6,.32,h,2.5,'#f0d6a8','#c9a46e','#a8854f',1)},0,oy),bp=P(bx,by);g.save();g.imageSmoothingEnabled=false;g.drawImage(bc,Math.round(bp.x-BW/2),Math.round(bp.y-BH/2-oy));g.restore()}
  const c=P(bx-.04,by),top=c.y-h-2.5;let hk,ho;
  if(pr<.5){const chop=Math.abs(Math.sin(clock*22))*4,f=P(bx-.22,by-.03);if(!SPB){rr(g,f.x-7,f.y-h-9,12,6,2,d.c,.8);g.fillStyle='rgba(255,255,255,.5)';g.fillRect(f.x-5,f.y-h-8,8,1.2);
   for(let i=0;i<Math.floor(pr*10);i++)rr(g,c.x+2+i*1.8,top-3,1.8,3.2,.6,d.c,.4)}
   const sl=(clock*2.4)%1,pull=sl<.65?sl/.65:1-(sl-.65)/.35,lift=sl<.65?0:Math.sin((sl-.65)/.35*Math.PI)*2.5;ho={x:f.x-4,y:f.y-h-8};hk={x:q.x+7+Math.sin(clock*4.2)*4.5,y:q.y-17}}// hand and knife slide left and right together in a straight line// the knife is held upright beside the fish and chops down onto it (reference animation)
- else{const k=(pr-.5)*2,b=Math.abs(Math.sin(clock*12))*1.5;ell(g,c.x,top-2.5,4,2.6,'#fffaf0',.8);if(k>.45)rr(g,c.x-4.5,top-6,9,3,1.4,d.c,.6);
+ else{const k=(pr-.5)*2,b=Math.abs(Math.sin(clock*12))*1.5;{const rc=pixelArt('rice',14,9,t=>ell(t,0,0,4.2,2.7,'#fffaf0',1));g.save();g.imageSmoothingEnabled=false;g.drawImage(rc,Math.round(c.x-7),Math.round(top-2.5-4.5));g.restore()}if(k>.45)rr(g,c.x-4.5,top-6,9,3,1.4,d.c,.6);
   if(k>.85){g.save();g.translate(c.x+10,top-2);sushi(g,0,0,d,.3);g.restore()}const turn=Math.sin(clock*7)*.8,press=Math.max(0,Math.sin(clock*8.5))*2.2;ho={x:c.x-3+turn,y:top-3.5};hk={x:c.x+2.6-turn,y:top-7.5+press}}
  // both arms are two-bone chains that follow the hands, so the elbows bend and the hands never come loose
  const LR=13,fit=(sh,hd)=>{const dx=hd.x-sh.x,dy=hd.y-sh.y,m=Math.hypot(dx,dy);return m>LR?{x:sh.x+dx*LR/m,y:sh.y+dy*LR/m}:hd};
