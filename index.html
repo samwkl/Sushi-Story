@@ -3225,7 +3225,7 @@ function arm(g,x,y,a1,a2,col,skin,l1=5,l2=5.5){
 }
 function person(g,sx,sy,o){
  const dir=o.dir??1,front=dir<2,flip=dir===1||dir===2,p=o.moving?Math.sin(o.ph||0):0;
- ell(g,sx,sy+(o.sit?o.z||0:0),11,4.5,'rgba(0,0,0,.22)');
+ ell(g,sx,sy+(o.sit?o.z||0:0),11,4.5,'rgba(0,0,0,.16)');ell(g,sx,sy+(o.sit?o.z||0:0)+.3,7.2,3,'rgba(0,0,0,.16)');// soft two-step shadow
  g.save();g.translate(sx,sy-(o.moving?Math.abs(p)*1.5:0)+(o.sit?9:0));if(flip)g.scale(-1,1);
  const skin=o.skin||SKIN[0],skD=shade(skin,-.14),body=o.body,pants=o.pants||'#3a3a4a',hair=o.hair||'#2b2118',hairD=shade(hair,-.4),sw=p*.55,kind=o.kind,
   fem=!!(o.skirt||o.hs===1||o.hs===4),hand=kind==='cleaner'?'#f2c12e':skin,top=o.top??(String(body).charCodeAt(3)%4),shoe=kind==='chef'?'#3a3a3a':'#2a2230',cap=o.cap||'#ffffff',capD=shade(cap,-.16);
@@ -3268,7 +3268,7 @@ function person(g,sx,sy,o){
  // ---- torso: shoulders, waist, soft side shading ----
  if(!kind&&top===2)ell(g,front?-3:1,-27,6,3.2,shade(body,-.12),1);// hood
  g.beginPath();g.moveTo(-6.6,-27);g.quadraticCurveTo(-8.8,-26.6,-8.5,-23);g.lineTo(-7.8,-12.6);g.quadraticCurveTo(0,-11.2,7.8,-12.6);g.lineTo(8.5,-23);g.quadraticCurveTo(8.8,-26.6,6.6,-27);g.quadraticCurveTo(0,-28.4,-6.6,-27);g.closePath();
- g.fillStyle=body;g.fill();g.save();g.clip();g.fillStyle='rgba(0,0,0,.14)';g.fillRect(-9.5,-29,4.2,18);g.fillStyle='rgba(255,255,255,.14)';g.fillRect(2.5,-28,2.6,15);g.restore();
+ g.fillStyle=body;g.fill();g.save();g.clip();g.fillStyle='rgba(0,0,0,.14)';g.fillRect(-9.5,-29,4.2,18);g.fillStyle='rgba(255,255,255,.14)';g.fillRect(2.5,-28,2.6,15);g.fillStyle='rgba(0,0,0,.09)';g.fillRect(-9.5,-16,19,4);g.fillStyle='rgba(0,0,0,.1)';g.fillRect(-9.5,-28.6,19,1.8);g.restore();
  g.lineWidth=1.2;g.strokeStyle=OL;g.stroke();
  // ---- hips: trousers with belt, or a pleated skirt ----
  if(o.skirt){poly(g,[[-8,-16],[8,-16],[10.5,-8.5],[-10.5,-8.5]],pants,1);line(g,[[-3,-15],[-4,-9]],shade(pants,-.25),.8);line(g,[[3,-15],[4,-9]],shade(pants,-.25),.8)}
