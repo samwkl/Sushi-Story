@@ -3233,7 +3233,7 @@ function spr(n,fix){let s=SPR[n];if(s)return s;const im=new Image();s=SPR[n]={im
   s.cx=fix?fix[0]:(x0+x1+1)/2;s.by=fix?fix[1]:y1+1;s.ok=1};
  im.src='assets/sprites/'+n+'.png';return s}
 // game direction 0..3 = +x, +y, -x, -y on the grid = south-east, south-west, north-west, north-east on screen
-const SPR_DIR=[1,7,5,3];
+const SPR_DIR=[1,7,5,3],EAT_ANC={1:[50,80],7:[51,80],5:[53,78],3:[48,78]};
 let gx=null;
 const WALK_PX=48;// screen pixels walked in one full 8-frame cycle; raise it for longer strides
 function seatedFront(c){return !!c.seat}
@@ -3248,14 +3248,15 @@ function chefSpr(o,k,sx,sy,hold){const K=SPR_DIR[o.dir??1];
  ell(gx,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(gx,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');if(o.moving&&hold&&k){const h=CHEF_HAND[K][f];k._hx=sx+h[0];k._hy=sy+h[1]}if(!o.moving&&o.cook!=null&&o.cook<.5&&k){const h=CHEF_SH[K][0];k._kx=sx+h[0];k._ky=sy+h[1]}
  if(k)k._sl=!o.moving&&o.cook!=null&&o.cook<.5?{t,x:Math.round(sx),y:Math.round(sy)}:null;// remembered so the overlay can draw the fish under the chef's arms and knife
  if(!t.ok)return;gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(t.im,-t.cx,-t.by);gx.restore()}
-for(let i=0;i<8;i++){spr('char_idle_dir'+i);spr('char_seat_dir'+i)}for(let i=0;i<9;i++)spr('char_sd_'+i);for(const k of SPR_DIR){for(let i=0;i<8;i++){spr('char_walk_'+k+'_'+i,[44,76]);spr('char_chefwalk_'+k+'_'+i,CHEF_ANC[k])}}for(let i=0;i<12;i++)spr('char_sit_sw_'+i);for(const k of SPR_DIR){for(let i=0;i<9;i++)spr('char_make_'+k+'_'+i,[50,80]);for(let i=0;i<9;i++)spr('char_slice_'+k+'_'+i,CHEF_ANC2[k]);for(let i=0;i<9;i++)spr('char_hold_'+k+'_'+i,CHEF_ANC2[k])}
+for(let i=0;i<8;i++){spr('char_idle_dir'+i);spr('char_seat_dir'+i)}for(let i=0;i<9;i++)spr('char_sd_'+i);for(const k of SPR_DIR){for(let i=0;i<8;i++){spr('char_walk_'+k+'_'+i,[44,76]);spr('char_chefwalk_'+k+'_'+i,CHEF_ANC[k])}}for(let i=0;i<12;i++)spr('char_sit_sw_'+i);for(const k of SPR_DIR){for(let i=0;i<(k===1||k===7?11:9);i++)spr('char_eat_'+k+'_'+i,EAT_ANC[k]);for(let i=0;i<9;i++)spr('char_chew_'+k+'_'+i,EAT_ANC[k])}for(const k of SPR_DIR){for(let i=0;i<9;i++)spr('char_make_'+k+'_'+i,[50,80]);for(let i=0;i<9;i++)spr('char_slice_'+k+'_'+i,CHEF_ANC2[k]);for(let i=0;i<9;i++)spr('char_hold_'+k+'_'+i,CHEF_ANC2[k])}
 function personW(g,sx,sy,o){
  if(!USE_SPRITES)return person(g,sx,sy,o);
  if(o.body==='#5f7588'&&!o.sit){gx=g;return chefSpr(o,o.key,sx,sy,!!o.carry)}
  const dir=o.dir??1;
  if(o.key){if(!o.sit)o.key._sp=null;if(!(o.moving&&!o.sit)){o.key._lx=sx;o.key._ly=sy}}
  if(o.sit&&SEAT_SPR){let fr=9;if(o.key){if(o.key._sp==null)o.key._sp=clock;fr=Math.floor((clock-o.key._sp)*10)}// stand-to-sit: 9 frames (south view), lowering from the floor onto the seat, then the still pose for the seat's direction
-  const t=fr<9?spr('char_sd_'+fr):spr('char_seat_dir'+SPR_DIR[dir]);if(!t.ok)return;g.save();g.translate(Math.round(sx),Math.round(sy+2+(fr<9?(o.z||0)*(1-(fr+1)/9):0)));g.imageSmoothingEnabled=false;g.drawImage(t.im,-Math.round(t.cx),-t.by);g.restore();return}
+  const EK=SPR_DIR[dir];let en=null;if(fr>=9&&o.eat){const ne=EK===1||EK===7?11:9,u=Math.floor(clock*10)%(ne+9);en=u<ne?'char_eat_'+EK+'_'+u:'char_chew_'+EK+'_'+(u-ne)}// while eating: raise the food to the mouth (eating), then chew; repeats
+  const t=en?spr(en,EAT_ANC[EK]):fr<9?spr('char_sd_'+fr):spr('char_seat_dir'+EK);if(!t.ok)return;g.save();g.translate(Math.round(sx),Math.round(sy+2+(fr<9?(o.z||0)*(1-(fr+1)/9):0)));g.imageSmoothingEnabled=false;g.drawImage(t.im,-Math.round(t.cx),-t.by);g.restore();return}
  if(o.moving&&!o.sit){let wd=0;if(o.key){const k=o.key,d=k._lx==null?0:Math.hypot(sx-k._lx,sy-k._ly);if(d<80)k._wd=(k._wd||0)+d;k._lx=sx;k._ly=sy;wd=k._wd}// frame follows the distance walked, so the feet match the speed
   const f=Math.floor(wd/(WALK_PX/8))%8,t=spr('char_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),[44,76]);ell(g,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(g,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');if(!t.ok)return;g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(t.im,-t.cx,-t.by);g.restore();return}
  const sitF=!!o.sit;
