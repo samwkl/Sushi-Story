@@ -1707,7 +1707,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v232';
+const GAMEV='v233';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3256,7 +3256,7 @@ function person(g,sx,sy,o){
   // how people really eat: the upper arm hangs by the body and the elbow stays low; the forearm turns about the elbow, taking the chopsticks from the plate up to the mouth
   const t=eph;let s=0,hold=false;
   if(t<.25)s=0;else if(t<.55){s=E((t-.25)/.3);hold=true}else if(t<.7){s=1;hold=t<.6}else s=1-E((t-.7)/.3);
-  const ex=10.4,ey=-19.8-1*s,r0=1.62,r1=-1.72,fa=r0+(r1-r0)*s,FL=7.2,h={x:ex+Math.cos(fa)*FL,y:ey+Math.sin(fa)*FL},ca=1.9+(4.08-1.9)*s,CL=6.2;
+  const ex=8.8,ey=-19.6-.8*s,r0=-1.3,r1=-1.8,fa=r0+(r1-r0)*s,FL=6.8,h={x:ex+Math.cos(fa)*FL,y:ey+Math.sin(fa)*FL},ca=.7+(-2.1-.7)*s,CL=7.4;
   const tx=h.x+Math.cos(ca)*CL,ty=h.y+Math.sin(ca)*CL,cs=[[[h.x,h.y],[tx,ty]],[[h.x+.8,h.y+.7],[tx+.8,ty+.7]]];
   seg(g,[[SR,-25],[ex,ey],[h.x,h.y]],body,4.4);
   g.lineCap='round';for(const c of cs)line(g,c,OL,2.2);for(const c of cs)line(g,c,'#e0a05a',1.1);g.lineCap='butt';ell(g,h.x,h.y,2.4,2.4,hand,1);  if(hold&&front)sushi(g,tx,ty,o.eat.dish,.2)};
