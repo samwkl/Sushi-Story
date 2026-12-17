@@ -1707,7 +1707,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v227';
+const GAMEV='v228';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3209,9 +3209,9 @@ const EYES=['#6a4a35','#3b6aa8','#3f8f5a','#8a5a2a','#7a4aa8','#55606a'];
 // a bendy limb drawn as a rounded outlined line through the joints
 function seg(g,pts,col,w){g.lineCap='round';g.lineJoin='round';line(g,pts,OL,w+2.2);line(g,pts,col,w);g.lineCap='butt';g.lineJoin='miter'}
 // two-bone arm that reaches for a point (shoulder sx,sy to hand tx,ty), elbow bending down/out
-function ikArm(g,sx,sy,tx,ty,col,skin,l1=5.5,l2=6.2){
+function ikArm(g,sx,sy,tx,ty,col,skin,l1=5.5,l2=6.2,dn=0){
  let dx=tx-sx,dy=ty-sy,d=Math.hypot(dx,dy);const m=l1+l2-.05;if(d>m){dx*=m/d;dy*=m/d;d=m}d=Math.max(d,1.5);
- const a=Math.atan2(dy,dx),k=Math.acos(clamp((l1*l1+d*d-l2*l2)/(2*l1*d),-1,1)),ang=a+k;
+ const a=Math.atan2(dy,dx),k=Math.acos(clamp((l1*l1+d*d-l2*l2)/(2*l1*d),-1,1));let ang=a+k;if(dn&&sy+l1*Math.sin(a-k)>sy+l1*Math.sin(a+k))ang=a-k;// dn: the elbow always hangs low
  const ex=sx+l1*Math.cos(ang),ey=sy+l1*Math.sin(ang),hx=sx+dx,hy=sy+dy;
  seg(g,[[sx,sy],[ex,ey],[hx,hy]],col,4.4);ell(g,hx,hy,2.4,2.4,skin,1);return{x:hx,y:hy};
 }
@@ -3843,7 +3843,10 @@ function cookOverlay(g,a){
   ho={x:f.x-4,y:f.y-h-8};hk={x:c.x+6,y:top-8-chop}}
  else{const k=(pr-.5)*2,b=Math.abs(Math.sin(clock*12))*1.5;ell(g,c.x,top-2.5,4,2.6,'#fffaf0',.8);if(k>.45)rr(g,c.x-4.5,top-6,9,3,1.4,d.c,.6);
   if(k>.85){g.save();g.translate(c.x+10,top-2);sushi(g,0,0,d,.3);g.restore()}ho={x:c.x-5,y:top-4-b};hk={x:c.x+5,y:top-6-b}}
- g.lineCap='round';g.lineJoin='round';for(const [sh,hd] of [[{x:q.x-4.5,y:q.y-24},ho],[{x:q.x+5.5,y:q.y-24},hk]]){const el={x:(sh.x+hd.x)/2+(hd.x>sh.x?-1:1)*1.2,y:Math.max(sh.y,hd.y)+3};const pts=[[sh.x,sh.y],[el.x,el.y],[hd.x,hd.y]];line(g,pts,OL,6.4);line(g,pts,body,4.2)}g.lineJoin='miter';
+ // both arms are two-bone chains that follow the hands, so the elbows bend and the hands never come loose
+ const LR=13,fit=(sh,hd)=>{const dx=hd.x-sh.x,dy=hd.y-sh.y,m=Math.hypot(dx,dy);return m>LR?{x:sh.x+dx*LR/m,y:sh.y+dy*LR/m}:hd};
+ const shL={x:q.x-4.5,y:q.y-24},shR={x:q.x+5.5,y:q.y-24};ho=fit(shL,ho);hk=fit(shR,hk);
+ ikArm(g,shL.x,shL.y,ho.x,ho.y,body,'#f7d4ae',6.4,6.6,1);ikArm(g,shR.x,shR.y,hk.x,hk.y,body,'#f7d4ae',6.4,6.6,1);
  if(pr<.5){line(g,[[hk.x,hk.y],[hk.x+5,hk.y-2]],'#3a2416',2.6);line(g,[[hk.x-1,hk.y+1],[hk.x-11,hk.y+5.5]],'#d8dde2',2.2)}
  g.lineCap='butt';ell(g,ho.x,ho.y,2.6,2.4,'#f7d4ae',1);ell(g,hk.x,hk.y,2.6,2.4,'#f7d4ae',1);
 }
