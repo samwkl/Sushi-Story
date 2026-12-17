@@ -3199,7 +3199,14 @@ function boxC(g,x,y,w,d,z,h,top,left,right,s=1){
 }
 const box=(g,x,y,w,d,z,h,col,s=1)=>boxC(g,x,y,w,d,z,h,shade(col,.18),col,shade(col,-.25),s);
 function cyl(g,cx,cy,rx,z,h,top,side,s=1){const ry=rx/2;g.beginPath();g.moveTo(cx-rx,cy-z-h);g.lineTo(cx-rx,cy-z);g.ellipse(cx,cy-z,rx,ry,0,Math.PI,0,true);g.lineTo(cx+rx,cy-z-h);g.closePath();g.fillStyle=side;g.fill();g.lineWidth=s;g.strokeStyle=OL;g.stroke();ell(g,cx,cy-z-h,rx,ry,top,s)}
-function sushi(g,cx,cy,d,s=1){
+// pixel-art look for food: the vector drawing is rendered small once, edges are made hard, colours are flattened and a dark outline is added (cached per dish and size)
+const PXC={};
+function pixelArt(key,w,h,draw,ox=0,oy=0,ol=true){let c=PXC[key];if(!c){c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.translate(w/2+ox,h/2+oy);draw(x);const im=x.getImageData(0,0,w,h),a=im.data,o=new Uint8ClampedArray(a);
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=(j*w+i)*4;if(o[k+3]>110){a[k+3]=255;for(let q=0;q<3;q++)a[k+q]=Math.min(255,Math.round(o[k+q]/28)*28)}else{a[k+3]=0;let n=false;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const x2=i+dx,y2=j+dy;if(x2>=0&&y2>=0&&x2<w&&y2<h&&o[(y2*w+x2)*4+3]>110)n=true}if(n&&ol){a[k]=42;a[k+1]=26;a[k+2]=20;a[k+3]=255}}}
+  x.putImageData(im,0,0);PXC[key]=c}return c}
+function pxPlate(g,x,y){const c=pixelArt('plate',22,12,t=>{ell(t,0,0,7,3.4,'#e6dccb',1);ell(t,0,-.5,6,2.6,'#fffaf0');ell(t,0,-.4,4.2,1.7,'#f1eadb')});g.save();g.imageSmoothingEnabled=false;g.drawImage(c,Math.round(x-11),Math.round(y-6));g.restore()}
+function sushi(g,cx,cy,d,s=1){const w=Math.ceil(46*s)+4,h=Math.ceil(36*s)+4,c=pixelArt('s|'+d.k+'|'+(d.c||'')+'|'+s.toFixed(2),w,h,x=>sushiV(x,0,0,d,s),0,Math.round(h*.1),s>=.4);g.save();g.imageSmoothingEnabled=false;g.drawImage(c,Math.round(cx-w/2),Math.round(cy-h/2-h*.1));g.restore()}
+function sushiV(g,cx,cy,d,s=1){
  if(ORGD[d.k]&&ORGD[d.k]!=='avocado'){const o=orgK(d.k);if(o)d={...d,c:o.c}}
  if(d.k==='omakase'){g.save();g.translate(cx,cy);g.scale(s,s);ell(g,0,3,15,7,'#b8902a',1);ell(g,0,2,12,5,'#f0d27a');g.restore();sushi(g,cx-5*s,cy,DISH[7],.55*s);sushi(g,cx+6*s,cy,DISH[6],.55*s);return}
  g.save();g.translate(cx,cy);g.scale(s,s);
@@ -3858,7 +3865,7 @@ function draw(){
   if(a.st==='cook')parts.push({d:(a.H?a.H.kd:Math.floor(a.x)+1)+1.03,f:()=>cookOverlay(g,a)});}
  for(const o of ready)if(!o.c.gone)parts.push({d:(o.kd??Math.floor(o.x)+1)+1.01,f:()=>{const q=P(o.x,o.y??1.66);ell(g,q.x,q.y-24,11,5,'#fff',1);sushi(g,q.x,q.y-27,o.d,.6);if(primeD(o.d))primeSpark(g,q.x,q.y-29,12)}});
  for(const c of cust){if(c.st==='eat'){const it=c.seat.it,F=DV4[c.seat.f],px=c.seat.x+F[0]*(isCh(it.k)?.78:seatKind(it.k)===3?.66:.72),py=c.seat.y+F[1]*(isCh(it.k)?.78:seatKind(it.k)===3?.66:.72),hh=isCh(it.k)&&(tableOf(it)||{}).k==='otable'?FO_H:tblH(it.k),left=Math.ceil(c.eatT/c.eatMax*3),d=c.dish;
-  parts.push({d:seatKind(it.k)===3?it.x+it.y+2.01:Math.floor(px)+Math.floor(py)+1.01,f:()=>{const m=P(px,py);ell(g,m.x,m.y-hh,6.5,3,'#fff',1);for(let i=0;i<left;i++)sushi(g,m.x-3.5+i*3.4,m.y-hh-1.5,d,.24);if(primeD(d))primeSpark(g,m.x,m.y-hh-3,9)}})}
+  parts.push({d:seatKind(it.k)===3?it.x+it.y+2.01:Math.floor(px)+Math.floor(py)+1.01,f:()=>{const m=P(px,py);pxPlate(g,m.x,m.y-hh);for(let i=0;i<left;i++)sushi(g,m.x-3.5+i*3.4,m.y-hh-1.5,d,.24);if(primeD(d))primeSpark(g,m.x,m.y-hh-3,9)}})}
   if(c.st==='inLoo'){parts.push({d:c.x+c.y+.02,f:()=>looPerson(g,c)});continue}
   const seated=c.st==='ivSit'||['wait','eat','dWait','drink'].includes(c.st);
 
