@@ -536,8 +536,8 @@ Object.assign(ITEM,{dfridge:{n:'飲品雪櫃',e:'Drinks Fridge',cost:500,kz:0,ca
  dcounter:{n:'飲品櫃檯',e:'Drinks Counter',cost:4500,kz:0,cat:'kit',ms:2,c1:'#7a2e3a',d:'飲品員在這裏調製清酒、雞尾酒等飲品，每張枱容納一位飲品員',de:'Drinks staff pour sake and mix cocktails here. One person per counter.'}});
 // ---- the wooden set: a table and chairs are bought one by one; a chair standing beside a table (on any of its four sides) makes a dining set ----
 Object.assign(ITEM,{
- wtable:{n:'木枱',e:'Wooden Table',v:'wtable',cost:90,cat:'seat',ms:0,d:'一張舊木枱。把木椅放在它的上下左右任何一邊，就湊成一套餐枱，壽司會放在枱上。一張枱最多配四張椅。',de:'An old wooden table. Put a wooden chair on any of its four sides to make a dining set; the sushi is served on the table. One table takes up to four chairs.'},
- wchair:{n:'木椅',e:'Wooden Chair',v:'wchair',cost:60,seats:1,cat:'seat',cm:0,ms:0,d:'客人坐的木椅。要貼着木枱（上下左右任何一邊）才有客人坐，客人會面向木枱進食。',de:'A wooden chair for one guest. It only seats someone when it touches a table on one of its four sides; the guest faces the table to eat.'}});
+ wtable:{n:'木枱',e:'Wooden Table',v:'wtable',cost:90,cat:'seat',ms:0,d:'一張舊木枱。把木椅放在它的上下左右任何一邊，就湊成一套餐枱，壽司會放在枱上。一張枱只招待一位客人，多出來的椅子沒有人坐。',de:'An old wooden table. Put a wooden chair on any of its four sides to make a dining set; the sushi is served on the table. One table serves one guest, and extra chairs beside it stay empty.'},
+ wchair:{n:'木椅',e:'Wooden Chair',v:'wchair',cost:60,seats:1,cat:'seat',cm:0,ms:0,d:'客人坐的木椅。要貼着木枱（上下左右任何一邊）才有客人坐，客人會面向木枱進食。同一張木枱只有一張椅子有客人坐。',de:'A wooden chair for one guest. It only seats someone when it touches a table on one of its four sides; the guest faces the table to eat. Only one chair per table is used.'}});
 for(const k in ITEM)if(ITEM[k].seats&&k!=='wchair')ITEM[k].old=1;// the former tables, stools, cushions and booths are retired
 const BASE_ITEMS=['dfridge','wtable','wchair','pstool','stool','crate','lantern','toilet','sink','part','wclock','kcounter','freezer','fridge','prep','stove','cabinet','ksink'];
 const FLOORS={concrete:{n:'水泥地',cost:0,ap:0,ms:0},wood:{n:'木地板',cost:1500,ap:3,ms:0},tatami:{n:'榻榻米',cost:6000,ap:8,ms:1},stone:{n:'石板地',cost:15000,ap:14,ms:2},ebony:{n:'黑檀木',cost:40000,ap:26,ms:3}};
@@ -1613,7 +1613,8 @@ const seatNear=it=>near(it).reduce((a,o)=>a+decorAp(o),0)+S.items.reduce((a,o)=>
 const seatAp=it=>seatNear(it)+decoAp()/6;
 const seatTip=it=>near(it).reduce((a,o)=>a+(ITEM[o.k].tip||0)*(1+.2*(o.l-1)),0);
 const totalAp=()=>S.items.reduce((a,i)=>a+(ITEM[i.k].seats?0:decorAp(i)*(locDeco(i.k)?1.35:1)),0)+decoAp()+(locDeco(S.floor)?FLOORS[S.floor].ap*.35:0)+(locDeco(S.wall)?WALLS[S.wall].ap*.35:0);
-function seatDefs(it){if(it.k==='wchair'){const f=chairDir(it);return f<0?[]:[{dx:.5,dy:.5,f,z:0}]}const K=BK(it.k),z=K==='chair'?(ITEM[it.k].hi?22:15):K==='booth'?10:4;
+function tableOf(it){const f=chairDir(it);return f<0?null:itemAt(it.x+DV4[f][0],it.y+DV4[f][1])}
+function seatDefs(it){if(it.k==='wchair'){const f=chairDir(it);if(f<0)return[];const t=tableOf(it);if(S.items.some(c=>c!==it&&c.k==='wchair'&&c.id<it.id&&tableOf(c)===t))return[];return[{dx:.5,dy:.5,f,z:0}]}const K=BK(it.k),z=K==='chair'?(ITEM[it.k].hi?22:15):K==='booth'?10:4;
  if(K==='pstool'||K==='chair')return[{dx:.5,dy:.5,f:rot(it),z}];
  if(!seatKind(it.k))return[];
  const ay=axisY(it),ws=K==='booth'?[.5,1.5]:[.5],ends=K==='booth'?[.35,1.65]:[-.4,1.4],L=[],[ox,oy]=K==='booth'?[0,0]:DV4[rot(it)];
@@ -4300,8 +4301,10 @@ const TUT=[
  {t:()=>['有青瓜了，可以學做青瓜卷。','You have cucumbers. Now learn the Cucumber Roll.'],lb:['點擊「研究」','Tap "Lab"'],sel:[TT('res')],ok:()=>shOpen('res')||has('d_kappa')},
  {t:()=>S.rp<1?[`青瓜卷需要 1 研究點（現在 ${Math.floor(S.rp)}）。每賣出一件壽司得 1 點，請稍等。`,`The Cucumber Roll needs 1 research point (now ${Math.floor(S.rp)}). Each sushi sold gives 1, so wait a little.`]:['研究點夠了，學習青瓜卷！','Enough points: learn the Cucumber Roll!'],lb:['學習','Learn'],sel:['[data-act="res"][data-k="d_kappa"]','[data-act="rcat"][data-k="dish"]',TT('res')],ok:()=>has('d_kappa')},
  {t:()=>['座位越多，能招待的客人越多。','More seats means more guests.'],lb:['點擊「建設」','Tap "Shop"'],sel:[TT('build')],ok:()=>shOpen('build')||seatN()>1},
- {t:()=>['買一張木椅，放在木枱旁邊（上下左右都可以），就湊成多一套餐枱。','Buy a wooden chair and put it beside a table (any of the four sides) to make another dining set.'],lb:['木椅','Chair'],sel:['[data-act="place"][data-k="wchair"]','[data-act="bcat"][data-k="seat"]',TT('build')],ok:()=>placing==='wchair'||seatN()>1},
- {t:()=>['點擊木枱旁邊淺綠色的格子，把木椅放下。','Tap a light green square beside a table to put the chair down.'],ok:()=>seatN()>1},
+ {t:()=>['一張木枱只招待一位客人。想多一個座位，要先買一張木枱。','One table serves one guest. For another seat, first buy a table.'],lb:['木枱','Table'],sel:['[data-act="place"][data-k="wtable"]','[data-act="bcat"][data-k="seat"]',TT('build')],ok:()=>placing==='wtable'||S.items.filter(i=>i.k==='wtable').length>1||seatN()>1},
+ {t:()=>['點擊店內淺綠色的格子，把木枱放下。','Tap a light green square in the shop to put the table down.'],ok:()=>S.items.filter(i=>i.k==='wtable').length>1||seatN()>1},
+ {t:()=>['再買一張木椅，放在新木枱旁邊（上下左右都可以），就湊成一套餐枱。','Now buy a wooden chair and put it beside the new table (any of the four sides) to make a dining set.'],lb:['木椅','Chair'],sel:['[data-act="place"][data-k="wchair"]','[data-act="bcat"][data-k="seat"]',TT('build')],ok:()=>placing==='wchair'||seatN()>1},
+ {t:()=>['點擊新木枱旁邊淺綠色的格子，把木椅放下。','Tap a light green square beside the new table to put the chair down.'],ok:()=>seatN()>1},
  {t:()=>['我已經把所有東西都傳授給你了，是時候讓你好好發揮。不明白的話，可以看「設定」裏的「遊戲方式」。我們有緣再見！','I have taught you everything I know. Now it is your turn to shine. If you get stuck, see "How to play" in Settings. Until we meet again!'],btn:['謝謝師傅！','Thank you, Master!'],end:1}];
 // the old master comes back to show you how to hire your first staff member
 const MAIN_N=TUT.length;
@@ -5067,7 +5070,7 @@ function sampleSpot(){const k=placing||(moving&&moving.k);if(!k||isKC(k)||ITEM[k
 // while placing, "Turn" turns the piece just put down (until a new square is chosen); the next piece then keeps that direction
 function turnPlan(){const kc=isKC(placing||moving.k);
  if(placing&&!kc&&turnLast&&lastPut&&S.items.includes(lastPut)&&ROTATES[lastPut.k]){rotateSel(lastPut);placeRot=rot(lastPut);hover=null;wallHover=null;placeMsg='';auraPop(lastPut);syncStaff();reroute();save();render();return}if(placing||kc)placeRot=kc?(placeRot+1)%4:nextRot(placing,placeRot);else moving.r=nextRot(moving.k,rot(moving));if(kc)ghostCheck();else{sampleSpot();render()}}
-const chairNote=it=>{if(it&&it.k==='wchair'&&chairDir(it)<0)toast('',T('木椅沒有靠着木枱','Chair is not beside a table'),T('木椅要貼着木枱的上下左右才有客人坐。','A chair only seats a guest when it touches a table on one of its four sides.'))};
+const chairNote=it=>{if(it&&it.k==='wchair'&&chairDir(it)>=0&&!seatDefs(it).length)toast('',T('這張木枱已經有椅子','This table already has a chair'),T('一張木枱只招待一位客人，多出來的木椅沒有人坐。','One table serves one guest, so extra chairs beside it stay empty.'));if(it&&it.k==='wchair'&&chairDir(it)<0)toast('',T('木椅沒有靠着木枱','Chair is not beside a table'),T('木椅要貼着木枱的上下左右才有客人坐。','A chair only seats a guest when it touches a table on one of its four sides.'))};
 function putMoved(p){const q=onTable(moving.k)||seatKind(moving.k)?seatAt(p,moving,moving.k,rot(moving)):p;if(seatKind(moving.k))moving.r=q.r;if(!canPlace(q.x,q.y,moving)){const w=inRoom(q.x,q.y)?q:p;whyNot(w.x,w.y,moving);return}
  moving.x=q.x;moving.y=q.y;if(isKC(moving.k))moving.r=placeRot;chairNote(moving);sel=moving;moving=null;ghost=null;placeMsg='';syncStaff();reroute();auraPop(sel);save();render()}
 function putNew(p){const d=ITEM[placing];const q=seatKind(placing)?seatAt(p,null,placing,placeRot):p;if(seatKind(placing))placeRot=q.r;if(!canPlace(q.x,q.y,null,placing)){const w=inRoom(q.x,q.y)?q:p;whyNot(w.x,w.y);return}
