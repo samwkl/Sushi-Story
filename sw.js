@@ -1,12 +1,13 @@
 // Offline support. The game page is fetched from the network first, so a new version
 // shows up on the next open; the cached copy is only used when there is no connection.
-const CACHE = 'sushi-game-v31-sprites';
+const CACHE = 'sushi-game-v32-sprites';
 const SPRITES = [].concat(
   [1,7,5,3].flatMap(k => [0,1,2,3,4,5,6,7,8].map(i => 'char_make_' + k + '_' + i).concat([0,1,2,3,4,5,6,7,8].map(i => 'char_slice_' + k + '_' + i)).concat([0,1,2,3,4,5,6,7,8].map(i => 'char_hold_' + k + '_' + i)).concat(['char_ws_' + k + '_8', 'char2_ws_' + k + '_8']).concat([0,1,2,3,4,5,6,7].map(i => 'char_chefwalk_' + k + '_' + i))),
   [1,7,5,3].flatMap(k => Array.from({length: (k === 1 || k === 7) ? 11 : 9}, (_, i) => 'char_eat_' + k + '_' + i).concat(Array.from({length: 9}, (_, i) => 'char_chew_' + k + '_' + i))),
   [1,7,5,3].flatMap(k => [0,1,2,3,4,5,6,7].map(i => 'char_walk_' + k + '_' + i)),
   [1,7,5,3].flatMap(k => [0,1,2,3,4,5,6,7].map(i => 'char2_walk_' + k + '_' + i).concat([0,1,2,3,4,5,6,7,8].flatMap(i => ['char2_eat_', 'char2_chew_'].map(p => p + k + '_' + i)))),
-  [1,7,5,3].flatMap(k => ['furn_table_' + k, 'furn_otable_' + k, 'furn_kc_' + k, 'furn_toilet_' + k, 'furn_nchair_' + k, 'furn_chair_' + k]),
+  [0,1,2,3,4,5,6,7,8,9,10,11].map(i => 'furn_sinkw_1_' + i),
+  [1,7,5,3].flatMap(k => ['furn_table_' + k, 'furn_otable_' + k, 'furn_kc_' + k, 'furn_toilet_' + k, 'furn_sink_' + k, 'furn_nchair_' + k, 'furn_chair_' + k]),
   [1,7,5,3].flatMap(k => [0,1,2,3,4,5,6,7].map(i => 'char3_walk_' + k + '_' + i).concat([0,1,2,3,4,5,6,7,8].flatMap(i => ['char3_eat_', 'char3_chew_'].map(p => p + k + '_' + i)), ['char3_ws_' + k + '_8']).concat([0,1,2,3,4,5,6,7,8].flatMap(i => ['char5_eat_', 'char5_chew_'].map(p => p + k + '_' + i)), ['char5_ws_' + k + '_8', 'char5_stand_' + k]).concat([0,1,2,3,4,5,6,7].map(i => 'char5_walk_' + k + '_' + i)).concat([0,1,2,3,4,5,6,7].map(i => 'char4_walk_' + k + '_' + i), [0,1,2,3,4,5,6,7,8].flatMap(i => ['char4_eat_', 'char4_chew_'].map(p => p + k + '_' + i)), ['char4_ws_' + k + '_8'])),
   [0,1,2,3,4,5,6,7].map(i => 'char_idle_dir' + i)
 ).map(n => 'assets/sprites/' + n + '.png');
