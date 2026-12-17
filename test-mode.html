@@ -3233,11 +3233,14 @@ function spr(n){let s=SPR[n];if(s)return s;const im=new Image();s=SPR[n]={im,ok:
  im.src='assets/sprites/'+n+'.png';return s}
 // game direction 0..3 = +x, +y, -x, -y on the grid = south-east, south-west, north-west, north-east on screen
 const SPR_DIR=[1,7,5,3];
+for(let i=0;i<8;i++)spr('char_idle_dir'+i);for(let i=0;i<12;i++)spr('char_sit_sw_'+i);
 function seatedFront(c){return c.seat&&c.seat.f<2}
 function personW(g,sx,sy,o){
  if(!USE_SPRITES)return person(g,sx,sy,o);
  const dir=o.dir??1,sitF=o.sit&&dir<2;
- const s=sitF?spr('char_sit_sw_11'):spr('char_idle_dir'+SPR_DIR[dir]);
+ // sit-down animation: frames 0..11 play once when the guest sits, then hold (frame 11 = fully seated)
+ let fr=11;if(o.key){if(!o.sit)o.key._sp=null;else{if(o.key._sp==null)o.key._sp=clock;fr=Math.min(11,Math.floor((clock-o.key._sp)*12))}}
+ const s=sitF?spr('char_sit_sw_'+fr):spr('char_idle_dir'+SPR_DIR[dir]);
  const y=sitF?sy+(o.z||0):sy+(o.sit?9:0);
  if(!sitF){ell(g,sx,y,11,4.5,'rgba(0,0,0,.16)');ell(g,sx,y+.3,7.2,3,'rgba(0,0,0,.16)')}
  if(!s.ok)return;
@@ -3814,7 +3817,7 @@ function draw(){
   const seated=c.st==='ivSit'||['wait','eat','dWait','drink'].includes(c.st);
 
   parts.push({d:c.x+c.y+.005,f:()=>{const q=P(c.x,c.y),zz=seated?c.seat.z:0,gl=c.reg!=null&&(c.star||regSt(REG[c.reg]).u);if(gl)regGlow(g,q.x,q.y-zz,c);
-  personW(g,q.x,q.y-zz,{...c.look,dir:seated?c.seat.f:c.dir,sit:seated,low:zz<8,z:zz,tbl:seated,moving:!seated&&c.st!=='wash'&&c.st!=='ivCam',carry:c.st==='wash',ph:clock*12,sip:c.st==='drink'&&c.dk?{up:Math.max(0,Math.sin(c.dt*2.6)),d:c.dk}:null,eat:c.st==='eat'?{p:1-c.eatT/c.eatMax,dish:c.dish,seed:c.seed}:null});if(c.iv==='cam')camPic(g,q.x,q.y-zz);if(gl)regStar(g,q.x,q.y-zz,c);}})}
+  personW(g,q.x,q.y-zz,{key:c,...c.look,dir:seated?c.seat.f:c.dir,sit:seated,low:zz<8,z:zz,tbl:seated,moving:!seated&&c.st!=='wash'&&c.st!=='ivCam',carry:c.st==='wash',ph:clock*12,sip:c.st==='drink'&&c.dk?{up:Math.max(0,Math.sin(c.dt*2.6)),d:c.dk}:null,eat:c.st==='eat'?{p:1-c.eatT/c.eatMax,dish:c.dish,seed:c.seed}:null});if(c.iv==='cam')camPic(g,q.x,q.y-zz);if(gl)regStar(g,q.x,q.y-zz,c);}})}
  for(const w of waiters)parts.push({d:w.x+w.y+.005,f:()=>{const q=P(w.x,w.y),cr=w.o&&w.st==='go',mv=w.path.length>0;
   personW(g,q.x,q.y,{...staffLook(w.s),eye:EYES[(w.s.c+4)%6],dir:w.dir,moving:mv,ph:clock*12,carry:cr||dkCarry(w)});if(dkCarry(w))dkHand(g,w,q);
   if(cr){const fx=(w.dir===1||w.dir===2)?-13:13;// one plate, or a long tray with everything for this trip side by side
