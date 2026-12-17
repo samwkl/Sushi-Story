@@ -1707,7 +1707,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v228';
+const GAMEV='v229';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3253,12 +3253,12 @@ function person(g,sx,sy,o){
  // ---- arms hang from both shoulders, at the sides of the body (drawn after the torso) ----
  const plateArm=o.eat&&!o.tbl&&front,SL=-6.8,SR=6.8;
  const eatArm=()=>{const E=v=>v*v*(3-2*v),L=(a,b,s)=>[a[0]+(b[0]-a[0])*s,a[1]+(b[1]-a[1])*s];
-  // the hand carries the chopsticks from the plate up to the mouth; shoulder and elbow follow it
+  // how people really eat: the upper arm hangs by the body and the elbow stays low; the forearm turns about the elbow, taking the chopsticks from the plate up to the mouth
   const t=eph;let s=0,hold=false;
   if(t<.25)s=0;else if(t<.55){s=E((t-.25)/.3);hold=true}else if(t<.7){s=1;hold=t<.6}else s=1-E((t-.7)/.3);
-  const rest=plateArm?[4,-18]:[8.2,-15.5],mouth=plateArm?[7.5,-29]:[8.6,-29.5],h={x:rest[0]+(mouth[0]-rest[0])*s,y:rest[1]+(mouth[1]-rest[1])*s-Math.sin(s*Math.PI)*1.5};
-  const ca=1.15+(-2.35-1.15)*s,CL=6.2;
-  ikArm(g,SR,-25,h.x,h.y,body,hand);const tx=h.x+Math.cos(ca)*CL,ty=h.y+Math.sin(ca)*CL,cs=[[[h.x,h.y],[tx,ty]],[[h.x+.8,h.y+.7],[tx+.8,ty+.7]]];
+  const ex=8.6,ey=-19.6-1.2*s,r0=2.15,r1=4.45,fa=r0+(r1-r0)*s,FL=6.4,h={x:ex+Math.cos(fa)*FL,y:ey+Math.sin(fa)*FL},ca=1.95+(4.1-1.95)*s,CL=6.4;
+  const tx=h.x+Math.cos(ca)*CL,ty=h.y+Math.sin(ca)*CL,cs=[[[h.x,h.y],[tx,ty]],[[h.x+.8,h.y+.7],[tx+.8,ty+.7]]];
+  seg(g,[[SR,-25],[ex,ey],[h.x,h.y]],body,4.4);
   g.lineCap='round';for(const c of cs)line(g,c,OL,2.2);for(const c of cs)line(g,c,'#e0a05a',1.1);g.lineCap='butt';ell(g,h.x,h.y,2.4,2.4,hand,1);  if(hold&&front)sushi(g,tx,ty,o.eat.dish,.2)};
  // a guest with a drink holds the cup in one hand and lifts it to the mouth now and then
  const sipArm=()=>{const u=o.sip.up,E=u*u*(3-2*u),hx=7.6-1.4*E,hy=-16-12.5*E,cup=()=>{g.save();g.translate(hx+1.2-1.6*E,hy+3.2-1.2*E);g.rotate(-.5*E);drinkPic(g,0,0,o.sip.d,.8);g.restore()};
@@ -3840,9 +3840,9 @@ function cookOverlay(g,a){
  const c=P(bx-.04,by),top=c.y-h-2.5;let hk,ho;
  if(pr<.5){const chop=Math.abs(Math.sin(clock*22))*4,f=P(bx-.22,by-.03);rr(g,f.x-7,f.y-h-9,12,6,2,d.c,.8);g.fillStyle='rgba(255,255,255,.5)';g.fillRect(f.x-5,f.y-h-8,8,1.2);
   for(let i=0;i<Math.floor(pr*10);i++)rr(g,c.x+2+i*1.8,top-3,1.8,3.2,.6,d.c,.4);
-  ho={x:f.x-4,y:f.y-h-8};hk={x:c.x+6,y:top-8-chop}}
+  const sl=(clock*2.4)%1,pull=sl<.65?sl/.65:1-(sl-.65)/.35,lift=sl<.65?0:Math.sin((sl-.65)/.35*Math.PI)*2.5;ho={x:f.x-4,y:f.y-h-8};hk={x:c.x+9-pull*8,y:top-6-lift}}
  else{const k=(pr-.5)*2,b=Math.abs(Math.sin(clock*12))*1.5;ell(g,c.x,top-2.5,4,2.6,'#fffaf0',.8);if(k>.45)rr(g,c.x-4.5,top-6,9,3,1.4,d.c,.6);
-  if(k>.85){g.save();g.translate(c.x+10,top-2);sushi(g,0,0,d,.3);g.restore()}ho={x:c.x-5,y:top-4-b};hk={x:c.x+5,y:top-6-b}}
+  if(k>.85){g.save();g.translate(c.x+10,top-2);sushi(g,0,0,d,.3);g.restore()}const turn=Math.sin(clock*7)*.8,press=Math.max(0,Math.sin(clock*8.5))*2.2;ho={x:c.x-3+turn,y:top-3.5};hk={x:c.x+2.6-turn,y:top-7.5+press}}
  // both arms are two-bone chains that follow the hands, so the elbows bend and the hands never come loose
  const LR=13,fit=(sh,hd)=>{const dx=hd.x-sh.x,dy=hd.y-sh.y,m=Math.hypot(dx,dy);return m>LR?{x:sh.x+dx*LR/m,y:sh.y+dy*LR/m}:hd};
  const shL={x:q.x-4.5,y:q.y-24},shR={x:q.x+5.5,y:q.y-24};ho=fit(shL,ho);hk=fit(shR,hk);
