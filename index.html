@@ -1707,7 +1707,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v225';
+const GAMEV='v226';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3248,17 +3248,18 @@ function person(g,sx,sy,o){
   else if(front){// on a chair, side-on: hip, knee, foot
    for(const [ox,oy,cl] of [[2.6,-1.3,far],[0,0,legC]]){seg(g,[[-1+ox,-12.5+oy],[7+ox,-11+oy],[6.2+ox,-3+oy]],cl,4.6);foot(7.8+ox,-1.8+oy,.9)}}
   else{// from behind: only the calves hang down
-   for(const lx of [-2.6,3]){seg(g,[[lx,-12],[lx+.3,-3]],legC,4.4);foot(lx+.3,-1.8,.8)}}}
+   // from behind: one knee hangs lower, the other foot is tucked back, so the two back views are not just mirror copies of each other
+   seg(g,[[-2.6,-12],[-2.9,-3]],legC,4.4);foot(-2.9,-1.8,.8);seg(g,[[3,-12],[4.6,-5.5]],far,4.4);foot(4.8,-4.2,.8)}}
  // ---- arms hang from both shoulders, at the sides of the body (drawn after the torso) ----
  const plateArm=o.eat&&!o.tbl&&front,SL=-6.8,SR=6.8;
  const eatArm=()=>{const E=v=>v*v*(3-2*v),L=(a,b,s)=>[a[0]+(b[0]-a[0])*s,a[1]+(b[1]-a[1])*s];
-  // the upper arm stays still; only the forearm swings up to the mouth and back down to the plate
-  const ep=[10,-19.5],FL=7.5,th0=plateArm?-2.356:1.75,th1=plateArm?-1.677:4.606,cp=plateArm?2.29:.93,cm=plateArm?3.927:-2.356,t=eph;let s=0,hold=false;
+  // the hand carries the chopsticks from the plate up to the mouth; shoulder and elbow follow it
+  const t=eph;let s=0,hold=false;
   if(t<.25)s=0;else if(t<.55){s=E((t-.25)/.3);hold=true}else if(t<.7){s=1;hold=t<.6}else s=1-E((t-.7)/.3);
-  const th=th0+(th1-th0)*s,ca=cp+(cm-cp)*s,h={x:ep[0]+FL*Math.cos(th),y:ep[1]+FL*Math.sin(th)};
-  seg(g,[[SR,-25],ep,[h.x,h.y]],body,4.4);ell(g,h.x,h.y,2.4,2.4,hand,1);const tx=h.x+Math.cos(ca)*8.5,ty=h.y+Math.sin(ca)*8.5,cs=[[[h.x,h.y],[tx,ty]],[[h.x+.9,h.y+.8],[tx+.9,ty+.8]]];
-  g.lineCap='round';for(const c of cs)line(g,c,OL,2.2);for(const c of cs)line(g,c,'#e0a05a',1.1);g.lineCap='butt';
-  if(hold&&front)sushi(g,tx,ty,o.eat.dish,.2)};
+  const rest=plateArm?[4,-18]:[8.2,-15.5],mouth=plateArm?[7.5,-29]:[8.6,-29.5],h={x:rest[0]+(mouth[0]-rest[0])*s,y:rest[1]+(mouth[1]-rest[1])*s-Math.sin(s*Math.PI)*1.5};
+  const ca=1.15+(-2.35-1.15)*s,CL=6.2;
+  ikArm(g,SR,-25,h.x,h.y,body,hand);const tx=h.x+Math.cos(ca)*CL,ty=h.y+Math.sin(ca)*CL,cs=[[[h.x,h.y],[tx,ty]],[[h.x+.8,h.y+.7],[tx+.8,ty+.7]]];
+  g.lineCap='round';for(const c of cs)line(g,c,OL,2.2);for(const c of cs)line(g,c,'#e0a05a',1.1);g.lineCap='butt';ell(g,h.x,h.y,2.4,2.4,hand,1);  if(hold&&front)sushi(g,tx,ty,o.eat.dish,.2)};
  // a guest with a drink holds the cup in one hand and lifts it to the mouth now and then
  const sipArm=()=>{const u=o.sip.up,E=u*u*(3-2*u),hx=9-3.5*E,hy=-17-14*E,cup=()=>{g.save();g.translate(hx+2.6-1.6*E,hy+4.6);g.rotate(-.6*Math.max(0,E-.4)/.6);drinkPic(g,0,0,o.sip.d,.85);g.restore()};
   ikArm(g,SR,-25,hx,hy,body,hand);cup();ell(g,hx-.4,hy+1.2,2.1,2.1,hand,1)};
@@ -3298,7 +3299,7 @@ function person(g,sx,sy,o){
   else if(o.carry){o.moving?walkArm(SL,front?p:-p):hang(SL,.1+sa*.6);ikArm(g,SR,-25,12,-21,body,hand)}
   else if(kind==='cleaner'){const o2=reach(8.5,-17);hang(o2,o2<0?.12:-.12)}
   else if(kind==='bar'){const o2=reach(-9.5,-23);hang(o2,o2<0?.12:-.12)}
-  else if(o.sit&&front){ikArm(g,SL,-25,-3,-15.5,far,hand);ikArm(g,SR,-25,6.2,-15.5,body,hand)}// hands rest apart on the lap
+  else if(o.sit&&front){ikArm(g,SL,-25,-.5,-14.5,far,hand);ikArm(g,SR,-25,7.4,-15.2,body,hand)}// hands rest apart on the lap
   else if(o.moving){const s=front?p:-p;walkArm(SL,s);walkArm(SR,-s)}
   else{hang(SL,.1+sa);hang(SR,-.1-sa)}}
  // ---- head ----
@@ -3315,7 +3316,6 @@ function person(g,sx,sy,o){
   g.lineTo(hx+9.5,hy);g.lineTo(hx+8,hy-4.5);g.lineTo(hx+5.5,hy-1);g.lineTo(hx+3,hy-5.5);g.lineTo(hx+.5,hy-1.5);g.lineTo(hx-2,hy-5.5);g.lineTo(hx-4,hy);g.lineTo(hx-7,hy+6);g.closePath();
   g.fillStyle=hair;g.fill();g.lineWidth=1.2;g.strokeStyle=OL;g.stroke();
   line(g,[[hx-3.5,hy-9.5],[hx-5.5,hy-3]],hairD,.8);line(g,[[hx+3,hy-10.5],[hx+2,hy-4.5]],hairD,.8);line(g,[[hx+7,hy-8],[hx+7.6,hy-3.5]],hairD,.7);
-  g.beginPath();g.arc(hx-1,hy-3,8,Math.PI*1.2,Math.PI*1.55);g.strokeStyle='rgba(255,255,255,.2)';g.lineWidth=1.2;g.stroke();
   if(o.hs===1||o.hs===4)rr(g,hx+8.3,hy-3,3.4,13,1.5,hair,1);
   ell(g,hx-4.9,hy+2.2,1.4,2,skin,.9);line(g,[[hx-5.2,hy+1.4],[hx-4.7,hy+3]],skD,.6);
   const happy=o.eat&&lift>.6;
@@ -3338,7 +3338,6 @@ function person(g,sx,sy,o){
   if(o.hs===2)ell(g,hx,hy-11,5,4.5,hair,1.2);
   if(o.hs===3)poly(g,[[hx-9,hy-6],[hx-7,hy-15],[hx-3,hy-10],[hx,hy-16],[hx+3,hy-10],[hx+7,hy-14],[hx+9,hy-6]],hair,1.2);
   for(const a of [-6,-1,4])line(g,[[hx+a*.9,hy-8.5],[hx+a*1.15,hy+(o.hs===1?13:4)]],hairD,.6);
-  g.beginPath();g.arc(hx,hy-2,8,Math.PI*1.15,Math.PI*1.5);g.strokeStyle='rgba(255,255,255,.15)';g.lineWidth=1.2;g.stroke();
   ell(g,hx+10,hy+2,1.4,2,skin,.9);
  }
  // every job has its own hat: tall chef's hat, low round cap, peaked cap, beret
