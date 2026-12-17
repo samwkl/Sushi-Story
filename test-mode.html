@@ -1620,10 +1620,10 @@ function seatDefs(it){if(it.k==='wchair'){const f=chairDir(it);return f<0?[]:[{d
  for(const [a,f] of [[ends[0],ay?1:0],[ends[1],ay?3:2]])for(const w of ws)L.push(ay?{dx:w+ox,dy:a+oy,f,z}:{dx:a+ox,dy:w+oy,f,z});
  return L}
 // the wooden set drawn from sprites: a chair faces the table it touches (the first one found, starting from the way it was turned)
-const FSC=.82,FT_H=24,FT_ANC={1:[56,87],7:[58,87],5:[58,87],3:[56,87]},FC_ANC={1:[55,88],7:[58,88],5:[58,88],3:[56,88]};
+const FSC=.66,FSCC=.58,FT_H=19,FT_ANC={1:[56,87],7:[58,87],5:[58,87],3:[56,87]},FC_ANC={1:[55,88],7:[58,88],5:[58,88],3:[56,88]};
 function chairDir(it){const r=rot(it);for(let n=0;n<4;n++){const f=(r+n)%4,t=itemAt(it.x+DV4[f][0],it.y+DV4[f][1]);if(t&&t.k==='wtable'&&t!==it)return f}return-1}
 function furnParts(g,it,add,b,c){const isT=it.k==='wtable',f=isT?0:Math.max(0,chairDir(it)),K=isT?1:SPR_DIR[f],A=isT?FT_ANC[K]:FC_ANC[K];
- add(isT?b:b-.02,()=>{ell(g,c.x,c.y,isT?24:15,isT?11:7,'rgba(0,0,0,.16)');const s=spr((isT?'furn_table_':'furn_chair_')+K,A);if(!s.ok)return;g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(c.x-s.cx*FSC),Math.round(c.y-s.by*FSC),Math.round(s.im.width*FSC),Math.round(s.im.height*FSC));g.restore()})}
+ add(isT?b:b-.02,()=>{const q=isT?FSC:FSCC;ell(g,c.x,c.y,isT?20:12,isT?9:6,'rgba(0,0,0,.16)');const s=spr((isT?'furn_table_':'furn_chair_')+K,A);if(!s.ok)return;g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(c.x-s.cx*q),Math.round(c.y-s.by*q),Math.round(s.im.width*q),Math.round(s.im.height*q));g.restore()})}
 // height of the table in front of each kind of seat
 const tblH=k=>{const K=BK(k);return K==='wchair'?FT_H:K==='chair'?(ITEM[k].hi?29:22):K==='booth'?15:K==='table'?14:13};
 function seatParts(g,it,add){const {x,y}=it,K=BK(it.k),V=ITEM[it.k],l=Math.min(5,it.l||1),r=rot(it),pad=V.pad||TIER.pad[l-1],
