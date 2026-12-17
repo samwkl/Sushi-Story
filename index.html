@@ -1707,7 +1707,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v229';
+const GAMEV='v230';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3209,11 +3209,11 @@ const EYES=['#6a4a35','#3b6aa8','#3f8f5a','#8a5a2a','#7a4aa8','#55606a'];
 // a bendy limb drawn as a rounded outlined line through the joints
 function seg(g,pts,col,w){g.lineCap='round';g.lineJoin='round';line(g,pts,OL,w+2.2);line(g,pts,col,w);g.lineCap='butt';g.lineJoin='miter'}
 // two-bone arm that reaches for a point (shoulder sx,sy to hand tx,ty), elbow bending down/out
-function ikArm(g,sx,sy,tx,ty,col,skin,l1=5.5,l2=6.2,dn=0){
+function ikArm(g,sx,sy,tx,ty,col,skin,l1=5.5,l2=6.2,dn=0,w=4.4){
  let dx=tx-sx,dy=ty-sy,d=Math.hypot(dx,dy);const m=l1+l2-.05;if(d>m){dx*=m/d;dy*=m/d;d=m}d=Math.max(d,1.5);
  const a=Math.atan2(dy,dx),k=Math.acos(clamp((l1*l1+d*d-l2*l2)/(2*l1*d),-1,1));let ang=a+k;if(dn&&sy+l1*Math.sin(a-k)>sy+l1*Math.sin(a+k))ang=a-k;// dn: the elbow always hangs low
  const ex=sx+l1*Math.cos(ang),ey=sy+l1*Math.sin(ang),hx=sx+dx,hy=sy+dy;
- seg(g,[[sx,sy],[ex,ey],[hx,hy]],col,4.4);ell(g,hx,hy,2.4,2.4,skin,1);return{x:hx,y:hy};
+ seg(g,[[sx,sy],[ex,ey],[hx,hy]],col,w);ell(g,hx,hy,w*.55,w*.55,skin,1);return{x:hx,y:hy};
 }
 // arm with an elbow: upper arm at angle a1, forearm at absolute angle a2 (0 = straight down, negative = forward)
 function arm(g,x,y,a1,a2,col,skin,l1=5,l2=5.5){
@@ -3295,11 +3295,11 @@ function person(g,sx,sy,o){
   if(plateArm){// one hand holds the plate in front of the chest, the other uses the chopsticks
    ikArm(g,SL,-25,-.5,-19.5,far,hand);const d=o.eat.dish,left=Math.ceil((1-o.eat.p)*3);ell(g,1.5,-19,7.5,3,'#fff',1);for(let i=0;i<left;i++)sushi(g,-1.5+i*3.2,-20.5,d,.26)}
   else if(o.eat)hang(SL,front?-.45:.12);
-  else if(o.sip)(o.sit&&front)?ikArm(g,SL,-25,-.5,-14.5,far,hand):hang(SL,front?-.2:.12);
+  else if(o.sip)(o.sit&&front)?ikArm(g,SL,-25,-8.2,-14.6,far,hand,5.5,6.2,0,3.7):hang(SL,front?-.2:.12);
   else if(o.carry){o.moving?walkArm(SL,front?p:-p):hang(SL,.1+sa*.6);ikArm(g,SR,-25,12,-21,body,hand)}
   else if(kind==='cleaner'){const o2=reach(8.5,-17);hang(o2,o2<0?.12:-.12)}
   else if(kind==='bar'){const o2=reach(-9.5,-23);hang(o2,o2<0?.12:-.12)}
-  else if(o.sit&&front){ikArm(g,SL,-25,-.5,-14.5,far,hand);ikArm(g,SR,-25,7.4,-15.2,body,hand)}// hands rest apart on the lap
+  else if(o.sit&&front){ikArm(g,SL,-25,-8.2,-14.6,far,hand,5.5,6.2,0,3.7);ikArm(g,SR,-25,8.4,-14.8,body,hand,5.5,6.2,0,3.7)}// hands rest apart on the lap
   else if(o.moving){const s=front?p:-p;walkArm(SL,s);walkArm(SR,-s)}
   else{hang(SL,.1+sa);hang(SR,-.1-sa)}}
  // ---- head ----
