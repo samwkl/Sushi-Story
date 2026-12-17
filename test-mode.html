@@ -1678,7 +1678,7 @@ function seatParts(g,it,add){const {x,y}=it,K=BK(it.k),V=ITEM[it.k],l=Math.min(5
    box(g,x0,y0,w,w,hh,3,wd,1);box(g,x0+.04,y0+.04,w-.08,w-.08,hh+3,2.5,pad,.8);if(xt>=10){const q=(a,b)=>at(cx+a*w*.36,cy+b*w*.36,hh+5.5);line(g,[q(-1,-1),q(1,-1),q(1,1),q(-1,1),q(-1,-1)],GOLD,.9)}})};
  const things=(cx,cy)=>{const t1=P(cx-.1,cy-.1),t2=P(cx+.08,cy+.08);cyl(g,t1.x,t1.y,3,h,4,'#7a9a4a','#e8e2d0',.8);rr(g,t2.x-2,t2.y-h-8,4,8,1.5,'#2a1d14',.8);rr(g,t2.x-1,t2.y-h-10,2,2.5,1,'#c64545')};
  if(seatKind(it.k)===1){const F=DV4[r],sx=x+.5,sy=y+.5,d=sx+sy;
-  if(K==='chair')chair(sx,sy,r,d);else add(d-.02,()=>cushion(sx,sy,.5));
+  if(!(USE_SPRITES&&HIDE_ST&&HIDE_ST.has(it))){if(K==='chair')chair(sx,sy,r,d);else add(d-.02,()=>cushion(sx,sy,.5))}// a seated guest's sprite already has the chair; the table stays
   const tx=sx+F[0]*.88,ty=sy+F[1]*.88;add(x+y+1+F[0]+F[1],()=>table(tx,ty,.52,.52));return}
  const ay=axisY(it),cx=x+.5,cy=y+.5;
  // booth: two long benches facing each other across a long table, two guests a side
@@ -3225,7 +3225,7 @@ function arm(g,x,y,a1,a2,col,skin,l1=5,l2=5.5){
 }
 // ---- pixel sprites (test): set USE_SPRITES=false to go back to the drawn people ----
 const USE_SPRITES=true;
-const SPR={};
+const SPR={};let HIDE_ST=null;
 function spr(n){let s=SPR[n];if(s)return s;const im=new Image();s=SPR[n]={im,ok:0,cx:0,by:0};
  im.onload=()=>{const w=im.width,h=im.height,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,w,h).data;let x0=w,x1=-1,y1=-1;
   for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(d[(j*w+i)*4+3]>8){if(i<x0)x0=i;if(i>x1)x1=i;if(j>y1)y1=j}
@@ -3794,8 +3794,8 @@ function draw(){
  if(!wkP&&!kcP&&(placing||moving)&&hover){const hk=placing||moving.k,r0=placing?placeRot:rot(moving),q=seatAt(hover,moving,hk,r0),hr=q.r,ok=q.ok;
   for(const [hx,hy] of cellsOf({k:hk,x:q.x,y:q.y,r:hr}))if(inRoom(hx,hy)){tilePath(g,hx,hy,.03);g.fillStyle=ok?'rgba(80,220,120,.4)':'rgba(230,70,60,.4)';g.fill()}
   if(ok)itemParts(g,{k:placing||moving.k,x:q.x,y:q.y,l:1,pv:1,r:hr},clock).forEach(p=>parts.push({d:p.d,f:()=>{g.globalAlpha=.65;p.f();g.globalAlpha=1}}))}
- const hideSt=USE_SPRITES?new Set(cust.filter(c=>seatedFront(c)&&['wait','eat','dWait','drink','ivSit'].includes(c.st)&&seatKind(c.seat.it.k)===1).map(c=>c.seat.it)):null;
- for(const it of S.items)if(it!==moving&&!(hideSt&&hideSt.has(it)))parts.push(...itemParts(g,it,clock));
+ HIDE_ST=USE_SPRITES?new Set(cust.filter(c=>seatedFront(c)&&['wait','eat','dWait','drink','ivSit'].includes(c.st)&&seatKind(c.seat.it.k)===1).map(c=>c.seat.it)):null;
+ for(const it of S.items)if(it!==moving)parts.push(...itemParts(g,it,clock));
  // no-entry sign over furniture that nobody can walk to
  // a selected boxed-in item: tint the furniture around it red, so you can see what is in the way
  reachSet();{const L=sel&&needsWay(sel)&&!itemOK(sel)?isSink(sel.k)?[sel,...blockers(sel)]:blockers(sel):blockFx&&clock<blockFx.end?blockFx.b.filter(i=>S.items.includes(i)):[],pa=.65+Math.sin(clock*6)*.35;
