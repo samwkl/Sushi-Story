@@ -3234,17 +3234,17 @@ function spr(n){let s=SPR[n];if(s)return s;const im=new Image();s=SPR[n]={im,ok:
 // game direction 0..3 = +x, +y, -x, -y on the grid = south-east, south-west, north-west, north-east on screen
 const SPR_DIR=[1,7,5,3];
 for(let i=0;i<8;i++)spr('char_idle_dir'+i);for(let i=0;i<12;i++)spr('char_sit_sw_'+i);
-function seatedFront(c){return c.seat&&c.seat.f<2}
+function seatedFront(c){return !!c.seat}
 function personW(g,sx,sy,o){
  if(!USE_SPRITES)return person(g,sx,sy,o);
- const dir=o.dir??1,sitF=o.sit&&dir<2;
+ const dir=o.dir??1,sitF=!!o.sit;
  // sit-down animation: frames 0..11 play once when the guest sits, then hold (frame 11 = fully seated)
  let fr=11;if(o.key){if(!o.sit)o.key._sp=null;else{if(o.key._sp==null)o.key._sp=clock;fr=Math.min(11,Math.floor((clock-o.key._sp)*12))}}
  const s=sitF?spr('char_sit_sw_'+fr):spr('char_idle_dir'+SPR_DIR[dir]);
  const y=sitF?sy+(o.z||0):sy+(o.sit?9:0);
  if(!sitF){ell(g,sx,y,11,4.5,'rgba(0,0,0,.16)');ell(g,sx,y+.3,7.2,3,'rgba(0,0,0,.16)')}
  if(!s.ok)return;
- g.save();g.translate(Math.round(sx),Math.round(y));if(sitF&&dir===0)g.scale(-1,1);g.imageSmoothingEnabled=false;g.drawImage(s.im,-Math.round(s.cx),-s.by);g.restore()}
+ g.save();g.translate(Math.round(sx),Math.round(y));if(sitF&&(dir===0||dir===3))g.scale(-1,1);g.imageSmoothingEnabled=false;g.drawImage(s.im,-Math.round(s.cx),-s.by);g.restore()}
 function person(g,sx,sy,o){
  const dir=o.dir??1,front=dir<2,flip=dir===1||dir===2,p=o.moving?Math.sin(o.ph||0):0;
  ell(g,sx,sy+(o.sit?o.z||0:0),11,4.5,'rgba(0,0,0,.16)');ell(g,sx,sy+(o.sit?o.z||0:0)+.3,7.2,3,'rgba(0,0,0,.16)');// soft two-step shadow
