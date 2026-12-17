@@ -3250,7 +3250,7 @@ function chefSpr(o,k,sx,sy,hold){const K=SPR_DIR[o.dir??1];
 for(let i=0;i<8;i++){spr('char_idle_dir'+i);spr('char_seat_dir'+i)}for(let i=0;i<9;i++)spr('char_sd_'+i);for(const k of SPR_DIR){for(let i=0;i<8;i++){spr('char_walk_'+k+'_'+i,[44,76]);spr('char_chefwalk_'+k+'_'+i,CHEF_ANC[k])}for(let i=0;i<9;i++)spr('char_hold_'+k+'_'+i,CHEF_ANC[k])}for(let i=0;i<12;i++)spr('char_sit_sw_'+i);
 function personW(g,sx,sy,o){
  if(!USE_SPRITES)return person(g,sx,sy,o);
- if(o.kind==='chef'&&!o.sit){gx=g;return chefSpr(o,o.key,sx,sy,!!o.carry)}
+ if(o.body==='#5f7588'&&!o.sit){gx=g;return chefSpr(o,o.key,sx,sy,!!o.carry)}
  const dir=o.dir??1;
  if(o.key){if(!o.sit)o.key._sp=null;if(!(o.moving&&!o.sit)){o.key._lx=sx;o.key._ly=sy}}
  if(o.sit&&SEAT_SPR){let fr=9;if(o.key){if(o.key._sp==null)o.key._sp=clock;fr=Math.floor((clock-o.key._sp)*10)}// stand-to-sit: 9 frames (south view), lowering from the floor onto the seat, then the still pose for the seat's direction
