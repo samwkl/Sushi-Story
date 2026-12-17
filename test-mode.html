@@ -3953,12 +3953,12 @@ function pixFish(g,cx,cy,s,d){const K='#000004',PL=d&&d.k!=='salmon'&&d.c?{a:sha
 function cookOverlay(g,a){
  const H=a.H||{fx:0,fy:1},bx=a.x+H.fx*.48,by=a.y+H.fy*.48;
  const h=S.shop?24:22,pr=1-a.t/a.T,d=a.o?a.o.d:DISH[0],q=P(a.x,a.y),SPB=USE_SPRITES&&a.s.owner,body=SPB?'#f4f4f8':a.s.owner?'#5a6b7a':'#f7f7f7',skin=SPB?'#fcb884':'#f7d4ae';
- if(!(SPB&&pr<.5)){const BW=50,BH=36,oy=Math.round(h+2),bc=pixelArt('board|'+h,BW,BH,x=>{x.translate(-P(0,0).x,-P(0,0).y);boxC(x,-.34,-.16,.6,.32,h,2.5,'#f0d6a8','#c9a46e','#a8854f',1)},0,oy),bp=P(bx,by);g.save();g.imageSmoothingEnabled=false;g.drawImage(bc,Math.round(bp.x-BW/2),Math.round(bp.y-BH/2-oy));g.restore()}
+ if(!(SPB&&pr<.5)){const BW=50,BH=36,oy=Math.round(h+2),bc=pixelArt('board|'+h,BW,BH,x=>{x.translate(-P(0,0).x,-P(0,0).y);boxC(x,-.34,-.16,.6,.32,h,2,'#f0d6a8','#c9a46e','#a8854f',1)},0,oy,false),bp=P(bx,by);g.save();g.imageSmoothingEnabled=false;g.drawImage(bc,Math.round(bp.x-BW/2),Math.round(bp.y-BH/2-oy));g.restore()}
  const c=P(bx-.04,by),top=c.y-h-2.5;let hk,ho;
  if(pr<.5){const chop=Math.abs(Math.sin(clock*22))*4,f=P(bx-.22,by-.03);if(!SPB){rr(g,f.x-7,f.y-h-9,12,6,2,d.c,.8);g.fillStyle='rgba(255,255,255,.5)';g.fillRect(f.x-5,f.y-h-8,8,1.2);
   for(let i=0;i<Math.floor(pr*10);i++)rr(g,c.x+2+i*1.8,top-3,1.8,3.2,.6,d.c,.4)}
   const sl=(clock*2.4)%1,pull=sl<.65?sl/.65:1-(sl-.65)/.35,lift=sl<.65?0:Math.sin((sl-.65)/.35*Math.PI)*2.5;ho={x:f.x-4,y:f.y-h-8};hk={x:q.x+7+Math.sin(clock*4.2)*4.5,y:q.y-17}}// hand and knife slide left and right together in a straight line// the knife is held upright beside the fish and chops down onto it (reference animation)
- else{const k=(pr-.5)*2,b=Math.abs(Math.sin(clock*12))*1.5;{const rc=pixelArt('rice',14,9,t=>ell(t,0,0,4.2,2.7,'#fffaf0',1));g.save();g.imageSmoothingEnabled=false;g.drawImage(rc,Math.round(c.x-7),Math.round(top-2.5-4.5));g.restore()}if(k>.45)rr(g,c.x-4.5,top-6,9,3,1.4,d.c,.6);
+ else{const k=(pr-.5)*2,b=Math.abs(Math.sin(clock*12))*1.5;{const rc=pixelArt('rice',14,9,t=>ell(t,0,0,4.2,2.7,'#fffaf0',1));g.save();g.imageSmoothingEnabled=false;g.drawImage(rc,Math.round(c.x-7),Math.round(top-2.5-4.5));g.restore()}if(k>.45){const tc=pixelArt('top|'+d.c,18,10,t=>{rr(t,-4.5,-2.5,9,3.2,1.2,d.c,1);rr(t,-3.5,-2.5,5,1,.5,'rgba(255,255,255,.45)')});g.save();g.imageSmoothingEnabled=false;g.drawImage(tc,Math.round(c.x-9),Math.round(top-6-1.5-5));g.restore()}
   if(k>.85){g.save();g.translate(c.x+10,top-2);sushi(g,0,0,d,.3);g.restore()}const turn=Math.sin(clock*7)*.8,press=Math.max(0,Math.sin(clock*8.5))*2.2;ho={x:c.x-3+turn,y:top-3.5};hk={x:c.x+2.6-turn,y:top-7.5+press}}
  // both arms are two-bone chains that follow the hands, so the elbows bend and the hands never come loose
  const LR=13,fit=(sh,hd)=>{const dx=hd.x-sh.x,dy=hd.y-sh.y,m=Math.hypot(dx,dy);return m>LR?{x:sh.x+dx*LR/m,y:sh.y+dy*LR/m}:hd};
