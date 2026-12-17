@@ -3308,22 +3308,23 @@ function person(g,sx,sy,o){
  if(o.hs===4&&front)ell(g,-11,hy+3,4,8,hair,1.2);
  if(o.hs===2)ell(g,-4,hy-11,5,4.5,hair,1.2);
  ell(g,hx,hy,10.5,10,skin,1.2);
+ ell(g,hx+.8,-27.4,3.4,1.1,skD);
  if(front){
   if(o.hs===3)poly(g,[[hx-9,hy-6],[hx-8,hy-15],[hx-4,hy-10],[hx-1,hy-17],[hx+2,hy-10],[hx+6,hy-15],[hx+8,hy-7]],hair,1.2);
   g.beginPath();g.moveTo(hx-10.8,hy+4);g.bezierCurveTo(hx-12.5,hy-13,hx+8,hy-16,hx+11.2,hy-2);
   g.lineTo(hx+9.5,hy);g.lineTo(hx+8,hy-4.5);g.lineTo(hx+5.5,hy-1);g.lineTo(hx+3,hy-5.5);g.lineTo(hx+.5,hy-1.5);g.lineTo(hx-2,hy-5.5);g.lineTo(hx-4,hy);g.lineTo(hx-7,hy+6);g.closePath();
   g.fillStyle=hair;g.fill();g.lineWidth=1.2;g.strokeStyle=OL;g.stroke();
   line(g,[[hx-3.5,hy-9.5],[hx-5.5,hy-3]],hairD,.8);line(g,[[hx+3,hy-10.5],[hx+2,hy-4.5]],hairD,.8);line(g,[[hx+7,hy-8],[hx+7.6,hy-3.5]],hairD,.7);
-  g.beginPath();g.arc(hx-1,hy-3,8,Math.PI*1.2,Math.PI*1.55);g.strokeStyle='rgba(255,255,255,.32)';g.lineWidth=1.6;g.stroke();
+  g.beginPath();g.arc(hx-1,hy-3,8,Math.PI*1.2,Math.PI*1.55);g.strokeStyle='rgba(255,255,255,.2)';g.lineWidth=1.2;g.stroke();
   if(o.hs===1||o.hs===4)rr(g,hx+8.3,hy-3,3.4,13,1.5,hair,1);
-  ell(g,hx-4.6,hy+1.5,2,2.6,skin,1);line(g,[[hx-5,hy+.5],[hx-4.4,hy+2.6]],skD,.7);
+  ell(g,hx-4.9,hy+2.2,1.4,2,skin,.9);line(g,[[hx-5.2,hy+1.4],[hx-4.7,hy+3]],skD,.6);
   const happy=o.eat&&lift>.6;
   for(const [ex,s] of [[hx+5.3,1],[hx-.4,.78]]){
    if(happy){g.strokeStyle='#2a1d14';g.lineWidth=1.3;g.beginPath();g.arc(ex,hy+2.5,1.8*s,Math.PI*1.1,Math.PI*1.9);g.stroke()}
    else{const eye=o.eye||'#6a4a35';ell(g,ex,hy+1.9,2.1*s,2.9,'#fff');ell(g,ex+.2*s,hy+2.2,1.6*s,2.3,eye);ell(g,ex+.2*s,hy+1.2,1.6*s,1,shade(eye,-.45));ell(g,ex+.2*s,hy+2.5,.75*s,1,'#1a1414');
     g.fillStyle='#fff';g.fillRect(ex-.6*s,hy+.6,1.1,1.1);g.fillRect(ex+.9*s,hy+3.1,.7,.7);
-    line(g,[[ex-2.3*s,hy-.8],[ex+2.3*s,hy-1.1]],'#2a1d14',1.3);if(fem)line(g,[[ex+2.2*s,hy-1],[ex+3.2*s,hy-2]],'#2a1d14',.9)}
-   line(g,[[ex-1.9*s,hy-3.7],[ex+1.9*s,hy-4.1]],hairD,1.1)}
+    line(g,[[ex-2.3*s,hy-.8],[ex+2.3*s,hy-1]],'#2a1d14',1);if(fem)line(g,[[ex+2.2*s,hy-1],[ex+3.2*s,hy-2]],'#2a1d14',.9)}
+   line(g,[[ex-1.8*s,hy-3.6],[ex+1.8*s,hy-3.9]],hairD,.8)}
   ell(g,hx+8.7,hy+3.4,.8,.6,skD);
   if(o.glasses){g.strokeStyle='#222';g.lineWidth=1;g.strokeRect(hx+2.6,hy-.5,5.4,4.6);g.strokeRect(hx-2.6,hy-.5,3.8,4.6);line(g,[[hx+1.2,hy+1],[hx+2.6,hy+1]],'#222',1)}
   if(o.shades){rr(g,hx-3.2,hy-.8,12,4.6,1.8,'#15151c',.6);g.fillStyle='rgba(255,255,255,.55)';g.fillRect(hx+4.5,hy,2,1)}
@@ -3332,13 +3333,13 @@ function person(g,sx,sy,o){
   ell(g,hx+7.6,hy+4.8,2,1.1,'rgba(235,110,110,.45)');ell(g,hx-2.6,hy+4.8,1.6,1,'rgba(235,110,110,.35)');
  }else{
   ell(g,hx,hy-.5,11,10.5,hair,1.2);
-  if(o.hs===1)rr(g,hx-9,hy,18,17,6,hair,1.2);else ell(g,hx,hy+8,4.5,2.2,skin,1);
+  if(o.hs===1){g.beginPath();g.moveTo(hx-10,hy+1);g.quadraticCurveTo(hx-10.5,hy+15,hx-5,hy+17);g.quadraticCurveTo(hx,hy+18.5,hx+5,hy+17);g.quadraticCurveTo(hx+10.5,hy+15,hx+10,hy+1);g.closePath();g.fillStyle=hair;g.fill();g.lineWidth=1.2;g.strokeStyle=OL;g.stroke()}else ell(g,hx,hy+8,4.5,2.2,skin,1);
   if(o.hs===4){ell(g,hx,hy+8,3.6,7.5,hair,1.2);rr(g,hx-2.2,hy+1.5,4.4,2.4,1,'#c64545',.6)}
   if(o.hs===2)ell(g,hx,hy-11,5,4.5,hair,1.2);
   if(o.hs===3)poly(g,[[hx-9,hy-6],[hx-7,hy-15],[hx-3,hy-10],[hx,hy-16],[hx+3,hy-10],[hx+7,hy-14],[hx+9,hy-6]],hair,1.2);
-  for(const a of [-6,-1,4])line(g,[[hx+a*.5,hy-9],[hx+a,hy+5]],hairD,.8);
-  g.beginPath();g.arc(hx,hy-2,8,Math.PI*1.15,Math.PI*1.5);g.strokeStyle='rgba(255,255,255,.25)';g.lineWidth=1.6;g.stroke();
-  ell(g,hx+10,hy+1.5,1.8,2.5,skin,1);
+  for(const a of [-6,-1,4])line(g,[[hx+a*.9,hy-8.5],[hx+a*1.15,hy+(o.hs===1?13:4)]],hairD,.6);
+  g.beginPath();g.arc(hx,hy-2,8,Math.PI*1.15,Math.PI*1.5);g.strokeStyle='rgba(255,255,255,.15)';g.lineWidth=1.2;g.stroke();
+  ell(g,hx+10,hy+2,1.4,2,skin,.9);
  }
  // every job has its own hat: tall chef's hat, low round cap, peaked cap, beret
  if(kind==='chef'){ell(g,hx-4,hy-19,5.5,5,cap,1.2);ell(g,hx+4,hy-19,5.5,5,cap,1.2);ell(g,hx,hy-22,6,5.5,cap,1.2);rr(g,hx-7.5,hy-16,15,7,2,cap,1.2);line(g,[[hx-3,hy-15],[hx-3,hy-10]],capD,.8);line(g,[[hx+2,hy-15],[hx+2,hy-10]],capD,.8)}
