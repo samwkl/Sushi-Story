@@ -1707,7 +1707,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v236';
+const GAMEV='v237';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3294,11 +3294,11 @@ function person(g,sx,sy,o){
   if(plateArm){// one hand holds the plate in front of the chest, the other uses the chopsticks
    ikArm(g,SL,-25,-.5,-19.5,far,hand);const d=o.eat.dish,left=Math.ceil((1-o.eat.p)*3);ell(g,1.5,-19,7.5,3,'#fff',1);for(let i=0;i<left;i++)sushi(g,-1.5+i*3.2,-20.5,d,.26)}
   else if(o.eat)hang(SL,front?-.45:.12);
-  else if(o.sip)(o.sit&&front)?ikArm(g,SL,-25,-8.2,-14.6,far,hand,5.5,6.2,0,3.7):hang(SL,front?-.2:.12);
+  else if(o.sip)(o.sit&&front)?ikArm(g,SL,-25,-9.8,-14.6,far,hand,5.5,6.2,0,3.7):hang(SL,front?-.2:.12);
   else if(o.carry){o.moving?walkArm(SL,front?p:-p):hang(SL,.1+sa*.6);ikArm(g,SR,-25,12,-21,body,hand)}
   else if(kind==='cleaner'){const o2=reach(8.5,-17);hang(o2,o2<0?.12:-.12)}
   else if(kind==='bar'){const o2=reach(-9.5,-23);hang(o2,o2<0?.12:-.12)}
-  else if(o.sit&&front){ikArm(g,SL,-25,-8.2,-14.6,far,hand,5.5,6.2,0,3.7);ikArm(g,SR,-25,8.4,-14.8,body,hand,5.5,6.2,3,3.7)}// hands rest apart on the lap
+  else if(o.sit&&front){ikArm(g,SL,-25,-9.8,-14.6,far,hand,5.5,6.2,0,3.7);ikArm(g,SR,-25,10,-14.8,body,hand,5.5,6.2,3,3.7)}// hands rest apart on the lap
   else if(o.moving){const s=front?p:-p;walkArm(SL,s);walkArm(SR,-s)}
   else{hang(SL,.1+sa);hang(SR,-.1-sa)}}
  // ---- head ----
@@ -3839,17 +3839,17 @@ function cookOverlay(g,a){
  const c=P(bx-.04,by),top=c.y-h-2.5;let hk,ho;
  if(pr<.5){const chop=Math.abs(Math.sin(clock*22))*4,f=P(bx-.22,by-.03);rr(g,f.x-7,f.y-h-9,12,6,2,d.c,.8);g.fillStyle='rgba(255,255,255,.5)';g.fillRect(f.x-5,f.y-h-8,8,1.2);
   for(let i=0;i<Math.floor(pr*10);i++)rr(g,c.x+2+i*1.8,top-3,1.8,3.2,.6,d.c,.4);
-  const sl=(clock*2.4)%1,pull=sl<.65?sl/.65:1-(sl-.65)/.35,lift=sl<.65?0:Math.sin((sl-.65)/.35*Math.PI)*2.5;ho={x:f.x-4,y:f.y-h-8};hk={x:q.x+10.5,y:q.y-19+Math.abs(Math.sin(clock*5.5))*4.5}}// the knife is held upright beside the fish and chops down onto it (reference animation)
+  const sl=(clock*2.4)%1,pull=sl<.65?sl/.65:1-(sl-.65)/.35,lift=sl<.65?0:Math.sin((sl-.65)/.35*Math.PI)*2.5;ho={x:f.x-4,y:f.y-h-8};hk={x:q.x+7.5,y:q.y-18+Math.abs(Math.sin(clock*5.5))*3.5}}// the knife is held upright beside the fish and chops down onto it (reference animation)
  else{const k=(pr-.5)*2,b=Math.abs(Math.sin(clock*12))*1.5;ell(g,c.x,top-2.5,4,2.6,'#fffaf0',.8);if(k>.45)rr(g,c.x-4.5,top-6,9,3,1.4,d.c,.6);
   if(k>.85){g.save();g.translate(c.x+10,top-2);sushi(g,0,0,d,.3);g.restore()}const turn=Math.sin(clock*7)*.8,press=Math.max(0,Math.sin(clock*8.5))*2.2;ho={x:c.x-3+turn,y:top-3.5};hk={x:c.x+2.6-turn,y:top-7.5+press}}
  // both arms are two-bone chains that follow the hands, so the elbows bend and the hands never come loose
  const LR=13,fit=(sh,hd)=>{const dx=hd.x-sh.x,dy=hd.y-sh.y,m=Math.hypot(dx,dy);return m>LR?{x:sh.x+dx*LR/m,y:sh.y+dy*LR/m}:hd};
  const shL={x:q.x-4.5,y:q.y-24},shR={x:q.x+5.5,y:q.y-24};ho=fit(shL,ho);hk=fit(shR,hk);
  ikArm(g,shL.x,shL.y,ho.x,ho.y,body,'#f7d4ae',6.4,6.6,1);ikArm(g,shR.x,shR.y,hk.x,hk.y,body,'#f7d4ae',6.4,6.6,1);
- if(pr<.5){// the knife points up and outward from the hand and tips down onto the fish, like the reference animation
-  const tl=.6-.5*Math.abs(Math.sin(clock*5.5)),ux=Math.sin(tl),uy=-Math.cos(tl),nx=-uy,ny=ux,BL=13;
-  seg(g,[[hk.x-ux*3,hk.y-uy*3],[hk.x+ux*2.5,hk.y+uy*2.5]],'#a8322a',2.6);
-  poly(g,[[hk.x+ux*2-nx*2,hk.y+uy*2-ny*2],[hk.x+ux*2+nx*1.4,hk.y+uy*2+ny*1.4],[hk.x+ux*BL+nx*.2,hk.y+uy*BL+ny*.2]],'#e3e8ec',.8)}
+ if(pr<.5){// the knife lies level, blade pointing outward with the edge down; it dips onto the fish and lifts again
+  const ph=-.2*(1-Math.abs(Math.sin(clock*5.5))),ux=Math.cos(ph),uy=Math.sin(ph),nx=-uy,ny=ux,BL=14;
+  seg(g,[[hk.x-ux*3.5,hk.y-uy*3.5],[hk.x+ux*2,hk.y+uy*2]],'#a8322a',2.6);
+  poly(g,[[hk.x+ux*2-nx*1.8,hk.y+uy*2-ny*1.8],[hk.x+ux*BL-nx*.3,hk.y+uy*BL-ny*.3],[hk.x+ux*(BL-.8)+nx*1.2,hk.y+uy*(BL-.8)+ny*1.2],[hk.x+ux*2+nx*1.4,hk.y+uy*2+ny*1.4]],'#e3e8ec',.8)}
  g.lineCap='butt';ell(g,ho.x,ho.y,2.6,2.4,'#f7d4ae',1);ell(g,hk.x,hk.y,2.6,2.4,'#f7d4ae',1);
 }
 for(const k in ITEM){const v=ITEM[k].v;if(v&&ROTATES[v])ROTATES[k]=ROTATES[v]}
