@@ -3234,11 +3234,23 @@ function spr(n,fix){let s=SPR[n];if(s)return s;const im=new Image();s=SPR[n]={im
  im.src='assets/sprites/'+n+'.png';return s}
 // game direction 0..3 = +x, +y, -x, -y on the grid = south-east, south-west, north-west, north-east on screen
 const SPR_DIR=[1,7,5,3];
+let gx=null;
 const WALK_PX=48;// screen pixels walked in one full 8-frame cycle; raise it for longer strides
-for(let i=0;i<8;i++){spr('char_idle_dir'+i);spr('char_seat_dir'+i)}for(let i=0;i<9;i++)spr('char_sd_'+i);for(const k of SPR_DIR)for(let i=0;i<8;i++)spr('char_walk_'+k+'_'+i,[44,76]);for(let i=0;i<12;i++)spr('char_sit_sw_'+i);
 function seatedFront(c){return !!c.seat}
+// chef sprites: anchor [cx,by] per direction, and where the held plate sits (hand x,y from the feet) in each of the 9 carrying frames
+const CHEF_ANC={1:[43.8,76],7:[44.2,76],5:[42.4,74],3:[41.6,74]};
+const CHEF_HAND={1:[[14.2,-26.5],[14.1,-24.7],[13.3,-22.9],[13.6,-25],[13,-25.8],[13,-24.2],[11.8,-24],[13.2,-23.3],[14.2,-24]],7:[[-15.2,-26.5],[-15.1,-24.7],[-14.3,-22.9],[-14.6,-25],[-14,-25.8],[-14,-24.2],[-12.8,-24],[-14.2,-23.3],[-15.2,-24]],5:[[-15,-27.2],[-15.3,-28.3],[-15.3,-29.3],[-12.7,-28.7],[-12.7,-27.7],[-12.7,-27.7],[-13.4,-28.4],[-16.3,-29],[-16.5,-28.1]],3:[[14,-27.2],[14.3,-28.3],[14.3,-29.3],[11.7,-28.7],[11.7,-27.7],[11.7,-27.7],[12.4,-28.4],[15.3,-29],[15.5,-28.1]]};
+function chefSpr(o,k,sx,sy,hold){const K=SPR_DIR[o.dir??1];
+ let wd=0;if(o.moving){const d=k&&k._lx!=null?Math.hypot(sx-k._lx,sy-k._ly):0;if(k){if(d<80)k._wd=(k._wd||0)+d;wd=k._wd||0}}
+ if(k){k._lx=sx;k._ly=sy;k._hx=null}
+ const n=o.moving?(hold?9:8):1,f=o.moving?Math.floor(wd/(WALK_PX/n))%n:0,nm=o.moving&&hold?'char_hold_'+K+'_'+f:'char_chefwalk_'+K+'_'+(o.moving?f:0),t=spr(nm,CHEF_ANC[K]);
+ ell(gx,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(gx,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');
+ if(o.moving&&hold&&k){const h=CHEF_HAND[K][f];k._hx=sx+h[0];k._hy=sy+h[1]}
+ if(!t.ok)return;gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(t.im,-t.cx,-t.by);gx.restore()}
+for(let i=0;i<8;i++){spr('char_idle_dir'+i);spr('char_seat_dir'+i)}for(let i=0;i<9;i++)spr('char_sd_'+i);for(const k of SPR_DIR){for(let i=0;i<8;i++){spr('char_walk_'+k+'_'+i,[44,76]);spr('char_chefwalk_'+k+'_'+i,CHEF_ANC[k])}for(let i=0;i<9;i++)spr('char_hold_'+k+'_'+i,CHEF_ANC[k])}for(let i=0;i<12;i++)spr('char_sit_sw_'+i);
 function personW(g,sx,sy,o){
  if(!USE_SPRITES)return person(g,sx,sy,o);
+ if(o.kind==='chef'&&o.body!=='#5f7588'&&!o.sit){gx=g;return chefSpr(o,o.key,sx,sy,!!o.carry)}
  const dir=o.dir??1;
  if(o.key){if(!o.sit)o.key._sp=null;if(!(o.moving&&!o.sit)){o.key._lx=sx;o.key._ly=sy}}
  if(o.sit&&SEAT_SPR){let fr=9;if(o.key){if(o.key._sp==null)o.key._sp=clock;fr=Math.floor((clock-o.key._sp)*10)}// stand-to-sit: 9 frames (south view), lowering from the floor onto the seat, then the still pose for the seat's direction
@@ -3814,7 +3826,7 @@ function draw(){
  for(const a of chefs){parts.push({d:a.x+a.y+.005,f:()=>{const q=P(a.x,a.y),mv=a.path.length>0,cooking=a.st==='cook';
    personW(g,q.x,q.y,{key:a,...staffLook(a.s),eye:EYES[(a.s.c+2)%6],dir:a.dir,moving:mv,ph:clock*12,cook:cooking?1-a.t/a.T:null,dish:a.o&&a.o.d,carry:a.st==='deliver'||dkCarry(a)});if(dkCarry(a))dkHand(g,a,q);
    if(a.noK){const by=q.y-58+Math.sin(clock*3)*1.5,bx=q.x+15;rr(g,bx-8,by,16,16,8,'#fff',1.2);g.fillStyle='#c0392b';g.font='900 12px sans-serif';g.textAlign='center';g.fillText('?',bx,by+12.5)}
-   if(a.st==='deliver'){const fx=(a.dir===1||a.dir===2)?-13:13;ell(g,q.x+fx,q.y-23,9,4,'#fff',1);sushi(g,q.x+fx,q.y-26,a.o.d,.55);if(primeD(a.o.d))primeSpark(g,q.x+fx,q.y-28,11)}
+   if(a.st==='deliver'){const fx=(a.dir===1||a.dir===2)?-13:13;const px=USE_SPRITES&&a._hx!=null?a._hx:q.x+fx,py=USE_SPRITES&&a._hy!=null?a._hy+2:q.y-23;ell(g,px,py,9,4,'#fff',1);sushi(g,px,py-3,a.o.d,.55);if(primeD(a.o.d))primeSpark(g,px,py-5,11)}
    if(cooking){rr(g,q.x-14,q.y-76,28,6,3,'rgba(0,0,0,.35)');rr(g,q.x-14,q.y-76,28*(1-a.t/a.T),6,3,'#6fd36a')}
    if(tags)nameTag(g,q.x,q.y-80-(cooking?8:0),sName(a.s))}});
   if(a.st==='cook')parts.push({d:(a.H?a.H.kd:Math.floor(a.x)+1)+1.03,f:()=>cookOverlay(g,a)});}
