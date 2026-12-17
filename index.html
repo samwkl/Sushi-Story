@@ -3243,11 +3243,11 @@ const CHEF_HAND={1:[[14.2,-26.5],[14.1,-24.7],[13.3,-22.9],[13.6,-25],[13,-25.8]
 function chefSpr(o,k,sx,sy,hold){const K=SPR_DIR[o.dir??1];
  let wd=0;if(o.moving){const d=k&&k._lx!=null?Math.hypot(sx-k._lx,sy-k._ly):0;if(k){if(d<80)k._wd=(k._wd||0)+d;wd=k._wd||0}}
  if(k){k._lx=sx;k._ly=sy;k._hx=null}
- const n=o.moving?(hold?9:8):1,f=o.moving?Math.floor(wd/(WALK_PX/n))%n:0,nm=o.moving&&hold?'char_hold_'+K+'_'+f:'char_chefwalk_'+K+'_'+(o.moving?f:6),t=spr(nm,CHEF_ANC[K]);
+ const n=o.moving?(hold?9:8):1,f=o.moving?Math.floor(wd/(WALK_PX/n))%n:0,mk=!o.moving&&o.cook!=null&&o.cook>=.5,nm=mk?'char_make_'+K+'_'+(Math.floor(clock*10)%9):o.moving&&hold?'char_hold_'+K+'_'+f:'char_chefwalk_'+K+'_'+(o.moving?f:6),t=spr(nm,mk?[50,80]:CHEF_ANC[K]);// second half of cooking: forming the sushi, 9 frames
  ell(gx,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(gx,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');
  if(o.moving&&hold&&k){const h=CHEF_HAND[K][f];k._hx=sx+h[0];k._hy=sy+h[1]}
  if(!t.ok)return;gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(t.im,-t.cx,-t.by);gx.restore()}
-for(let i=0;i<8;i++){spr('char_idle_dir'+i);spr('char_seat_dir'+i)}for(let i=0;i<9;i++)spr('char_sd_'+i);for(const k of SPR_DIR){for(let i=0;i<8;i++){spr('char_walk_'+k+'_'+i,[44,76]);spr('char_chefwalk_'+k+'_'+i,CHEF_ANC[k])}for(let i=0;i<9;i++)spr('char_hold_'+k+'_'+i,CHEF_ANC[k])}for(let i=0;i<12;i++)spr('char_sit_sw_'+i);
+for(let i=0;i<8;i++){spr('char_idle_dir'+i);spr('char_seat_dir'+i)}for(let i=0;i<9;i++)spr('char_sd_'+i);for(const k of SPR_DIR){for(let i=0;i<8;i++){spr('char_walk_'+k+'_'+i,[44,76]);spr('char_chefwalk_'+k+'_'+i,CHEF_ANC[k])}for(let i=0;i<9;i++)spr('char_hold_'+k+'_'+i,CHEF_ANC[k])}for(let i=0;i<12;i++)spr('char_sit_sw_'+i);for(const k of SPR_DIR)for(let i=0;i<9;i++)spr('char_make_'+k+'_'+i,[50,80]);
 function personW(g,sx,sy,o){
  if(!USE_SPRITES)return person(g,sx,sy,o);
  if(o.body==='#5f7588'&&!o.sit){gx=g;return chefSpr(o,o.key,sx,sy,!!o.carry)}
@@ -3895,12 +3895,13 @@ function cookOverlay(g,a){
  // both arms are two-bone chains that follow the hands, so the elbows bend and the hands never come loose
  const LR=13,fit=(sh,hd)=>{const dx=hd.x-sh.x,dy=hd.y-sh.y,m=Math.hypot(dx,dy);return m>LR?{x:sh.x+dx*LR/m,y:sh.y+dy*LR/m}:hd};
  const shL=SPB?{x:q.x-6,y:q.y-29}:{x:q.x-4.5,y:q.y-24},shR=SPB?{x:q.x+6,y:q.y-29}:{x:q.x+5.5,y:q.y-24};ho=fit(shL,ho);hk=fit(shR,hk);
- ikArm(g,shL.x,shL.y,ho.x,ho.y,body,skin,6.4,6.6,1);ikArm(g,shR.x,shR.y,hk.x,hk.y,body,skin,6.4,6.6,1);
+ const MK=SPB&&pr>=.5;// the pixel boss forms the sushi with his own sprite, so no drawn arms then
+ if(!MK){ikArm(g,shL.x,shL.y,ho.x,ho.y,body,skin,6.4,6.6,1);ikArm(g,shR.x,shR.y,hk.x,hk.y,body,skin,6.4,6.6,1)}
  if(pr<.5&&!SPB){// the knife lies level, blade pointing outward with the edge down; it slides left and right along its blade
   const ph=0,ux=Math.cos(ph),uy=Math.sin(ph),nx=-uy,ny=ux,BL=14;
   seg(g,[[hk.x-ux*3.5,hk.y-uy*3.5],[hk.x+ux*2,hk.y+uy*2]],'#a8322a',2.6);
   poly(g,[[hk.x+ux*2-nx*1.8,hk.y+uy*2-ny*1.8],[hk.x+ux*BL-nx*.3,hk.y+uy*BL-ny*.3],[hk.x+ux*(BL-.8)+nx*1.2,hk.y+uy*(BL-.8)+ny*1.2],[hk.x+ux*2+nx*1.4,hk.y+uy*2+ny*1.4]],'#e3e8ec',.8)}
- g.lineCap='butt';ell(g,ho.x,ho.y,2.6,2.4,skin,1);ell(g,hk.x,hk.y,2.6,2.4,skin,1);if(SPB&&pr<.5)pixKnife(g,hk.x,hk.y);
+ g.lineCap='butt';if(!MK){ell(g,ho.x,ho.y,2.6,2.4,skin,1);ell(g,hk.x,hk.y,2.6,2.4,skin,1)}if(SPB&&pr<.5)pixKnife(g,hk.x,hk.y);
 }
 for(const k in ITEM){const v=ITEM[k].v;if(v&&ROTATES[v])ROTATES[k]=ROTATES[v]}
 // the piece whose range is shown: the one in hand (preview, pointer, or the one just put down), else the selected one
