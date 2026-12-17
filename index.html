@@ -3970,7 +3970,7 @@ function cookOverlay(g,a){
   const ph=0,ux=Math.cos(ph),uy=Math.sin(ph),nx=-uy,ny=ux,BL=14;
   seg(g,[[hk.x-ux*3.5,hk.y-uy*3.5],[hk.x+ux*2,hk.y+uy*2]],'#a8322a',2.6);
   poly(g,[[hk.x+ux*2-nx*1.8,hk.y+uy*2-ny*1.8],[hk.x+ux*BL-nx*.3,hk.y+uy*BL-ny*.3],[hk.x+ux*(BL-.8)+nx*1.2,hk.y+uy*(BL-.8)+ny*1.2],[hk.x+ux*2+nx*1.4,hk.y+uy*2+ny*1.4]],'#e3e8ec',.8)}
- g.lineCap='butt';if(!MK){ell(g,ho.x,ho.y,2.6,2.4,skin,1);ell(g,hk.x,hk.y,2.6,2.4,skin,1)}if(SPB&&pr<.5&&a._sl&&a._sl.t.ok){const s=a._sl;{const sd=s.K===1||s.K===3?1:-1;pixIng(g,s.x+sd*15,s.y+((s.K===1||s.K===7)?4.5:-9.5)-h,sd,d)}g.save();g.beginPath();g.rect(s.x-50,s.y-100,100,86);g.clip();g.translate(s.x,s.y);g.imageSmoothingEnabled=false;g.drawImage(s.t.im,-s.t.cx,-s.t.by);g.restore()}// the whole fish lies on the counter, then the slicing sprite (arms and knife) is drawn again over it
+ g.lineCap='butt';if(!MK){ell(g,ho.x,ho.y,2.6,2.4,skin,1);ell(g,hk.x,hk.y,2.6,2.4,skin,1)}if(SPB&&pr<.5&&a._sl&&a._sl.t.ok){const s=a._sl;{const sd=s.K===1||s.K===3?1:-1;pixIng(g,s.x+sd*15,s.y+((s.K===1||s.K===7)?10:-9.5)-h,sd,d)}g.save();g.beginPath();g.rect(s.x-50,s.y-100,100,86);g.clip();g.translate(s.x,s.y);g.imageSmoothingEnabled=false;g.drawImage(s.t.im,-s.t.cx,-s.t.by);g.restore()}// the whole fish lies on the counter, then the slicing sprite (arms and knife) is drawn again over it
 }
 for(const k in ITEM){const v=ITEM[k].v;if(v&&ROTATES[v])ROTATES[k]=ROTATES[v]}
 // the piece whose range is shown: the one in hand (preview, pointer, or the one just put down), else the selected one
