@@ -3246,6 +3246,7 @@ function chefSpr(o,k,sx,sy,hold){const K=SPR_DIR[o.dir??1];
  if(k){k._lx=sx;k._ly=sy;k._hx=null}
  const n=o.moving?(hold?9:8):1,f=o.moving?Math.floor(wd/(WALK_PX/n))%n:0,mk=!o.moving&&o.cook!=null&&o.cook>=.5,sf=Math.floor(clock*10)%9,nm=mk?'char_make_'+K+'_'+(Math.floor(clock*10)%9):o.moving&&hold?'char_hold_'+K+'_'+f:!o.moving&&o.cook!=null?'char_slice_'+K+'_'+sf:'char_chefwalk_'+K+'_'+(o.moving?f:CHEF_STAND[K]),t=spr(nm,mk||(o.moving&&hold)||o.cook!=null?CHEF_ANC2[K]:CHEF_ANC[K]);// second half of cooking: forming the sushi, 9 frames
  ell(gx,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(gx,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');if(o.moving&&hold&&k){const h=CHEF_HAND[K][f];k._hx=sx+h[0];k._hy=sy+h[1]}if(!o.moving&&o.cook!=null&&o.cook<.5&&k){const h=CHEF_SH[K][0];k._kx=sx+h[0];k._ky=sy+h[1]}
+ if(k)k._sl=!o.moving&&o.cook!=null&&o.cook<.5?{t,x:Math.round(sx),y:Math.round(sy)}:null;// remembered so the overlay can draw the fish under the chef's arms and knife
  if(!t.ok)return;gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(t.im,-t.cx,-t.by);gx.restore()}
 for(let i=0;i<8;i++){spr('char_idle_dir'+i);spr('char_seat_dir'+i)}for(let i=0;i<9;i++)spr('char_sd_'+i);for(const k of SPR_DIR){for(let i=0;i<8;i++){spr('char_walk_'+k+'_'+i,[44,76]);spr('char_chefwalk_'+k+'_'+i,CHEF_ANC[k])}}for(let i=0;i<12;i++)spr('char_sit_sw_'+i);for(const k of SPR_DIR){for(let i=0;i<9;i++)spr('char_make_'+k+'_'+i,[50,80]);for(let i=0;i<9;i++)spr('char_slice_'+k+'_'+i,CHEF_ANC2[k]);for(let i=0;i<9;i++)spr('char_hold_'+k+'_'+i,CHEF_ANC2[k])}
 function personW(g,sx,sy,o){
@@ -3900,7 +3901,7 @@ function cookOverlay(g,a){
  const h=S.shop?24:22,pr=1-a.t/a.T,d=a.o?a.o.d:DISH[0],q=P(a.x,a.y),SPB=USE_SPRITES&&a.s.owner,body=SPB?'#f4f4f8':a.s.owner?'#5a6b7a':'#f7f7f7',skin=SPB?'#fcb884':'#f7d4ae';
  if(!(SPB&&pr<.5))boxC(g,bx-.34,by-.16,.6,.32,h,2.5,'#f0d6a8','#c9a46e','#a8854f',.8);
  const c=P(bx-.04,by),top=c.y-h-2.5;let hk,ho;
- if(pr<.5){const chop=Math.abs(Math.sin(clock*22))*4,f=P(bx-.22,by-.03);if(SPB)pixFish(g,c.x,top,H.fx-H.fy>=0?1:-1);else{rr(g,f.x-7,f.y-h-9,12,6,2,d.c,.8);g.fillStyle='rgba(255,255,255,.5)';g.fillRect(f.x-5,f.y-h-8,8,1.2);
+ if(pr<.5){const chop=Math.abs(Math.sin(clock*22))*4,f=P(bx-.22,by-.03);if(!SPB){rr(g,f.x-7,f.y-h-9,12,6,2,d.c,.8);g.fillStyle='rgba(255,255,255,.5)';g.fillRect(f.x-5,f.y-h-8,8,1.2);
   for(let i=0;i<Math.floor(pr*10);i++)rr(g,c.x+2+i*1.8,top-3,1.8,3.2,.6,d.c,.4)}
   const sl=(clock*2.4)%1,pull=sl<.65?sl/.65:1-(sl-.65)/.35,lift=sl<.65?0:Math.sin((sl-.65)/.35*Math.PI)*2.5;ho={x:f.x-4,y:f.y-h-8};hk={x:q.x+7+Math.sin(clock*4.2)*4.5,y:q.y-17}}// hand and knife slide left and right together in a straight line// the knife is held upright beside the fish and chops down onto it (reference animation)
  else{const k=(pr-.5)*2,b=Math.abs(Math.sin(clock*12))*1.5;ell(g,c.x,top-2.5,4,2.6,'#fffaf0',.8);if(k>.45)rr(g,c.x-4.5,top-6,9,3,1.4,d.c,.6);
@@ -3914,7 +3915,7 @@ function cookOverlay(g,a){
   const ph=0,ux=Math.cos(ph),uy=Math.sin(ph),nx=-uy,ny=ux,BL=14;
   seg(g,[[hk.x-ux*3.5,hk.y-uy*3.5],[hk.x+ux*2,hk.y+uy*2]],'#a8322a',2.6);
   poly(g,[[hk.x+ux*2-nx*1.8,hk.y+uy*2-ny*1.8],[hk.x+ux*BL-nx*.3,hk.y+uy*BL-ny*.3],[hk.x+ux*(BL-.8)+nx*1.2,hk.y+uy*(BL-.8)+ny*1.2],[hk.x+ux*2+nx*1.4,hk.y+uy*2+ny*1.4]],'#e3e8ec',.8)}
- g.lineCap='butt';if(!MK){ell(g,ho.x,ho.y,2.6,2.4,skin,1);ell(g,hk.x,hk.y,2.6,2.4,skin,1)}if(SPB&&pr<.5&&a._kx!=null)pixKnife(g,a._kx,a._ky,H.fx,H.fy)
+ g.lineCap='butt';if(!MK){ell(g,ho.x,ho.y,2.6,2.4,skin,1);ell(g,hk.x,hk.y,2.6,2.4,skin,1)}if(SPB&&pr<.5&&a._sl&&a._sl.t.ok){const s=a._sl;pixFish(g,c.x,top,H.fx-H.fy>=0?1:-1);g.save();g.beginPath();g.rect(s.x-50,s.y-100,100,86);g.clip();g.translate(s.x,s.y);g.imageSmoothingEnabled=false;g.drawImage(s.t.im,-s.t.cx,-s.t.by);g.restore()}// the whole fish lies on the counter, then the slicing sprite (arms and knife) is drawn again over it
 }
 for(const k in ITEM){const v=ITEM[k].v;if(v&&ROTATES[v])ROTATES[k]=ROTATES[v]}
 // the piece whose range is shown: the one in hand (preview, pointer, or the one just put down), else the selected one
