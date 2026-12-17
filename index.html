@@ -3238,16 +3238,14 @@ let gx=null;
 const WALK_PX=48;// screen pixels walked in one full 8-frame cycle; raise it for longer strides
 function seatedFront(c){return !!c.seat}
 // chef sprites: anchor [cx,by] per direction, and where the held plate sits (hand x,y from the feet) in each of the 9 carrying frames
-const CHEF_ANC={1:[43.8,76],7:[44.2,76],5:[42.4,74],3:[41.6,74]};
-const CHEF_HAND={1:[[14.2,-26.5],[14.1,-24.7],[13.3,-22.9],[13.6,-25],[13,-25.8],[13,-24.2],[11.8,-24],[13.2,-23.3],[14.2,-24]],7:[[-15.2,-26.5],[-15.1,-24.7],[-14.3,-22.9],[-14.6,-25],[-14,-25.8],[-14,-24.2],[-12.8,-24],[-14.2,-23.3],[-15.2,-24]],5:[[-15,-27.2],[-15.3,-28.3],[-15.3,-29.3],[-12.7,-28.7],[-12.7,-27.7],[-12.7,-27.7],[-13.4,-28.4],[-16.3,-29],[-16.5,-28.1]],3:[[14,-27.2],[14.3,-28.3],[14.3,-29.3],[11.7,-28.7],[11.7,-27.7],[11.7,-27.7],[12.4,-28.4],[15.3,-29],[15.5,-28.1]]};
+const CHEF_ANC={1:[44,74],7:[43,74],5:[41,74],3:[42,74]},CHEF_STAND={1:6,7:6,3:7,5:7};// feet anchor, and the walking frame with the legs together used for standing
 function chefSpr(o,k,sx,sy,hold){const K=SPR_DIR[o.dir??1];
  let wd=0;if(o.moving){const d=k&&k._lx!=null?Math.hypot(sx-k._lx,sy-k._ly):0;if(k){if(d<80)k._wd=(k._wd||0)+d;wd=k._wd||0}}
  if(k){k._lx=sx;k._ly=sy;k._hx=null}
- const n=o.moving?(hold?9:8):1,f=o.moving?Math.floor(wd/(WALK_PX/n))%n:0,mk=!o.moving&&o.cook!=null&&o.cook>=.5,nm=mk?'char_make_'+K+'_'+(Math.floor(clock*10)%9):o.moving&&hold?'char_hold_'+K+'_'+f:'char_chefwalk_'+K+'_'+(o.moving?f:6),t=spr(nm,mk?[50,80]:CHEF_ANC[K]);// second half of cooking: forming the sushi, 9 frames
+ const n=o.moving?8:1,f=o.moving?Math.floor(wd/(WALK_PX/n))%n:0,mk=!o.moving&&o.cook!=null&&o.cook>=.5,nm=mk?'char_make_'+K+'_'+(Math.floor(clock*10)%9):'char_chefwalk_'+K+'_'+(o.moving?f:CHEF_STAND[K]),t=spr(nm,mk?[50,80]:CHEF_ANC[K]);// second half of cooking: forming the sushi, 9 frames
  ell(gx,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(gx,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');
- if(o.moving&&hold&&k){const h=CHEF_HAND[K][f];k._hx=sx+h[0];k._hy=sy+h[1]}
  if(!t.ok)return;gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(t.im,-t.cx,-t.by);gx.restore()}
-for(let i=0;i<8;i++){spr('char_idle_dir'+i);spr('char_seat_dir'+i)}for(let i=0;i<9;i++)spr('char_sd_'+i);for(const k of SPR_DIR){for(let i=0;i<8;i++){spr('char_walk_'+k+'_'+i,[44,76]);spr('char_chefwalk_'+k+'_'+i,CHEF_ANC[k])}for(let i=0;i<9;i++)spr('char_hold_'+k+'_'+i,CHEF_ANC[k])}for(let i=0;i<12;i++)spr('char_sit_sw_'+i);for(const k of SPR_DIR)for(let i=0;i<9;i++)spr('char_make_'+k+'_'+i,[50,80]);
+for(let i=0;i<8;i++){spr('char_idle_dir'+i);spr('char_seat_dir'+i)}for(let i=0;i<9;i++)spr('char_sd_'+i);for(const k of SPR_DIR){for(let i=0;i<8;i++){spr('char_walk_'+k+'_'+i,[44,76]);spr('char_chefwalk_'+k+'_'+i,CHEF_ANC[k])}}for(let i=0;i<12;i++)spr('char_sit_sw_'+i);for(const k of SPR_DIR)for(let i=0;i<9;i++)spr('char_make_'+k+'_'+i,[50,80]);
 function personW(g,sx,sy,o){
  if(!USE_SPRITES)return person(g,sx,sy,o);
  if(o.body==='#5f7588'&&!o.sit){gx=g;return chefSpr(o,o.key,sx,sy,!!o.carry)}
