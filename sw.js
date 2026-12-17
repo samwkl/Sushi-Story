@@ -1,7 +1,7 @@
 // Offline support. The game page is fetched from the network first, so a new version
 // shows up on the next open; the cached copy is only used when there is no connection.
-const CACHE = 'sushi-game-v3-sprites';
-const SPRITES = ['char_idle_dir0','char_idle_dir1','char_idle_dir2','char_idle_dir3','char_idle_dir4','char_idle_dir5','char_idle_dir6','char_idle_dir7','char_sit_sw_0','char_sit_sw_1','char_sit_sw_2','char_sit_sw_3','char_sit_sw_4','char_sit_sw_5','char_sit_sw_6','char_sit_sw_7','char_sit_sw_8','char_sit_sw_9','char_sit_sw_10','char_sit_sw_11'].map(n => 'assets/sprites/' + n + '.png');
+const CACHE = 'sushi-game-v4-sprites';
+const SPRITES = ['char_seat_dir0','char_seat_dir1','char_seat_dir2','char_seat_dir3','char_seat_dir4','char_seat_dir5','char_seat_dir6','char_seat_dir7','char_idle_dir0','char_idle_dir1','char_idle_dir2','char_idle_dir3','char_idle_dir4','char_idle_dir5','char_idle_dir6','char_idle_dir7','char_sit_sw_0','char_sit_sw_1','char_sit_sw_2','char_sit_sw_3','char_sit_sw_4','char_sit_sw_5','char_sit_sw_6','char_sit_sw_7','char_sit_sw_8','char_sit_sw_9','char_sit_sw_10','char_sit_sw_11'].map(n => 'assets/sprites/' + n + '.png');
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'].concat(SPRITES);
 
 self.addEventListener('install', e => {

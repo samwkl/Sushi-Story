@@ -3225,6 +3225,7 @@ function arm(g,x,y,a1,a2,col,skin,l1=5,l2=5.5){
 }
 // ---- pixel sprites (test): set USE_SPRITES=false to go back to the drawn people ----
 const USE_SPRITES=true;
+const SEAT_SPR=true;// true: seated guests use the still seated pose (char_seat_dir0..7) on the stool; false: the sit-down animation with the chair built in
 const SPR={};let HIDE_ST=null;
 function spr(n){let s=SPR[n];if(s)return s;const im=new Image();s=SPR[n]={im,ok:0,cx:0,by:0};
  im.onload=()=>{const w=im.width,h=im.height,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,w,h).data;let x0=w,x1=-1,y1=-1;
@@ -3233,11 +3234,13 @@ function spr(n){let s=SPR[n];if(s)return s;const im=new Image();s=SPR[n]={im,ok:
  im.src='assets/sprites/'+n+'.png';return s}
 // game direction 0..3 = +x, +y, -x, -y on the grid = south-east, south-west, north-west, north-east on screen
 const SPR_DIR=[1,7,5,3];
-for(let i=0;i<8;i++)spr('char_idle_dir'+i);for(let i=0;i<12;i++)spr('char_sit_sw_'+i);
+for(let i=0;i<8;i++){spr('char_idle_dir'+i);spr('char_seat_dir'+i)}for(let i=0;i<12;i++)spr('char_sit_sw_'+i);
 function seatedFront(c){return !!c.seat}
 function personW(g,sx,sy,o){
  if(!USE_SPRITES)return person(g,sx,sy,o);
- const dir=o.dir??1,sitF=!!o.sit;
+ const dir=o.dir??1;
+ if(o.sit&&SEAT_SPR){const t=spr('char_seat_dir'+SPR_DIR[dir]);if(!t.ok)return;g.save();g.translate(Math.round(sx),Math.round(sy+2));g.imageSmoothingEnabled=false;g.drawImage(t.im,-Math.round(t.cx),-t.by);g.restore();return}
+ const sitF=!!o.sit;
  // sit-down animation: frames 0..11 play once when the guest sits, then hold (frame 11 = fully seated)
  let fr=11;if(o.key){if(!o.sit)o.key._sp=null;else{if(o.key._sp==null)o.key._sp=clock;fr=Math.min(11,Math.floor((clock-o.key._sp)*12))}}
  const s=sitF?spr('char_sit_sw_'+fr):spr('char_idle_dir'+SPR_DIR[dir]);
@@ -3794,7 +3797,7 @@ function draw(){
  if(!wkP&&!kcP&&(placing||moving)&&hover){const hk=placing||moving.k,r0=placing?placeRot:rot(moving),q=seatAt(hover,moving,hk,r0),hr=q.r,ok=q.ok;
   for(const [hx,hy] of cellsOf({k:hk,x:q.x,y:q.y,r:hr}))if(inRoom(hx,hy)){tilePath(g,hx,hy,.03);g.fillStyle=ok?'rgba(80,220,120,.4)':'rgba(230,70,60,.4)';g.fill()}
   if(ok)itemParts(g,{k:placing||moving.k,x:q.x,y:q.y,l:1,pv:1,r:hr},clock).forEach(p=>parts.push({d:p.d,f:()=>{g.globalAlpha=.65;p.f();g.globalAlpha=1}}))}
- HIDE_ST=USE_SPRITES?new Set(cust.filter(c=>seatedFront(c)&&['wait','eat','dWait','drink','ivSit'].includes(c.st)&&seatKind(c.seat.it.k)===1).map(c=>c.seat.it)):null;
+ HIDE_ST=USE_SPRITES&&!SEAT_SPR?new Set(cust.filter(c=>seatedFront(c)&&['wait','eat','dWait','drink','ivSit'].includes(c.st)&&seatKind(c.seat.it.k)===1).map(c=>c.seat.it)):null;
  for(const it of S.items)if(it!==moving)parts.push(...itemParts(g,it,clock));
  // no-entry sign over furniture that nobody can walk to
  // a selected boxed-in item: tint the furniture around it red, so you can see what is in the way
