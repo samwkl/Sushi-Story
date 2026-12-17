@@ -3718,7 +3718,7 @@ function floorTile(g,x,y,st){
 }
 function strand(g,len){for(let u=16;u<len;u+=34){line(g,[[u-17,10],[u,13],[u+17,10]],'#2a1d14',1);ell(g,u,18,4,5.5,'#d62828',.8)}}
 function buildBg(){
- const b=roomBox(),bw=b.x1-b.x0,bh=b.y1-b.y0,sc=Math.min(DPR*Math.max(cam.z,1),4096/bw,4096/bh);
+ const b=roomBox();b.x0=Math.floor(b.x0);b.y0=Math.floor(b.y0);b.x1=Math.ceil(b.x1);b.y1=Math.ceil(b.y1);const bw=b.x1-b.x0,bh=b.y1-b.y0,sc=1;
  const c=document.createElement('canvas');c.width=Math.ceil(bw*sc);c.height=Math.ceil(bh*sc);const g=c.getContext('2d');g.setTransform(sc,0,0,sc,-b.x0*sc,-b.y0*sc);
  const lv=S.shop,cols=COLS(),rows=ROWS();
  for(let x=-1;x<=cols;x++)floorTile(g,x,rows,'street');
@@ -3735,6 +3735,7 @@ function buildBg(){
  {const q=[P(0,0),P(cols,0),P(cols,rows),P(0,rows)];g.beginPath();q.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.closePath();g.strokeStyle='rgba(255,236,170,.85)';g.lineWidth=3;g.stroke()}
  const d=P(DOOR().x+.5,DOOR().y+.5);[[-8,4,9],[8,-2,8],[0,-8,7]].forEach(s=>ell(g,d.x+s[0],d.y+s[1],s[2],s[2]*.5,lv?'#b9b3a6':'#7d786f',1));
  if(lv>=1)for(let lx=1.5;lx<cols;lx+=3.5){const q=P(lx,2+DEP()/2),p=g.createRadialGradient(q.x,q.y,4,q.x,q.y,100);p.addColorStop(0,'rgba(255,230,170,.18)');p.addColorStop(1,'rgba(255,230,170,0)');g.fillStyle=p;g.fillRect(q.x-110,q.y-60,220,120)}
+ {const im=g.getImageData(0,0,c.width,c.height),a=im.data;for(let i=0;i<a.length;i+=4){a[i+3]=a[i+3]>110?255:0;a[i]=Math.min(255,Math.round(a[i]/14)*14);a[i+1]=Math.min(255,Math.round(a[i+1]/14)*14);a[i+2]=Math.min(255,Math.round(a[i+2]/14)*14)}g.putImageData(im,0,0)}
  c.box=b;c.sc=sc;c.key=bgKey();return c;
 }
 const bgKey=()=>S.floor+S.wall+S.shop+'/'+(S.ext||0)+'/'+DOOR().x+','+DOOR().y;
@@ -3795,7 +3796,7 @@ function draw(){
  const g=ctx;
  g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);
  if(!bgC||bgC.key!==bgKey())bgC=buildBg();
- else if(cam.z*DPR>bgC.sc*1.2&&bgC.sc<4096/(bgC.box.x1-bgC.box.x0)-0.01&&performance.now()>bgTimer)bgC=buildBg();
+
  if(!vig)vig=buildVig();
  const z=cam.z;g.setTransform(DPR*z,0,0,DPR*z,DPR*(W/2-cam.x*z),DPR*(H/2-cam.y*z));
  if(!streetC||streetC.key!==COLS()+'x'+ROWS())streetC=buildStreet();
@@ -3804,7 +3805,7 @@ function draw(){
   g.drawImage(streetC,sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0);
   if(n>0){g.fillStyle=`rgba(10,16,46,${.62*n})`;g.fillRect(sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0);g.globalAlpha=n;g.drawImage(streetC.lights,sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0);g.globalAlpha=1}
   else{const m=Math.sin(Math.PI*S.t/DAY/.55);g.fillStyle=`rgba(255,236,190,${.08*m})`;g.fillRect(sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0)}}
- const bx=bgC.box;g.drawImage(bgC,bx.x0,bx.y0,bx.x1-bx.x0,bx.y1-bx.y0);
+ const bx=bgC.box;g.save();g.imageSmoothingEnabled=false;g.drawImage(bgC,Math.round(bx.x0),Math.round(bx.y0),bgC.width,bgC.height);g.restore();
 
  const sel2=moving||sel;
  // the 3x3 area that the piece in hand (or the selected one) works on
