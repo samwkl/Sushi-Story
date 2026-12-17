@@ -3234,12 +3234,14 @@ function spr(n){let s=SPR[n];if(s)return s;const im=new Image();s=SPR[n]={im,ok:
  im.src='assets/sprites/'+n+'.png';return s}
 // game direction 0..3 = +x, +y, -x, -y on the grid = south-east, south-west, north-west, north-east on screen
 const SPR_DIR=[1,7,5,3];
-for(let i=0;i<8;i++){spr('char_idle_dir'+i);spr('char_seat_dir'+i)}for(let i=0;i<12;i++)spr('char_sit_sw_'+i);
+for(let i=0;i<8;i++){spr('char_idle_dir'+i);spr('char_seat_dir'+i)}for(let i=0;i<9;i++)spr('char_sd_'+i);for(let i=0;i<12;i++)spr('char_sit_sw_'+i);
 function seatedFront(c){return !!c.seat}
 function personW(g,sx,sy,o){
  if(!USE_SPRITES)return person(g,sx,sy,o);
  const dir=o.dir??1;
- if(o.sit&&SEAT_SPR){const t=spr('char_seat_dir'+SPR_DIR[dir]);if(!t.ok)return;g.save();g.translate(Math.round(sx),Math.round(sy+2));g.imageSmoothingEnabled=false;g.drawImage(t.im,-Math.round(t.cx),-t.by);g.restore();return}
+ if(o.key&&!o.sit)o.key._sp=null;
+ if(o.sit&&SEAT_SPR){let fr=9;if(o.key){if(o.key._sp==null)o.key._sp=clock;fr=Math.floor((clock-o.key._sp)*10)}// stand-to-sit: 9 frames (south view), lowering from the floor onto the seat, then the still pose for the seat's direction
+  const t=fr<9?spr('char_sd_'+fr):spr('char_seat_dir'+SPR_DIR[dir]);if(!t.ok)return;g.save();g.translate(Math.round(sx),Math.round(sy+2+(fr<9?(o.z||0)*(1-(fr+1)/9):0)));g.imageSmoothingEnabled=false;g.drawImage(t.im,-Math.round(t.cx),-t.by);g.restore();return}
  const sitF=!!o.sit;
  // sit-down animation: frames 0..11 play once when the guest sits, then hold (frame 11 = fully seated)
  let fr=11;if(o.key){if(!o.sit)o.key._sp=null;else{if(o.key._sp==null)o.key._sp=clock;fr=Math.min(11,Math.floor((clock-o.key._sp)*12))}}
