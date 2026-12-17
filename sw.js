@@ -1,7 +1,8 @@
 // Offline support. The game page is fetched from the network first, so a new version
 // shows up on the next open; the cached copy is only used when there is no connection.
-const CACHE = 'sushi-game-v1';
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CACHE = 'sushi-game-v2-sprites';
+const SPRITES = ['char_idle_dir0','char_idle_dir1','char_idle_dir2','char_idle_dir3','char_idle_dir4','char_idle_dir5','char_idle_dir6','char_idle_dir7','char_sit_sw_11'].map(n => 'assets/sprites/' + n + '.png');
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'].concat(SPRITES);
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
