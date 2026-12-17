@@ -3244,10 +3244,10 @@ const CHEF_ANC={1:[44,74],7:[43,74],5:[41,74],3:[42,74]},CHEF_STAND={1:6,7:6,3:7
 function chefSpr(o,k,sx,sy,hold){const K=SPR_DIR[o.dir??1];
  let wd=0;if(o.moving){const d=k&&k._lx!=null?Math.hypot(sx-k._lx,sy-k._ly):0;if(k){if(d<80)k._wd=(k._wd||0)+d;wd=k._wd||0}}
  if(k){k._lx=sx;k._ly=sy;k._hx=null}
- const n=o.moving?(hold?9:8):1,f=o.moving?Math.floor(wd/(WALK_PX/n))%n:0,mk=!o.moving&&o.cook!=null&&o.cook>=.5,nm=mk?'char_make_'+K+'_'+(Math.floor(clock*10)%9):o.moving&&hold?'char_hold_'+K+'_'+f:!o.moving&&o.cook!=null?'char_make_'+K+'_0':'char_chefwalk_'+K+'_'+(o.moving?f:CHEF_STAND[K]),t=spr(nm,mk||(o.moving&&hold)||o.cook!=null?CHEF_ANC2[K]:CHEF_ANC[K]);// second half of cooking: forming the sushi, 9 frames
- ell(gx,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(gx,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');if(o.moving&&hold&&k){const h=CHEF_HAND[K][f];k._hx=sx+h[0];k._hy=sy+h[1]}
+ const n=o.moving?(hold?9:8):1,f=o.moving?Math.floor(wd/(WALK_PX/n))%n:0,mk=!o.moving&&o.cook!=null&&o.cook>=.5,sf=Math.floor(clock*10)%9,nm=mk?'char_make_'+K+'_'+(Math.floor(clock*10)%9):o.moving&&hold?'char_hold_'+K+'_'+f:!o.moving&&o.cook!=null?'char_slice_'+K+'_'+sf:'char_chefwalk_'+K+'_'+(o.moving?f:CHEF_STAND[K]),t=spr(nm,mk||(o.moving&&hold)||o.cook!=null?CHEF_ANC2[K]:CHEF_ANC[K]);// second half of cooking: forming the sushi, 9 frames
+ ell(gx,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(gx,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');if(o.moving&&hold&&k){const h=CHEF_HAND[K][f];k._hx=sx+h[0];k._hy=sy+h[1]}if(!o.moving&&o.cook!=null&&o.cook<.5&&k){const h=CHEF_SH[K][sf];k._kx=sx+h[0];k._ky=sy+h[1]}
  if(!t.ok)return;gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(t.im,-t.cx,-t.by);gx.restore()}
-for(let i=0;i<8;i++){spr('char_idle_dir'+i);spr('char_seat_dir'+i)}for(let i=0;i<9;i++)spr('char_sd_'+i);for(const k of SPR_DIR){for(let i=0;i<8;i++){spr('char_walk_'+k+'_'+i,[44,76]);spr('char_chefwalk_'+k+'_'+i,CHEF_ANC[k])}}for(let i=0;i<12;i++)spr('char_sit_sw_'+i);for(const k of SPR_DIR){for(let i=0;i<9;i++)spr('char_make_'+k+'_'+i,[50,80]);for(let i=0;i<9;i++)spr('char_hold_'+k+'_'+i,CHEF_ANC2[k])}
+for(let i=0;i<8;i++){spr('char_idle_dir'+i);spr('char_seat_dir'+i)}for(let i=0;i<9;i++)spr('char_sd_'+i);for(const k of SPR_DIR){for(let i=0;i<8;i++){spr('char_walk_'+k+'_'+i,[44,76]);spr('char_chefwalk_'+k+'_'+i,CHEF_ANC[k])}}for(let i=0;i<12;i++)spr('char_sit_sw_'+i);for(const k of SPR_DIR){for(let i=0;i<9;i++)spr('char_make_'+k+'_'+i,[50,80]);for(let i=0;i<9;i++)spr('char_slice_'+k+'_'+i,CHEF_ANC2[k]);for(let i=0;i<9;i++)spr('char_hold_'+k+'_'+i,CHEF_ANC2[k])}
 function personW(g,sx,sy,o){
  if(!USE_SPRITES)return person(g,sx,sy,o);
  if(o.body==='#5f7588'&&!o.sit){gx=g;return chefSpr(o,o.key,sx,sy,!!o.carry)}
@@ -3878,8 +3878,8 @@ function draw(){
  g.setTransform(DPR,0,0,DPR,0,0);hapShade(g);g.drawImage(vig,0,0,W,H);
 }
 // pixel knife for the pixel boss: it lies along the chef's facing direction (toward the counter), in the sprite's own hand, and slides along its blade
-const CHEF_KH={1:[12.8,-26.1],3:[14.9,-27.7],5:[-15.9,-27.7],7:[-13.8,-26.1]};// the hand that holds it, from the feet
-function pixKnife(g,hx,hy,fx,fy){const sx=Math.sign(fx-fy)||1,sy=Math.sign(fx+fy)||1,sl=Math.round(Math.sin(clock*4.2)*2.5),X=Math.round(hx),Y=Math.round(hy),K='#000004';
+const CHEF_SH={1:[[12.8,-26.1],[12.8,-25.9],[12.8,-25.9],[12.8,-26.1],[12.8,-25.9],[12.8,-26.1],[12.8,-26.1],[12.8,-25.9],[12.8,-25.9]],3:[[14.9,-27.7],[14.8,-29.3],[14.8,-30.5],[14.8,-31.5],[14.8,-31.5],[14.8,-31.5],[14.8,-31.5],[15.1,-30.8],[15.1,-29.8]],5:[[-15.9,-27.7],[-15.8,-29.3],[-15.8,-30.5],[-15.8,-31.5],[-15.8,-31.5],[-15.8,-31.5],[-15.8,-31.5],[-16.1,-30.8],[-16.1,-29.8]],7:[[-13.8,-26.1],[-13.8,-25.9],[-13.8,-25.9],[-13.8,-26.1],[-13.8,-25.9],[-13.8,-26.1],[-13.8,-26.1],[-13.8,-25.9],[-13.8,-25.9]]};// the moving hand (from the feet) in each of the 9 slicing frames: the knife follows it
+function pixKnife(g,hx,hy,fx,fy){const sx=Math.sign(fx-fy)||1,sy=Math.sign(fx+fy)||1,sl=0,X=Math.round(hx),Y=Math.round(hy),K='#000004';
  const px=(i,r,c)=>{g.fillStyle=c;g.fillRect(X+sx*i,Y+sy*Math.round(i/2)+r,1,1)};
  for(let i=-2;i<=18;i++){const j=i+sl;
   if(i<=3){px(j,-2,K);px(j,-1,'#8a5a34');px(j,0,'#8a5a34');px(j,1,'#6b4224');px(j,2,K)}// wooden handle
@@ -3887,13 +3887,21 @@ function pixKnife(g,hx,hy,fx,fy){const sx=Math.sign(fx-fy)||1,sy=Math.sign(fx+fy
   else if(i<=15){px(j,-2,K);px(j,-1,'#f4f8fb');px(j,0,'#c4c4cc');px(j,1,'#8c8c9c');px(j,2,K)}// blade
   else if(i<=17){px(j,-1,K);px(j,0,'#f4f8fb');px(j,1,K)}else px(j,0,K)}// tip
  g.fillStyle=K;g.fillRect(X-2,Y-2,5,5);g.fillStyle='#fcb884';g.fillRect(X-1,Y-1,3,3);g.fillStyle='#e8a47c';g.fillRect(X-1,Y+1,3,1)}// fist round the handle
+// a whole fish on the counter, drawn on whole pixels (the board is not drawn while slicing); s mirrors it
+function pixFish(g,cx,cy,s){const K='#000004';g.save();g.translate(Math.round(cx),Math.round(cy));g.scale(s,1);
+ const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+ const sp=[[-5,-6,4],[-4,-9,8],[-3,-10,9],[-2,-11,10],[-1,-11,10],[0,-11,10],[1,-10,9],[2,-8,6],[3,-5,3]];
+ for(let x=11;x<=15;x++){const hh=Math.min(x-10,4);R(x,-hh-1,1,hh*2+3,K);R(x,-hh,1,hh*2+1,'#e0703f')}
+ for(const [y,a,b] of sp){R(a,y,b-a+1,1,K)}
+ for(const [y,a,b] of sp){if(y===-5||y===3)continue;R(a+1,y,b-a-1,1,y<=-3?'#c4552f':y<=-1?'#ef8656':y<=1?'#f7a97c':'#ffd2b0')}
+ R(-6,-3,1,6,'#b24a2a');R(-9,-2,2,2,'#fff');R(-9,-2,1,1,K);R(-8,-1,1,1,K);R(2,-3,1,4,'#b24a2a');R(6,-3,1,4,'#b24a2a');g.restore()}
 function cookOverlay(g,a){
  const H=a.H||{fx:0,fy:1},bx=a.x+H.fx*.48,by=a.y+H.fy*.48;
  const h=S.shop?24:22,pr=1-a.t/a.T,d=a.o?a.o.d:DISH[0],q=P(a.x,a.y),SPB=USE_SPRITES&&a.s.owner,body=SPB?'#f4f4f8':a.s.owner?'#5a6b7a':'#f7f7f7',skin=SPB?'#fcb884':'#f7d4ae';
- boxC(g,bx-.34,by-.16,.6,.32,h,2.5,'#f0d6a8','#c9a46e','#a8854f',.8);
+ if(!(SPB&&pr<.5))boxC(g,bx-.34,by-.16,.6,.32,h,2.5,'#f0d6a8','#c9a46e','#a8854f',.8);
  const c=P(bx-.04,by),top=c.y-h-2.5;let hk,ho;
- if(pr<.5){const chop=Math.abs(Math.sin(clock*22))*4,f=P(bx-.22,by-.03);rr(g,f.x-7,f.y-h-9,12,6,2,d.c,.8);g.fillStyle='rgba(255,255,255,.5)';g.fillRect(f.x-5,f.y-h-8,8,1.2);
-  for(let i=0;i<Math.floor(pr*10);i++)rr(g,c.x+2+i*1.8,top-3,1.8,3.2,.6,d.c,.4);
+ if(pr<.5){const chop=Math.abs(Math.sin(clock*22))*4,f=P(bx-.22,by-.03);if(SPB)pixFish(g,c.x,top,H.fx-H.fy>=0?1:-1);else{rr(g,f.x-7,f.y-h-9,12,6,2,d.c,.8);g.fillStyle='rgba(255,255,255,.5)';g.fillRect(f.x-5,f.y-h-8,8,1.2);
+  for(let i=0;i<Math.floor(pr*10);i++)rr(g,c.x+2+i*1.8,top-3,1.8,3.2,.6,d.c,.4)}
   const sl=(clock*2.4)%1,pull=sl<.65?sl/.65:1-(sl-.65)/.35,lift=sl<.65?0:Math.sin((sl-.65)/.35*Math.PI)*2.5;ho={x:f.x-4,y:f.y-h-8};hk={x:q.x+7+Math.sin(clock*4.2)*4.5,y:q.y-17}}// hand and knife slide left and right together in a straight line// the knife is held upright beside the fish and chops down onto it (reference animation)
  else{const k=(pr-.5)*2,b=Math.abs(Math.sin(clock*12))*1.5;ell(g,c.x,top-2.5,4,2.6,'#fffaf0',.8);if(k>.45)rr(g,c.x-4.5,top-6,9,3,1.4,d.c,.6);
   if(k>.85){g.save();g.translate(c.x+10,top-2);sushi(g,0,0,d,.3);g.restore()}const turn=Math.sin(clock*7)*.8,press=Math.max(0,Math.sin(clock*8.5))*2.2;ho={x:c.x-3+turn,y:top-3.5};hk={x:c.x+2.6-turn,y:top-7.5+press}}
@@ -3906,7 +3914,7 @@ function cookOverlay(g,a){
   const ph=0,ux=Math.cos(ph),uy=Math.sin(ph),nx=-uy,ny=ux,BL=14;
   seg(g,[[hk.x-ux*3.5,hk.y-uy*3.5],[hk.x+ux*2,hk.y+uy*2]],'#a8322a',2.6);
   poly(g,[[hk.x+ux*2-nx*1.8,hk.y+uy*2-ny*1.8],[hk.x+ux*BL-nx*.3,hk.y+uy*BL-ny*.3],[hk.x+ux*(BL-.8)+nx*1.2,hk.y+uy*(BL-.8)+ny*1.2],[hk.x+ux*2+nx*1.4,hk.y+uy*2+ny*1.4]],'#e3e8ec',.8)}
- g.lineCap='butt';if(!MK){ell(g,ho.x,ho.y,2.6,2.4,skin,1);ell(g,hk.x,hk.y,2.6,2.4,skin,1)}if(SPB&&pr<.5){const kh=CHEF_KH[SPR_DIR[a.dir??1]];pixKnife(g,q.x+kh[0],q.y+kh[1],H.fx,H.fy)}
+ g.lineCap='butt';if(!MK){ell(g,ho.x,ho.y,2.6,2.4,skin,1);ell(g,hk.x,hk.y,2.6,2.4,skin,1)}if(SPB&&pr<.5&&a._kx!=null)pixKnife(g,a._kx,a._ky,H.fx,H.fy)
 }
 for(const k in ITEM){const v=ITEM[k].v;if(v&&ROTATES[v])ROTATES[k]=ROTATES[v]}
 // the piece whose range is shown: the one in hand (preview, pointer, or the one just put down), else the selected one
