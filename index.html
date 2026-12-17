@@ -1707,7 +1707,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v223';
+const GAMEV='v224';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2594,9 +2594,9 @@ function ivAsk(){S.ivNext=gDay()+2*MDAYS;
  modal(`${spkBlock(who('reporter'))}<p class="bub">${T('老闆你好，我是報館的記者。我們想在 10 日後到店裏做一個採訪，大約會佔用你半日的時間，店裏的客人會少一半左右，生意多少會受到影響。方便嗎？','Hello, I am a reporter. We would like to interview you at the shop in 10 days. It would take about half a day, and about half your guests would be away, so business will take a small hit. Is that all right?')}</p>`,
   [{t:T('同意採訪','Accept'),fn:()=>{S.iv={at:gDay()+10};log(T('已答應記者採訪，10 日後到店。','You agreed to an interview in 10 days.'));save()}},{t:T('婉拒','Decline'),ghost:1}])}
 function ivDay(){if(!heatOn()||quiet())return;
- if(S.iv){if(!ivRun&&gDay()>=S.iv.at&&useSeats().length>=3&&!S.buyout&&!S.tour&&!cust.some(c=>c.critic&&!c.gone)&&!$('#modal').classList.contains('on'))ivStart();return}
+ if(S.iv){if(!ivRun&&gDay()>=S.iv.at&&!S.buyout&&!S.tour&&!cust.some(c=>c.critic&&!c.gone)&&!$('#modal').classList.contains('on'))ivStart();return}
  if(S.ivNext==null){S.ivNext=gDay()+15;return}
- if(gDay()>=S.ivNext&&S.life.served>=60&&useSeats().length>=3&&!S.buyout&&!S.tour&&!$('#modal').classList.contains('on'))ivAsk()}
+ if(gDay()>=S.ivNext&&S.life.served>=60&&!S.buyout&&!S.tour&&!$('#modal').classList.contains('on'))ivAsk()}
 const ivFree=()=>useSeats().filter(s=>!occ[s.id]);
 const ivDirTo=(x,y,tx,ty)=>{const dx=tx-x,dy=ty-y;return Math.abs(dx)>Math.abs(dy)?(dx>0?0:2):(dy>0?1:3)};
 function ivOwner(){for(const L of [chefs,waiters,bars,cleaners]){const i=L.findIndex(a=>a.s&&a.s.owner);if(i>=0)return{a:L[i],L,i}}return null}
@@ -2613,22 +2613,30 @@ function ivOwnerBack(R){if(!R||!R.own)return;const a=R.own,r=a.s.r,L=r==='chef'?
 function ivStand(R){const [a,b]=R.seats,mx=(a.x+b.x)/2,my=(a.y+b.y)/2,C=COLS(),RS=reachSet(),st=new Set(seats().map(s=>Math.floor(s.y)*C+Math.floor(s.x)));let best=null,bd=9;
  for(let ty=Math.floor(my)-2;ty<=Math.floor(my)+2;ty++)for(let tx=Math.floor(mx)-2;tx<=Math.floor(mx)+2;tx++){if(!walkT(tx,ty)||!RS.has(ty*C+tx)||st.has(ty*C+tx))continue;const d=Math.hypot(tx+.5-mx,ty+.5-my);if(d>=.9&&d<bd){bd=d;best=[tx+.5,ty+.5]}}
  return best}
-function ivStart(){ivRun={ph:'ask',t:0,ord:[]};
- modal(`${spkBlock(who('reporter'))}<p class="bub">${T('老闆，我們來了！可以坐下，開始訪問了嗎？','Boss, we are here! May we sit down and begin the interview?')}</p>`,[{t:T('請坐，開始訪問','Please sit, let us begin'),fn:()=>{if(ivRun&&ivRun.ph==='ask'){ivRun.ph='clear';ivRun.t=0}}}])}
+// the reporter and the owner sit side by side, so the interview needs a double stool (any "stool" kind seat for two) with both seats reachable
+function ivPair(){const by={};for(const s of useSeats())if(BK(s.it.k)==='stool')(by[s.it.id]=by[s.it.id]||[]).push(s);const ow=ivOwner(),p=ow?ow.a:{x:0,y:0};
+ return Object.values(by).filter(a=>a.length>=2).sort((a,b)=>Math.hypot(a[0].x-p.x,a[0].y-p.y)-Math.hypot(b[0].x-p.x,b[0].y-p.y))[0]||null}
+function ivAskReady(){const R=ivRun;if(!R)return;
+ if(ivPair()){R.ph='ask';modal(`${spkBlock(who('reporter'))}<p class="bub">${T('老闆，我們來了！可以坐下，開始訪問了嗎？','Boss, we are here! May we sit down and begin the interview?')}</p>`,[{t:T('請坐，開始訪問','Please sit, let us begin'),fn:()=>{if(ivRun&&ivRun.ph==='ask'){ivRun.ph='clear';ivRun.t=0}}}])}
+ else{R.ph='asknone';modal(`${spkBlock(who('reporter'))}<p class="bub">${T('老闆，我們來了！訪問想和你並排坐下來慢慢談，可是店裏沒有雙人凳。可以先準備一張雙人凳嗎？','Boss, we are here! We would like to sit side by side with you for the interview, but the shop has no double stool. Could you set one up first?')}</p>`,
+  [{t:T('我去準備','I will set one up'),fn:()=>{if(ivRun){ivRun.ph='prep';ivRun.t=0;ivRun.day=gDay()}}},{t:T('取消訪問','Cancel the interview'),ghost:1,fn:()=>{ivRun=null;S.iv=null;log(T('你婉拒了今天的採訪。','You turned down today\'s interview.'))}}])}}
+function ivStart(){ivRun={ph:'ask',t:0,ord:[]};ivAskReady()}
+// waiting for the player to place a double stool: the shop keeps running meanwhile
+function ivPrep(dt){const R=ivRun;R.t+=dt;if(R.t<1)return;R.t=0;
+ if(gDay()>R.day+2){log(T('記者等不到雙人凳，改天再約吧。','The reporter could not wait for a double stool and will try another day.'));ivRun=null;S.iv=null;return}
+ if(ivPair()&&!$('#modal').classList.contains('on')&&!placing&&!moving&&!layM)ivAskReady()}
 function ivStop(){if(!ivRun)return;ivOwnerBack(ivRun);for(const c of[ivRun.rep,ivRun.cam])if(c&&!c.gone)leave(c);ivRun=null;S.iv=null;S.lull=DAY/4}
-function ivStep(dt){const R=ivRun;if(R.ph==='ask'||R.ph==='q')return;R.t+=dt;
- if(R.ph==='clear'){const L=cust.filter(c=>!c.gone&&!c.iv).sort(()=>Math.random()-.5);
-  L.forEach((c,i)=>{if(i<Math.ceil(L.length/2)){if(dining(c))pay(c);leave(c)}});
-  for(const c of L){if(ivFree().length>=3)break;if(!c.gone){if(dining(c))pay(c);leave(c)}}
-  R.ph='come';R.cd=.6}
+function ivStep(dt){const R=ivRun;if(R.ph==='ask'||R.ph==='asknone'||R.ph==='q')return;R.t+=dt;
+ if(R.ph==='clear'){const pr=ivPair();if(!pr){ivStop();return}R.seats=pr;
+  const L=cust.filter(c=>!c.gone&&!c.iv).sort(()=>Math.random()-.5),go=c=>{if(!c.gone){if(dining(c))pay(c);leave(c)}};
+  for(const c of L)if(pr.some(s=>s.id===c.seat.id))go(c);// whoever sits on the double stool gives it up first
+  L.filter(c=>!c.gone).forEach((c,i,A)=>{if(i<Math.floor(A.length/2))go(c)});R.ph='come';R.cd=.6}
  else if(R.ph==='come'){R.cd-=dt;if(R.cd>0)return;
-  if(!R.seats){const F=ivFree();if(F.length<3){ivStop();return}
-   const ow=ivOwner(),p=ow?ow.a:{x:0,y:0},near=(ex,pt)=>F.filter(s=>!ex.includes(s)).sort((a,b)=>Math.hypot(a.x-pt.x,a.y-pt.y)-Math.hypot(b.x-pt.x,b.y-pt.y))[0],rs=near([],p),os=near([rs],rs);
-   R.seats=[rs,os];R.ow=ow;R.wait=0}
+  if(!R.ow&&!R.ownSkip){R.ow=ivOwner();R.wait=0}
   if(!R.own&&R.ow&&!R.ownSkip){R.wait+=dt;if(ivIdle(R.ow.a))ivOwnerSit(R);else if(R.wait>8)R.ownSkip=1;else return}
   if(!R.rep){const c=spawn({iv:'rep',seat:R.seats[0]});if(c)R.rep=c;R.cd=.8;return}
-  if(!R.cam){const s3=ivFree().find(s=>!R.seats.includes(s)),t=ivStand(R),c=s3?spawn({iv:'cam',seat:s3}):null;
-   if(c){delete occ[s3.id];const mx=(R.seats[0].x+R.seats[1].x)/2,my=(R.seats[0].y+R.seats[1].y)/2,tt=t||[s3.x,s3.y];c.path=route(c.x,c.y,tt[0],tt[1]);c.fd=ivDirTo(tt[0],tt[1],mx,my);R.cam=c}else R.cd=.5;return}
+  if(!R.cam){const t=ivStand(R),keep=occ[R.seats[0].id],c=spawn({iv:'cam',seat:R.seats[0]});
+   if(c){occ[R.seats[0].id]=keep;const mx=(R.seats[0].x+R.seats[1].x)/2,my=(R.seats[0].y+R.seats[1].y)/2,tt=t||[R.seats[0].x,R.seats[0].y];c.path=route(c.x,c.y,tt[0],tt[1]);c.fd=ivDirTo(tt[0],tt[1],mx,my);R.cam=c}else R.cd=.5;return}
   R.ph='arrive'}
  else if(R.ph==='arrive'){if(R.rep.st==='ivSit'&&R.cam.st==='ivCam'&&(!R.ownC||R.ownC.st==='ivSit')){R.ph='pose';R.cd=2.5}}
  else if(R.ph==='pose'){R.cd-=dt;if(R.cd<=0){R.ph='q';ivQ(0,20)}}
@@ -3066,12 +3074,12 @@ function heatTalk(){if(!S.tabs.ad)return;if(S.trend>=50){S.heatTalk=0;return}
   [{t:T('去宣傳','Go advertise'),fn:()=>{const b=document.querySelector('#tabs [data-t="ad"]');if(b&&!shOpen('ad'))b.click()}},{t:T('知道了','Got it'),ghost:1}])}
 function step(dt){
  S.t+=dt;if(S.t>=DAY){S.t-=DAY;newDay();dirty=1}
- heatStep(dt);heatTalk();
+ heatStep(dt);heatTalk();if(ivRun&&ivRun.ph==='prep')ivPrep(dt);
  regT+=dt;if(regT>=DAY/12){regT-=DAY/12;if((S.regDay||0)<7&&Math.random()<.3)regPend=true}// each game hour: 30% chance a regular walks in, at most 7 a day
  // a buy-out clears the shop first: guests mid-meal pay and go, the rest leave, and the star walks in once it is empty
  if(S.buyout&&S.buyout.on){if(!S.buyout.done){for(const c of cust)if(!c.gone){if(dining(c))pay(c);leave(c)}if(!cust.length){S.buyout.done=1;spawn({star:S.buyout.reg})}}}
  else if(S.tour)tourStep(dt);
- else if(ivRun)ivStep(dt);
+ else if(ivRun&&ivRun.ph!=='prep')ivStep(dt);
  else if(S.lull>0)S.lull-=dt;
  else{const gap=wantSeats()-Object.keys(occ).length;spawnAcc=gap>0?spawnAcc+dt*Math.max(.15,gap/3):0;if(spawnAcc>=1){spawnAcc-=1;spawn()}}
  critStep(dt);
@@ -5084,7 +5092,7 @@ log(DISH.some(d=>S.dl[d.k])?T('今天開業，加油！','Open for business. Goo
 // ---- hidden test panel (only with ?test=1) ----
 function testPanel(){const B=(k,zh,en)=>`<button class="btn alt" data-tst="${k}">${T(zh,en)}</button>`,G=a=>`<div class="tgrid">${a.join('')}</div>`;
  modal(`<h2>${T('測試面板','Test panel')}</h2><p class="ds">${T('只在網址加上 ?test=1 時出現。使用獨立存檔，不會影響正式進度。','Only appears with ?test=1 in the address. Uses a separate save, so real progress is untouched.')}</p>
- <h3>${T('新功能','New features')}</h3>${G([B('tabsAll','開放全部分頁（含廣告／熱度）','Open every tab (incl. Ads and heat)'),B('gdReset','重播新功能教學','Replay the new-feature guides'),B('ivAsk','記者來電：邀請採訪','Reporter calls: interview invitation'),B('ivGo','立即開始採訪（需有三個座位）','Start the interview now (needs three seats)'),B('ivHold0','取消 20 日滿熱度','Cancel the 20-day full heat'),B('capOff','人氣上限：開／關','Fame cap on / off'),B('extReady','擴建條件全部達成','Meet every extension requirement'),B('skills','員工全部獲得技能','Give every staff a skill'),B('achAll','成就全部可領取','Make every achievement claimable'),B('heatLow','熱度跌到 30（冷清提示）','Heat down to 30 (quiet-shop tip)'),B('day10','快進 10 日','Skip 10 days')])}
+ <h3>${T('新功能','New features')}</h3>${G([B('tabsAll','開放全部分頁（含廣告／熱度）','Open every tab (incl. Ads and heat)'),B('gdReset','重播新功能教學','Replay the new-feature guides'),B('ivAsk','記者來電：邀請採訪','Reporter calls: interview invitation'),B('ivGo','立即開始採訪（沒有雙人凳會要求準備）','Start the interview now (asks for a double stool if missing)'),B('ivHold0','取消 20 日滿熱度','Cancel the 20-day full heat'),B('capOff','人氣上限：開／關','Fame cap on / off'),B('extReady','擴建條件全部達成','Meet every extension requirement'),B('skills','員工全部獲得技能','Give every staff a skill'),B('achAll','成就全部可領取','Make every achievement claimable'),B('heatLow','熱度跌到 30（冷清提示）','Heat down to 30 (quiet-shop tip)'),B('day10','快進 10 日','Skip 10 days')])}
  <h3>${T('資源','Resources')}</h3>${G([B('money','資金 +¥1,000,000','Money +¥1,000,000'),B('fm','人氣 +500','Fame +500'),B('rp','研究點 +500','Research +500'),B('td','熱度 100','Trend 100')])}
  <h3>${T('店舖','Shop')}</h3>${G([0,1,2,3,4].map(i=>B('shop'+i,`擴建 ${i*2} 次`,`${i*2} extensions`)).concat(B('ext','擴建 +1','Extend +1'),B('all','解鎖全部研究及供應商','Unlock all research and suppliers'),B('staff','員工能力全滿','Max staff abilities'),B('items','解鎖全部傢俬','Unlock all furniture')))}
  <h3>${T('事件','Events')}</h3>${G(CHOICES.map((c,i)=>B('ch'+i,c.t[0],c.t[1])).concat(B('buyNow','今日立即包場','Buy-out today'),B('critic','食評家到店','Critic visits'),B('news','新聞報道','News story')))}
@@ -5111,7 +5119,7 @@ function testAct(k){const closeP=()=>$('#modal').classList.remove('on');let msg=
  if(k==='tabsAll'){for(const t of ['ad','build','deco','menu','mkt','staff','res','goal','fr','reg','ach','rv'])S.tabs[t]=1;applyTabs()}
  if(k==='gdReset'){S.fg={s125:1};S.gOn=0;msg=T('新功能教學會在條件達成時再次出現','Guides will appear again when their conditions are met')}
  if(k==='ivAsk'){S.tabs.ad=1;applyTabs();S.ivNext=gDay();S.iv=null;closeP();ivAsk();return}
- if(k==='ivGo'){S.tabs.ad=1;applyTabs();if(useSeats().length<3)msg=T('請先放置至少三個座位','Place at least three seats first');else{closeP();ivRun=null;S.iv={at:gDay()};ivStart();return}}
+ if(k==='ivGo'){S.tabs.ad=1;applyTabs();closeP();ivRun=null;S.iv={at:gDay()};ivStart();return}
  if(k==='ivHold0'){S.ivHold=0;msg=T('已取消','Cancelled')}
  if(k==='capOff'){S.noCap=!S.noCap;msg=S.noCap?T('人氣上限：已關閉','Fame cap: OFF'):T('人氣上限：已開啟','Fame cap: ON')}
  if(k==='extReady'&&extTot()<EXTMAX){const x=extInfo();S.noCap=0;S.fame=Math.max(S.fame,x.fame);S._fp=S.fame;S.extAt=mIdx()-9;S.extSv=S.life.served-50*x.n;S.money+=x.cost;msg=T('已滿足條件，座位不足請自行擺放','Requirements met; place more seats yourself if the seat rule is not met')}
@@ -5144,7 +5152,7 @@ if(TEST){const b=document.createElement('button');b.className='ib';b.id='ztest';
  document.addEventListener('click',e=>{const t=e.target.closest('[data-tst]');if(t)testAct(t.dataset.tst)});log(T('測試模式已開啟','Test mode is on'))}
 function frame(now){
  requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;clock+=dt;S.saved=Date.now();
- let rem=S.sname&&!layM&&!(ivRun&&(ivRun.ph==='q'||ivRun.ph==='ask'))?dt*S.speed:0;while(rem>0){const s=Math.min(rem,.05);step(s);rem-=s}
+ let rem=S.sname&&!layM&&!(ivRun&&['q','ask','asknone'].includes(ivRun.ph))?dt*S.speed:0;while(rem>0){const s=Math.min(rem,.05);step(s);rem-=s}
  fameClamp();draw();hud();if(dirty)render();
 }
 setInterval(refresh,400);
