@@ -892,7 +892,7 @@ const DOOR=()=>(S.doorSide?{x:COLS()-1,y:clamp(S.doorY??ROWS()-1,0,ROWS()-1),s:1
 const doorOut=(D=DOOR())=>D.s?{x:COLS()+.8,y:D.y+.5}:{x:D.x+.5,y:ROWS()+.8};
 const doorIn=(D=DOOR())=>D.s?{x:COLS()-.5,y:D.y+.5}:{x:D.x+.5,y:ROWS()-.5};
 const doorOk=(x,y)=>!itemAt(x,y)&&((y===ROWS()-1&&x>=0&&x<COLS())||(x===COLS()-1&&y>=0&&y<ROWS()))&&!doorWhy(x,y);
-function doorChanged(){bgC=null;const o=doorOut(),di=doorIn();cust.forEach(c=>{if(c.st==='in')c.path=route(c.x,c.y,c.seat.x,c.seat.y);if(c.st==='out')c.path=route(c.x,c.y,di.x,di.y).concat(o)})}
+function doorChanged(){bgC=null;const o=doorOut(),di=doorIn();cust.forEach(c=>{if(c.st==='in')c.path=inRt(c);if(c.st==='out')c.path=route(c.x,c.y,di.x,di.y).concat(o)})}
 function setDoor(x,y){if(x===COLS()-1&&y>=0&&(y!==ROWS()-1||S.doorSide===1)){S.doorSide=1;S.doorY=y}else{S.doorSide=0;S.doorX=x}doorChanged()}
 function rotateDoor(){const C=COLS(),R=ROWS(),D=DOOR(),cand=[];
  if(D.s===0)for(let y=R-1;y>=0;y--)cand.push([C-1,y]);else for(let x=C-1;x>=0;x--)cand.push([x,R-1]);
@@ -1851,7 +1851,7 @@ function drinkPic(g,x,y,d,s=1){g.save();g.translate(x,y);g.scale(s,s);const k=d.
 // waiters rest by the left wall; if furniture stands there (or seals it off), they use the nearest open square
 function waiterHome(w,i){const R=reachSet(),C=COLS(),k=reachK+i;if(w.hk===k)return;w.hk=k;const x=.5,y=2.5+i*.8;w.hx=x;w.hy=y;if(R.has(Math.floor(y)*C+Math.floor(x)))return;
  let bd=Infinity;for(const t of R){const tx=t%C+.5,ty=Math.floor(t/C)+.5,d=Math.hypot(tx-x,ty-y);if(d<bd){bd=d;w.hx=tx;w.hy=ty}}}
-function resetRuntime(){ivRun=null;dord=[];dup=[];reachK='';reachBad=0;blockFx=null;cleaners=[];bars=[];cust=[];chefs=[];waiters=[];orders=[];ready=[];floats=[];occ={};placing=null;moving=null;sel=null;syncStaff();bgC=null;fitCam()}
+function resetRuntime(){ivRun=null;dord=[];dup=[];reachK='';reachBad=0;blockFx=null;cleaners=[];bars=[];cust=[];peds=[];chefs=[];waiters=[];orders=[];ready=[];floats=[];occ={};placing=null;moving=null;sel=null;syncStaff();bgC=null;fitCam()}
 
 // staff bringing food stop on a free square beside the guest's seat and face them, instead of walking onto the seat
 // plates go on the table: stand beside it (at a free end for a booth) and face it
@@ -1874,10 +1874,18 @@ function move(o,spd,dt){
   if(d<=st){o.x=p.x;o.y=p.y;o.path.shift();dt-=d/spd}else{o.x+=dx/d*st;o.y+=dy/d*st;dt=0}}
  return !o.path.length;
 }
+// people on the street: customers walk in from down the road, and some people just pass by
+const outsideRoom=o=>o.x<0||o.y<0||o.x>COLS()||o.y>ROWS();
+const inRt=c=>{const D=doorOut();return outsideRoom(c)?[{x:D.x,y:D.y},...route(D.x,D.y,c.seat.x,c.seat.y)]:route(c.x,c.y,c.seat.x,c.seat.y)};
+const roadEnd=(far,sg=Math.random()<.5?-1:1)=>{const d=DOOR(),L=far||6;return d.s?{x:COLS()+.8,y:d.y+.5+sg*L}:{x:d.x+.5+sg*L,y:ROWS()+.8}};
+let peds=[],pedAcc=0;
+function pedStep(dt){if(layM)return;const d=DOOR();pedAcc+=dt;if(pedAcc>3.2+Math.random()*4&&peds.length<3){pedAcc=0;const sg=Math.random()<.5?-1:1,ln=1.6+Math.random()*.5,L=d.s?ROWS()+7:COLS()+7,a=d.s?{x:COLS()+ln,y:sg>0?-6:ROWS()+6}:{x:sg>0?-6:COLS()+6,y:ROWS()+ln},b=d.s?{x:a.x,y:sg>0?ROWS()+6:-6}:{x:sg>0?COLS()+6:-6,y:a.y};
+  peds.push({x:a.x,y:a.y,path:[b],dir:0,seed:Math.random(),spd:1.2+Math.random()*.5,look:{body:pick(BODY),pants:pick(PANTS),hair:pick(HAIR),hs:Math.floor(Math.random()*5),skin:pick(SKIN),skirt:Math.random()<.35,eye:pick(EYES),ch:[1,2,3,5,6][Math.floor(Math.random()*5)]}})}
+ for(const p of peds)move(p,p.spd,dt);peds=peds.filter(p=>p.path.length)}
 function spawn(opt={}){
  if(!DISH.some(d=>S.dl[d.k]))return;
  const free=useSeats().filter(s=>!occ[s.id]&&!s.it.dirty);if(!free.length&&!opt.seat)return;
- const D=doorOut(),s=opt.seat||(opt.iv?ivSeat(free,opt):pick(free)),c={x:D.x,y:D.y,path:route(D.x,D.y,s.x,s.y),st:'in',seat:s,dir:3,seed:Math.random(),
+ const D=doorOut(),s=opt.seat||(opt.iv?ivSeat(free,opt):pick(free)),R0=roadEnd(4+Math.random()*3),c={x:R0.x,y:R0.y,path:[{x:D.x,y:D.y},...route(D.x,D.y,s.x,s.y)],st:'in',seat:s,dir:3,seed:Math.random(),
   pen:0,needLoo:Math.random()<.3,wash:Math.random()<.7,look:{body:pick(BODY),pants:pick(PANTS),hair:pick(HAIR),hs:Math.floor(Math.random()*5),skin:pick(SKIN),skirt:Math.random()<.35,eye:pick(EYES),ch:(P=>P[Math.floor(Math.random()*P.length)])(S.mary?[1,2,3,5,6]:[0,1,2,3,5,6])},wait:0,critic};
  if(critic&&!opt.star&&!S.tour&&!opt.iv){critic=false;c.critic=true;c.look={body:'#222',pants:'#222',hair:'#9a9a9a',hs:0,skin:SKIN[0],glasses:1,ch:4};log(T('食評家來了！要好好招待。','A food critic walked in! Treat them well.'))}
  if(opt.star!=null){const r=REG[opt.star];c.reg=r.id;c.star=1;c.look=regLook(r);regSt(r).seen=1;
@@ -2732,7 +2740,7 @@ function addTrash(x,y){S.trash=S.trash||[];if(S.trash.length>=TRASH_MAX)return;c
 function pickTrash(t){S.trash=S.trash.filter(o=>o!==t);S.money+=8;floats.push({x:t.x,y:t.y,z:4,txt:'+8',col:'#8ee07a',t:1.2,coin:1});save()}
 const cleanPct=()=>Math.max(0,100-(S.trash||[]).length*7);
 function leave(c,angry){
- const di=doorIn();c.st='out';c.gone=true;if(occ[c.seat.id]===c)delete occ[c.seat.id];if(Math.random()<.12)addTrash(c.x,c.y);c.path=route(c.x,c.y,di.x,di.y).concat(doorOut());
+ const di=doorIn();c.st='out';c.gone=true;if(occ[c.seat.id]===c)delete occ[c.seat.id];if(Math.random()<.12)addTrash(c.x,c.y);c.path=route(c.x,c.y,di.x,di.y).concat(doorOut(),roadEnd(4+Math.random()*3));
  if(c.lpen)S.fame=Math.max(0,S.fame-c.lpen*.1);
  orders=orders.filter(o=>o.c!==c);dord=dord.filter(o=>o.c!==c);dup=dup.filter(o=>o.c!==c);
  if(angry){S.fame=Math.max(0,S.fame-1.3);if(Math.random()<.35)review(false,null,'slow');floats.push({x:c.x,y:c.y,z:c.seat.z,txt:T('等太久了！','Too slow!'),col:'#ff8f80',t:1.4});if(c.critic){S.fame=Math.max(0,S.fame-25);log(T('食評家等得不耐煩而離開，人氣 -25','The critic got fed up and left. Fame -25'));crRecord(c,0)}}
@@ -3119,7 +3127,7 @@ function step(dt){
  else if(ivRun&&ivRun.ph!=='prep')ivStep(dt);
  else if(S.lull>0)S.lull-=dt;
  else{const gap=wantSeats()-Object.keys(occ).length;spawnAcc=gap>0?spawnAcc+dt*Math.max(.15,gap/3):0;if(spawnAcc>=1){spawnAcc-=1;spawn()}}
- critStep(dt);
+ critStep(dt);pedStep(dt);
  if(S.limWin&&(S.limWin.t-=dt)<=0&&!$('#modal').classList.contains('on')){const o=S.limWin;S.limWin=null;limWinPop(o)}
  for(const c of cust){if(c.star)c.inT=(c.inT||0)+dt;
   if(c.iv&&c.st!=='out'){if(c.st==='in'&&move(c,2.2,dt)){c.st=c.iv==='cam'?'ivCam':'ivSit';c.dir=c.iv==='cam'&&c.fd!=null?c.fd:c.seat.f}continue}
@@ -3785,7 +3793,7 @@ function pixDoor(g,a,b,lv,sw){const dir=b.x>a.x?1:-1,n=Math.round(Math.abs(b.x-a
   R(x,top,2,L,cl[1]);if(k===0||Math.floor((k-2)*3/m)!==gr)R(x,top,2,L,cl[2]);R(x,top+L-2,2,2,cl[0])}
  const c=Math.round(n/2),cx=lx(c)-(dir>0?5:-5)*0,y0=Math.round(yAt(c))-hh+4+8,ex=lx(c)-(dir>0?5:-5)-(dir>0?0:0);
  if(lv){const E=[[0,1,1,1,1,0],[1,1,1,1,1,1],[2,2,2,2,2,2],[0,2,2,2,2,0]],X=Math.round(lx(c)-6);E.forEach((r,j)=>r.forEach((v,i)=>{if(v)R(X+i*2,y0+j*2,2,2,v===1?'#ef6a4c':'#fff')}))}
- if(!lv){const X=Math.round(b.x+(dir>0?6:-20)),Y=Math.round(b.y-34);R(X,Y,14,10,'#2a1d14');R(X+1,Y+1,12,8,'#c9a67a');R(X+3,Y+3,8,1,'#2a1d14');R(X+3,Y+6,8,1,'#2a1d14')}}
+}
 const bgKey=()=>S.floor+S.wall+S.shop+'/'+(S.ext||0)+'/'+DOOR().x+','+DOOR().y;
 // ---- the street around the shop (cached like the room background) ----
 let streetC=null,LG=null;
@@ -3924,6 +3932,7 @@ function draw(){
   if(S.mary&&c.look&&!c.look.ch&&!c.look.kind&&!c.look.mary&&c.iv!=='own')c.look.ch=[1,2,3,5,6][Math.floor(Math.random()*5)];// once Mary is staff, the guest version of her never visits again
   parts.push({d:c.x+c.y+.005,f:()=>{const q=P(c.x,c.y),zz=seated?c.seat.z:0,gl=c.reg!=null&&(c.star||regSt(REG[c.reg]).u);if(gl)regGlow(g,q.x,q.y-zz,c);
   personW(g,q.x,q.y-zz,{key:c,...c.look,dir:seated?c.seat.f:c.dir,sit:seated,low:zz<8,z:zz,tbl:seated,moving:!seated&&c.st!=='wash'&&c.st!=='ivCam',carry:c.st==='wash',ph:clock*12,sip:c.st==='drink'&&c.dk?{up:Math.max(0,Math.sin(c.dt*2.6)),d:c.dk}:null,eat:c.st==='eat'?{p:1-c.eatT/c.eatMax,dish:c.dish,seed:c.seed}:null});if(c.iv==='cam')camPic(g,q.x,q.y-zz);if(gl)regStar(g,q.x,q.y-zz,c);}})}
+ if(!layM)for(const p of peds)parts.push({d:p.x+p.y+.005,f:()=>{const q=P(p.x,p.y);personW(g,q.x,q.y,{key:p,...p.look,dir:p.dir,moving:true,ph:clock*12})}});
  for(const w of waiters)parts.push({d:w.x+w.y+.005,f:()=>{const q=P(w.x,w.y),cr=w.o&&w.st==='go',mv=w.path.length>0;
   personW(g,q.x,q.y,{key:w,...staffLook(w.s),eye:EYES[(w.s.c+4)%6],dir:w.dir,moving:mv,ph:clock*12,carry:cr||dkCarry(w)});if(dkCarry(w))dkHand(g,w,q);
   if(cr){const mh=w.s.mary&&w._hx!=null,fx=mh?w._hx-q.x:(w.dir===1||w.dir===2)?-13:13,fy=mh?w._hy+2-q.y:-23;// one plate, or a long tray with everything for this trip side by side
@@ -4071,7 +4080,7 @@ function layOut(keep){if(!layM)return;const L=layM;layM=null;sel=null;moving=nul
   for(const c of cust){if(c.gone||!c.seat||!c.seat.it)continue;const it=c.seat.it;
    if(!S.items.includes(it)){if(occ[c.seat.id]===c)delete occ[c.seat.id];c.gone=true;c.st='out';c.path=[];c.x=DOOR().x+.5;c.y=DOOR().y+.5;continue}
    const d=seatDefs(it)[+c.seat.id.split(':')[1]];if(!d)continue;Object.assign(c.seat,{x:it.x+d.dx,y:it.y+d.dy,f:d.f,z:d.z});
-   if(['wait','eat','dWait','drink','ivSit','ivCam'].includes(c.st)){c.x=c.seat.x;c.y=c.seat.y}else if(c.st==='in')c.path=route(c.x,c.y,c.seat.x,c.seat.y)}
+   if(['wait','eat','dWait','drink','ivSit','ivCam'].includes(c.st)){c.x=c.seat.x;c.y=c.seat.y}else if(c.st==='in')c.path=inRt(c)}
   for(let i=cust.length-1;i>=0;i--)if(cust[i].gone&&!cust[i].path.length)cust.splice(i,1);
   for(const t of S.trash||[])if(blockedT(Math.floor(t.x),Math.floor(t.y))){const p=trashSpot(t.x,t.y);if(p){t.x=p.x;t.y=p.y}}}
  doorChanged();syncStaff();reroute();save();render()}
