@@ -4070,7 +4070,7 @@ function draw(){
    if(tags)nameTag(g,q.x,q.y-80-(cooking?8:0),sName(a.s))}});
   if(a.st==='cook')parts.push({d:(a.H?a.H.kd:Math.floor(a.x)+1)+1.03,f:()=>cookOverlay(g,a)});}
  for(const o of ready)if(!o.c.gone)parts.push({d:(o.kd??Math.floor(o.x)+1)+1.01,f:()=>{const q=P(o.x,o.y??1.66);pxPlate(g,q.x,q.y-24);trio(g,q.x,q.y-24,o.d);if(primeD(o.d))primeSpark(g,q.x,q.y-29,12)}});
- for(const c of cust){if(c.st==='eat'){const it=c.seat.it,F=DV4[c.seat.f],px=c.seat.x+F[0]*(isCh(it.k)?.64:seatKind(it.k)===3?.66:.72),py=c.seat.y+F[1]*(isCh(it.k)?.64:seatKind(it.k)===3?.66:.72),hh=isCh(it.k)&&(tableOf(it)||{}).k==='otable'?FO_H:tblH(it.k),left=Math.ceil(c.eatT/c.eatMax*3),d=c.dish;
+ for(const c of cust){if(c.st==='eat'){const it=c.seat.it,F=DV4[c.seat.f],px=c.seat.x+F[0]*(isCh(it.k)?.86:seatKind(it.k)===3?.66:.8),py=c.seat.y+F[1]*(isCh(it.k)?.86:seatKind(it.k)===3?.66:.8),hh=isCh(it.k)&&(tableOf(it)||{}).k==='otable'?FO_H:tblH(it.k),left=Math.ceil(c.eatT/c.eatMax*3),d=c.dish;
   parts.push({d:seatKind(it.k)===3?it.x+it.y+2.01:Math.floor(px)+Math.floor(py)+1.01,f:()=>{const m=P(px,py);pxPlate(g,m.x,m.y-hh);for(let i=0;i<left;i++)sushi(g,m.x-3.5+i*3.4,m.y-hh-1.5,d,.24);if(primeD(d))primeSpark(g,m.x,m.y-hh-3,9)}})}
   if(c.st==='inLoo'){parts.push({d:c.x+c.y+.02,f:()=>looPerson(g,c)});continue}
   const seated=c.st==='ivSit'||['wait','eat','dWait','drink'].includes(c.st);
