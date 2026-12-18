@@ -4885,9 +4885,44 @@ function dealSign(s,i){const d=dealers(s)[i],fee=dealFee(s,d),sw=!!S.sup[s.k];if
  return sw?[]:DISH.filter(x=>!S.dl[x.k]&&resIngOk('d_'+x.k)).map(NM)}
 // hiring step 2: pick the job and pay the signing fee (one month of the agreed wage)
 // the second month: a regular guest, Mary, loves the sushi and the boss, and asks for a job. She joins as a chef (no signing fee, no staff slot) and stops appearing as a guest
+// Mary asks for a job: a short cutscene in the shop after closing, played with the game's own sprites
+function maryScene(btns){if(document.getElementById('cs'))return;
+ const LN=[[T('旁白','Narration'),T('打烊以後，店裏只剩下爐火和燈籠的微光。','After closing, only the warm lantern light is left in the shop.')],
+  [T('瑪麗','Mary'),T('老闆，請問……可以打擾你一會兒嗎？','Boss... may I trouble you for a moment?')],
+  [T('瑪麗','Mary'),T('我來過這裏好幾次了。每一次，我都看着你捏壽司，總覺得移不開眼睛。','I have come here many times. Each time I watch you make sushi and I cannot look away.')],
+  [T('瑪麗','Mary'),T('我沒有經驗，但我願意從最基本的做起，洗碗、打掃都可以。','I have no experience, but I am willing to start from the very basics. Washing dishes or sweeping is fine.')],
+  [T('瑪麗','Mary'),T('我真的很喜歡這裏的壽司，也很敬佩你。可以讓我加入嗎？','I truly love the sushi here, and I admire you. May I join you?')]];
+ const root=document.createElement('div');root.id='cs';root.style.cssText='position:fixed;inset:0;z-index:99999;background:#120c08;display:flex;flex-direction:column;opacity:0;transition:opacity .8s';
+ root.innerHTML='<canvas style="flex:1;width:100%;min-height:0;display:block"></canvas><div style="background:#1d140d;border-top:4px solid #3a2a1c;padding:14px 16px 18px;color:#f3e7d1;min-height:128px;display:flex;flex-direction:column;gap:8px"><b class="csn" style="color:#e8b56a;font-size:15px"></b><div class="cst" style="font-size:16px;line-height:1.6;min-height:52px"></div><div class="csb" style="display:flex;flex-direction:column;gap:8px"></div></div>';
+ document.body.appendChild(root);setTimeout(()=>root.style.opacity=1,30);
+ const cv=root.querySelector('canvas'),$n=root.querySelector('.csn'),$t=root.querySelector('.cst'),$b=root.querySelector('.csb');
+ let T0=Date.now(),li=-1,lt=0,done=0,alive=1;
+ const next=()=>{if(li>=0&&Date.now()-lt<LN[li][1].length*45){lt=0;return}li++;if(li>=LN.length){li=LN.length-1;showBtns();return}lt=Date.now();$n.textContent=LN[li][0]};
+ function showBtns(){if(done)return;done=1;$b.innerHTML='';for(const b of btns){const e=document.createElement('button');e.textContent=b.t;e.style.cssText='border:3px solid #2a1d14;padding:10px;font-size:15px;font-weight:700;cursor:pointer;color:'+(b.ghost?'#f3e7d1':'#2a1d14')+';background:'+(b.ghost?'#3a2a1c':'#e8b56a');e.onclick=ev=>{ev.stopPropagation();alive=0;root.style.opacity=0;setTimeout(()=>{root.remove();b.fn&&b.fn()},650)};$b.appendChild(e)}}
+ root.onclick=()=>{if(!done)next()};
+ setTimeout(next,1800);
+ function frame(){if(!alive)return;const now=(Date.now()-T0)/1000;
+  if(li>=0){const L=LN[li][1],n=Math.min(L.length,Math.floor((Date.now()-lt)/45));$t.textContent=L.slice(0,lt?n:L.length)}
+  const W=cv.clientWidth,H=cv.clientHeight;if(W&&H){if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}const g=cv.getContext('2d'),sc=Math.max(2,Math.floor(W/190)),lw=W/sc,lh=H/sc;g.setTransform(sc,0,0,sc,0,0);g.imageSmoothingEnabled=false;
+   const fy=lh*.58;g.fillStyle='#2a1c13';g.fillRect(0,0,lw,fy);
+   for(let y=0;y<fy;y+=8){g.fillStyle=y%16?'#2f2016':'#27190f';g.fillRect(0,y,lw,4)}
+   g.fillStyle='#0e1730';g.fillRect(lw*.08,lh*.1,34,26);g.fillStyle='#1c2c52';g.fillRect(lw*.08+2,lh*.1+2,30,22);g.fillStyle='#e8dcb8';for(const[q,r]of[[6,5],[20,9],[26,4],[12,16]])g.fillRect(lw*.08+q,lh*.1+r,1,1);
+   g.fillStyle='#3a2a1c';g.fillRect(lw*.08+16,lh*.1,2,26);g.fillRect(lw*.08,lh*.1+12,34,2);
+   const gl=g.createRadialGradient(lw*.5,lh*.1,2,lw*.5,lh*.1,lw*.5);gl.addColorStop(0,'rgba(255,190,100,.42)');gl.addColorStop(1,'rgba(255,190,100,0)');g.fillStyle=gl;g.fillRect(0,0,lw,lh);
+   g.fillStyle='#c4452f';g.fillRect(lw*.5-5,lh*.1-6,10,12);g.fillStyle='#ffd88a';g.fillRect(lw*.5-3,lh*.1-3,6,6);g.fillStyle='#3a2a1c';g.fillRect(lw*.5-1,0,2,lh*.1-6);
+   for(let y=fy,i=0;y<lh;y+=7,i++){g.fillStyle=i%2?'#5a3d26':'#654529';g.fillRect(0,y,lw,7);g.fillStyle='#3d2817';g.fillRect(0,y,lw,1)}
+   g.fillStyle='#2a1c13';g.fillRect(0,fy-3,lw,3);
+   const dr=(nm,anc,x,y)=>{const s=spr(nm,anc);if(s.ok){g.save();g.translate(Math.round(x),Math.round(y));g.drawImage(s.im,-s.cx,-s.by);g.restore()}};
+   const wk=Math.min(1,now/3.2),mx=-20+(lw*.34+20)*wk,mv=wk<1;
+   dr('leo_walk_7_0',LEO_ANC[7],lw*.75,fy+14);
+   g.fillStyle='#6b4a2c';g.fillRect(lw*.58,fy+6,lw*.34,10);g.fillStyle='#8a6038';g.fillRect(lw*.58,fy+4,lw*.34,4);g.fillStyle='#4a3220';g.fillRect(lw*.58,fy+16,lw*.34,18);g.fillStyle='#d9d2c2';g.fillRect(lw*.64,fy+3,12,2);
+   dr('char_walk_1_'+(mv?Math.floor(now*8)%8:0),WALK_ANC[1],mx,fy+40);
+   g.fillStyle='#000';g.fillRect(0,0,lw,lh*.07);g.fillRect(0,lh*.93,lw,lh*.07)}
+  requestAnimationFrame(frame)}
+ frame()}
 function maryStory(force){if(!force&&(S.mary||S.maryAsk||S.maryLeft||!(S.year>1||S.month>=2)||quiet()||(S.maryT&&gDay()<S.maryT)))return;S.maryAsk=1;
  const L={body:'#8a6a4a',pants:'#3a3a4a',hair:'#3a2a20',hs:1,ch:0};
- modal(`${spkBlock({n:T('瑪麗','Mary'),l:L})}<p class="ds">${T('老闆，我真的很喜歡這裏的壽司，也很敬佩你。我很想在這裏工作，可以讓我加入嗎？','Boss, I really love the sushi here, and I admire you so much. I would love to work here. May I join you?')}</p>`,[{t:T('好，請你當廚師','Yes, as a chef'),fn:()=>maryJoin('chef')},{t:T('好，請你當侍應','Yes, as a waiter'),fn:()=>maryJoin('waiter'),ghost:1},{t:T('好，請你當清潔員','Yes, as a cleaner'),fn:()=>maryJoin('clean'),ghost:1},{t:T('讓我再想想','Let me think'),fn:()=>{S.maryAsk=0;S.maryT=gDay()+4;save()}}])}
+ maryScene([{t:T('好，請你當廚師','Yes, as a chef'),fn:()=>maryJoin('chef')},{t:T('好，請你當侍應','Yes, as a waiter'),fn:()=>maryJoin('waiter'),ghost:1},{t:T('好，請你當清潔員','Yes, as a cleaner'),fn:()=>maryJoin('clean'),ghost:1},{t:T('讓我再想想','Let me think'),ghost:1,fn:()=>{S.maryAsk=0;S.maryT=gDay()+4;save()}}])}
 function maryJoin(role){role=role||'chef';const s={id:S.nid++,r:role,n:'瑪麗',mary:1,g:1,c:0,l:1,md:92,ab:{cook:30,serve:role==='waiter'?38:26,speed:28,clean:role==='clean'?36:18,mgmt:10},pt:{cook:95,serve:80,speed:95,clean:70,mgmt:60}};
  S.staff.push(s);s.sb=salary(s);s.rk=0;S.mary=1;S.maryAsk=0;S.tabs.staff=1;for(const c of cust)if(c.look&&!c.look.ch&&!c.look.staff)c.look.ch=[1,2,3,5,6][Math.floor(Math.random()*5)];if(applyTabs())fitView();syncStaff();save();log(role==='clean'?T('瑪麗加入成為清潔員！','Mary joined as a cleaner!'):role==='waiter'?T('瑪麗加入成為侍應！','Mary joined as a waiter!'):T('瑪麗加入成為廚師！','Mary joined as a chef!'));
  const need=role==='chef'&&roleCount('chef')>kCounters().length;
