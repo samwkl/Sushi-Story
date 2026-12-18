@@ -1184,9 +1184,9 @@ function poach(s){if(!S.staff.includes(s))return;const who={n:T('熟客','A regu
    modal(`${spkBlock({n:sName(s),l:staffLook(s)})}<p class="bub">${T('老闆，謝謝你！我會留下來，繼續努力。','Thank you, boss! I will stay and keep working hard.')}</p><p class="ds">${T(`月薪調整為 ¥${fmt(salary(s))}。`,`Wage is now ¥${fmt(salary(s))}.`)}</p>`,[{t:T('確定','OK')}])}},
   {t:T(`請吃飯談談 ¥${fmt(cost)}`,`Talk over dinner ¥${fmt(cost)}`),fn:()=>{if(S.money<cost){toast('',T('錢不夠','Not enough money'),T('現在的錢不夠請吃飯。','You cannot afford the dinner right now.'));setTimeout(()=>poach(s),300);return}
    S.money-=cost;if(Math.random()<.7){s.md=Math.min(100,s.md+20);save();render();modal(`${spkBlock({n:sName(s),l:staffLook(s)})}<p class="bub">${T('跟老闆談過之後，心情好多了。我決定留下來！','After our talk I feel much better. I will stay!')}</p>`,[{t:T('確定','OK')}])}
-   else{S.staff=S.staff.filter(o=>o!==s);syncStaff();save();render();log(T(`${sName(s)} 離開了`,`${sName(s)} has left`));modal(`${spkBlock({n:sName(s),l:staffLook(s)})}<p class="bub">${T('謝謝你請我吃飯，不過我已經答應了對面那間店。對不起。','Thanks for dinner, but I have already said yes to the other shop. I am sorry.')}</p>`,[{t:T('再見','Goodbye')}])}}},
+   else{S.staff=S.staff.filter(o=>o!==s);syncStaff();save();render();log(T(`${sName(s)} 離開了`,`${sName(s)} has left`));s.mary?maryBye(s):modal(`${spkBlock({n:sName(s),l:staffLook(s)})}<p class="bub">${T('謝謝你請我吃飯，不過我已經答應了對面那間店。對不起。','Thanks for dinner, but I have already said yes to the other shop. I am sorry.')}</p>`,[{t:T('再見','Goodbye')}])}}},
   {t:T('由他離開','Let them go'),ghost:1,fn:()=>{S.staff=S.staff.filter(o=>o!==s);syncStaff();save();render();log(T(`${sName(s)} 離開了`,`${sName(s)} has left`));
-   modal(`${spkBlock({n:sName(s),l:staffLook(s)})}<p class="bub">${T('謝謝老闆體諒。這段日子學到很多，我會記住這裏的。','Thank you for understanding, boss. I learned a lot here and will remember it.')}</p>`,[{t:T('再見','Goodbye')}])}}])}
+   s.mary?maryBye(s):modal(`${spkBlock({n:sName(s),l:staffLook(s)})}<p class="bub">${T('謝謝老闆體諒。這段日子學到很多，我會記住這裏的。','Thank you for understanding, boss. I learned a lot here and will remember it.')}</p>`,[{t:T('再見','Goodbye')}])}}])}
 // in-season ingredients: dishes using one sell for 10% more that month
 const SEASON={salmon:[9,10,11,12,1,2],kingfish:[12,1,2],tuna:[11,12,1,2],shrimp:[1,2,3],roe:[9,10,11],eel:[6,7,8],uni:[6,7,8],scallop:[11,12,1,2,3],mackerel:[10,11,12],squid:[4,5,6],octopus:[6,7,8],crab:[11,12,1],cucumber:[6,7,8],avocado:[3,4,5],tofu:[3,4,5],
  oshinko:[12,1,2],shiso:[6,7,8],ume:[6,7],bream:[3,4,5],sardine:[6,7,8,9],aji:[5,6,7],amberjack:[6,7,8,9],tobiko:[5,6,7],surfclam:[12,1,2,3],bonito:[4,5,9,10],whelk:[3,4,5],botan:[10,11,12,1,2],arkshell:[1,2,3],conger:[6,7,8],snowcrab:[11,12,1,2],herring:[2,3,4],kinme:[12,1,2],abalone:[7,8,9]};
@@ -4879,7 +4879,7 @@ function dealSign(s,i){const d=dealers(s)[i],fee=dealFee(s,d),sw=!!S.sup[s.k];if
  return sw?[]:DISH.filter(x=>!S.dl[x.k]&&resIngOk('d_'+x.k)).map(NM)}
 // hiring step 2: pick the job and pay the signing fee (one month of the agreed wage)
 // the second month: a regular guest, Mary, loves the sushi and the boss, and asks for a job. She joins as a chef (no signing fee, no staff slot) and stops appearing as a guest
-function maryStory(force){if(!force&&(S.mary||S.maryAsk||!(S.year>1||S.month>=2)||quiet()||(S.maryT&&gDay()<S.maryT)))return;S.maryAsk=1;
+function maryStory(force){if(!force&&(S.mary||S.maryAsk||S.maryLeft||!(S.year>1||S.month>=2)||quiet()||(S.maryT&&gDay()<S.maryT)))return;S.maryAsk=1;
  const L={body:'#8a6a4a',pants:'#3a3a4a',hair:'#3a2a20',hs:1,ch:0};
  modal(`${spkBlock({n:T('瑪麗','Mary'),l:L})}<p class="ds">${T('老闆，我真的很喜歡這裏的壽司，也很敬佩你。我很想在這裏工作，可以讓我加入嗎？','Boss, I really love the sushi here, and I admire you so much. I would love to work here. May I join you?')}</p>`,[{t:T('好，請你當廚師','Yes, as a chef'),fn:()=>maryJoin('chef')},{t:T('好，請你當侍應','Yes, as a waiter'),fn:()=>maryJoin('waiter'),ghost:1},{t:T('好，請你當清潔員','Yes, as a cleaner'),fn:()=>maryJoin('clean'),ghost:1},{t:T('讓我再想想','Let me think'),fn:()=>{S.maryAsk=0;S.maryT=gDay()+4;save()}}])}
 function maryJoin(role){role=role||'chef';const s={id:S.nid++,r:role,n:'瑪麗',mary:1,g:1,c:0,l:1,md:92,ab:{cook:30,serve:role==='waiter'?38:26,speed:28,clean:role==='clean'?36:18,mgmt:10},pt:{cook:95,serve:80,speed:95,clean:70,mgmt:60}};
@@ -4899,7 +4899,11 @@ const FAREWELL=[
  [['開心','Happy'],'#43a95a',m=>m<60?2:1,[['辭退我也沒所謂，我早就在找另一份工作了。','Firing me is no loss to me. I was already looking for another job.'],['太好了！其實我早就收到另一間店的聘書，正愁不知道怎樣開口。','Perfect! I already had an offer from another shop and did not know how to tell you.']]],
  [['滿懷希望','Hopeful'],'#3aa6a0',m=>m>60?2:1,[['這也許是一個新的開始。我會去學更多東西，將來再見！','Maybe this is a fresh start. I will go and learn more. See you again someday!'],['謝謝你這段日子的照顧。我會繼續努力，總有一天會成為出色的師傅。','Thank you for looking after me. I will keep at it, and one day I will be a fine chef.']]],
  [['早有預感','Saw it coming'],'#8a8a8a',m=>1,[['看見生意這麼差，我早就知道自己會被辭退了。','With business this slow, I knew I would be let go sooner or later.'],['我早就猜到了。這幾天你看我的眼神，已經不一樣。','I guessed as much. The way you have looked at me these past few days said it all.']]]];
-function farewell(s){const m=s.md??60,w=FAREWELL.map(f=>f[2](m)),tot=w.reduce((a,b)=>a+b,0);let r=Math.random()*tot,i=0;while(r>=w[i]){r-=w[i];i++}
+// when Mary leaves for any reason she says thank you, and goes back to being a guest in her own clothes
+function maryBye(s){S.mary=0;S.maryAsk=0;S.maryLeft=1;syncStaff();save();render();
+ const L={body:'#8a6a4a',pants:'#3a3a4a',hair:'#3a2a20',hs:1,ch:0};
+ modal(`${spkBlock({n:T('瑪麗','Mary'),l:L})}<p class="bub">${T('老闆，雖然我已經不在這裏工作了，但我真的很感謝你，也很感謝這段日子裏大家的照顧。在這裏學到的一切，我都會好好珍惜。以後我還是會常常來光顧的，到時請你再為我做一份壽司吧。','Boss, even though I no longer work here, I truly thank you, and everyone, for the time we shared. I will treasure everything I learned. I will keep coming back as a guest, so please make me a sushi again someday.')}</p>`,[{t:T('保重，歡迎再來','Take care, welcome back')}])}
+function farewell(s){if(s.mary){maryBye(s);return}const m=s.md??60,w=FAREWELL.map(f=>f[2](m)),tot=w.reduce((a,b)=>a+b,0);let r=Math.random()*tot,i=0;while(r>=w[i]){r-=w[i];i++}
  const f=FAREWELL[i],line=f[3][Math.floor(Math.random()*f[3].length)];
  modal(`${spkBlock({n:sName(s),l:staffLook(s)})}<div style="text-align:center;margin:-2px 0 6px"><span class="pg" style="background:${f[1]}">${T(...f[0])}</span></div><p class="bub">${T(...line)}</p>`,[{t:T('再見','Goodbye')}])}
 function fireList(){const st=S.staff.filter(s=>!s.owner),bt=[];if(!st.length)return;
@@ -5393,8 +5397,8 @@ function testPanel(){const B=(k,zh,en)=>`<button class="btn alt" data-tst="${k}"
  <h3>${T('時間','Time')}</h3>${G([B('day','下一日','Next day'),B('month','跳到月尾結算','Jump to month end'),B('sp1','正常速度','Normal speed'),B('sp5','5 倍速度','5× speed')])}
  <h3>${T('存檔','Save')}</h3>${G([B('reset','重設測試存檔','Reset test save')])}`,[{t:T('關閉','Close')}])}
 function testAct(k){const closeP=()=>$('#modal').classList.remove('on');let msg=T('完成','Done');
- if(k==='maryAsk'){S.staff=S.staff.filter(s=>!s.mary);S.mary=0;S.maryAsk=0;S.maryT=0;if(S.fg)delete S.fg.mary;syncStaff();closeP();maryStory(1);return}
- if(k==='maryReset'){S.staff=S.staff.filter(s=>!s.mary);S.mary=0;S.maryAsk=0;S.maryT=0;if(S.fg)delete S.fg.mary;if(S.staff.length<=1&&!S.cands.length&&!S.hired)S.tabs.staff=0;applyTabs();syncStaff();msg=T('瑪麗已離開，會再以客人身分出現','Mary is a guest again')}
+ if(k==='maryAsk'){S.staff=S.staff.filter(s=>!s.mary);S.mary=0;S.maryAsk=0;S.maryT=0;S.maryLeft=0;if(S.fg)delete S.fg.mary;syncStaff();closeP();maryStory(1);return}
+ if(k==='maryReset'){S.staff=S.staff.filter(s=>!s.mary);S.mary=0;S.maryAsk=0;S.maryT=0;S.maryLeft=0;if(S.fg)delete S.fg.mary;if(S.staff.length<=1&&!S.cands.length&&!S.hired)S.tabs.staff=0;applyTabs();syncStaff();msg=T('瑪麗已離開，會再以客人身分出現','Mary is a guest again')}
  if(k==='money')S.money+=1e6;if(k==='fm'){S.fame+=500;S._fp=S.fame}if(k==='rp')S.rp+=500;if(k==='td')S.trend=100;
  if(k.startsWith('shop')){S.shop=+k.slice(4);S.ext=0;if(S.shop>=1){S.ownF.wood=1;S.ownW.wood=1}S.items=S.items.filter(i=>ITEM[i.k].wall?i.y<ROWS():inRoom(i.x,i.y));streetC=null;bgC=null;syncStaff();fitCam();msg=NM(SH())}
  if(k==='ext'&&extTot()<10){if(isBig()){S.shop++;S.ext=0;if(S.shop>=1){S.ownF.wood=1;S.ownW.wood=1}syncStaff()}else S.ext=(S.ext||0)+1;streetC=null;bgC=null;fitCam();extFx={end:clock+6}}
