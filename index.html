@@ -2596,7 +2596,7 @@ function choiceEvent(fi){const opts=fi!=null?[CHOICES[fi]]:CHOICES.filter(c=>c.o
 // after eating: some guests need the toilet (from the second shop on) and then wash their hands
 function complain(c,txt,revP,cat){floats.push({x:c.x,y:c.y,z:20,txt,col:'#ff8f80',t:1.8});if(Math.random()<revP){boost(-2,-.1);toast('😠',T('食客投訴','Customer complaint'),txt,fxTxt(-2,-.1));if(cat)revLog(cat)}}
 // someone on the toilet: drawn seated, then blurred behind a frosted square for privacy
-const looC=document.createElement('canvas'),looS=document.createElement('canvas');looC.width=80;looC.height=110;looS.width=16;looS.height=22;
+const looC=document.createElement('canvas'),looS=document.createElement('canvas');looC.width=100;looC.height=110;looS.width=20;looS.height=22;
 // a tour group takes the whole shop: everyone else pays and leaves, then the group files in, all in the same red jackets and caps
 function tourStep(dt){const T0=S.tour;
  if(!T0.clear){for(const c of cust)if(!c.gone&&!c.tour){if(dining(c))pay(c);leave(c)}if(!cust.some(c=>!c.tour)){T0.clear=1;toast('🚚',T('旅行團到達','Tour group arrives'),T(`各位團友，這邊請！一共 ${T0.n} 位，請跟着小旗子入座。`,`This way, everyone! ${T0.n} of us, please follow the little flag to your seats.`),'',who('tour'))}return}
@@ -2681,9 +2681,9 @@ function ivDone(bar){const R=ivRun;if(!R)return;let f,h,tx;
  modal(`${spkBlock(who('reporter'))}<div class="ds" style="margin-top:6px"><b>${T('熱度','Heat')} ${Math.round(bar)}%</b></div><div class="ivbar"><i style="width:${Math.round(bar)}%"></i></div><p class="bub">${tx}</p><p class="ds" style="display:flex;gap:12px;justify-content:center">${fxTxt(f,h)}</p>`,[{t:T('好的','OK')}])}
 function camPic(g,x,y){rr(g,x-7,y-34,14,10,2,'#2a2a2e',1.2);ell(g,x,y-29,3.4,3.4,'#9fdcf5',1);rr(g,x-3,y-37,6,3.5,1,'#2a2a2e',1)}
 function ivSeat(free,opt){const p=opt.iv==='cam'?opt.near:(chefs.find(a=>a.s&&a.s.owner)||chefs[0]||{x:0,y:0});return free.slice().sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0]}
-function looPerson(g,c){const t=c.looIt;if(!t)return;const q=P(t.x+.5,t.y+.5),lg=looC.getContext('2d'),sg=looS.getContext('2d');lg.setTransform(1,0,0,1,0,0);lg.clearRect(0,0,80,110);
- person(lg,40,92,{...c.look,dir:1,sit:true,low:false,z:10,moving:false,ph:0});sg.clearRect(0,0,16,22);sg.imageSmoothingEnabled=true;sg.drawImage(looC,0,0,16,22);
- g.save();g.imageSmoothingEnabled=true;g.drawImage(looS,q.x-40,q.y-90,80,110);g.restore();
+function looPerson(g,c){const t=c.looIt;if(!t)return;const q=P(t.x+.5,t.y+.5),lg=looC.getContext('2d'),sg=looS.getContext('2d');lg.setTransform(1,0,0,1,0,0);lg.clearRect(0,0,100,110);
+ personW(lg,50,94,{key:c,...c.look,dir:rot(t)%4,sit:true,low:false,z:0,tbl:true,moving:false,eat:null});sg.clearRect(0,0,20,22);sg.imageSmoothingEnabled=true;sg.drawImage(looC,0,0,20,22);
+ g.save();g.imageSmoothingEnabled=true;g.drawImage(looS,q.x-50,q.y-90,100,110);g.restore();
  rr(g,q.x-17,q.y-50,34,46,6,'rgba(232,240,246,.42)');g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=1.5;g.beginPath();g.roundRect(q.x-17,q.y-50,34,46,6);g.stroke()}
 // a dirty toilet keeps some guests away: they hear about it and turn round at the door
 const looDirty=()=>{const ts=S.shop>=1?facs('toilet'):[];return ts.length?ts.filter(t=>(t.uses||0)>looCap(t)).length/ts.length:0};
