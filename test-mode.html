@@ -1878,7 +1878,7 @@ function spawn(opt={}){
  if(!DISH.some(d=>S.dl[d.k]))return;
  const free=useSeats().filter(s=>!occ[s.id]&&!s.it.dirty);if(!free.length&&!opt.seat)return;
  const D=doorOut(),s=opt.seat||(opt.iv?ivSeat(free,opt):pick(free)),c={x:D.x,y:D.y,path:route(D.x,D.y,s.x,s.y),st:'in',seat:s,dir:3,seed:Math.random(),
-  pen:0,needLoo:Math.random()<.3,wash:Math.random()<.7,look:{body:pick(BODY),pants:pick(PANTS),hair:pick(HAIR),hs:Math.floor(Math.random()*5),skin:pick(SKIN),skirt:Math.random()<.35,eye:pick(EYES),ch:(r=>r<.2?1:r<.4?2:r<.6?3:S.mary?1+Math.floor(Math.random()*3):0)(Math.random())},wait:0,critic};
+  pen:0,needLoo:Math.random()<.3,wash:Math.random()<.7,look:{body:pick(BODY),pants:pick(PANTS),hair:pick(HAIR),hs:Math.floor(Math.random()*5),skin:pick(SKIN),skirt:Math.random()<.35,eye:pick(EYES),ch:S.mary?1+Math.floor(Math.random()*3):Math.floor(Math.random()*4)},wait:0,critic};
  if(critic&&!opt.star&&!S.tour&&!opt.iv){critic=false;c.critic=true;c.look={body:'#222',pants:'#222',hair:'#9a9a9a',hs:0,skin:SKIN[0],glasses:1,ch:4};log(T('食評家來了！要好好招待。','A food critic walked in! Treat them well.'))}
  if(opt.star!=null){const r=REG[opt.star];c.reg=r.id;c.star=1;c.look=regLook(r);regSt(r).seen=1;
   toast('⭐',T('包場貴賓到店','The VIP has arrived'),T(`老闆你好，${r.n}已經到了。今天全店只招待${r.n}一位，就拜託各位了！`,`Hello! ${r.ne} has arrived. The whole shop is theirs today, so please look after them!`),'',who('agent',{n:T(`${r.n}的經理人`,`${r.ne}'s manager`)}))}
