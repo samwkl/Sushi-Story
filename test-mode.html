@@ -296,7 +296,7 @@ tr.me td{font-weight:900;color:var(--salmon)}
 {
 // open the page with ?test=1 for the hidden test mode: own save slot, no cloud save, test panel
 const TEST=true;
-const HW=32,HH=16,WALL=130,DAY=36,MDAYS=25,KEY=TEST?'sushi-ya-v2-test':'sushi-ya-v2';
+const HW=32,HH=16,WALL=112,DAY=36,MDAYS=25,KEY=TEST?'sushi-ya-v2-test':'sushi-ya-v2';
 let W=656,H=440;let OX=0,OY=0;
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');let DPR=2;
@@ -3725,11 +3725,26 @@ let bgC=null,vig=null,bgTimer=0;
 function wallSpace(g,side,fn){g.save();const o=side==='R'?P(0,0):P(0,ROWS());g.transform(1,side==='R'?.5:-.5,0,1,o.x,o.y-WALL);fn(side==='R'?COLS()*HW:ROWS()*HW);g.restore()}
 const WCAP={shabby:'#8f8676',wood:'#5e3c22',shoji:'#7a5634',indigo:'#1c3054',gold:'#b08a3a'};
 function wallPaint(g,st,len,dark){
- if(st==='shabby'){g.fillStyle='#b9b1a1';g.fillRect(0,0,len,WALL);
-  for(let i=0;i<len/18;i++){ell(g,hash(i,1)*len,hash(i,2)*WALL,6+hash(i,3)*14,4+hash(i,4)*10,'rgba(90,70,40,.13)')}
-  for(let i=0;i<len/60;i++){const u=hash(i,7)*len;let v=10+hash(i,8)*30;g.beginPath();g.moveTo(u,v);for(let j=0;j<5;j++){v+=5+hash(i,j)*5;g.lineTo(u+(hash(j,i)-.5)*10,v)}g.strokeStyle='#6e6455';g.lineWidth=1;g.stroke()}
-  const gr=g.createLinearGradient(0,WALL-26,0,WALL);gr.addColorStop(0,'rgba(60,45,25,0)');gr.addColorStop(1,'rgba(60,45,25,.35)');g.fillStyle=gr;g.fillRect(0,WALL-26,len,26);
-  g.fillStyle='#6e6455';g.fillRect(0,0,len,3);g.fillRect(0,WALL-3,len,3)}
+ if(st==='shabby'){const B=4,px=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)},D=38;
+  px(0,0,len,WALL,'#c8b894');
+  // mottled old plaster, in chunky pixel blocks
+  for(let u=0;u<len;u+=B)for(let v=0;v<WALL-D;v+=B){const n=hash(u/B+3,v/B+5);if(n>.64)px(u,v,B,B,'rgba(120,95,55,.14)');else if(n<.1)px(u,v,B,B,'rgba(255,246,218,.2)')}
+  // damp stains running down from the ceiling
+  for(let i=0;i<len/60;i++){const u=Math.floor(hash(i,11)*len/B)*B,l=16+hash(i,12)*44;for(let v=6;v<l;v+=B)px(u+(hash(v,i)>.7?B:0),v,B,B,'rgba(96,72,40,.26)')}
+  // plaster fallen away, showing the bricks underneath
+  for(let i=0;i<Math.max(1,len/115);i++){const u=8+hash(i,21)*(len-52),v=8+hash(i,22)*22,w=20+hash(i,23)*24,h=16+hash(i,24)*14;
+   for(let yy=v;yy<v+h;yy+=B)for(let xx=u;xx<u+w;xx+=B){const edge=xx===u||yy===v||xx+B>=u+w||yy+B>=v+h;if(edge&&hash(xx/B,yy/B+i)<.3)continue;const row=Math.round((yy-v)/B),mort=((Math.round(xx/B)+row*2)%4===0);
+    px(xx,yy,B,B,edge?'#6e4a38':mort?'#b8a07c':(row+Math.round(xx/B))%3?'#9b5b43':'#87482f')}
+   px(u,v-1,w,1,'rgba(70,50,30,.5)')}
+  // painted dado with a rail on top, worn through in places
+  px(0,WALL-D,len,D,'#5c4a36');for(let u=0;u<len;u+=14){px(u,WALL-D+5,2,D-10,'#46372a');px(u+2,WALL-D+5,1,D-10,'#6e5a42')}
+  for(let u=0;u<len;u+=B)for(let v=WALL-D+4;v<WALL-5;v+=B){const n=hash(u/B+9,v/B+2);if(n>.9)px(u,v,B,B,'#7d6a4c');else if(n<.04)px(u,v,B,B,'#3a2c1e')}
+  px(0,WALL-D,len,3,'#8f7855');px(0,WALL-D+3,len,1,'#33261a');px(0,WALL-5,len,5,'#2c2217');
+  // hairline cracks stepping across the wall
+  for(let i=0;i<len/75;i++){let u=hash(i,31)*len;const u0=Math.floor(u/2)*2;let v=8+hash(i,32)*18;for(let j=0;j<9;j++){px(Math.floor(u/2)*2,v,2,B,'#4c3f2e');v+=B;u+=(hash(i,j+40)-.5)*9}}
+  // the torn remains of an old poster
+  if(len>100){const u=Math.round(len*.42),v=16;px(u,v,22,28,'#7a6a4a');px(u+1,v+1,20,26,'#dccaa2');px(u+1,v+1,20,6,'#a6443a');px(u+5,v+11,12,2,'#8a7a5a');px(u+5,v+16,9,2,'#8a7a5a');px(u+5,v+21,12,2,'#8a7a5a');px(u+16,v+22,6,6,'#c8b894');px(u+18,v+20,4,2,'#c8b894')}
+  px(0,0,len,4,'#8a7a62');px(0,4,len,2,'#665840')}
  if(st==='wood'){g.fillStyle='#8a5a34';g.fillRect(0,0,len,WALL);g.fillStyle='rgba(0,0,0,.16)';for(let u=0;u<len;u+=22)g.fillRect(u,0,1.2,WALL);g.fillStyle='rgba(255,220,170,.06)';for(let u=4;u<len;u+=22)g.fillRect(u,0,3,WALL)}
  if(st==='shoji'){g.fillStyle='#f4efe0';g.fillRect(0,0,len,WALL);g.strokeStyle='#8a5a34';g.lineWidth=1.5;g.beginPath();for(let u=0;u<len;u+=20){g.moveTo(u,0);g.lineTo(u,WALL)}for(let v=10;v<WALL;v+=16){g.moveTo(0,v);g.lineTo(len,v)}g.stroke();g.fillStyle='#8a5a34';g.fillRect(0,WALL-22,len,22)}
  if(st==='indigo'){g.fillStyle='#24406e';g.fillRect(0,0,len,WALL);g.strokeStyle='rgba(255,255,255,.28)';g.lineWidth=1;for(let v=8,row=0;v<WALL;v+=8,row++)for(let u=(row%2)*10;u<len+20;u+=20)for(const rad of [9,6,3]){g.beginPath();g.arc(u,v+6,rad,Math.PI,0);g.stroke()}}
@@ -3784,7 +3799,7 @@ function buildBg(){
  c.box=b;c.sc=sc;c.key=bgKey();return c;
 }
 // pixel-art shop door: a noren curtain hung on two posts, drawn in 2px blocks so the slanted edge steps like the other sprites
-function pixDoor(g,a,b,lv,sw){const dir=b.x>a.x?1:-1,n=Math.round(Math.abs(b.x-a.x)/2),hh=80,yAt=i=>a.y+(b.y-a.y)*Math.min(1,(i*2+1)/(n*2)),lx=i=>dir>0?a.x+i*2:a.x-i*2-2,R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)};
+function pixDoor(g,a,b,lv,sw){const dir=b.x>a.x?1:-1,n=Math.round(Math.abs(b.x-a.x)/2),hh=76,yAt=i=>a.y+(b.y-a.y)*Math.min(1,(i*2+1)/(n*2)),lx=i=>dir>0?a.x+i*2:a.x-i*2-2,R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)};
  const post=lv?['#3a2416','#5b3a1e','#7d5430']:['#4a4136','#7a6a55','#948466'],cl=lv?['#14253f','#1d3557','#2f5a92']:['#46536a','#6b7a90','#8896ab'],m=n-4,sg=Math.round(sw);
  for(let i=0;i<n;i++){const y=Math.round(yAt(i)),x=lx(i),pe=i<2||i>=n-2;
   if(pe){R(x,y-hh,2,hh,(dir>0?i===0:i===n-1)?post[0]:(i===1||i===n-2)?post[1]:post[2]);continue}
@@ -3828,12 +3843,12 @@ function bldg(g,x0,y0,x1,y1,h,wall,side,roof,win){
   if(seed>.5){face([L(rx,ry+.6,h),L(rx+.8,ry+.6,h),L(rx+.8,ry+.6,h+9),L(rx,ry+.6,h+9)],'#9aa3ab');face([L(rx+.8,ry+.6,h),L(rx+.8,ry,h),L(rx+.8,ry,h+9),L(rx+.8,ry+.6,h+9)],'#7b858d');face([L(rx,ry,h+9),L(rx+.8,ry,h+9),L(rx+.8,ry+.6,h+9),L(rx,ry+.6,h+9)],'#c3cbd1')}
   else{const p=L(rx+.4,ry+.4,h);rr(g,p[0]-6,p[1]-16,12,14,2,'#8a5a3a',1);poly(g,[[p[0]-8,p[1]-15],[p[0]+8,p[1]-15],[p[0],p[1]-22]],'#5a3a24',1);rr(g,p[0]-5,p[1]-3,2,6,0,'#5a3a24');rr(g,p[0]+3,p[1]-3,2,6,0,'#5a3a24')}}
  // ledges between floors, then windows with frame, sill, glass shine
- const FL=64;
- for(let f=0;f*FL+60<h;f++){const z0=f*FL+20,z1=z0+34,zl=(f+1)*FL+2;
+ const FL=112;
+ for(let f=0;f*FL+100<h;f++){const z0=f*FL+36,z1=z0+44,zl=(f+1)*FL+2;
   if(zl<h-4){face([L(x0,y1,zl),L(x1,y1,zl),L(x1,y1,zl+3),L(x0,y1,zl+3)],lite(wall));face([L(x1,y1,zl),L(x1,y0,zl),L(x1,y0,zl+3),L(x1,y1,zl+3)],lite(side))}
   for(let u=x0+.25;u<x1-.3;u+=1){const on=hash(u*7,f+y0)>.45,fr=[L(u-.04,y1,z0-1),L(u+.54,y1,z0-1),L(u+.54,y1,z1+1),L(u-.04,y1,z1+1)],pp=[L(u,y1,z0),L(u+.5,y1,z0),L(u+.5,y1,z1),L(u,y1,z1)];
    if(f===0&&hash(u,y0+9)>.86&&u+1<x1){// a shop door at street level
-    const d=[L(u,y1,0),L(u+.7,y1,0),L(u+.7,y1,52),L(u,y1,52)];poly(g,d,'#4a3426',1);poly(g,[L(u+.1,y1,24),L(u+.6,y1,24),L(u+.6,y1,46),L(u+.1,y1,46)],on?'#f0d08a':'#6c7f90');const k=L(u+.58,y1,22);g.fillStyle='#e8d9a8';g.fillRect(k[0],k[1],1.5,1.5);if(on&&LG)poly(LG,[L(u+.1,y1,24),L(u+.6,y1,24),L(u+.6,y1,46),L(u+.1,y1,46)],win);continue}
+    const d=[L(u,y1,0),L(u+.7,y1,0),L(u+.7,y1,76),L(u,y1,76)];poly(g,d,'#4a3426',1);poly(g,[L(u+.1,y1,34),L(u+.6,y1,34),L(u+.6,y1,66),L(u+.1,y1,66)],on?'#f0d08a':'#6c7f90');const k=L(u+.58,y1,30);g.fillStyle='#e8d9a8';g.fillRect(k[0],k[1],1.5,1.5);if(on&&LG)poly(LG,[L(u+.1,y1,34),L(u+.6,y1,34),L(u+.6,y1,66),L(u+.1,y1,66)],win);continue}
    poly(g,fr,dark(wall),.8);poly(g,pp,on?'#cfe0ee':'#39424f',0);
    poly(g,[L(u,y1,(z0+z1)/2),L(u+.5,y1,(z0+z1)/2),L(u+.5,y1,z1),L(u,y1,z1)],on?'#e6f1f8':'#454f5e',0);
    line(g,[L(u+.25,y1,z0),L(u+.25,y1,z1)],dark(wall),1);line(g,[L(u+.08,y1,z0+4),L(u+.3,y1,z1-2)],'rgba(255,255,255,.5)',1);
@@ -3847,7 +3862,7 @@ function bldg(g,x0,y0,x1,y1,h,wall,side,roof,win){
  // a drainpipe down the corner
  line(g,[L(x1-.06,y1,0),L(x1-.06,y1,h)],'#6e747c',2);
 }
-function car(g,x,y,col){const L=(a,b,z)=>{const p=P(a,b);return[p.x,p.y-z*1.7]},C=shade(col,0),lt=shade(col,.22),dk=shade(col,-.3);
+function car(g,x,y,col){const L=(a,b,z)=>{const p=P(a,b);return[p.x,p.y-z*2.6]},C=shade(col,0),lt=shade(col,.22),dk=shade(col,-.3);
  ell(g,...L(x+.85,y+.4,0),34,11,'rgba(0,0,0,.28)');
  // wheels first (far side hidden), body on top
  const wheel=(wx,wy)=>{const p=L(wx,wy,3);ell(g,p[0],p[1],7,5.5,'#17171b',1);ell(g,p[0],p[1],3,2.4,'#a4a9b0')};
@@ -3885,9 +3900,11 @@ function buildStreet(){
  // neighbouring buildings, drawn back to front
  const B=[[0,-8,cols,-1,150,'#b98f6a','#9a7454','#6e5848','#ffd98a'],[-11,-8,-1,2,120,'#8c9bab','#71808f','#59636e','#ffe3a0'],[-11,3,-1,rows-.2,70,'#c8a27a','#a78560','#7a6650','#ffd98a'],
   [side[1]+.3,-8,X1,1,170,'#7d8aa0','#647086','#4f5868','#cfe6ff'],[side[1]+.3,2,X1,road[0]-.3,90,'#d4b48c','#b39470','#8a735c','#ffd98a'],[cols,-8,side[0]-.2,-1,110,'#a9b59a','#8b977c','#6b745f','#ffe3a0']];
- const HM={150:256,120:192,70:128,170:320,90:128,110:192};B.sort((p,q)=>(p[0]+p[1])-(q[0]+q[1])).forEach(o=>{o[4]=HM[o[4]]||o[4];bldg(g,...o)});
+ const HM={150:224,120:224,70:112,170:336,90:112,110:224};
+ // split long blocks into narrow houses about the size of the restaurant, some a storey lower
+ B.sort((p,q)=>(p[0]+p[1])-(q[0]+q[1])).forEach(o=>{const h0=HM[o[4]]||o[4],w=o[2]-o[0],n=Math.max(1,Math.round(w/4.5));for(let i=0;i<n;i++){const a=o[0]+w*i/n,hh=n===1||i%2===0?h0:Math.max(112,Math.round(h0*(.5+hash(a,o[1])*.5)/112)*112),p=[...o];p[0]=a;p[2]=o[0]+w*(i+1)/n;p[4]=hh;bldg(g,...p)}});
  // awnings on the shop fronts next door
- for(const [x0,x1,yy,col] of [[-10,-2,rows-.2,'#c84b3c'],[side[1]+.5,X1-1,road[0]-.3,'#2f7a6b']]){for(let u=x0;u<x1;u+=1){const p=P(u,yy),q=P(u+1,yy);poly(g,[[p.x,p.y-62],[q.x,q.y-62],[q.x,q.y-52],[p.x,p.y-52]],(Math.floor(u)%2?col:'#f3ead2'),.6)}}
+ for(const [x0,x1,yy,col] of [[-10,-2,rows-.2,'#c84b3c'],[side[1]+.5,X1-1,road[0]-.3,'#2f7a6b']]){for(let u=x0;u<x1;u+=1){const p=P(u,yy),q=P(u+1,yy);poly(g,[[p.x,p.y-92],[q.x,q.y-92],[q.x,q.y-82],[p.x,p.y-82]],(Math.floor(u)%2?col:'#f3ead2'),.6)}}
  // street furniture
  for(let x=X0+1;x<X1;x+=4)if(x<side[0]-1||x>side[1]+1)tree(g,x,road[1]+.6);
  for(let x=X0+3;x<X1;x+=6)if(x<side[0]-1||x>side[1]+1)lamp(g,x,road[0]-.4);
