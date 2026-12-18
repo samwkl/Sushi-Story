@@ -296,7 +296,7 @@ tr.me td{font-weight:900;color:var(--salmon)}
 {
 // open the page with ?test=1 for the hidden test mode: own save slot, no cloud save, test panel
 const TEST=true;
-const HW=32,HH=16,WALL=96,DAY=36,MDAYS=25,KEY=TEST?'sushi-ya-v2-test':'sushi-ya-v2';
+const HW=32,HH=16,WALL=130,DAY=36,MDAYS=25,KEY=TEST?'sushi-ya-v2-test':'sushi-ya-v2';
 let W=656,H=440;let OX=0,OY=0;
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');let DPR=2;
@@ -3784,13 +3784,13 @@ function buildBg(){
  c.box=b;c.sc=sc;c.key=bgKey();return c;
 }
 // pixel-art shop door: a noren curtain hung on two posts, drawn in 2px blocks so the slanted edge steps like the other sprites
-function pixDoor(g,a,b,lv,sw){const dir=b.x>a.x?1:-1,n=Math.round(Math.abs(b.x-a.x)/2),hh=62,yAt=i=>a.y+(b.y-a.y)*Math.min(1,(i*2+1)/(n*2)),lx=i=>dir>0?a.x+i*2:a.x-i*2-2,R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)};
+function pixDoor(g,a,b,lv,sw){const dir=b.x>a.x?1:-1,n=Math.round(Math.abs(b.x-a.x)/2),hh=80,yAt=i=>a.y+(b.y-a.y)*Math.min(1,(i*2+1)/(n*2)),lx=i=>dir>0?a.x+i*2:a.x-i*2-2,R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)};
  const post=lv?['#3a2416','#5b3a1e','#7d5430']:['#4a4136','#7a6a55','#948466'],cl=lv?['#14253f','#1d3557','#2f5a92']:['#46536a','#6b7a90','#8896ab'],m=n-4,sg=Math.round(sw);
  for(let i=0;i<n;i++){const y=Math.round(yAt(i)),x=lx(i),pe=i<2||i>=n-2;
   if(pe){R(x,y-hh,2,hh,(dir>0?i===0:i===n-1)?post[0]:(i===1||i===n-2)?post[1]:post[2]);continue}
   R(x,y-hh,2,4,post[0]);R(x,y-hh+4,2,0,post[1]);
   const k=i-2,gr=Math.floor(k*3/m);if(k>0&&Math.floor((k-1)*3/m)!==gr)continue;
-  const len=lv?26:gr===1?14:20,L=len+(gr===1?sg:0),top=y-hh+4,first=k===0||Math.floor((k-1)*3/m)!==gr||Math.floor((k-2)*3/m)!==gr&&k>1&&false;
+  const len=lv?34:gr===1?18:26,L=len+(gr===1?sg:0),top=y-hh+4,first=k===0||Math.floor((k-1)*3/m)!==gr||Math.floor((k-2)*3/m)!==gr&&k>1&&false;
   R(x,top,2,L,cl[1]);if(k===0||Math.floor((k-2)*3/m)!==gr)R(x,top,2,L,cl[2]);R(x,top+L-2,2,2,cl[0])}
  const c=Math.round(n/2),cx=lx(c)-(dir>0?5:-5)*0,y0=Math.round(yAt(c))-hh+4+8,ex=lx(c)-(dir>0?5:-5)-(dir>0?0:0);
  if(lv){const E=[[0,1,1,1,1,0],[1,1,1,1,1,1],[2,2,2,2,2,2],[0,2,2,2,2,0]],X=Math.round(lx(c)-6);E.forEach((r,j)=>r.forEach((v,i)=>{if(v)R(X+i*2,y0+j*2,2,2,v===1?'#ef6a4c':'#fff')}))}
@@ -3808,7 +3808,7 @@ function bldgOld(g,x0,y0,x1,y1,h,wall,side,roof,win){
  for(let f=0;f*28+30<h;f++){const z0=f*28+12,z1=z0+15;
   for(let u=x0+.25;u<x1-.3;u+=1){const on=hash(u*7,f+y0)>.45,pp=[L(u,y1,z0),L(u+.5,y1,z0),L(u+.5,y1,z1),L(u,y1,z1)];poly(g,pp,on?'#c9d6e2':'#3d4654',.6);if(on&&LG)poly(LG,pp,win)}
   for(let v=y0+.25;v<y1-.3;v+=1){const on=hash(v*5,f+x1)>.5,pp=[L(x1,v,z0),L(x1,v+.5,z0),L(x1,v+.5,z1),L(x1,v,z1)];poly(g,pp,on?'#b9c6d2':'#353d4a',.6);if(on&&LG)poly(LG,pp,win)}}}
-function tree(g,x,y){const p=P(x,y);ell(g,p.x,p.y,10,5,'rgba(0,0,0,.2)');rr(g,p.x-2.5,p.y-26,5,26,2,'#6b4426',.8);ell(g,p.x,p.y-36,15,13,'#4f8a3a',1);ell(g,p.x-5,p.y-40,8,7,'#68a84d')}
+function tree(g,x,y){const p0=P(x,y);g.save();g.translate(p0.x,p0.y);g.scale(1.6,1.6);const p={x:0,y:0};ell(g,p.x,p.y,10,5,'rgba(0,0,0,.2)');rr(g,p.x-2.5,p.y-26,5,26,2,'#6b4426',.8);ell(g,p.x,p.y-36,15,13,'#4f8a3a',1);ell(g,p.x-5,p.y-40,8,7,'#68a84d');g.restore()}
 function lamp(g,x,y){const p=P(x,y);
  if(LG){ell(LG,p.x+10,p.y-58,4,3,'#fff4c8');const gl=LG.createRadialGradient(p.x+8,p.y-20,2,p.x+8,p.y-20,60);gl.addColorStop(0,'rgba(255,226,150,.55)');gl.addColorStop(1,'rgba(255,226,150,0)');LG.fillStyle=gl;LG.fillRect(p.x-55,p.y-80,125,130)}}
 function carOld(g,x,y,col){const L=(a,b,z)=>{const p=P(a,b);return[p.x,p.y-z]};
@@ -3828,17 +3828,17 @@ function bldg(g,x0,y0,x1,y1,h,wall,side,roof,win){
   if(seed>.5){face([L(rx,ry+.6,h),L(rx+.8,ry+.6,h),L(rx+.8,ry+.6,h+9),L(rx,ry+.6,h+9)],'#9aa3ab');face([L(rx+.8,ry+.6,h),L(rx+.8,ry,h),L(rx+.8,ry,h+9),L(rx+.8,ry+.6,h+9)],'#7b858d');face([L(rx,ry,h+9),L(rx+.8,ry,h+9),L(rx+.8,ry+.6,h+9),L(rx,ry+.6,h+9)],'#c3cbd1')}
   else{const p=L(rx+.4,ry+.4,h);rr(g,p[0]-6,p[1]-16,12,14,2,'#8a5a3a',1);poly(g,[[p[0]-8,p[1]-15],[p[0]+8,p[1]-15],[p[0],p[1]-22]],'#5a3a24',1);rr(g,p[0]-5,p[1]-3,2,6,0,'#5a3a24');rr(g,p[0]+3,p[1]-3,2,6,0,'#5a3a24')}}
  // ledges between floors, then windows with frame, sill, glass shine
- const FL=28;
- for(let f=0;f*FL+30<h;f++){const z0=f*FL+12,z1=z0+15,zl=(f+1)*FL+2;
+ const FL=64;
+ for(let f=0;f*FL+60<h;f++){const z0=f*FL+20,z1=z0+34,zl=(f+1)*FL+2;
   if(zl<h-4){face([L(x0,y1,zl),L(x1,y1,zl),L(x1,y1,zl+3),L(x0,y1,zl+3)],lite(wall));face([L(x1,y1,zl),L(x1,y0,zl),L(x1,y0,zl+3),L(x1,y1,zl+3)],lite(side))}
   for(let u=x0+.25;u<x1-.3;u+=1){const on=hash(u*7,f+y0)>.45,fr=[L(u-.04,y1,z0-1),L(u+.54,y1,z0-1),L(u+.54,y1,z1+1),L(u-.04,y1,z1+1)],pp=[L(u,y1,z0),L(u+.5,y1,z0),L(u+.5,y1,z1),L(u,y1,z1)];
    if(f===0&&hash(u,y0+9)>.86&&u+1<x1){// a shop door at street level
-    const d=[L(u,y1,0),L(u+.7,y1,0),L(u+.7,y1,22),L(u,y1,22)];poly(g,d,'#4a3426',1);poly(g,[L(u+.1,y1,10),L(u+.6,y1,10),L(u+.6,y1,19),L(u+.1,y1,19)],on?'#f0d08a':'#6c7f90');const k=L(u+.58,y1,9);g.fillStyle='#e8d9a8';g.fillRect(k[0],k[1],1.5,1.5);if(on&&LG)poly(LG,[L(u+.1,y1,10),L(u+.6,y1,10),L(u+.6,y1,19),L(u+.1,y1,19)],win);continue}
+    const d=[L(u,y1,0),L(u+.7,y1,0),L(u+.7,y1,52),L(u,y1,52)];poly(g,d,'#4a3426',1);poly(g,[L(u+.1,y1,24),L(u+.6,y1,24),L(u+.6,y1,46),L(u+.1,y1,46)],on?'#f0d08a':'#6c7f90');const k=L(u+.58,y1,22);g.fillStyle='#e8d9a8';g.fillRect(k[0],k[1],1.5,1.5);if(on&&LG)poly(LG,[L(u+.1,y1,24),L(u+.6,y1,24),L(u+.6,y1,46),L(u+.1,y1,46)],win);continue}
    poly(g,fr,dark(wall),.8);poly(g,pp,on?'#cfe0ee':'#39424f',0);
    poly(g,[L(u,y1,(z0+z1)/2),L(u+.5,y1,(z0+z1)/2),L(u+.5,y1,z1),L(u,y1,z1)],on?'#e6f1f8':'#454f5e',0);
    line(g,[L(u+.25,y1,z0),L(u+.25,y1,z1)],dark(wall),1);line(g,[L(u+.08,y1,z0+4),L(u+.3,y1,z1-2)],'rgba(255,255,255,.5)',1);
    face([L(u-.08,y1,z0-3),L(u+.58,y1,z0-3),L(u+.58,y1,z0-1),L(u-.08,y1,z0-1)],lite(wall));
-   if(hash(u+3,f*4+y0)>.82)face([L(u+.05,y1,z0-9),L(u+.45,y1,z0-9),L(u+.45,y1,z0-3),L(u+.05,y1,z0-3)],'#b6bec5');// air-conditioner box
+   if(hash(u+3,f*4+y0)>.82)face([L(u+.05,y1,z0-15),L(u+.45,y1,z0-15),L(u+.45,y1,z0-3),L(u+.05,y1,z0-3)],'#b6bec5');// air-conditioner box
    if(on&&LG)poly(LG,pp,win)}
   for(let v=y0+.25;v<y1-.3;v+=1){const on=hash(v*5,f+x1)>.5,fr=[L(x1,v-.04,z0-1),L(x1,v+.54,z0-1),L(x1,v+.54,z1+1),L(x1,v-.04,z1+1)],pp=[L(x1,v,z0),L(x1,v+.5,z0),L(x1,v+.5,z1),L(x1,v,z1)];
    poly(g,fr,dark(side),.8);poly(g,pp,on?'#bccddb':'#323a46',0);poly(g,[L(x1,v,(z0+z1)/2),L(x1,v+.5,(z0+z1)/2),L(x1,v+.5,z1),L(x1,v,z1)],on?'#d4e4f0':'#3c4654',0);
@@ -3847,10 +3847,10 @@ function bldg(g,x0,y0,x1,y1,h,wall,side,roof,win){
  // a drainpipe down the corner
  line(g,[L(x1-.06,y1,0),L(x1-.06,y1,h)],'#6e747c',2);
 }
-function car(g,x,y,col){const L=(a,b,z)=>{const p=P(a,b);return[p.x,p.y-z]},C=shade(col,0),lt=shade(col,.22),dk=shade(col,-.3);
+function car(g,x,y,col){const L=(a,b,z)=>{const p=P(a,b);return[p.x,p.y-z*1.7]},C=shade(col,0),lt=shade(col,.22),dk=shade(col,-.3);
  ell(g,...L(x+.85,y+.4,0),34,11,'rgba(0,0,0,.28)');
  // wheels first (far side hidden), body on top
- const wheel=(wx,wy)=>{const p=L(wx,wy,3);ell(g,p[0],p[1],5,4,'#17171b',1);ell(g,p[0],p[1],2.2,1.8,'#a4a9b0')};
+ const wheel=(wx,wy)=>{const p=L(wx,wy,3);ell(g,p[0],p[1],7,5.5,'#17171b',1);ell(g,p[0],p[1],3,2.4,'#a4a9b0')};
  poly(g,[L(x,y+.8,3),L(x+1.7,y+.8,3),L(x+1.7,y+.8,11),L(x,y+.8,11)],C,1);
  poly(g,[L(x+1.7,y+.8,3),L(x+1.7,y,3),L(x+1.7,y,11),L(x+1.7,y+.8,11)],dk,1);
  poly(g,[L(x,y,11),L(x+1.7,y,11),L(x+1.7,y+.8,11),L(x,y+.8,11)],lt,1);
@@ -3870,7 +3870,7 @@ function car(g,x,y,col){const L=(a,b,z)=>{const p=P(a,b);return[p.x,p.y-z]},C=sh
 }
 function buildStreet(){
  const cols=COLS(),rows=ROWS(),X0=-12,X1=cols+12,Y0=-10,Y1=rows+13,road=[rows+2,rows+5],side=[cols+2,cols+5];
- const a=P(X0,Y1),b=P(X1,Y0),c0=P(X0,Y0),d=P(X1,Y1),box={x0:Math.floor(a.x),x1:Math.ceil(b.x),y0:Math.floor(c0.y-160),y1:Math.ceil(d.y)};
+ const a=P(X0,Y1),b=P(X1,Y0),c0=P(X0,Y0),d=P(X1,Y1),box={x0:Math.floor(a.x),x1:Math.ceil(b.x),y0:Math.floor(c0.y-360),y1:Math.ceil(d.y)};
  const bw=box.x1-box.x0,bh=box.y1-box.y0,sc=1;
  const c=document.createElement('canvas');c.width=Math.ceil(bw*sc);c.height=Math.ceil(bh*sc);const g=c.getContext('2d');g.setTransform(sc,0,0,sc,-box.x0*sc,-box.y0*sc);
  const lc=document.createElement('canvas');lc.width=c.width;lc.height=c.height;LG=lc.getContext('2d');LG.setTransform(sc,0,0,sc,-box.x0*sc,-box.y0*sc);c.lights=lc;
@@ -3885,9 +3885,9 @@ function buildStreet(){
  // neighbouring buildings, drawn back to front
  const B=[[0,-8,cols,-1,150,'#b98f6a','#9a7454','#6e5848','#ffd98a'],[-11,-8,-1,2,120,'#8c9bab','#71808f','#59636e','#ffe3a0'],[-11,3,-1,rows-.2,70,'#c8a27a','#a78560','#7a6650','#ffd98a'],
   [side[1]+.3,-8,X1,1,170,'#7d8aa0','#647086','#4f5868','#cfe6ff'],[side[1]+.3,2,X1,road[0]-.3,90,'#d4b48c','#b39470','#8a735c','#ffd98a'],[cols,-8,side[0]-.2,-1,110,'#a9b59a','#8b977c','#6b745f','#ffe3a0']];
- B.sort((p,q)=>(p[0]+p[1])-(q[0]+q[1])).forEach(o=>bldg(g,...o));
+ const HM={150:256,120:192,70:128,170:320,90:128,110:192};B.sort((p,q)=>(p[0]+p[1])-(q[0]+q[1])).forEach(o=>{o[4]=HM[o[4]]||o[4];bldg(g,...o)});
  // awnings on the shop fronts next door
- for(const [x0,x1,yy,col] of [[-10,-2,rows-.2,'#c84b3c'],[side[1]+.5,X1-1,road[0]-.3,'#2f7a6b']]){for(let u=x0;u<x1;u+=1){const p=P(u,yy),q=P(u+1,yy);poly(g,[[p.x,p.y-30],[q.x,q.y-30],[q.x,q.y-22],[p.x,p.y-22]],(Math.floor(u)%2?col:'#f3ead2'),.6)}}
+ for(const [x0,x1,yy,col] of [[-10,-2,rows-.2,'#c84b3c'],[side[1]+.5,X1-1,road[0]-.3,'#2f7a6b']]){for(let u=x0;u<x1;u+=1){const p=P(u,yy),q=P(u+1,yy);poly(g,[[p.x,p.y-62],[q.x,q.y-62],[q.x,q.y-52],[p.x,p.y-52]],(Math.floor(u)%2?col:'#f3ead2'),.6)}}
  // street furniture
  for(let x=X0+1;x<X1;x+=4)if(x<side[0]-1||x>side[1]+1)tree(g,x,road[1]+.6);
  for(let x=X0+3;x<X1;x+=6)if(x<side[0]-1||x>side[1]+1)lamp(g,x,road[0]-.4);
