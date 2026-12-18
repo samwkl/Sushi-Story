@@ -1553,8 +1553,8 @@ function faceIc(g,cw,o,vec,cv){if(cv){const w=Math.round(cv.clientWidth);if(w>8&
  const s=Math.max(2,Math.round(cw/36));g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,cw);g.imageSmoothingEnabled=false;
  // the owner (Leo) and Mary have their own front-facing artwork
  if(USE_SPRITES&&!vec){const fem=!!(o.skirt||o.hs===1||o.hs===4),own=o.body==='#5f7588'&&o.kind,mary=!own&&(o.mary||(!o.kind&&!o.staff&&(o.ch===0||(o.ch==null&&fem&&!(S&&S.mary)&&String(o.hair||'').charCodeAt(1)%4===0))));
-  if(own){const t=spr('leo_front');if(t.ok){const sw=cw/s;g.drawImage(t.im,50-sw/2,38-sw/2,sw,sw,0,0,cw,cw);g.restore();return}}
-  else if(mary){const t=spr('mary_front');if(t.ok){const sw=cw/s;g.drawImage(t.im,48-sw/2,40-sw/2-1,sw,sw,0,0,cw,cw);g.restore();return}}}g.setTransform(s,0,0,s,Math.round(cw/2),Math.round(cw*.46+52*s));(vec?person:personP)(g,0,0,{...o,dir:1});g.restore()}
+  if(own){const t=spr('leo_front');if(t.ok){const sw=cw/s;g.drawImage(t.im,50-sw/2,16,sw,sw,0,0,cw,cw);g.restore();return}}
+  else if(mary){const t=spr('mary_front');if(t.ok){const sw=cw/s;g.drawImage(t.im,50-sw/2,16,sw,sw,0,0,cw,cw);g.restore();return}}}g.setTransform(s,0,0,s,Math.round(cw/2),Math.round(cw*.46+52*s));(vec?person:personP)(g,0,0,{...o,dir:1});g.restore()}
 function paintSpk(c){const l=SPKL[c.dataset.spk];if(!l)return;const g=c.getContext('2d'),s=c.width/56*1.3;
  if(c.dataset.full){const k=c.height/74;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(k,0,0,k,0,0);personP(g,c.width/k/2+1,68,{...l,dir:1});return}g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);faceIc(g,c.width,l,0,c)}
 function migrateStaff(){dropLv();S.cands=S.cands||[];if(S.clean==null)S.clean=100;S.branches=S.branches||[];
