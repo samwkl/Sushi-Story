@@ -312,6 +312,7 @@ tr.me td{font-weight:900;color:var(--salmon)}
 .coach .acts button.gh{background:#fff!important}
 .modal{background:rgba(12,7,2,.62)}
 .rcatb,.stoi,.htoc button,.cat{color:#111!important}.rcatb.on,.stoi.on,.cat.on{background:#ffd37a!important;color:#111!important}
+.spkm+h2{margin-top:10px!important}
 </style>
 </head>
 <body>
@@ -1281,7 +1282,14 @@ const AUC_STF_LATE=[['甚麼！？{r}竟然殺回來了！老闆，最後一口�
 const AUC_LAST=['只剩最後機會了，老闆！','This is our last chance, boss!'];
 const aucF=(a,o)=>T(a[0],a[1]).replace(/\{(\w)\}/g,(_,k)=>o[k]);
 const aucN=r=>T(r[0],r[1]);
-function aucCrew(){const c=S.staff.filter(s=>!s.owner);return c.length?pick(c):null}
+function aucCrew(){const m=maryStaff();if(m)return m;const c=S.staff.filter(s=>!s.owner);return c.length?pick(c):null}
+// Mary goes along to the auction: she says when it is time to buy, and asks "are you sure?" before a big bid
+function aucSay2(txt){const e=$('#aucTip');if(!e)return;const m=maryStaff();e.innerHTML=m&&txt?`<div class="hagt">${stfIc(m)}<div><b>${T('瑪麗','Mary')}</b><p>${txt}</p></div></div>`:'';paintIcons()}
+function aucTip(A){if(!maryStaff())return'';const live=A.rv.filter(r=>!r.out).length,x=A.P/A.base;
+ if(live<=1&&A.lead!=='you')return T('老闆，只剩一個對手了，現在是出手的好時機。','Boss, only one rival is left. Now is the time to buy.');
+ if(x>=4)return T('老闆，價錢已經比起標價高了很多，請小心。','Boss, the price is far above where it started. Please be careful.');
+ if(A.lead==='you')return T('老闆，目前由我們領先，看看對手怎樣反應。','Boss, we are in the lead. Let us see how they react.');
+ return T('老闆，慢慢來，不用急。','Boss, take your time. There is no need to rush.')}
 // icons: a coloured crest for each company, the staff member's own face for your crew
 const aucIc=a=>`<b class="aic" style="background:${a[2]}">${aucN(a).slice(0,1)}</b>`;
 const stfIc=s=>`<canvas class="aic" data-staff="${s.id}" width="96" height="96"></canvas>`;
@@ -1377,7 +1385,7 @@ const aucWait=ms=>new Promise(r=>setTimeout(r,ms));
 // the auction stays in one open window: lines appear one at a time, and the bid choices only come back once the room has spoken
 // if another window popped up meanwhile (a month report, a review...), wait for it to close: a queued auction window would open empty
 function aucShow(A){if($('#modal').classList.contains('on')){setTimeout(()=>aucShow(A),400);return}const nm=ingName(A.i),ds=Object.keys(S.dl).filter(k=>S.dl[k]&&dishIng(k).includes(A.i)).map(k=>NM(DISH.find(d=>d.k===k)||{n:k,e:k})).join('、');
- modal(`<h2>${T(`魚市拍賣：極上${nm}`,`Fish auction: prime ${nm}`)}${A.sz?` <span class="pg" style="background:#2e9a48">${T('當造','In season')}</span>`:''}</h2><p class="ds">${T(`賣家：${aucN(A.co)}。投得的話，之後 ${LIMD} 日 ${ds} 會更多客人點，售價亦會大幅提高；輸了的話，部分客人會流向對手。`,`Seller: ${aucN(A.co)}. Win it and for ${LIMD} days ${ds} get ordered more and sell for much more. Lose and some guests go to the rival.`)}</p><div id="aucW"></div><p class="ds" id="aucSt"></p><div class="acts aucacts" id="aucB"></div>`,[{t:'',hide:1}]);
+ modal(`<h2>${T(`魚市拍賣：極上${nm}`,`Fish auction: prime ${nm}`)}${A.sz?` <span class="pg" style="background:#2e9a48">${T('當造','In season')}</span>`:''}</h2><p class="ds">${T(`賣家：${aucN(A.co)}。投得的話，之後 ${LIMD} 日 ${ds} 會更多客人點，售價亦會大幅提高；輸了的話，部分客人會流向對手。`,`Seller: ${aucN(A.co)}. Win it and for ${LIMD} days ${ds} get ordered more and sell for much more. Lose and some guests go to the rival.`)}</p><div id="aucW"></div><p class="ds" id="aucSt"></p><div id="aucTip"></div><div class="acts aucacts" id="aucB"></div>`,[{t:'',hide:1}]);
  aucDraw(A);aucBtns(A)}
 function aucDraw(A,typing){const w=$('#aucW');if(!w)return;w.innerHTML=aucLogHtml(A);const l=w.querySelector('.aucl');
  if(typing)l.insertAdjacentHTML('beforeend',`<div class="am">${typing.ic||''}<div class="amb"><i>${typing.w}</i><span class="typing"><b></b><b></b><b></b></span></div></div>`);l.scrollTop=1e6;paintIcons();
@@ -1387,8 +1395,8 @@ function aucDraw(A,typing){const w=$('#aucW');if(!w)return;w.innerHTML=aucLogHtm
 const tyCo=A=>({w:aucN(A.co),ic:aucIc(A.co)}),tyRv=r=>({w:aucN(r.n),ic:aucIc(r.n)}),tySt=s=>({w:sName(s),ic:stfIc(s)});
 // four ways to raise: the minimum, a firm raise, a big jump and a shock price; the bigger the jump, the more rivals are scared off
 function aucBtns(A){const b=$('#aucB');if(!b)return;const first=A.lead?A.P+A.step:A.P,opts=[[first,T('跟價','Match')],[first+A.step,T('加碼','Raise')],[first+A.step*3,T('大手加價','Big jump')],[first+A.step*8,T("震撼價","Shock")]];
- b.innerHTML=opts.map((o,i)=>`<button class="btn ${i?'ghost':'shine'}" data-ab="${o[0]}"${S.money<o[0]?' disabled style="opacity:.4"':''}>${deco(`${o[1]} ¥${fmt(o[0])}`)}</button>`).join('')+(aucCanHold(A)?`<button class="btn ghost" data-ab="hold">${T('不出價，等下一輪','Sit this round out')}</button>`:'')+`<button class="btn ghost" data-ab="0">${T('放棄','Give up')}</button>`;b.classList.toggle('h6',aucCanHold(A));
- b.querySelectorAll('[data-ab]').forEach(x=>x.onclick=()=>{const v=x.dataset.ab;if(x.disabled)return;b.innerHTML='';if(v==='hold')aucHold(A);else if(v==='0')aucLose(A,1);else aucBid(A,+v)})}
+ aucSay2(aucTip(A));b.innerHTML=opts.map((o,i)=>`<button class="btn ${i?'ghost':'shine'}" data-ab="${o[0]}"${S.money<o[0]?' disabled style="opacity:.4"':''}>${deco(`${o[1]} ¥${fmt(o[0])}`)}</button>`).join('')+(aucCanHold(A)?`<button class="btn ghost" data-ab="hold">${T('不出價，等下一輪','Sit this round out')}</button>`:'')+`<button class="btn ghost" data-ab="0">${T('放棄','Give up')}</button>`;b.classList.toggle('h6',aucCanHold(A));
+ b.querySelectorAll('[data-ab]').forEach(x=>x.onclick=()=>{const v=x.dataset.ab;if(x.disabled)return;b.innerHTML='';if(v==='hold')aucHold(A);else if(v==='0')aucLose(A,1);else if(maryStaff()&&(+v-A.P>=A.step*3||+v>=A.base*4)&&!A.sure){A.sure=1;aucSay2(T(`老闆，真的要出 ¥${fmt(+v)} 嗎？這個價錢不低……你確定嗎？`,`Boss, are you sure about ¥${fmt(+v)}? That is not a small number.`));b.innerHTML=`<button class="btn shine" data-y="1">${T('確定，出價','Yes, bid')}</button><button class="btn ghost" data-y="0">${T('再想想','Let me think')}</button>`;b.querySelector('[data-y="1"]').onclick=()=>{b.innerHTML='';A.sure=0;aucBid(A,+v)};b.querySelector('[data-y="0"]').onclick=()=>{A.sure=0;aucBtns(A)}}else aucBid(A,+v)})}
 // sit a round out: the rivals bid against each other. If nobody else bids, the hammer is about to fall and you must bid or give up
 const aucCanHold=A=>!A.duel&&!A.last&&A.round<A.mR;
 async function aucHold(A){const nm=ingName(A.i);A.round++;aucSay(A,T('你','You'),T('這一輪我先不出價。','I will sit this round out.'),1,meIc());aucDraw(A,{w:T('對手考慮中','Rivals thinking')});await aucWait(1500);if(!$('#aucW'))return;
@@ -3291,7 +3299,7 @@ function pixelArt(key,w,h,draw,ox=0,oy=0,ol=true){let c=PXC[key];if(!c){c=docume
 function pxPlate(g,x,y){const c=pixelArt('plate',22,12,t=>{ell(t,0,0,7,3.4,'#e6dccb',1);ell(t,0,-.5,6,2.6,'#fffaf0');ell(t,0,-.4,4.2,1.7,'#f1eadb')});g.save();g.imageSmoothingEnabled=false;g.drawImage(c,Math.round(x-11),Math.round(y-6));g.restore()}
 // a plate of three pieces, the same look wherever it is held or put down (x,y is the plate centre)
 function trio(g,x,y,d){for(let i=0;i<3;i++)sushi(g,x-3.5+i*3.4,y-1.5,d,.24)}
-function sushi(g,cx,cy,d,s=1){const w=Math.ceil(46*s)+4,h=Math.ceil(36*s)+4,c=pixelArt('s|'+d.k+'|'+(d.c||'')+'|'+s.toFixed(2),w,h,x=>sushiV(x,0,0,d,s),0,Math.round(h*.1),s>=.4);g.save();g.imageSmoothingEnabled=false;g.drawImage(c,Math.round(cx-w/2),Math.round(cy-h/2-h*.1));g.restore()}
+function sushi(g,cx,cy,d,s=1){if(d.k==='tamago'){const t=spr('dish_tamago_1',[19,25]);if(t.ok){const dw=Math.max(4,Math.round(40*s)),dh=Math.max(3,Math.round(dw*25/38));g.save();g.imageSmoothingEnabled=false;g.drawImage(t.im,Math.round(cx-dw/2),Math.round(cy+9*s-dh),dw,dh);g.restore();return}}const w=Math.ceil(46*s)+4,h=Math.ceil(36*s)+4,c=pixelArt('s|'+d.k+'|'+(d.c||'')+'|'+s.toFixed(2),w,h,x=>sushiV(x,0,0,d,s),0,Math.round(h*.1),s>=.4);g.save();g.imageSmoothingEnabled=false;g.drawImage(c,Math.round(cx-w/2),Math.round(cy-h/2-h*.1));g.restore()}
 function sushiV(g,cx,cy,d,s=1){
  if(ORGD[d.k]&&ORGD[d.k]!=='avocado'){const o=orgK(d.k);if(o)d={...d,c:o.c}}
  if(d.k==='omakase'){g.save();g.translate(cx,cy);g.scale(s,s);ell(g,0,3,15,7,'#b8902a',1);ell(g,0,2,12,5,'#f0d27a');g.restore();sushi(g,cx-5*s,cy,DISH[7],.55*s);sushi(g,cx+6*s,cy,DISH[6],.55*s);return}
@@ -3373,7 +3381,7 @@ for(let i=0;i<8;i++)spr('char_idle_dir'+i);for(const k of SPR_DIR){for(let i=0;i
 const MARY_ANC={make:{1:[48.4,80],7:[51.6,80],5:[51.4,80],3:[48.6,80]},hold:{1:[49.8,80],7:[50.2,80],5:[51,81],3:[46.9,80]},slice:{1:[49.4,80],7:[50.6,80],5:[51.9,80],3:[48.1,80]},walk:{1:[48.9,81],7:[51.1,81],5:[51.8,80],3:[48.2,80]},mop:{1:[57.6,90.5],7:[54.4,90.5],5:[51.4,85.5],3:[60.5,85.5]}};
 for(const k of SPR_DIR){for(let i=0;i<9;i++){spr('mary_make_'+k+'_'+i,MARY_ANC.make[k]);spr('mary_hold_'+k+'_'+i,MARY_ANC.hold[k]);spr('mary_slice_'+k+'_'+i,MARY_ANC.slice[k])}for(let i=0;i<8;i++){spr('mary_chefwalk_'+k+'_'+i,MARY_ANC.walk[k]);spr('mary_mopwalk_'+k+'_'+i,MARY_ANC.walk[k]);spr('mary_mop_'+k+'_'+i,MARY_ANC.mop[k])}}
 const WASH_ANC={char7_:{1:[50.2,83],7:[49.8,83],5:[49.4,82],3:[50.6,82]},char6_:{1:[51.2,82],7:[48.8,82],5:[45.5,82],3:[54.5,82]},char_:{1:[50.2,80],3:[48.8,80],5:[51.2,80],7:[49.8,80]},char2_:{1:[49.7,81],3:[51.3,81],5:[48.7,81],7:[50.3,81]},char3_:{1:[51.4,80],7:[48.6,80],5:[47.1,80],3:[52.9,80]},char4_:{1:[51.1,80],3:[53.5,80],5:[46.5,80],7:[48.9,80]},char5_:{1:[51.4,81],3:[53.3,81],5:[46.7,81],7:[48.6,81]}};
-for(const p of ['char2_','char3_','char4_','char6_'])spr(p+'front');spr('leo_front');spr('mary_front');for(let i=0;i<6;i++)spr('mary_bow_'+i,[55,87]);for(let i=0;i<8;i++)spr('mary_sw_'+i,[49,80]);spr('leo_sstand',[48.5,80]);for(const k of SPR_DIR)for(let i=0;i<8;i++)spr('leo_walk_'+k+'_'+i,LEO_ANC[k]);for(const k of SPR_DIR){for(let i=0;i<8;i++)spr('char6_walk_'+k+'_'+i,JN_WALK[k]);for(let i=0;i<9;i++){spr('char6_eat_'+k+'_'+i,JN_EAT[k]);spr('char6_chew_'+k+'_'+i,JN_EAT[k])}spr('char6_ws_'+k+'_8',JN_EAT[k]);for(let i=0;i<8;i++)spr('char7_walk_'+k+'_'+i,JS_WALK[k]);for(let i=0;i<9;i++){spr('char7_eat_'+k+'_'+i,JS_EAT[k]);spr('char7_chew_'+k+'_'+i,JS_EAT[k])}spr('char7_ws_'+k+'_8',JS_EAT[k])}for(const p in WASH_ANC)for(const k of SPR_DIR)for(let i=0;i<9;i++)spr(p+'wash_'+k+'_'+i,WASH_ANC[p][k]);
+for(const p of ['char2_','char3_','char4_','char6_'])spr(p+'front');spr('leo_front');spr('mary_front');spr('dish_tamago');spr('dish_tamago_1',[19,25]);for(let i=0;i<6;i++)spr('mary_bow_'+i,[55,87]);for(let i=0;i<8;i++)spr('mary_sw_'+i,[49,80]);spr('leo_sstand',[48.5,80]);for(const k of SPR_DIR)for(let i=0;i<8;i++)spr('leo_walk_'+k+'_'+i,LEO_ANC[k]);for(const k of SPR_DIR){for(let i=0;i<8;i++)spr('char6_walk_'+k+'_'+i,JN_WALK[k]);for(let i=0;i<9;i++){spr('char6_eat_'+k+'_'+i,JN_EAT[k]);spr('char6_chew_'+k+'_'+i,JN_EAT[k])}spr('char6_ws_'+k+'_8',JN_EAT[k]);for(let i=0;i<8;i++)spr('char7_walk_'+k+'_'+i,JS_WALK[k]);for(let i=0;i<9;i++){spr('char7_eat_'+k+'_'+i,JS_EAT[k]);spr('char7_chew_'+k+'_'+i,JS_EAT[k])}spr('char7_ws_'+k+'_8',JS_EAT[k])}for(const p in WASH_ANC)for(const k of SPR_DIR)for(let i=0;i<9;i++)spr(p+'wash_'+k+'_'+i,WASH_ANC[p][k]);
 function personW(g,sx,sy,o){
  if(!USE_SPRITES)return person(g,sx,sy,o);
  if(o.mary&&o.kind==='cleaner'&&!o.sit){// Mary as a cleaner: mopping (112px frames, eight per direction) while she cleans, the chef walk between jobs
@@ -4314,9 +4322,9 @@ function ingIcon(g,i){if(ART[i]){g.setTransform(1.45,0,0,1.45,48,50);ART[i](g);r
 function dishIcon(g,d){g.setTransform(1,0,0,1,0,0);
  g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(48,70,40,11,0,0,7);g.fill();
  rr(g,10,52,76,16,4,'#c8925a',1.4);rr(g,10,52,76,5,3,'#dcaa72');g.fillStyle='#8a5a34';g.fillRect(18,68,8,6);g.fillRect(70,68,8,6);
- const n=d.k==='omakase'?1:d.roll||d.gun?3:2,sc=d.k==='omakase'?2.6:n===3?1.9:2.3,gap=n===3?27:38;
+ if(d.k==='tamago'){const t=spr('dish_tamago');if(t.ok){g.imageSmoothingEnabled=false;g.drawImage(t.im,6,12);return}}const n=d.k==='omakase'?1:d.roll||d.gun?3:2,sc=d.k==='omakase'?2.6:n===3?1.9:2.3,gap=n===3?27:38;
  for(let i=0;i<n;i++){g.save();g.translate(48+(i-(n-1)/2)*gap,57-8*sc);g.scale(sc,sc);sushi(g,0,0,d,1);g.restore()}
- if(d.k!=='omakase'){ell(g,80,46,5,3,'#9ccc65',.8);ell(g,80,45,3,1.6,'#c6e89a')}}
+}
 // menu icons drawn as vectors are redrawn as 48px pixel art: shrunk, colours reduced, then scaled up with hard edges
 function pixelIcon(c){const t=document.createElement('canvas');t.width=48;t.height=48;const x=t.getContext('2d');x.imageSmoothingEnabled=true;x.drawImage(c,0,0,48,48);const im=x.getImageData(0,0,48,48),a=im.data;for(let i=0;i<a.length;i+=4){a[i+3]=a[i+3]>110?255:0;a[i]=Math.min(255,Math.round(a[i]/16)*16);a[i+1]=Math.min(255,Math.round(a[i+1]/16)*16);a[i+2]=Math.min(255,Math.round(a[i+2]/16)*16)}x.putImageData(im,0,0);const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.imageSmoothingEnabled=false;g.drawImage(t,0,0,c.width,c.height)}
 function paintIcons(){paintIcons0();document.querySelectorAll('#pane canvas,#mbox canvas,#placeBar canvas').forEach(c=>{const d=c.dataset;if(d.own||d.spk||d.dish||d.item||d.staff||c.width!==96)return;pixelIcon(c)})}
@@ -4518,7 +4526,9 @@ function dishSugs(d){const base=EN()?d.e:d.n,ps=DPRE.filter(p=>p[0]!=='極上'||
 function renameDish(k,first){const d=DISH.find(x=>x.k===k),sg=dishSugs(d);
  renameBox(first?T('為新菜式命名','Name your new dish'):T('重新命名菜式','Rename dish'),T(`原名：${d.n}。名稱會顯示在餐牌上。`,`Default name: ${d.e}. This name shows on your menu.`),first?sg[0]:NM(d),sg,v=>{S.dname=S.dname||{};if(v)S.dname[k]=v;else delete S.dname[k]},first)}
 // ---- first-time tutorial: the old master explains each step, an arrow points at the button to tap ----
-const MENTOR={n:['老師傅','Old Master'],l:{kind:'chef',body:'#f7f7f7',hair:'#d8d8d8'}},MENTORW=()=>({n:T(...MENTOR.n),l:MENTOR.l});
+// the assistant who tells the boss the news: the old master at the start, and Mary once she has joined the staff
+const OLDM={n:['老師傅','Old Master'],l:{kind:'chef',body:'#f7f7f7',hair:'#d8d8d8'}},maryStaff=()=>S&&S.staff&&S.staff.find(s=>s.mary);
+const MENTOR={get n(){return maryStaff()?['瑪麗','Mary']:OLDM.n},get l(){const m=maryStaff();return m?staffLook(m):OLDM.l}},MENTORW=()=>({n:T(...MENTOR.n),l:MENTOR.l});
 const shOpen=t=>$('#sheet').classList.contains('on')&&tab===t;
 const seatN=()=>seats().length;
 const TT=(k,t)=>`#tabs [data-t="${k}"]`;
