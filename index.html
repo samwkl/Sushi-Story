@@ -5010,19 +5010,23 @@ function maryScene(btns){if(document.getElementById('cs'))return;
    g.fillStyle='rgba(20,10,0,0)'});
   requestAnimationFrame(frame)}
  frame()}
-// the opening story as a comic: the owner's parents, the shabby shop and the 800 yen, one panel per tap
+// the opening story as a comic: a lonely dark night, the memory of the parents, the lease and the 800 yen, then the morning; one panel per tap
 function storyScene(btns){if(document.getElementById('cs'))return;csStyle();
  const O=T('店主','Owner'),BT=[
-  {pg:0,k:'wide',x:T('爸爸媽媽為街角這間壽司小店簽下新租約時，笑着說要再做很多很多年。','When my parents signed a new lease on this little sushi shop on the corner, they laughed and said they would run it for many, many more years.')},
-  {pg:0,k:'sad',x:T('怎料只過了半年，他們便離開了人世。','But only six months later, they were gone.')},
-  {pg:0,k:'coin',x:T('留給我的，只有這間殘舊的小店、一份還未到期的租約，以及 ¥800 積蓄。','All they left me is this shabby little shop, a lease that still has time to run, and ¥800 in savings.')},
-  {pg:1,k:'vow',w:1,x:T('他們未做完的，就由我做下去。總有一天，我要把它變成全城最好的壽司店！','What they could not finish, I will carry on. One day it will be the best sushi shop in town!')},
-  {pg:1,k:'ask',w:1,x:T('可是……究竟應該從哪裏開始呢？','But... where do I even start?')}];
+  {pg:0,k:'dark',x:T('夜深了，街角的小店靜得只剩下雨聲。','Late at night, the little shop on the corner is so quiet that all I can hear is the rain.')},
+  {pg:0,k:'lone',x:T('店裏只剩下我一個人。','I am the only one left in the shop.')},
+  {pg:1,k:'mem',x:T('爸爸媽媽為街角這間壽司小店簽下新租約時，笑着說要再做很多很多年。','When my parents signed a new lease on this little sushi shop on the corner, they laughed and said they would run it for many, many more years.')},
+  {pg:1,k:'sad',x:T('怎料只過了半年，他們便離開了人世。','But only six months later, they were gone.')},
+  {pg:2,k:'paper',x:T('留給我的，只有這間殘舊的小店，和一份還未到期的租約。','All they left me is this shabby little shop and a lease that still has time to run.')},
+  {pg:2,k:'coin',x:T('還有 ¥800 積蓄。','And ¥800 in savings.')},
+  {pg:3,k:'dawn',x:T('可是第二天清晨，陽光還是照進了小店。','But the next morning, the sun still came through the shop window.')},
+  {pg:3,k:'vow',w:1,x:T('他們未做完的，就由我做下去。總有一天，我要把它變成全城最好的壽司店！','What they could not finish, I will carry on. One day it will be the best sushi shop in town!')},
+  {pg:3,k:'ask',w:1,x:T('可是……究竟應該從哪裏開始呢？','But... where do I even start?')}];
  const root=document.createElement('div');root.id='cs';root.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(12,7,2,.62);opacity:0;transition:opacity .6s;color:#111';
  root.innerHTML='<div class="cs-win"><div class="pgs" style="flex:1;position:relative;min-height:0;margin:10px 10px 0"></div><div class="csb" style="display:flex;flex-direction:column;gap:8px;padding:10px 12px 16px;min-height:44px"><div class="csh" style="text-align:center;font-size:12px;font-weight:700;color:#6b5a3e">'+T('輕觸畫面，顯示下一格','Tap for the next panel')+'</div></div></div>';
  document.body.appendChild(root);setTimeout(()=>root.style.opacity=1,30);
- const pgs=root.querySelector('.pgs'),$b=root.querySelector('.csb'),G=['grid-template-columns:1fr;grid-template-rows:1.25fr 1fr 1fr','grid-template-columns:1fr;grid-template-rows:1.3fr 1fr'],PG=[];
- for(let p=0;p<2;p++){const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;display:'+(p?'none':'grid')+';gap:8px;'+G[p];pgs.appendChild(d);PG.push(d)}
+ const pgs=root.querySelector('.pgs'),$b=root.querySelector('.csb'),G=['1.3fr 1fr','1.2fr 1fr','1fr 1fr','1.3fr 1fr 1fr'],PG=[];
+ for(let p=0;p<G.length;p++){const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;display:'+(p?'none':'grid')+';gap:8px;grid-template-columns:1fr;grid-template-rows:'+G[p];pgs.appendChild(d);PG.push(d)}
  for(const b of BT){const e=document.createElement('div');e.className='cs-pn';e.innerHTML='<canvas></canvas>'+(b.w?'<div class="cs-bub"></div><div class="cs-nm">'+O+'</div>':'<div class="cs-cap"></div>');PG[b.pg].appendChild(e);b.el=e;b.cv=e.querySelector('canvas');b.bb=e.querySelector('.cs-bub,.cs-cap')}
  let T0=Date.now(),bi=-1,lt=0,done=0,alive=1,pgNow=0,wallC=null,wallW=0;window.csHold=1;
  const finish=()=>{alive=0;window.csHold=0;root.remove()};
@@ -5034,18 +5038,27 @@ function storyScene(btns){if(document.getElementById('cs'))return;csStyle();
  const shop=(g,cw,ch)=>{const sc=Math.max(2,Math.min(Math.floor(cw/215),Math.floor(ch/100))),lw=Math.ceil(cw/sc),lh=ch/sc;g.setTransform(sc,0,0,sc,0,0);g.imageSmoothingEnabled=false;g.fillStyle='#120c08';g.fillRect(0,0,lw,lh);const fy=Math.round(Math.min(lh*.62,WALL+lh*.1));
   if(!wallC||wallW!==lw){wallC=document.createElement('canvas');wallC.width=lw;wallC.height=WALL;wallPaint(wallC.getContext('2d'),'shabby',lw,0);wallW=lw}
   g.drawImage(wallC,0,fy-WALL);for(let y=fy,i=0;y<lh;y+=8,i++){let x=-((i*37)%29);while(x<lw){const w=26+((x*7+i*13)%22),h=(x*31+i*17)%5;g.fillStyle=['#7a5632','#6b4a2a','#835d37','#5f4126','#74502d'][h];g.fillRect(x,y,w,7);g.fillStyle='#3d2817';g.fillRect(x,y,w,1);g.fillRect(x+w-1,y,1,7);x+=w}}
-  g.fillStyle='#3a2a1c';g.fillRect(0,fy,lw,2);dr(g,spr('leo_sstand',[48.5,80]),lw*.5,fy+(lh-fy)*.62);g.setTransform(1,0,0,1,0,0)};
+  g.fillStyle='#3a2a1c';g.fillRect(0,fy,lw,2);const lx=lw*.5,ly=fy+(lh-fy)*.62;dr(g,spr('leo_sstand',[48.5,80]),lx,ly);g.setTransform(1,0,0,1,0,0);return{x:lx*sc,y:ly*sc,sc}};
+ const glow=(g,cw,ch,x,y,r,a,col)=>{const gr=g.createRadialGradient(x,y,2,x,y,r);gr.addColorStop(0,'rgba('+col+','+a+')');gr.addColorStop(1,'rgba('+col+',0)');g.save();g.globalCompositeOperation='lighter';g.fillStyle=gr;g.fillRect(0,0,cw,ch);g.restore()};
+ const px=(g,x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+ // a parent drawn as a simple warm silhouette
+ const parent=(g,x,by,s,hat,bun)=>{const c='#6a4326';g.fillStyle=c;g.fillRect(Math.round(x-5*s),Math.round(by-16*s),Math.round(4*s),Math.round(16*s));g.fillRect(Math.round(x+1*s),Math.round(by-16*s),Math.round(4*s),Math.round(16*s));g.beginPath();g.moveTo(x-8*s,by-14*s);g.lineTo(x-6*s,by-27*s);g.lineTo(x+6*s,by-27*s);g.lineTo(x+8*s,by-14*s);g.closePath();g.fill();g.fillRect(Math.round(x-3*s),Math.round(by-30*s),Math.round(6*s),Math.round(4*s));g.beginPath();g.arc(x,by-35*s,6*s,0,7);g.fill();if(hat){g.fillStyle='#fff';g.fillRect(Math.round(x-6*s),Math.round(by-42*s),Math.round(12*s),Math.round(6*s));g.fillRect(Math.round(x-4*s),Math.round(by-46*s),Math.round(8*s),Math.round(5*s));g.strokeStyle=c;g.lineWidth=2;g.strokeRect(Math.round(x-6*s),Math.round(by-42*s),Math.round(12*s),Math.round(6*s))}else{g.beginPath();g.arc(x,by-43*s,3.5*s,0,7);g.fill()}}
  function frame(){if(!alive)return;const now=(Date.now()-T0)/1000;
   BT.forEach((b,i)=>{if(i>bi||b.pg!==pgNow)return;const cur=i===bi,n=cur?Math.min(b.x.length,Math.floor((Date.now()-lt)/38)):b.x.length,txt=b.x.slice(0,n);if(b.bb.textContent!==txt)b.bb.textContent=txt;
    const cw=b.cv.clientWidth,ch=b.cv.clientHeight;if(!cw||!ch)return;if(b.cv.width!==cw||b.cv.height!==ch){b.cv.width=cw;b.cv.height=ch}const g=b.cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;
-   if(b.k==='wide')shop(g,cw,ch);
+   if(b.k==='dark'||b.k==='dawn'){const p=shop(g,cw,ch);
+    if(b.k==='dark'){g.fillStyle='rgba(4,6,18,.78)';g.fillRect(0,0,cw,ch);glow(g,cw,ch,p.x,p.y-ch*.35,Math.min(cw,ch)*.75,.30+Math.sin(now*3)*.03,'255,190,100');
+     g.strokeStyle='rgba(170,200,235,.45)';g.lineWidth=1.5;g.beginPath();for(let k=0;k<26;k++){const rx=((k*97+now*260)%(cw+60))-30,ry=((k*53+now*520)%(ch+40))-20;g.moveTo(rx,ry);g.lineTo(rx-6,ry+14)}g.stroke()}
+    else{g.save();g.globalCompositeOperation='lighter';g.fillStyle='rgba(255,214,120,.2)';g.beginPath();g.moveTo(cw*.05,0);g.lineTo(cw*.3,0);g.lineTo(cw*.72,ch);g.lineTo(cw*.3,ch);g.closePath();g.fill();g.restore();glow(g,cw,ch,cw*.12,ch*.1,Math.min(cw,ch)*.9,.35,'255,200,110')}}
+   else if(b.k==='mem'){rays(g,cw,ch,'#ffe9c4','#ffd9a0');const s=Math.max(2,Math.floor(ch/60)),by=ch-6;parent(g,cw*.36,by,s,1);parent(g,cw*.62,by,s,0);glow(g,cw,ch,cw/2,ch*.5,cw*.6,.25,'255,230,160');for(let k=0;k<7;k++){const t=(now*.5+k*.37)%1;g.fillStyle='rgba(255,255,255,'+(1-t)+')';g.fillRect(Math.round(cw*(.2+k*.1)),Math.round(ch*(.7-t*.55)),4,4)}}
+   else if(b.k==='paper'){px(g,0,0,cw,ch,'#6b4a2a');for(let y=0;y<ch;y+=16)px(g,0,y,cw,2,'#5a3d22');const pw=Math.min(cw*.5,ch*1.1),ph=ch*.78,x0=(cw-pw)/2,y0=ch*.14;g.save();g.translate(cw/2,ch*.55);g.rotate(-.04);g.translate(-cw/2,-ch*.55);px(g,x0+4,y0+4,pw,ph,'rgba(0,0,0,.3)');px(g,x0,y0,pw,ph,'#f7f1df');px(g,x0,y0,pw,3,'#111');g.fillStyle='#111';g.font='900 '+Math.round(ph*.14)+'px "Noto Sans HK",sans-serif';g.textAlign='center';g.textBaseline='top';g.fillText(T('租約','LEASE'),cw/2,y0+ph*.08);for(let k=0;k<5;k++)px(g,x0+pw*.1,y0+ph*(.38+k*.11),pw*(k===4?.5:.8),2,'#8a8a8a');g.strokeStyle='#c4452f';g.lineWidth=3;const sx=x0+pw*.78,sy=y0+ph*.8,sr=ph*.1;g.beginPath();g.arc(sx,sy,sr,0,7);g.stroke();px(g,sx-sr*.5,sy-2,sr,4,'#c4452f');g.restore()}
    else if(b.k==='coin'){rays(g,cw,ch,'#ffe9a8','#ffd86b');const r=Math.min(cw*.16,ch*.25),cx=cw/2,cy=ch*.68+Math.sin(now*2)*3;g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(cx,cy+r+6,r*.9,r*.18,0,0,7);g.fill();g.fillStyle='#111';g.beginPath();g.arc(cx,cy,r+4,0,7);g.fill();g.fillStyle='#f2b33d';g.beginPath();g.arc(cx,cy,r,0,7);g.fill();g.strokeStyle='#b8801f';g.lineWidth=4;g.beginPath();g.arc(cx,cy,r*.78,0,7);g.stroke();g.fillStyle='#111';g.font='900 '+Math.round(r*.62)+'px "Noto Sans HK",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('¥800',cx,cy+2)}
-   else{const sp=spr('leo_front'),pal={sad:['#9fb4c4','#86a0b3'],vow:['#ffd37a','#f7b955'],ask:['#e8dcc4','#d9c9a8']}[b.k];rays(g,cw,ch,pal[0],pal[1]);
+   else{const sp=spr('leo_front'),pal={lone:['#3a465e','#2f3a50'],sad:['#9fb4c4','#86a0b3'],vow:['#ffd37a','#f7b955'],ask:['#e8dcc4','#d9c9a8']}[b.k];rays(g,cw,ch,pal[0],pal[1]);
     if(sp.ok){const s=Math.max(2,Math.floor(Math.min(cw/40,ch*.78/40))),ox=Math.round((cw-40*s)/2),oy=ch-40*s;g.drawImage(sp.im,30,16,40,40,ox,oy,40*s,40*s);
-     if(b.k==='sad'){const px=(x,y,c)=>{g.fillStyle=c;g.fillRect(ox+(x-30)*s,oy+(y-16)*s,s,s)},ty=Math.floor((now%2.4)/2.4*6);if(ty<5){px(43,40+ty,'#bfe6ff');px(43,39+ty,'#fff')}}}}});
+     if(b.k==='sad'||b.k==='lone'){const q=(x,y,c)=>{g.fillStyle=c;g.fillRect(ox+(x-30)*s,oy+(y-16)*s,s,s)},ty=Math.floor((now%2.4)/2.4*6);if(ty<5){q(43,40+ty,'#bfe6ff');q(43,39+ty,'#fff')}}
+     if(b.k==='lone'){g.fillStyle='rgba(4,6,18,.45)';g.fillRect(0,0,cw,ch)}}}});
   requestAnimationFrame(frame)}
  frame()}
-
 function maryStory(force){if(!force&&(S.mary||S.maryAsk||S.maryLeft||!(S.year>1||S.month>=2)||quiet()||(S.maryT&&gDay()<S.maryT)))return;S.maryAsk=1;
  const L={body:'#8a6a4a',pants:'#3a3a4a',hair:'#3a2a20',hs:1,ch:0};
  maryScene([{t:T('沒問題，我一向樂意給人機會。','No problem. I always give people a chance.'),fn:()=>maryJoin('chef')},{t:T('你已經說服了我，看得出你充滿熱情，也很堅定。','You have convinced me. I can see how passionate and sure you are.'),fn:()=>maryJoin('chef')},{t:T('過程不會輕鬆，但我很高興你加入，一起建立我的壽司帝國。','It will not be easy, but I am glad to have you join me in building my sushi empire.'),fn:()=>maryJoin('chef')}])}
