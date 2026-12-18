@@ -4937,7 +4937,7 @@ function maryScene(btns){if(document.getElementById('cs'))return;
  frame()}
 function maryStory(force){if(!force&&(S.mary||S.maryAsk||S.maryLeft||!(S.year>1||S.month>=2)||quiet()||(S.maryT&&gDay()<S.maryT)))return;S.maryAsk=1;
  const L={body:'#8a6a4a',pants:'#3a3a4a',hair:'#3a2a20',hs:1,ch:0};
- maryScene([{t:T('好，請你當廚師','Yes, as a chef'),fn:()=>maryJoin('chef')},{t:T('好，請你當侍應','Yes, as a waiter'),fn:()=>maryJoin('waiter'),ghost:1},{t:T('好，請你當清潔員','Yes, as a cleaner'),fn:()=>maryJoin('clean'),ghost:1},{t:T('讓我再想想','Let me think'),ghost:1,fn:()=>{S.maryAsk=0;S.maryT=gDay()+4;save()}}])}
+ maryScene([{t:T('沒問題，我一向樂意給人機會。','No problem. I always give people a chance.'),fn:()=>maryJoin('chef')},{t:T('你已經說服了我，看得出你充滿熱情，也很堅定。','You have convinced me. I can see how passionate and sure you are.'),fn:()=>maryJoin('chef'),ghost:1},{t:T('過程不會輕鬆，但我很高興你加入，一起建立我的壽司帝國。','It will not be easy, but I am glad to have you join me in building my sushi empire.'),fn:()=>maryJoin('chef'),ghost:1}])}
 function maryJoin(role){role=role||'chef';const s={id:S.nid++,r:role,n:'瑪麗',mary:1,g:1,c:0,l:1,md:92,ab:{cook:30,serve:role==='waiter'?38:26,speed:28,clean:role==='clean'?36:18,mgmt:10},pt:{cook:95,serve:80,speed:95,clean:70,mgmt:60}};
  S.staff.push(s);s.sb=salary(s);s.rk=0;S.mary=1;S.maryAsk=0;S.tabs.staff=1;for(const c of cust)if(c.look&&!c.look.ch&&!c.look.staff)c.look.ch=[1,2,3,5,6][Math.floor(Math.random()*5)];if(applyTabs())fitView();syncStaff();save();log(role==='clean'?T('瑪麗加入成為清潔員！','Mary joined as a cleaner!'):role==='waiter'?T('瑪麗加入成為侍應！','Mary joined as a waiter!'):T('瑪麗加入成為廚師！','Mary joined as a chef!'));
  const need=role==='chef'&&roleCount('chef')>kCounters().length;
