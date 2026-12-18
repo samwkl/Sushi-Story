@@ -3807,7 +3807,7 @@ function bldg(g,x0,y0,x1,y1,h,wall,side,roof,win){
   for(let u=x0+.25;u<x1-.3;u+=1){const on=hash(u*7,f+y0)>.45,pp=[L(u,y1,z0),L(u+.5,y1,z0),L(u+.5,y1,z1),L(u,y1,z1)];poly(g,pp,on?'#c9d6e2':'#3d4654',.6);if(on&&LG)poly(LG,pp,win)}
   for(let v=y0+.25;v<y1-.3;v+=1){const on=hash(v*5,f+x1)>.5,pp=[L(x1,v,z0),L(x1,v+.5,z0),L(x1,v+.5,z1),L(x1,v,z1)];poly(g,pp,on?'#b9c6d2':'#353d4a',.6);if(on&&LG)poly(LG,pp,win)}}}
 function tree(g,x,y){const p=P(x,y);ell(g,p.x,p.y,10,5,'rgba(0,0,0,.2)');rr(g,p.x-2.5,p.y-26,5,26,2,'#6b4426',.8);ell(g,p.x,p.y-36,15,13,'#4f8a3a',1);ell(g,p.x-5,p.y-40,8,7,'#68a84d')}
-function lamp(g,x,y){const p=P(x,y);line(g,[[p.x,p.y],[p.x,p.y-56]],'#2b2f36',3);line(g,[[p.x,p.y-56],[p.x+9,p.y-60]],'#2b2f36',3);ell(g,p.x+10,p.y-58,4,3,'#e9e4d0',.8);
+function lamp(g,x,y){const p=P(x,y);
  if(LG){ell(LG,p.x+10,p.y-58,4,3,'#fff4c8');const gl=LG.createRadialGradient(p.x+8,p.y-20,2,p.x+8,p.y-20,60);gl.addColorStop(0,'rgba(255,226,150,.55)');gl.addColorStop(1,'rgba(255,226,150,0)');LG.fillStyle=gl;LG.fillRect(p.x-55,p.y-80,125,130)}}
 function car(g,x,y,col){const L=(a,b,z)=>{const p=P(a,b);return[p.x,p.y-z]};
  poly(g,[L(x,y+.8,0),L(x+1.7,y+.8,0),L(x+1.7,y+.8,12),L(x,y+.8,12)],col,1);poly(g,[L(x+1.7,y+.8,0),L(x+1.7,y,0),L(x+1.7,y,12),L(x+1.7,y+.8,12)],col,1);poly(g,[L(x,y,12),L(x+1.7,y,12),L(x+1.7,y+.8,12),L(x,y+.8,12)],col,1);
