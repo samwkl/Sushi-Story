@@ -117,6 +117,7 @@ body.lay #tabs,body.lay #sheet{display:none!important}.layc .lays{display:flex;o
 /* ledger contents */
 .row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:0}
+#pane canvas:not(.spk),#mbox canvas:not(.spk),#placeBar canvas{image-rendering:pixelated}
 .row canvas{width:48px;height:48px;border-radius:10px;background:light-dark(#f3e4c9,#30271e)}
 .nm{font-weight:700}.ds{color:var(--muted);font-size:14px}
 .btn{min-height:44px;padding:0 14px;border-radius:10px;border:0;background:var(--salmon);color:#fff;font-weight:700;white-space:nowrap}
@@ -3766,13 +3767,13 @@ function car(g,x,y,col){const L=(a,b,z)=>{const p=P(a,b);return[p.x,p.y-z]};
  poly(g,[L(x+.4,y+.1,12),L(x+1.3,y+.1,12),L(x+1.2,y+.7,22),L(x+.5,y+.7,22)],'#9fc3dc',1);ell(g,...L(x+.4,y+.8,0),4,3,'#222');ell(g,...L(x+1.3,y+.8,0),4,3,'#222')}
 function buildStreet(){
  const cols=COLS(),rows=ROWS(),X0=-12,X1=cols+12,Y0=-10,Y1=rows+13,road=[rows+2,rows+5],side=[cols+2,cols+5];
- const a=P(X0,Y1),b=P(X1,Y0),c0=P(X0,Y0),d=P(X1,Y1),box={x0:a.x,x1:b.x,y0:c0.y-160,y1:d.y};
- const bw=box.x1-box.x0,bh=box.y1-box.y0,sc=Math.min(DPR,3000/bw,3000/bh);
+ const a=P(X0,Y1),b=P(X1,Y0),c0=P(X0,Y0),d=P(X1,Y1),box={x0:Math.floor(a.x),x1:Math.ceil(b.x),y0:Math.floor(c0.y-160),y1:Math.ceil(d.y)};
+ const bw=box.x1-box.x0,bh=box.y1-box.y0,sc=1;
  const c=document.createElement('canvas');c.width=Math.ceil(bw*sc);c.height=Math.ceil(bh*sc);const g=c.getContext('2d');g.setTransform(sc,0,0,sc,-box.x0*sc,-box.y0*sc);
  const lc=document.createElement('canvas');lc.width=c.width;lc.height=c.height;LG=lc.getContext('2d');LG.setTransform(sc,0,0,sc,-box.x0*sc,-box.y0*sc);c.lights=lc;
  g.fillStyle='#3a414c';g.fillRect(box.x0,box.y0,bw,bh);
  for(let y=Y0;y<Y1;y++)for(let x=X0;x<X1;x++){const onR=y>=road[0]&&y<road[1],onS=x>=side[0]&&x<side[1]&&y<road[0],n=hash(x,y);tilePath(g,x,y);
-  if(onR||onS){g.fillStyle=`hsl(220,6%,${27+n*3}%)`;g.fill()}else{g.fillStyle=`hsl(35,8%,${66+n*6}%)`;g.fill();g.strokeStyle='rgba(0,0,0,.14)';g.lineWidth=1;g.stroke()}}
+  if(onR||onS){g.fillStyle=`hsl(220,6%,${27+n*3}%)`;g.fill()}else{g.fillStyle=`hsl(35,8%,${66+Math.floor(n*3)*2}%)`;g.fill();g.strokeStyle='rgba(0,0,0,.14)';g.lineWidth=1;g.stroke()}}
  // lane markings, crossing and kerbs
  for(let x=X0;x<X1;x+=1)if(x<side[0]||x>=side[1]){const p=P(x+.2,road[0]+1.5),q=P(x+.7,road[0]+1.5);line(g,[[p.x,p.y],[q.x,q.y]],'#e9e3c8',2)}
  for(let y=Y0;y<road[0];y+=1){const p=P(side[0]+1.5,y+.2),q=P(side[0]+1.5,y+.7);line(g,[[p.x,p.y],[q.x,q.y]],'#e9e3c8',2)}
@@ -3789,7 +3790,8 @@ function buildStreet(){
  for(let x=X0+3;x<X1;x+=6)if(x<side[0]-1||x>side[1]+1)lamp(g,x,road[0]-.4);
  car(g,X0+3,road[0]+.15,'#c0392b');car(g,cols+8,road[1]-1,'#3b6fb6');car(g,-6,road[1]-1,'#e0b03a');
  for(const [x0,y0] of [[X0+3,road[0]+.15],[cols+8,road[1]-1],[-6,road[1]-1]]){const p=P(x0+1.7,y0+.4);const gl=LG.createRadialGradient(p.x+16,p.y+6,2,p.x+16,p.y+6,30);gl.addColorStop(0,'rgba(255,245,200,.6)');gl.addColorStop(1,'rgba(255,245,200,0)');LG.fillStyle=gl;LG.fillRect(p.x-20,p.y-30,70,70)}
- LG=null;c.box=box;c.key=cols+'x'+rows;return c}
+ LG=null;{const pz=(cv,q)=>{const cx=cv.getContext('2d'),im=cx.getImageData(0,0,cv.width,cv.height),a=im.data;for(let i=0;i<a.length;i+=4){a[i+3]=q?Math.round(a[i+3]/64)*64>255?255:Math.round(a[i+3]/64)*64:(a[i+3]>110?255:0);a[i]=Math.min(255,Math.round(a[i]/8)*8);a[i+1]=Math.min(255,Math.round(a[i+1]/8)*8);a[i+2]=Math.min(255,Math.round(a[i+2]/8)*8)}cx.putImageData(im,0,0)};pz(c,0);pz(lc,1)}// the street is drawn at one pixel per unit and posterised, so it reads as pixel art like the shop
+ c.box=box;c.key=cols+'x'+rows;return c}
 function buildVig(){const c=document.createElement('canvas');c.width=W*DPR;c.height=H*DPR;const g=c.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);const v=g.createRadialGradient(W/2,H*.55,H*.35,W/2,H*.55,W*.62);v.addColorStop(0,'rgba(10,15,5,0)');v.addColorStop(1,'rgba(10,15,5,.12)');g.fillStyle=v;g.fillRect(0,0,W,H);return c}
 function kitchenParts(g){
  // the kitchen is empty floor: every counter, fridge and cooker is furniture you place yourself
@@ -3809,8 +3811,8 @@ function draw(){
  if(!streetC||streetC.key!==COLS()+'x'+ROWS())streetC=buildStreet();
  {const sb=streetC.box,n=nightF();
   g.save();g.setTransform(DPR,0,0,DPR,0,0);g.fillStyle=n>.5?'#0e1424':'#3a414c';g.fillRect(0,0,W,H);g.restore();
-  g.drawImage(streetC,sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0);
-  if(n>0){g.fillStyle=`rgba(10,16,46,${.62*n})`;g.fillRect(sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0);g.globalAlpha=n;g.drawImage(streetC.lights,sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0);g.globalAlpha=1}
+  g.save();g.imageSmoothingEnabled=false;g.drawImage(streetC,sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0);g.restore();
+  if(n>0){g.fillStyle=`rgba(10,16,46,${.62*n})`;g.fillRect(sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0);g.globalAlpha=n;g.save();g.imageSmoothingEnabled=false;g.drawImage(streetC.lights,sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0);g.restore();g.globalAlpha=1}
   else{const m=Math.sin(Math.PI*S.t/DAY/.55);g.fillStyle=`rgba(255,236,190,${.08*m})`;g.fillRect(sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0)}}
  const bx=bgC.box;g.save();g.imageSmoothingEnabled=false;g.drawImage(bgC,Math.round(bx.x0),Math.round(bx.y0),bgC.width,bgC.height);g.restore();
 
@@ -4134,7 +4136,10 @@ function dishIcon(g,d){g.setTransform(1,0,0,1,0,0);
  const n=d.k==='omakase'?1:d.roll||d.gun?3:2,sc=d.k==='omakase'?2.6:n===3?1.9:2.3,gap=n===3?27:38;
  for(let i=0;i<n;i++){g.save();g.translate(48+(i-(n-1)/2)*gap,57-8*sc);g.scale(sc,sc);sushi(g,0,0,d,1);g.restore()}
  if(d.k!=='omakase'){ell(g,80,46,5,3,'#9ccc65',.8);ell(g,80,45,3,1.6,'#c6e89a')}}
-function paintIcons(){
+// menu icons drawn as vectors are redrawn as 48px pixel art: shrunk, colours reduced, then scaled up with hard edges
+function pixelIcon(c){const t=document.createElement('canvas');t.width=48;t.height=48;const x=t.getContext('2d');x.imageSmoothingEnabled=true;x.drawImage(c,0,0,48,48);const im=x.getImageData(0,0,48,48),a=im.data;for(let i=0;i<a.length;i+=4){a[i+3]=a[i+3]>110?255:0;a[i]=Math.min(255,Math.round(a[i]/16)*16);a[i+1]=Math.min(255,Math.round(a[i+1]/16)*16);a[i+2]=Math.min(255,Math.round(a[i+2]/16)*16)}x.putImageData(im,0,0);const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.imageSmoothingEnabled=false;g.drawImage(t,0,0,c.width,c.height)}
+function paintIcons(){paintIcons0();document.querySelectorAll('#pane canvas,#mbox canvas,#placeBar canvas').forEach(c=>{const d=c.dataset;if(d.own||d.spk||d.dish||d.item||d.staff||c.width!==96)return;pixelIcon(c)})}
+function paintIcons0(){
  document.querySelectorAll('#pane canvas,#mbox canvas,#placeBar canvas').forEach(c=>{if(c.dataset.own)return;if(c.dataset.spk){paintSpk(c);return}const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,96,96);
   if(c.dataset.sup){supIcon(g,c.dataset.sup);return}
   if(c.dataset.ing){ingIcon(g,c.dataset.ing);return}
