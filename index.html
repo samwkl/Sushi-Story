@@ -879,7 +879,7 @@ const mIdx=()=>(S.year-1)*12+S.month;
 // one long run of extensions on the same site: every second one also lifts the shop to the next rank
 const extN=()=>extTot(),EXTMAX=10;
 // each extension also needs: fame, 2 months since the last building work, guests served since then, and a well-used floor
-function extReq(){const x=extInfo(),gone=mIdx()-(S.extAt??-99),sv=S.life.served-(S.extSv??0),needSv=50*x.n,seat=useSeats().length,needSeat=Math.ceil(COLS()*DEP()*.12)*2;
+function extReq(){const x=extInfo(),gone=mIdx()-(S.extAt??-99),sv=S.life.served-(S.extSv??0),needSv=50*x.n,seat=useSeats().length,needSeat=x.n===1?2:Math.ceil(COLS()*DEP()*.12)*2;// the very first extension only asks for two seats
  return[{ok:S.fame>=x.fame,t:T(`人氣達到 ${x.fame}（現在 ${Math.floor(S.fame)}）`,`Fame ${x.fame} (now ${Math.floor(S.fame)})`)},
   {ok:gone>=2,t:T(`距離上次工程最少 2 個月（${gone>=2?'已足夠':`還差 ${2-gone} 個月`}）`,`At least 2 months since the last works (${gone>=2?'done':`${2-gone} more`})`)},
   {ok:sv>=needSv,t:T(`上次工程後招待 ${needSv} 位客人（現在 ${Math.min(sv,needSv)}）`,`Serve ${needSv} guests since the last works (now ${Math.min(sv,needSv)})`)},
