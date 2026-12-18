@@ -846,7 +846,7 @@ const SKIN=['#f7d4ae','#f1c08f','#e2a97a','#c98d5e'];
 
 const fresh=(keep={})=>({v:2,m201:1,m205:1,m118:1,fg:{s125:1},shop:0,money:800+(keep.plates||0)*1000,fame:0,rp:0,day:1,month:1,year:1,t:0,runEarned:0,yearRev:0,monthRev:0,
  res:{},dl:{},nid:10,ext:0,trash:[],hist:[],newsCd:0,sup:{grocer:1},supSeen:{grocer:1,veg:1},mktIdx:1,
- items:[{id:1,k:'wtable',x:2,y:2,l:1},{id:2,k:'wchair',x:2,y:3,l:1,r:3},{id:3,k:'kcounter',x:0,y:1,l:1,r:1}],
+ items:[{id:1,k:'otable',x:2,y:2,l:1},{id:2,k:'wchair',x:2,y:3,l:1,r:3},{id:3,k:'kcounter',x:0,y:1,l:1,r:1}],
  staff:[{id:5,r:'chef',n:'你（店主）',l:1,c:0,owner:1,ab:{cook:25,serve:20,speed:20,clean:15,mgmt:20},pt:{cook:150,serve:140,speed:140,clean:120,mgmt:150}}],cands:[],doorX:1,clean:100,branches:keep.branches||[],
  floor:'concrete',wall:'shabby',ownF:{concrete:1},ownW:{shabby:1},
  plates:keep.plates||0,fr:keep.fr||0,ach:keep.ach||{},reg:keep.reg||{},life:keep.life||{served:0,earned:0},rate:0,trend:100,m172:1,ev:null,speed:1,saved:Date.now(),seen:keep.seen||0,acc:keep.acc||0,pix:keep.pix||0,tabs:keep.tabs||{build:1,menu:1,mkt:1,res:1},sname:'',
@@ -4385,8 +4385,8 @@ const TUT=[
  {t:()=>['有青瓜了，可以學做青瓜卷。','You have cucumbers. Now learn the Cucumber Roll.'],lb:['點擊「研究」','Tap "Lab"'],sel:[TT('res')],ok:()=>shOpen('res')||has('d_kappa')},
  {t:()=>S.rp<1?[`青瓜卷需要 1 研究點（現在 ${Math.floor(S.rp)}）。每賣出一件壽司得 1 點，請稍等。`,`The Cucumber Roll needs 1 research point (now ${Math.floor(S.rp)}). Each sushi sold gives 1, so wait a little.`]:['研究點夠了，學習青瓜卷！','Enough points: learn the Cucumber Roll!'],lb:['學習','Learn'],sel:['[data-act="res"][data-k="d_kappa"]','[data-act="rcat"][data-k="dish"]',TT('res')],ok:()=>has('d_kappa')},
  {t:()=>['座位越多，能招待的客人越多。','More seats means more guests.'],lb:['點擊「建設」','Tap "Shop"'],sel:[TT('build')],ok:()=>shOpen('build')||seatN()>1},
- {t:()=>['一張木枱只招待一位客人。想多一個座位，要先買一張木枱。','One table serves one guest. For another seat, first buy a table.'],lb:['木枱','Table'],sel:['[data-act="place"][data-k="wtable"]','[data-act="bcat"][data-k="seat"]',TT('build')],ok:()=>placing==='wtable'||S.items.filter(i=>i.k==='wtable').length>1||seatN()>1},
- {t:()=>['點擊店內淺綠色的格子，把木枱放下。','Tap a light green square in the shop to put the table down.'],ok:()=>S.items.filter(i=>i.k==='wtable').length>1||seatN()>1},
+ {t:()=>['一張木枱只招待一位客人。想多一個座位，要先買一張木枱。','One table serves one guest. For another seat, first buy a table.'],lb:['木枱','Table'],sel:['[data-act="place"][data-k="wtable"]','[data-act="bcat"][data-k="seat"]',TT('build')],ok:()=>placing==='wtable'||S.items.filter(i=>i.k==='wtable'||i.k==='otable').length>1||seatN()>1},
+ {t:()=>['點擊店內淺綠色的格子，把木枱放下。','Tap a light green square in the shop to put the table down.'],ok:()=>S.items.filter(i=>i.k==='wtable'||i.k==='otable').length>1||seatN()>1},
  {t:()=>['再買一張木椅，放在新木枱旁邊（上下左右都可以），就湊成一套餐枱。','Now buy a wooden chair and put it beside the new table (any of the four sides) to make a dining set.'],lb:['木椅','Chair'],sel:['[data-act="place"][data-k="wchair"]','[data-act="bcat"][data-k="seat"]',TT('build')],ok:()=>placing==='wchair'||seatN()>1},
  {t:()=>['點擊新木枱旁邊淺綠色的格子，把木椅放下。','Tap a light green square beside the new table to put the chair down.'],ok:()=>seatN()>1},
  {t:()=>['我已經把所有東西都傳授給你了，是時候讓你好好發揮。不明白的話，可以看「設定」裏的「遊戲方式」。我們有緣再見！','I have taught you everything I know. Now it is your turn to shine. If you get stuck, see "How to play" in Settings. Until we meet again!'],btn:['謝謝師傅！','Thank you, Master!'],end:1}];
