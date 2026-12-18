@@ -4152,7 +4152,7 @@ function maryKnife(g,s){const fi=Math.floor(clock*10)%9,h=MARY_HAND[s.K][fi],hx=
 function cookOverlay(g,a){
  const H=a.H||{fx:0,fy:1},bx=a.x+H.fx*.48,by=a.y+H.fy*.48;
  const h=S.shop?24:22,pr=1-a.t/a.T,d=a.o?a.o.d:DISH[0],q=P(a.x,a.y),SPB=USE_SPRITES&&(a.s.owner||(a.s.mary&&a.s.r==='chef')),body=SPB?'#f4f4f8':a.s.owner?'#5a6b7a':'#f7f7f7',skin=SPB?'#fcb884':'#f7d4ae';
- if(!(SPB&&pr<.5)){const BW=50,BH=36,oy=Math.round(h+2),bc=pixelArt('board|'+h,BW,BH,x=>{x.translate(-P(0,0).x,-P(0,0).y);boxC(x,-.34,-.16,.6,.32,h,2,'#f0d6a8','#c9a46e','#a8854f',1)},0,oy,false),bp=P(bx,by);g.save();g.imageSmoothingEnabled=false;g.drawImage(bc,Math.round(bp.x-BW/2),Math.round(bp.y-BH/2-oy));g.restore()}
+ if(!(SPB&&pr<.5)){const BW=66,BH=50,oy=Math.round(h+2),bc=pixelArt('board2|'+h,BW,BH,x=>{x.translate(-P(0,0).x,-P(0,0).y);boxC(x,-.34,-.16,.6,.32,h,2,'#f0d6a8','#c9a46e','#a8854f',1)},0,oy,false),bp=P(bx,by);g.save();g.imageSmoothingEnabled=false;g.drawImage(bc,Math.round(bp.x-BW/2),Math.round(bp.y-BH/2-oy));g.restore()}
  const c=P(bx-.04,by),top=c.y-h-2.5;let hk,ho;
  if(pr<.5){const chop=Math.abs(Math.sin(clock*22))*4,f=P(bx-.22,by-.03);if(!SPB){rr(g,f.x-7,f.y-h-9,12,6,2,d.c,.8);g.fillStyle='rgba(255,255,255,.5)';g.fillRect(f.x-5,f.y-h-8,8,1.2);
   for(let i=0;i<Math.floor(pr*10);i++)rr(g,c.x+2+i*1.8,top-3,1.8,3.2,.6,d.c,.4)}
