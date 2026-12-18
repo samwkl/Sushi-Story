@@ -4953,6 +4953,7 @@ function dealSign(s,i){const d=dealers(s)[i],fee=dealFee(s,d),sw=!!S.sup[s.k];if
 // hiring step 2: pick the job and pay the signing fee (one month of the agreed wage)
 // the second month: a regular guest, Mary, loves the sushi and the boss, and asks for a job. She joins as a chef (no signing fee, no staff slot) and stops appearing as a guest
 // Mary asks for a job: a short cutscene in the shop after closing, played with the game's own sprites
+function csStyle(){if(!document.getElementById('csst')){const st=document.createElement('style');st.id='csst';st.textContent='.cs-win{width:min(94vw,500px);height:min(88vh,780px);display:flex;flex-direction:column;background:#f3e8d0 radial-gradient(rgba(0,0,0,.09) 1px,transparent 1.3px) 0 0/6px 6px;border:4px solid #111;border-radius:8px;box-shadow:0 8px 0 rgba(0,0,0,.45);overflow:hidden}.cs-pn{position:relative;border:4px solid #111;background:#222;overflow:hidden;opacity:0;transform:scale(.82);transition:opacity .25s,transform .25s;box-shadow:3px 3px 0 rgba(0,0,0,.35);min-height:0}.cs-pn.on{opacity:1;transform:none}.cs-pn canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.cs-bub{position:absolute;top:8px;left:8px;right:8px;background:#fff;color:#111;border:3px solid #111;border-radius:16px;padding:8px 11px;font-size:14px;line-height:1.5;font-weight:700;z-index:2;display:none}.cs-bub:before{content:"";position:absolute;left:26px;bottom:-14px;border:8px solid transparent;border-top:12px solid #111;border-bottom:0}.cs-bub:after{content:"";position:absolute;left:28px;bottom:-9px;border:6px solid transparent;border-top:9px solid #fff;border-bottom:0}.cs-cap{position:absolute;top:0;left:0;max-width:78%;background:#ffe27a;color:#111;border-right:3px solid #111;border-bottom:3px solid #111;padding:6px 10px;font-size:13px;font-weight:700;z-index:2;display:none}.cs-nm{position:absolute;right:6px;bottom:4px;background:#111;color:#ffe27a;font-size:11px;font-weight:800;padding:1px 7px;z-index:2}';document.head.appendChild(st)}}
 function maryScene(btns){if(document.getElementById('cs'))return;
  // comic-book style: panels pop in one by one on two pages, with wide shots, close-ups and speech bubbles
  const M=T('瑪麗','Mary'),O=T('店主','Owner');
@@ -4963,7 +4964,7 @@ function maryScene(btns){if(document.getElementById('cs'))return;
   {pg:1,k:'mary',w:'m',x:T('我來過這裏好幾次了。每一次，我都看着你捏壽司，總覺得移不開眼睛。','I have come here many times. Each time I watch you make sushi and I cannot look away.')},
   {pg:1,k:'eyes',w:'m',x:T('我沒有經驗，但我願意從最基本的做起，洗碗、打掃都可以。','I have no experience, but I am willing to start from the very basics. Washing dishes or sweeping is fine.')},
   {pg:1,k:'bow',w:'m',x:T('我真的很喜歡這裏的壽司，也很敬佩你。可以讓我加入嗎？','I truly love the sushi here, and I admire you. May I join you?')}];
- if(!document.getElementById('csst')){const st=document.createElement('style');st.id='csst';st.textContent='.cs-win{width:min(94vw,500px);height:min(88vh,780px);display:flex;flex-direction:column;background:#f3e8d0 radial-gradient(rgba(0,0,0,.09) 1px,transparent 1.3px) 0 0/6px 6px;border:4px solid #111;border-radius:8px;box-shadow:0 8px 0 rgba(0,0,0,.45);overflow:hidden}.cs-pn{position:relative;border:4px solid #111;background:#222;overflow:hidden;opacity:0;transform:scale(.82);transition:opacity .25s,transform .25s;box-shadow:3px 3px 0 rgba(0,0,0,.35);min-height:0}.cs-pn.on{opacity:1;transform:none}.cs-pn canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.cs-bub{position:absolute;top:8px;left:8px;right:8px;background:#fff;color:#111;border:3px solid #111;border-radius:16px;padding:8px 11px;font-size:14px;line-height:1.5;font-weight:700;z-index:2;display:none}.cs-bub:before{content:"";position:absolute;left:26px;bottom:-14px;border:8px solid transparent;border-top:12px solid #111;border-bottom:0}.cs-bub:after{content:"";position:absolute;left:28px;bottom:-9px;border:6px solid transparent;border-top:9px solid #fff;border-bottom:0}.cs-cap{position:absolute;top:0;left:0;max-width:78%;background:#ffe27a;color:#111;border-right:3px solid #111;border-bottom:3px solid #111;padding:6px 10px;font-size:13px;font-weight:700;z-index:2;display:none}.cs-nm{position:absolute;right:6px;bottom:4px;background:#111;color:#ffe27a;font-size:11px;font-weight:800;padding:1px 7px;z-index:2}';document.head.appendChild(st)}
+ csStyle();
  const root=document.createElement('div');root.id='cs';root.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(12,7,2,.62);opacity:0;transition:opacity .6s;color:#111';
  root.innerHTML='<div class="cs-win"><div class="pgs" style="flex:1;position:relative;min-height:0;margin:10px 10px 0"></div><div class="csb" style="display:flex;flex-direction:column;gap:8px;padding:10px 12px 16px;min-height:44px"><div class="csh" style="text-align:center;font-size:12px;font-weight:700;color:#6b5a3e">'+T('輕觸畫面，顯示下一格','Tap for the next panel')+'</div></div></div>';
  document.body.appendChild(root);setTimeout(()=>root.style.opacity=1,30);
@@ -5009,6 +5010,42 @@ function maryScene(btns){if(document.getElementById('cs'))return;
    g.fillStyle='rgba(20,10,0,0)'});
   requestAnimationFrame(frame)}
  frame()}
+// the opening story as a comic: the owner's parents, the shabby shop and the 800 yen, one panel per tap
+function storyScene(btns){if(document.getElementById('cs'))return;csStyle();
+ const O=T('店主','Owner'),BT=[
+  {pg:0,k:'wide',x:T('爸爸媽媽為街角這間壽司小店簽下新租約時，笑着說要再做很多很多年。','When my parents signed a new lease on this little sushi shop on the corner, they laughed and said they would run it for many, many more years.')},
+  {pg:0,k:'sad',x:T('怎料只過了半年，他們便離開了人世。','But only six months later, they were gone.')},
+  {pg:0,k:'coin',x:T('留給我的，只有這間殘舊的小店、一份還未到期的租約，以及 ¥800 積蓄。','All they left me is this shabby little shop, a lease that still has time to run, and ¥800 in savings.')},
+  {pg:1,k:'vow',w:1,x:T('他們未做完的，就由我做下去。總有一天，我要把它變成全城最好的壽司店！','What they could not finish, I will carry on. One day it will be the best sushi shop in town!')},
+  {pg:1,k:'ask',w:1,x:T('可是……究竟應該從哪裏開始呢？','But... where do I even start?')}];
+ const root=document.createElement('div');root.id='cs';root.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(12,7,2,.62);opacity:0;transition:opacity .6s;color:#111';
+ root.innerHTML='<div class="cs-win"><div class="pgs" style="flex:1;position:relative;min-height:0;margin:10px 10px 0"></div><div class="csb" style="display:flex;flex-direction:column;gap:8px;padding:10px 12px 16px;min-height:44px"><div class="csh" style="text-align:center;font-size:12px;font-weight:700;color:#6b5a3e">'+T('輕觸畫面，顯示下一格','Tap for the next panel')+'</div></div></div>';
+ document.body.appendChild(root);setTimeout(()=>root.style.opacity=1,30);
+ const pgs=root.querySelector('.pgs'),$b=root.querySelector('.csb'),G=['grid-template-columns:1fr;grid-template-rows:1.25fr 1fr 1fr','grid-template-columns:1fr;grid-template-rows:1.3fr 1fr'],PG=[];
+ for(let p=0;p<2;p++){const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;display:'+(p?'none':'grid')+';gap:8px;'+G[p];pgs.appendChild(d);PG.push(d)}
+ for(const b of BT){const e=document.createElement('div');e.className='cs-pn';e.innerHTML='<canvas></canvas>'+(b.w?'<div class="cs-bub"></div><div class="cs-nm">'+O+'</div>':'<div class="cs-cap"></div>');PG[b.pg].appendChild(e);b.el=e;b.cv=e.querySelector('canvas');b.bb=e.querySelector('.cs-bub,.cs-cap')}
+ let T0=Date.now(),bi=-1,lt=0,done=0,alive=1,pgNow=0,wallC=null,wallW=0;window.csHold=1;
+ const finish=()=>{alive=0;window.csHold=0;root.remove()};
+ const next=()=>{if(bi>=BT.length-1)return;bi++;const b=BT[bi];if(b.pg!==pgNow){PG[pgNow].style.display='none';PG[b.pg].style.display='grid';pgNow=b.pg}b.el.classList.add('on');b.bb.style.display='block';lt=Date.now();if(bi===BT.length-1)showBtns()};
+ function showBtns(){if(done)return;done=1;$b.innerHTML='';for(const b of btns){const e=document.createElement('button');e.textContent=b.t;e.style.cssText='border:3px solid #111;padding:10px;font-size:15px;font-weight:800;cursor:pointer;color:#111;background:#ffe27a';e.onclick=ev=>{ev.stopPropagation();root.style.opacity=0;setTimeout(()=>{finish();b.fn&&b.fn()},900)};$b.appendChild(e)}}
+ root.onclick=()=>{if(!done)next()};setTimeout(next,700);
+ const dr=(g,s,x,y)=>{if(s&&s.ok){g.save();g.translate(Math.round(x),Math.round(y));g.drawImage(s.im,-s.cx,-s.by);g.restore()}};
+ const rays=(g,cw,ch,c1,c2)=>{g.fillStyle=c1;g.fillRect(0,0,cw,ch);g.fillStyle=c2;const cx=cw/2,cy=ch*.55,R=Math.hypot(cw,ch);for(let i=0;i<22;i++){const a=i/22*Math.PI*2,b=a+Math.PI/22;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);g.lineTo(cx+Math.cos(b)*R,cy+Math.sin(b)*R);g.closePath();g.fill()}};
+ const shop=(g,cw,ch)=>{const sc=Math.max(2,Math.min(Math.floor(cw/215),Math.floor(ch/100))),lw=Math.ceil(cw/sc),lh=ch/sc;g.setTransform(sc,0,0,sc,0,0);g.imageSmoothingEnabled=false;g.fillStyle='#120c08';g.fillRect(0,0,lw,lh);const fy=Math.round(Math.min(lh*.62,WALL+lh*.1));
+  if(!wallC||wallW!==lw){wallC=document.createElement('canvas');wallC.width=lw;wallC.height=WALL;wallPaint(wallC.getContext('2d'),'shabby',lw,0);wallW=lw}
+  g.drawImage(wallC,0,fy-WALL);for(let y=fy,i=0;y<lh;y+=8,i++){let x=-((i*37)%29);while(x<lw){const w=26+((x*7+i*13)%22),h=(x*31+i*17)%5;g.fillStyle=['#7a5632','#6b4a2a','#835d37','#5f4126','#74502d'][h];g.fillRect(x,y,w,7);g.fillStyle='#3d2817';g.fillRect(x,y,w,1);g.fillRect(x+w-1,y,1,7);x+=w}}
+  g.fillStyle='#3a2a1c';g.fillRect(0,fy,lw,2);dr(g,spr('leo_sstand',[48.5,80]),lw*.5,fy+(lh-fy)*.62);g.setTransform(1,0,0,1,0,0)};
+ function frame(){if(!alive)return;const now=(Date.now()-T0)/1000;
+  BT.forEach((b,i)=>{if(i>bi||b.pg!==pgNow)return;const cur=i===bi,n=cur?Math.min(b.x.length,Math.floor((Date.now()-lt)/38)):b.x.length,txt=b.x.slice(0,n);if(b.bb.textContent!==txt)b.bb.textContent=txt;
+   const cw=b.cv.clientWidth,ch=b.cv.clientHeight;if(!cw||!ch)return;if(b.cv.width!==cw||b.cv.height!==ch){b.cv.width=cw;b.cv.height=ch}const g=b.cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;
+   if(b.k==='wide')shop(g,cw,ch);
+   else if(b.k==='coin'){rays(g,cw,ch,'#ffe9a8','#ffd86b');const r=Math.min(cw*.16,ch*.25),cx=cw/2,cy=ch*.68+Math.sin(now*2)*3;g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(cx,cy+r+6,r*.9,r*.18,0,0,7);g.fill();g.fillStyle='#111';g.beginPath();g.arc(cx,cy,r+4,0,7);g.fill();g.fillStyle='#f2b33d';g.beginPath();g.arc(cx,cy,r,0,7);g.fill();g.strokeStyle='#b8801f';g.lineWidth=4;g.beginPath();g.arc(cx,cy,r*.78,0,7);g.stroke();g.fillStyle='#111';g.font='900 '+Math.round(r*.62)+'px "Noto Sans HK",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('¥800',cx,cy+2)}
+   else{const sp=spr('leo_front'),pal={sad:['#9fb4c4','#86a0b3'],vow:['#ffd37a','#f7b955'],ask:['#e8dcc4','#d9c9a8']}[b.k];rays(g,cw,ch,pal[0],pal[1]);
+    if(sp.ok){const s=Math.max(2,Math.floor(Math.min(cw/40,ch*.78/40))),ox=Math.round((cw-40*s)/2),oy=ch-40*s;g.drawImage(sp.im,30,16,40,40,ox,oy,40*s,40*s);
+     if(b.k==='sad'){const px=(x,y,c)=>{g.fillStyle=c;g.fillRect(ox+(x-30)*s,oy+(y-16)*s,s,s)},ty=Math.floor((now%2.4)/2.4*6);if(ty<5){px(43,40+ty,'#bfe6ff');px(43,39+ty,'#fff')}}}}});
+  requestAnimationFrame(frame)}
+ frame()}
+
 function maryStory(force){if(!force&&(S.mary||S.maryAsk||S.maryLeft||!(S.year>1||S.month>=2)||quiet()||(S.maryT&&gDay()<S.maryT)))return;S.maryAsk=1;
  const L={body:'#8a6a4a',pants:'#3a3a4a',hair:'#3a2a20',hs:1,ch:0};
  maryScene([{t:T('沒問題，我一向樂意給人機會。','No problem. I always give people a chance.'),fn:()=>maryJoin('chef')},{t:T('你已經說服了我，看得出你充滿熱情，也很堅定。','You have convinced me. I can see how passionate and sure you are.'),fn:()=>maryJoin('chef')},{t:T('過程不會輕鬆，但我很高興你加入，一起建立我的壽司帝國。','It will not be easy, but I am glad to have you join me in building my sushi empire.'),fn:()=>maryJoin('chef')}])}
@@ -5508,8 +5545,7 @@ if('serviceWorker' in navigator&&window.top===window.self&&location.protocol!=='
 migrate2();applyTabs();fitView();resetRuntime();applyLang();
 // first-time welcome, with a button to switch language straight away
 // first-time story: you explain how you got here, then the old master offers to teach you
-const welcome=()=>modal(`${spkBlock({n:sName(S.staff.find(s=>s.owner)||{owner:1}),l:staffLook(S.staff.find(s=>s.owner)||{owner:1,c:0})})}<h2 style="text-align:center">${T('鮨屋人生','Sushi Life')}</h2><p class="bub">${T('爸爸媽媽為街角這間壽司小店簽下新租約時，笑着說要再做很多很多年。怎料只過了半年，他們便離開了人世。<br><br>留給我的，只有這間殘舊的小店、一份還未到期的租約，以及 ¥800 積蓄。<br><br>他們未做完的，就由我做下去。總有一天，我要把它變成全城最好的壽司店！<br><br>可是……究竟應該從哪裏開始呢？','When my parents signed a new lease on this little sushi shop on the corner, they laughed and said they would run it for many, many more years. Only six months later, they were gone.<br><br>All they left me is this shabby little shop, a lease that still has time to run, and ¥800 in savings.<br><br>What they could not finish, I will carry on. One day it will be the best sushi shop in town!<br><br>But... where do I even start?')}</p>`,
- [{t:T('下一頁','Next'),fn:masterHello}]);
+const welcome=()=>storyScene([{t:T('下一頁','Next'),fn:masterHello}]);
 // the very first screen: name yourself before the story starts
 const nameSelf=()=>{const o=S.staff.find(s=>s.owner);modal(`<h2 style="text-align:center">${T('鮨屋人生','Sushi Life')}</h2><p class="ds">${T('開始之前，請輸入你的名字。','Before you begin, enter your name.')}</p><input id="rnIn" class="rnin" maxlength="${EN()?20:12}" value="${o&&o.cn||''}" placeholder="${T('輸入你的名字','Type your name')}">${iosTip()}`,
  [{t:T('下一頁','Next'),fn:()=>{const v=$('#rnIn').value.replace(/[<>&"'`\\]/g,'').trim().slice(0,EN()?20:12);if(!v||!o){nameSelf();return}o.cn=v;save();render();welcome()}},{t:EN()?'中文':'English',fn:()=>{S.lang=EN()?'zh':'en';applyLang();save();nameSelf()}}])};
