@@ -3791,8 +3791,6 @@ function buildBg(){
   poly(g,[L(-t,rows,0),L(0,rows,0),L(0,rows,WALL),L(-t,rows,WALL)],shade(cap,-.15),1);
   poly(g,[L(cols,-t,0),L(cols,0,0),L(cols,0,WALL),L(cols,-t,WALL)],shade(cap,-.25),1)}
  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)floorTile(g,x,y,S.floor);
- // a bright edge around the whole floor you can build on, kitchen included, so it stands out from the street outside
- {const q=[P(0,0),P(cols,0),P(cols,rows),P(0,rows)];g.beginPath();q.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.closePath();g.strokeStyle='rgba(255,236,170,.85)';g.lineWidth=3;g.stroke()}
  const d=P(DOOR().x+.5,DOOR().y+.5);[[-8,4,9],[8,-2,8],[0,-8,7]].forEach(s=>ell(g,d.x+s[0],d.y+s[1],s[2],s[2]*.5,lv?'#b9b3a6':'#7d786f',1));
  if(lv>=1)for(let lx=1.5;lx<cols;lx+=3.5){const q=P(lx,2+DEP()/2),p=g.createRadialGradient(q.x,q.y,4,q.x,q.y,100);p.addColorStop(0,'rgba(255,230,170,.18)');p.addColorStop(1,'rgba(255,230,170,0)');g.fillStyle=p;g.fillRect(q.x-110,q.y-60,220,120)}
  {const im=g.getImageData(0,0,c.width,c.height),a=im.data;for(let i=0;i<a.length;i+=4){a[i+3]=a[i+3]>110?255:0;a[i]=Math.min(255,Math.round(a[i]/14)*14);a[i+1]=Math.min(255,Math.round(a[i+1]/14)*14);a[i+2]=Math.min(255,Math.round(a[i+2]/14)*14)}g.putImageData(im,0,0)}
