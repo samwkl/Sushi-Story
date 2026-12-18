@@ -798,7 +798,7 @@ let NM2=null;
 function nameNow(v){if(!NM2){NM2=new Map([['主廚',['主廚','the head chef']],['the head chef',['主廚','the head chef']]]);
   NAMES.forEach((n,i)=>{const p=[n,EN_TXT.names[i]];[...p,ONAMES[i]].forEach(k=>NM2.set(k,p))});staffPool().forEach(o=>{const p=[o.n,o.e];[o.n,o.e,o.oe].forEach(k=>NM2.set(k,p))})}
  const p=NM2.get(v);return p?T(...p):v}
-const sName=s=>s.cn?(s.owner?s.cn:nameNow(s.cn)):s.owner?T('你（店主）','You (Owner)'):s.pi!=null?(EN()?staffPool()[s.pi].e:staffPool()[s.pi].n):EN()?(EN_TXT.names[NAMES.indexOf(s.n)]||(s.n==='新人'?'Newbie':s.n)):s.n;
+const sName=s=>s.mary?T('瑪麗','Mary'):s.cn?(s.owner?s.cn:nameNow(s.cn)):s.owner?T('你（店主）','You (Owner)'):s.pi!=null?(EN()?staffPool()[s.pi].e:staffPool()[s.pi].n):EN()?(EN_TXT.names[NAMES.indexOf(s.n)]||(s.n==='新人'?'Newbie':s.n)):s.n;
 const evT=e=>e.k&&EN_TXT.ev[e.k]?T(EN_TXT.ev[e.k][0],EN_TXT.ev[e.k][1]):e.t;
 const monN=m=>T(m+'月',EN_TXT.mon[m-1]);
 const dateT=()=>T(`第${S.year}年 ${S.month}月 ${S.day}日`,`Year ${S.year} · ${EN_TXT.mon[S.month-1]} ${S.day}`);
@@ -1157,7 +1157,7 @@ function makeCand(ch){const P0=staffPool(),used=new Set(S.staff.concat(S.cands).
 const dedClean=()=>S.shop>=1?1:0,dedBar=()=>S.shop>=2?1:0;
 const slotN=()=>RES.filter(r=>r.k.startsWith('slot')&&has(r.k)).length;
 const genCap=()=>1+slotN();
-function slotUseOf(list){const no=r=>list.filter(s=>!s.owner&&s.r===r).length;return no('chef')+no('waiter')+Math.max(0,no('clean')-dedClean())+Math.max(0,no('bar')-dedBar())}
+function slotUseOf(list){const no=r=>list.filter(s=>!s.owner&&!s.mary&&s.r===r).length;return no('chef')+no('waiter')+Math.max(0,no('clean')-dedClean())+Math.max(0,no('bar')-dedBar())}
 const slotUse=()=>slotUseOf(S.staff);
 // how many people this job could have right now: those doing it, plus whoever could still be hired into it (a chef also needs a counter)
 function roleMax(r){const n=roleCount(r),free=Math.max(0,genCap()-slotUse());if(r==='bar'&&S.shop<2)return 0;
@@ -1498,7 +1498,7 @@ function migrate2(){migWood();mdayMig();if(S.trash&&S.trash.length){const old=S.
   // staff from older saves get a grade from their potential and a profile from the pool; everyone keeps a slot
   for(const s of S.staff.concat(S.cands)){if(s.owner||s.pi!=null)continue;const av=s.pt?ABK.reduce((t,k)=>t+potOf(s,k),0)/5:60,g=av>=132?6:av>=114?5:av>=94?4:av>=76?3:av>=60?2:av>=45?1:0;
    const used=new Set(S.staff.concat(S.cands).map(o=>o.pi).filter(v=>v!=null)),fr=staffPool().filter(p=>!used.has(p.i)).sort((a,b)=>Math.abs(a.g-g)-Math.abs(b.g-g))[0];if(fr){s.pi=fr.i;s.n=fr.n;s.g=g}s.md=s.md??65}
-  if(S.staff.length>1)S.hired=1;
+  if(S.staff.filter(s=>!s.mary).length>1)S.hired=1;
   let need=slotUse()-genCap();for(let i=1;need>0&&i<=10;i++)if(!has('slot'+i)){S.res['slot'+i]=1;need--}}
  // v85: kitchen equipment can be turned. Until now it was always drawn facing the front, and chefs picked any open side: keep both as they were, once
  if(!S.m85){S.m85=1;for(const i of S.items)if(ITEM[i.k].cat==='kit'&&!isKC(i.k))i.r=1;
@@ -1543,7 +1543,7 @@ function who(k,o){o=o||{};const d=SPK[k]||SPK.neighbour;let l=o.l||d.l,n=o.n||T(
 function staffLook(st,cnd){const h=HAIR[(st.c||0)%6],P0=st.pi!=null&&staffPool()[st.pi],hs=P0?(P0.fem?[4,1][(st.c||0)%2]:0):st.c%5===1?4:0;
  // staff wear white, you wear blue-grey, each job has its own cut and hat; a manager's hat is always red. Candidates come in their own clothes
  if(cnd)return{body:['#8a7a5a','#6f8aa3','#a3706f','#6f9a7a','#8a78a3','#a38d5a'][(st.c||0)%6],pants:'#3a3a4a',hair:h,hs};
- const me=st.owner;return{kind:st.r==='clean'?'cleaner':st.r==='bar'?'bar':st.r==='waiter'?'waiter':'chef',body:me?'#5f7588':'#f8f9fa',pants:me?'#465868':'#dde2e6',cap:st.mgr?'#d8352f':me?'#4f6578':'#ffffff',hair:h,hs:me?0:hs}}
+ const me=st.owner;return{kind:st.r==='clean'?'cleaner':st.r==='bar'?'bar':st.r==='waiter'?'waiter':'chef',body:me?'#5f7588':'#f8f9fa',pants:me?'#465868':'#dde2e6',cap:st.mgr?'#d8352f':me?'#4f6578':'#ffffff',hair:h,hs:me?0:hs,mary:st.mary?1:0}}
 const SPKL={};let spkN=0;
 function spkCv(l){const id=++spkN;SPKL[id]=l;delete SPKL[id-60];return`<canvas class="spk" width="168" height="168" data-spk="${id}"></canvas>`}
 const spkBlock=w=>`<div class="spkm">${spkCv(w.l)}<b>${w.n}</b></div>`;
@@ -1878,7 +1878,7 @@ function spawn(opt={}){
  if(!DISH.some(d=>S.dl[d.k]))return;
  const free=useSeats().filter(s=>!occ[s.id]&&!s.it.dirty);if(!free.length&&!opt.seat)return;
  const D=doorOut(),s=opt.seat||(opt.iv?ivSeat(free,opt):pick(free)),c={x:D.x,y:D.y,path:route(D.x,D.y,s.x,s.y),st:'in',seat:s,dir:3,seed:Math.random(),
-  pen:0,needLoo:Math.random()<.3,wash:Math.random()<.7,look:{body:pick(BODY),pants:pick(PANTS),hair:pick(HAIR),hs:Math.floor(Math.random()*5),skin:pick(SKIN),skirt:Math.random()<.35,eye:pick(EYES),ch:(r=>r<.2?1:r<.4?2:r<.6?3:0)(Math.random())},wait:0,critic};
+  pen:0,needLoo:Math.random()<.3,wash:Math.random()<.7,look:{body:pick(BODY),pants:pick(PANTS),hair:pick(HAIR),hs:Math.floor(Math.random()*5),skin:pick(SKIN),skirt:Math.random()<.35,eye:pick(EYES),ch:(r=>r<.2?1:r<.4?2:r<.6?3:S.mary?1+Math.floor(Math.random()*3):0)(Math.random())},wait:0,critic};
  if(critic&&!opt.star&&!S.tour&&!opt.iv){critic=false;c.critic=true;c.look={body:'#222',pants:'#222',hair:'#9a9a9a',hs:0,skin:SKIN[0],glasses:1,ch:4};log(T('食評家來了！要好好招待。','A food critic walked in! Treat them well.'))}
  if(opt.star!=null){const r=REG[opt.star];c.reg=r.id;c.star=1;c.look=regLook(r);regSt(r).seen=1;
   toast('⭐',T('包場貴賓到店','The VIP has arrived'),T(`老闆你好，${r.n}已經到了。今天全店只招待${r.n}一位，就拜託各位了！`,`Hello! ${r.ne} has arrived. The whole shop is theirs today, so please look after them!`),'',who('agent',{n:T(`${r.n}的經理人`,`${r.ne}'s manager`)}))}
@@ -2739,6 +2739,7 @@ function leave(c,angry){
 }
 function serve(c,o,lvl){if(!c.gone&&c.st==='wait'){c.st='eat';c.ck=o.cs;c.eatT=c.eatMax=c.star?DAY*.06:8;c.waitDone=c.wait;c.cl=o.cl;c.wl=lvl}}
 function pay(c){
+ if(c.look&&c.look.ch===0)setTimeout(maryStory,900);
  const d=c.dish,l=S.dl[d.k],it=c.seat.it;
  // the cook who made this plate and the person who carried it both count: poor service (under 40) takes points off
  const score=40+l*3+(c.cl||1)*2+(((c.wl||1)-1)*15-40)*.15+(it.l-1)*3+(ITEM[it.k].cm||0)+seatAp(it)*2+qBonus()+orgFx(d.k,'s',0)+([c.sv,c.ck].some(p=>skOn(p,'charm'))?8:0);
@@ -3289,17 +3290,20 @@ const CHEF_ANC={1:[44,74],7:[43,74],5:[41,74],3:[42,74]},CHEF_STAND={1:6,7:6,3:7
 function chefSpr(o,k,sx,sy,hold){const K=SPR_DIR[o.dir??1];
  let wd=0;if(o.moving){const d=k&&k._lx!=null?Math.hypot(sx-k._lx,sy-k._ly):0;if(k){if(d<80)k._wd=(k._wd||0)+d;wd=k._wd||0}}
  if(k){k._lx=sx;k._ly=sy;k._hx=null}
- const n=o.moving?(hold?9:8):1,f=o.moving?Math.floor(wd/(WALK_PX/n))%n:0,mk=!o.moving&&o.cook!=null&&o.cook>=.5,sf=Math.floor(clock*10)%9,nm=mk?'char_make_'+K+'_'+(Math.floor(clock*10)%9):o.moving&&hold?'char_hold_'+K+'_'+f:!o.moving&&o.cook!=null?'char_slice_'+K+'_'+sf:'char_chefwalk_'+K+'_'+(o.moving?f:CHEF_STAND[K]),t=spr(nm,mk||(o.moving&&hold)||o.cook!=null?CHEF_ANC2[K]:CHEF_ANC[K]);// second half of cooking: forming the sushi, 9 frames
+ const n=o.moving?(hold?9:8):1,f=o.moving?Math.floor(wd/(WALK_PX/n))%n:0,mk=!o.moving&&o.cook!=null&&o.cook>=.5,sf=Math.floor(clock*10)%9,PF=o.mary?'mary_':'char_',nm=mk?PF+'make_'+K+'_'+(Math.floor(clock*10)%9):o.moving&&hold?PF+'hold_'+K+'_'+f:!o.moving&&o.cook!=null?PF+'slice_'+K+'_'+sf:PF+'chefwalk_'+K+'_'+(o.moving?f:CHEF_STAND[K]),MS=mk?'make':o.moving&&hold?'hold':!o.moving&&o.cook!=null?'slice':'walk',t=spr(nm,o.mary?MARY_ANC[MS][K]:mk||(o.moving&&hold)||o.cook!=null?CHEF_ANC2[K]:CHEF_ANC[K]);// second half of cooking: forming the sushi, 9 frames
  ell(gx,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(gx,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');if(o.moving&&hold&&k){const h=CHEF_HAND[K][f];k._hx=sx+h[0];k._hy=sy+h[1]}if(!o.moving&&o.cook!=null&&o.cook<.5&&k){const h=CHEF_SH[K][0];k._kx=sx+h[0];k._ky=sy+h[1]}
  if(k)k._sl=!o.moving&&o.cook!=null?{t,K,x:Math.round(sx),y:Math.round(sy)}:null;// remembered so the overlay can draw the fish under the chef's arms and knife
  if(!t.ok)return;gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(t.im,-t.cx,-t.by);gx.restore()}
 for(let i=0;i<8;i++)spr('char_idle_dir'+i);for(const k of SPR_DIR){for(let i=0;i<8;i++){spr('char_walk_'+k+'_'+i,WALK_ANC[k]);spr('char_chefwalk_'+k+'_'+i,CHEF_ANC[k])}spr('char_ws_'+k+'_8',EAT_ANC[k]);for(let i=0;i<8;i++)spr('char2_walk_'+k+'_'+i,CH_WALK[k]);spr('char2_ws_'+k+'_8',CH_EAT[k]);spr('char3_ws_'+k+'_8',HG_EAT[k]);spr('char4_ws_'+k+'_8',EM_EAT[k]);spr('char5_ws_'+k+'_8',HG_EAT[k]);spr('char5_stand_'+k,RG_STAND[k]);for(let i=0;i<8;i++)spr('char5_walk_'+k+'_'+i,RG_WALK[k]);for(let i=0;i<9;i++){spr('char5_eat_'+k+'_'+i,HG_EAT[k]);spr('char5_chew_'+k+'_'+i,HG_EAT[k])}for(let i=0;i<8;i++)spr('char4_walk_'+k+'_'+i,EM_WALK[k]);for(let i=0;i<9;i++){spr('char4_eat_'+k+'_'+i,EM_EAT[k]);spr('char4_chew_'+k+'_'+i,EM_EAT[k])}for(let i=0;i<8;i++)spr('char3_walk_'+k+'_'+i,HG_WALK[k]);for(let i=0;i<9;i++){spr('char3_eat_'+k+'_'+i,HG_EAT[k]);spr('char3_chew_'+k+'_'+i,HG_EAT[k])}for(let i=0;i<9;i++){spr('char2_eat_'+k+'_'+i,CH_EAT[k]);spr('char2_chew_'+k+'_'+i,CH_EAT[k])}}for(const k of SPR_DIR){for(let i=0;i<(k===1||k===7?11:9);i++)spr('char_eat_'+k+'_'+i,EAT_ANC[k]);for(let i=0;i<9;i++)spr('char_chew_'+k+'_'+i,EAT_ANC[k])}for(const k of SPR_DIR){for(let i=0;i<9;i++)spr('char_make_'+k+'_'+i,[50,80]);for(let i=0;i<9;i++)spr('char_slice_'+k+'_'+i,CHEF_ANC2[k]);for(let i=0;i<9;i++)spr('char_hold_'+k+'_'+i,CHEF_ANC2[k])}for(const k of SPR_DIR){spr('furn_otable_'+k,FO_ANC[k]);spr('furn_kc_'+k,FKC_ANC[k]);spr('furn_toilet_'+k,FWC_ANC[k]);spr('furn_sink_'+k,FSK_ANC[k]);spr('furn_fridge4_'+k,FF4_ANC[k]);spr('furn_fridge5_'+k,FF5_ANC[k]);spr('furn_nchair_'+k,FN_ANC[k]);spr('furn_table_'+k,FT_ANC[k]);spr('furn_chair_'+k,FC_ANC[k])}
 // hand washing: bending at the sink, nine frames per direction. Roger has no front-facing portrait yet
+// Mary as a chef (her own nine-frame make, slice and plate-carrying sets and an eight-frame walk): feet anchor per direction
+const MARY_ANC={make:{1:[48.4,80],7:[51.6,80],5:[51.4,80],3:[48.6,80]},hold:{1:[49.8,80],7:[50.2,80],5:[51,81],3:[46.9,80]},slice:{1:[49.4,80],7:[50.6,80],5:[51.9,80],3:[48.1,80]},walk:{1:[48.9,81],7:[51.1,81],5:[51.8,80],3:[48.2,80]}};
+for(const k of SPR_DIR){for(let i=0;i<9;i++){spr('mary_make_'+k+'_'+i,MARY_ANC.make[k]);spr('mary_hold_'+k+'_'+i,MARY_ANC.hold[k]);spr('mary_slice_'+k+'_'+i,MARY_ANC.slice[k])}for(let i=0;i<8;i++)spr('mary_chefwalk_'+k+'_'+i,MARY_ANC.walk[k])}
 const WASH_ANC={char_:{1:[50.2,80],3:[48.8,80],5:[51.2,80],7:[49.8,80]},char2_:{1:[49.7,81],3:[51.3,81],5:[48.7,81],7:[50.3,81]},char3_:{1:[51.4,80],7:[48.6,80],5:[47.1,80],3:[52.9,80]},char4_:{1:[51.1,80],3:[53.5,80],5:[46.5,80],7:[48.9,80]},char5_:{1:[51.4,81],3:[53.3,81],5:[46.7,81],7:[48.6,81]}};
 for(const p of ['char2_','char3_','char4_'])spr(p+'front');for(const p in WASH_ANC)for(const k of SPR_DIR)for(let i=0;i<9;i++)spr(p+'wash_'+k+'_'+i,WASH_ANC[p][k]);
 function personW(g,sx,sy,o){
  if(!USE_SPRITES)return person(g,sx,sy,o);
- if(o.body==='#5f7588'&&!o.sit){gx=g;return chefSpr(o,o.key,sx,sy,!!o.carry)}
+ if((o.body==='#5f7588'||(o.mary&&o.kind==='chef'))&&!o.sit){gx=g;return chefSpr(o,o.key,sx,sy,!!o.carry)}
  const dir=o.dir??1;
  if(o.key){if(!o.sit)o.key._sp=null;if(!(o.moving&&!o.sit)){o.key._lx=sx;o.key._ly=sy}}
  if(o.sit){const fr=9;// no sitting-down animation: a guest simply appears seated (the last walk-to-sit frame is the seated pose)
@@ -3315,7 +3319,7 @@ function personW(g,sx,sy,o){
  g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(s.im,-Math.round(s.cx),-s.by);g.restore()}
 // portraits and previews: the owner shows as the pixel boss, everyone else keeps the drawn look
 // portraits: the boss and every guest, regular or visitor, show as the pixel character (staff keep their drawn uniform)
-function personP(g,sx,sy,o){if(USE_SPRITES&&!o.kind&&!o.staff&&o.body!=='#5f7588'){const fem=!!(o.skirt||o.hs===1||o.hs===4),ch=o.ch!=null?o.ch:fem?[0,1,3][String(o.hair||'').charCodeAt(1)%3]:2;return personW(g,sx,sy,{...o,ch,moving:false,sit:false,key:null,dir:1,front:1})}
+function personP(g,sx,sy,o){if(USE_SPRITES&&(o.mary||!o.kind&&!o.staff)&&o.body!=='#5f7588'){const fem=!!(o.skirt||o.hs===1||o.hs===4),ch=o.mary?0:o.ch!=null?o.ch:fem?(S&&S.mary?[1,3,1]:[0,1,3])[String(o.hair||'').charCodeAt(1)%3]:2;return personW(g,sx,sy,{...o,ch,moving:false,sit:false,key:null,dir:1,front:1})}
  return o.body==='#5f7588'&&USE_SPRITES?personW(g,sx,sy,o):person(g,sx,sy,o)}
 function person(g,sx,sy,o){
  const dir=o.dir??1,front=dir<2,flip=dir===1||dir===2,p=o.moving?Math.sin(o.ph||0):0;
@@ -4389,7 +4393,7 @@ TUT.push(
 // the hiring lesson only starts with enough for the ad, the signing fee and this month's bills; if the money runs short half-way, it stops and comes back later
 const hireNeed=()=>(S.cands.length||S.pendRec?0:chanCost('news'))+500+rentNow()+POWER[S.shop]+WATER[S.shop];
 const hireShort=()=>S.htut===1&&!S.gOn&&!S.hired&&!S.pendRec&&S.tut>=MAIN_N&&S.tut<HIRE_END-1&&(S.cands.length?S.money<Math.min(...S.cands.map(salary)):S.tut===MAIN_N+4||S.money<chanCost('news'));
-function hireTutCheck(){if(S.tut===99&&!S.htut&&!S.hired&&S.staff.length===1&&gDay()>=(S.tutEnd==null?-99:S.tutEnd)+4&&S.money>=hireNeed()){S.htut=1;S.tut=MAIN_N;save();tutTick()}}
+function hireTutCheck(){if(S.tut===99&&!S.htut&&!S.hired&&S.staff.filter(s=>!s.mary).length===1&&gDay()>=(S.tutEnd==null?-99:S.tutEnd)+4&&S.money>=hireNeed()){S.htut=1;S.tut=MAIN_N;save();tutTick()}}
 let tutShown='',tutScr=-1,tutEl=null,tutLb='';
 function tutEnd(){if(S.gOn)S.gOn=0;else if(S.htut===1)S.htut=2;else S.tutEnd=gDay();S.tut=99;save();tutTick()}
 // ---- new feature guides: whenever something new opens up, the old master comes back and points at it ----
@@ -4760,6 +4764,14 @@ function dealSign(s,i){const d=dealers(s)[i],fee=dealFee(s,d),sw=!!S.sup[s.k];if
  d.sq=Math.max(d.q,d.oq||0);S.money-=fee;S.sup[s.k]=1;S.supD[s.k]=i;save();render();log(T(`與「${dealN(s,d)}」達成合作！`,`Signed with ${dealN(s,d)}!`));
  return sw?[]:DISH.filter(x=>!S.dl[x.k]&&resIngOk('d_'+x.k)).map(NM)}
 // hiring step 2: pick the job and pay the signing fee (one month of the agreed wage)
+// the second month: a regular guest, Mary, loves the sushi and the boss, and asks for a job. She joins as a chef (no signing fee, no staff slot) and stops appearing as a guest
+function maryStory(){if(S.mary||S.maryAsk||!(S.year>1||S.month>=2)||quiet()||(S.maryT&&gDay()<S.maryT))return;S.maryAsk=1;
+ const L={body:'#8a6a4a',pants:'#3a3a4a',hair:'#3a2a20',hs:1,ch:0};
+ modal(`${spkBlock({n:T('瑪麗','Mary'),l:L})}<p class="ds">${T('老闆，我真的很喜歡這裏的壽司，也很敬佩你。我很想在這裏工作，可以讓我加入嗎？','Boss, I really love the sushi here, and I admire you so much. I would love to work here. May I join you?')}</p>`,[{t:T('好，歡迎加入！','Yes, welcome aboard!'),fn:maryJoin},{t:T('讓我再想想','Let me think'),fn:()=>{S.maryAsk=0;S.maryT=gDay()+4;save()}}])}
+function maryJoin(){const s={id:S.nid++,r:'chef',n:'瑪麗',mary:1,g:1,c:0,l:1,md:92,ab:{cook:30,serve:26,speed:28,clean:18,mgmt:10},pt:{cook:95,serve:80,speed:95,clean:70,mgmt:60}};
+ S.staff.push(s);s.sb=salary(s);s.rk=0;S.mary=1;S.maryAsk=0;syncStaff();save();log(T('瑪麗加入成為廚師！','Mary joined as a chef!'));
+ const need=roleCount('chef')>kCounters().length;
+ modal(`${spkBlock({n:T('瑪麗','Mary'),l:{body:'#8a6a4a',pants:'#3a3a4a',hair:'#3a2a20',hs:1,ch:0}})}<p class="ds">${T('太好了！我一定會努力學習，不會讓你失望。','Wonderful! I will study hard and I will not let you down.')}</p><p class="ds">${T('瑪麗成為了廚師，從今天起不會再以客人身分光臨。','Mary is now a chef and will no longer visit as a guest.')}${need?T('<br><b>要再添置一張廚師枱，她才可以開工。</b>','<br><b>Add another chef counter so she can start work.</b>'):''}</p>`)}
 function hireRole(s){if(!S.cands.includes(s))return;const fee=salary(s),open=openRoles();if(!open.length){noSlots();return}
  modal(`<h2>${T(`聘請${s.n}為：`,`Hire ${sName(s)} as:`)}</h2><p class="ds">${T(`簽約費 ¥${fmt(fee)}（相等於一個月薪金）`,`Signing fee ¥${fmt(fee)} (one month's wage)`)}</p>`,open.map(r=>({t:ROLES[r][2]+' '+roleN(r)+(r==='chef'&&roleCount('chef')>=kCounters().length?T('（要再添置一張廚師枱）',' (needs another counter)'):''),fn:()=>{if(S.money<fee)return;S.money-=fee;S.cands=S.cands.filter(c=>c!==s);s.r=r;S.staff.push(s);s.sb=salary(s);s.rk=0;upFx(T('新員工！','New hire!'),sName(s),0);radarTalk();syncStaff();log(T(`${sName(s)} 加入成為${ROLES[r][0]}！`,`${sName(s)} joined as ${ROLES[r][1]}!`));S.hired=1;render();staffCard(s);if(r==='chef')askCounter(s);if(r==='bar')askBar(s)}})).concat([{t:T('取消','Cancel')}]))}
 function fireAsk(s,back){if(!s)return;modal(T(`<h2>辭退${sName(s)}？</h2><p class="ds">對方會立即離開。</p>`,`<h2>Fire ${sName(s)}?</h2><p class="ds">They will leave right away.</p>`),[{t:T('辭退','Fire'),fn:()=>{S.staff=S.staff.filter(o=>o!==s);log(T(`${sName(s)} 離開了`,`${sName(s)} has left`));syncStaff();save();render();farewell(s)}},{t:T('取消','Cancel'),fn:back}])}
