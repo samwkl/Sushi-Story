@@ -849,7 +849,7 @@ const fresh=(keep={})=>({v:2,m201:1,m205:1,m118:1,fg:{s125:1},shop:0,money:800+(
  items:[{id:1,k:'wtable',x:2,y:2,l:1},{id:2,k:'wchair',x:2,y:3,l:1,r:3},{id:3,k:'kcounter',x:0,y:1,l:1,r:1}],
  staff:[{id:5,r:'chef',n:'你（店主）',l:1,c:0,owner:1,ab:{cook:25,serve:20,speed:20,clean:15,mgmt:20},pt:{cook:150,serve:140,speed:140,clean:120,mgmt:150}}],cands:[],doorX:1,clean:100,branches:keep.branches||[],
  floor:'concrete',wall:'shabby',ownF:{concrete:1},ownW:{shabby:1},
- plates:keep.plates||0,fr:keep.fr||0,ach:keep.ach||{},reg:keep.reg||{},life:keep.life||{served:0,earned:0},rate:0,trend:100,m172:1,ev:null,speed:1,saved:Date.now(),seen:keep.seen||0,acc:keep.acc||0,pix:keep.pix||0,tabs:keep.tabs||{build:1,menu:1,mkt:1,res:1,staff:1},sname:'',
+ plates:keep.plates||0,fr:keep.fr||0,ach:keep.ach||{},reg:keep.reg||{},life:keep.life||{served:0,earned:0},rate:0,trend:100,m172:1,ev:null,speed:1,saved:Date.now(),seen:keep.seen||0,acc:keep.acc||0,pix:keep.pix||0,tabs:keep.tabs||{build:1,menu:1,mkt:1,res:1},sname:'',
  lang:keep.lang||(/^zh/i.test(navigator.language||'')?'zh':'en')});
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
@@ -1496,7 +1496,7 @@ function migrate2(){migWood();mdayMig();if(S.trash&&S.trash.length){const old=S.
   // furniture you already own, or that time had already unlocked, keeps its research
   for(const k in ITEM){const d=ITEM[k];if(!BASE_ITEMS.includes(k)&&(S.items.some(i=>i.k===k)||(!d.seats&&d.mo!=null&&monthsNow()>=d.mo&&S.shop>=d.ms)))S.res['i_'+k]=1}
   // staff from older saves get a grade from their potential and a profile from the pool; everyone keeps a slot
-  for(const s of S.staff.concat(S.cands)){if(s.owner||s.pi!=null)continue;const av=s.pt?ABK.reduce((t,k)=>t+potOf(s,k),0)/5:60,g=av>=132?6:av>=114?5:av>=94?4:av>=76?3:av>=60?2:av>=45?1:0;
+  for(const s of S.staff.concat(S.cands)){if(s.owner||s.mary||s.pi!=null)continue;const av=s.pt?ABK.reduce((t,k)=>t+potOf(s,k),0)/5:60,g=av>=132?6:av>=114?5:av>=94?4:av>=76?3:av>=60?2:av>=45?1:0;
    const used=new Set(S.staff.concat(S.cands).map(o=>o.pi).filter(v=>v!=null)),fr=staffPool().filter(p=>!used.has(p.i)).sort((a,b)=>Math.abs(a.g-g)-Math.abs(b.g-g))[0];if(fr){s.pi=fr.i;s.n=fr.n;s.g=g}s.md=s.md??65}
   if(S.staff.filter(s=>!s.mary).length>1)S.hired=1;
   let need=slotUse()-genCap();for(let i=1;need>0&&i<=10;i++)if(!has('slot'+i)){S.res['slot'+i]=1;need--}}
@@ -3983,6 +3983,13 @@ function pixFish(g,cx,cy,s,d){const K='#000004',PL=d&&d.k!=='salmon'&&d.c?{a:sha
  for(const [y,a,b] of sp){R(a,y,b-a+1,1,K)}
  for(const [y,a,b] of sp){if(y===-5||y===3)continue;R(a+1,y,b-a-1,1,y<=-3?PL.a:y<=-1?PL.b:y<=1?PL.c:PL.e)}
  R(-6,-3,1,6,PL.st);R(-9,-2,2,2,'#fff');R(-9,-2,1,1,K);R(-8,-1,1,1,K);R(2,-3,1,4,PL.st);R(6,-3,1,4,PL.st);g.restore()}
+// Mary's slicing frames have no knife in her hands, so a pixel knife is drawn from where her hand is in each frame (offsets from her feet, nine frames per direction)
+const MARY_HAND={1:[[7.6,-27.7],[10.2,-28],[11.3,-27.4],[11.3,-27.4],[9.7,-27.1],[5.8,-26.1],[9.7,-27.1],[5.8,-26.1],[9.7,-27.1]],7:[[-8.4,-27.7],[-11,-27.9],[-12.3,-27.4],[-12.3,-27.4],[-10.7,-27.1],[-6.8,-26.1],[-10.7,-27.1],[-6.8,-26.1],[-10.7,-27.1]],5:[[-15.5,-32.2],[-22.3,-30],[-22,-29.7],[-16.6,-31.7],[-16.6,-31.7],[-12.9,-33],[-22.2,-29.7],[-20.2,-29.4],[-12.4,-32.8]],3:[[14.5,-32.2],[21.3,-30],[21,-29.7],[16.2,-31],[16.2,-31],[11.9,-33],[21.2,-29.7],[19.2,-29.4],[12.9,-32]]};
+function maryKnife(g,s){const fi=Math.floor(clock*10)%9,h=MARY_HAND[s.K][fi],hx=Math.round(s.x+h[0]),hy=Math.round(s.y+h[1]),dx=(s.K===1||s.K===3)?1:-1,up=(s.K===3||s.K===5)?-.3:.05;
+ g.save();g.imageSmoothingEnabled=false;
+ for(let i=-3;i<=0;i++){g.fillStyle=i===-3?'#4a2a1a':'#7a4a2a';g.fillRect(hx+dx*i,hy+Math.round(up*i),1,2)}
+ for(let i=1;i<=13;i++){const yy=hy+Math.round(up*i);g.fillStyle='#eef2f5';g.fillRect(hx+dx*i,yy,1,1);g.fillStyle='#8f9aa3';g.fillRect(hx+dx*i,yy+1,1,1)}
+ g.fillStyle='#5b656d';g.fillRect(hx+dx*14,hy+Math.round(up*14),1,1);g.restore()}
 function cookOverlay(g,a){
  const H=a.H||{fx:0,fy:1},bx=a.x+H.fx*.48,by=a.y+H.fy*.48;
  const h=S.shop?24:22,pr=1-a.t/a.T,d=a.o?a.o.d:DISH[0],q=P(a.x,a.y),SPB=USE_SPRITES&&(a.s.owner||(a.s.mary&&a.s.r==='chef')),body=SPB?'#f4f4f8':a.s.owner?'#5a6b7a':'#f7f7f7',skin=SPB?'#fcb884':'#f7d4ae';
@@ -4002,7 +4009,7 @@ function cookOverlay(g,a){
   const ph=0,ux=Math.cos(ph),uy=Math.sin(ph),nx=-uy,ny=ux,BL=14;
   seg(g,[[hk.x-ux*3.5,hk.y-uy*3.5],[hk.x+ux*2,hk.y+uy*2]],'#a8322a',2.6);
   poly(g,[[hk.x+ux*2-nx*1.8,hk.y+uy*2-ny*1.8],[hk.x+ux*BL-nx*.3,hk.y+uy*BL-ny*.3],[hk.x+ux*(BL-.8)+nx*1.2,hk.y+uy*(BL-.8)+ny*1.2],[hk.x+ux*2+nx*1.4,hk.y+uy*2+ny*1.4]],'#e3e8ec',.8)}
- g.lineCap='butt';if(!MK){ell(g,ho.x,ho.y,2.6,2.4,skin,1);ell(g,hk.x,hk.y,2.6,2.4,skin,1)}if(SPB&&pr<.5&&a._sl&&a._sl.t.ok){const s=a._sl;{const sd=s.K===1||s.K===3?1:-1;pixIng(g,s.x+sd*15,s.y+((s.K===1||s.K===7)?10:-9.5)-h,sd,d)}g.save();g.beginPath();g.rect(s.x-50,s.y-100,100,86);g.clip();g.translate(s.x,s.y);g.imageSmoothingEnabled=false;g.drawImage(s.t.im,-s.t.cx,-s.t.by);g.restore()}if(SPB&&pr>=.5&&a._sl&&a._sl.t.ok){const s=a._sl;g.save();g.beginPath();g.rect(s.x-50,s.y-100,100,86);g.clip();g.translate(s.x,s.y);g.imageSmoothingEnabled=false;g.drawImage(s.t.im,-s.t.cx,-s.t.by);g.restore()}// the board lies under the chef while he forms the sushi: draw his sprite again over it
+ g.lineCap='butt';if(!MK){ell(g,ho.x,ho.y,2.6,2.4,skin,1);ell(g,hk.x,hk.y,2.6,2.4,skin,1)}if(SPB&&pr<.5&&a._sl&&a._sl.t.ok){const s=a._sl;{const sd=s.K===1||s.K===3?1:-1;pixIng(g,s.x+sd*15,s.y+((s.K===1||s.K===7)?10:-9.5)-h,sd,d)}g.save();g.beginPath();g.rect(s.x-50,s.y-100,100,86);g.clip();g.translate(s.x,s.y);g.imageSmoothingEnabled=false;g.drawImage(s.t.im,-s.t.cx,-s.t.by);g.restore();if(a.s.mary)maryKnife(g,s)}if(SPB&&pr>=.5&&a._sl&&a._sl.t.ok){const s=a._sl;g.save();g.beginPath();g.rect(s.x-50,s.y-100,100,86);g.clip();g.translate(s.x,s.y);g.imageSmoothingEnabled=false;g.drawImage(s.t.im,-s.t.cx,-s.t.by);g.restore()}// the board lies under the chef while he forms the sushi: draw his sprite again over it
 // the whole fish lies on the counter, then the slicing sprite (arms and knife) is drawn again over it
 }
 for(const k in ITEM){const v=ITEM[k].v;if(v&&ROTATES[v])ROTATES[k]=ROTATES[v]}
@@ -4396,7 +4403,7 @@ TUT.push(
 // the hiring lesson only starts with enough for the ad, the signing fee and this month's bills; if the money runs short half-way, it stops and comes back later
 const hireNeed=()=>(S.cands.length||S.pendRec?0:chanCost('news'))+500+rentNow()+POWER[S.shop]+WATER[S.shop];
 const hireShort=()=>S.htut===1&&!S.gOn&&!S.hired&&!S.pendRec&&S.tut>=MAIN_N&&S.tut<HIRE_END-1&&(S.cands.length?S.money<Math.min(...S.cands.map(salary)):S.tut===MAIN_N+4||S.money<chanCost('news'));
-function hireTutCheck(){if(S.tut===99&&!S.htut&&!S.hired&&S.staff.filter(s=>!s.mary).length===1&&gDay()>=(S.tutEnd==null?-99:S.tutEnd)+4&&S.money>=hireNeed()){S.htut=1;S.tut=MAIN_N;save();tutTick()}}
+function hireTutCheck(){if(S.tut===99&&!S.htut&&!S.hired&&(S.mary?!!(S.fg&&S.fg.mary)&&!S.gOn:!!S.tabs.staff)&&S.staff.filter(s=>!s.mary).length===1&&gDay()>=(S.tutEnd==null?-99:S.tutEnd)+4&&S.money>=hireNeed()){S.htut=1;S.tut=MAIN_N;save();tutTick()}}
 let tutShown='',tutScr=-1,tutEl=null,tutLb='';
 function tutEnd(){if(S.gOn)S.gOn=0;else if(S.htut===1)S.htut=2;else S.tutEnd=gDay();S.tut=99;save();tutTick()}
 // ---- new feature guides: whenever something new opens up, the old master comes back and points at it ----
@@ -4440,6 +4447,12 @@ const GUIDES=[
   {t:()=>['老闆，下一次是大型擴建，會解鎖新傢俬、員工名額和新功能！','Boss, the next one is a big extension: it unlocks new furniture, staff slots and features!'],btn:TEACH},
   {t:TG('先到「建設」。','First, go to "Shop".'),lb:['點擊「建設」','Tap "Shop"'],sel:[TT('build')],ok:()=>shOpen('build')},
   {t:TG('點擊黃色的「擴建」分類。','Tap the yellow "Extend" group.'),lb:['擴建','Extend'],sel:['[data-act="bcat"][data-k="ext"]'],ok:()=>bcat==='ext'&&shOpen('build')}]},
+ {k:'mary',ok:()=>!!S.mary&&!!S.tabs.staff,s:[
+  {t:TG('老闆，瑪麗成為你第一位員工了！員工是店裏的好幫手，我教你怎樣照顧他們。','Boss, Mary is your first staff member! Staff are a great help in the shop. Let me show you how to look after them.'),btn:TEACH},
+  {t:TG('「員工」頁開放了，先點擊進去。','The "Staff" tab is open now. Tap it.'),lb:['點擊「員工」','Tap "Staff"'],sel:[TT('staff')],ok:()=>shOpen('staff')},
+  {t:TG('點擊員工頭像，可以看員工卡。','Tap a staff portrait to see the staff card.'),lb:['員工頭像','Portrait'],sel:['#pane .pcard',TT('staff')],ok:()=>!!S.tutSc},
+  {t:TG('員工有五項能力，數值越高，做得越好。想提升哪一項，就點擊「培訓」，替員工報讀課程。','Staff have five abilities: the higher the number, the better they work. To raise one, tap "Train" and sign them up for a course.'),btn:GOT},
+  {t:TG('員工每月要發薪金，心情太低還會想離開，所以要多留意。員工名額可以在「研究」的「營運」增加，之後也可以到「員工」登報招聘新人。','Staff are paid every month, and a worker in a low mood may want to leave, so keep an eye on them. You can add staff slots in "Lab" under "Biz", and later hire more people from "Staff".'),btn:GOT,end:1}]},
  {k:'goal',ok:()=>!!S.tabs.goal,s:[
   {t:TG('「營運」頁開放了。薪金、食材、舖租等每項支出都有自己的頁面。','The "Biz" tab is open. Wages, groceries, rent and every other cost have their own page.'),lb:['點擊「營運」','Tap "Biz"'],sel:[TT('goal')],ok:()=>shOpen('goal')},
   {t:TG('完成成就可以得到研究點，有空就到「成就」頁看看吧。','Achievements give research points, so drop by "Awards" now and then.'),btn:GOT,end:1}]},
@@ -4772,7 +4785,7 @@ function maryStory(force){if(!force&&(S.mary||S.maryAsk||!(S.year>1||S.month>=2)
  const L={body:'#8a6a4a',pants:'#3a3a4a',hair:'#3a2a20',hs:1,ch:0};
  modal(`${spkBlock({n:T('瑪麗','Mary'),l:L})}<p class="ds">${T('老闆，我真的很喜歡這裏的壽司，也很敬佩你。我很想在這裏工作，可以讓我加入嗎？','Boss, I really love the sushi here, and I admire you so much. I would love to work here. May I join you?')}</p>`,[{t:T('好，請你當廚師','Yes, as a chef'),fn:()=>maryJoin('chef')},{t:T('好，請你當清潔員','Yes, as a cleaner'),fn:()=>maryJoin('clean'),ghost:1},{t:T('讓我再想想','Let me think'),fn:()=>{S.maryAsk=0;S.maryT=gDay()+4;save()}}])}
 function maryJoin(role){role=role||'chef';const s={id:S.nid++,r:role,n:'瑪麗',mary:1,g:1,c:0,l:1,md:92,ab:{cook:30,serve:26,speed:28,clean:role==='clean'?36:18,mgmt:10},pt:{cook:95,serve:80,speed:95,clean:70,mgmt:60}};
- S.staff.push(s);s.sb=salary(s);s.rk=0;S.mary=1;S.maryAsk=0;syncStaff();save();log(role==='clean'?T('瑪麗加入成為清潔員！','Mary joined as a cleaner!'):T('瑪麗加入成為廚師！','Mary joined as a chef!'));
+ S.staff.push(s);s.sb=salary(s);s.rk=0;S.mary=1;S.maryAsk=0;S.tabs.staff=1;if(applyTabs())fitView();syncStaff();save();log(role==='clean'?T('瑪麗加入成為清潔員！','Mary joined as a cleaner!'):T('瑪麗加入成為廚師！','Mary joined as a chef!'));
  const need=role==='chef'&&roleCount('chef')>kCounters().length;
  modal(`${spkBlock({n:T('瑪麗','Mary'),l:{body:'#8a6a4a',pants:'#3a3a4a',hair:'#3a2a20',hs:1,ch:0}})}<p class="ds">${T('太好了！我一定會努力學習，不會讓你失望。','Wonderful! I will study hard and I will not let you down.')}</p><p class="ds">${role==='clean'?T('瑪麗成為了清潔員，從今天起不會再以客人身分光臨。','Mary is now a cleaner and will no longer visit as a guest.'):T('瑪麗成為了廚師，從今天起不會再以客人身分光臨。','Mary is now a chef and will no longer visit as a guest.')}${need?T('<br><b>要再添置一張廚師枱，她才可以開工。</b>','<br><b>Add another chef counter so she can start work.</b>'):''}</p>`)}
 function hireRole(s){if(!S.cands.includes(s))return;const fee=salary(s),open=openRoles();if(!open.length){noSlots();return}
@@ -5282,8 +5295,8 @@ function testPanel(){const B=(k,zh,en)=>`<button class="btn alt" data-tst="${k}"
  <h3>${T('時間','Time')}</h3>${G([B('day','下一日','Next day'),B('month','跳到月尾結算','Jump to month end'),B('sp1','正常速度','Normal speed'),B('sp5','5 倍速度','5× speed')])}
  <h3>${T('存檔','Save')}</h3>${G([B('reset','重設測試存檔','Reset test save')])}`,[{t:T('關閉','Close')}])}
 function testAct(k){const closeP=()=>$('#modal').classList.remove('on');let msg=T('完成','Done');
- if(k==='maryAsk'){S.staff=S.staff.filter(s=>!s.mary);S.mary=0;S.maryAsk=0;S.maryT=0;syncStaff();closeP();maryStory(1);return}
- if(k==='maryReset'){S.staff=S.staff.filter(s=>!s.mary);S.mary=0;S.maryAsk=0;S.maryT=0;syncStaff();msg=T('瑪麗已離開，會再以客人身分出現','Mary is a guest again')}
+ if(k==='maryAsk'){S.staff=S.staff.filter(s=>!s.mary);S.mary=0;S.maryAsk=0;S.maryT=0;if(S.fg)delete S.fg.mary;syncStaff();closeP();maryStory(1);return}
+ if(k==='maryReset'){S.staff=S.staff.filter(s=>!s.mary);S.mary=0;S.maryAsk=0;S.maryT=0;if(S.fg)delete S.fg.mary;if(S.staff.length<=1&&!S.cands.length&&!S.hired)S.tabs.staff=0;applyTabs();syncStaff();msg=T('瑪麗已離開，會再以客人身分出現','Mary is a guest again')}
  if(k==='money')S.money+=1e6;if(k==='fm'){S.fame+=500;S._fp=S.fame}if(k==='rp')S.rp+=500;if(k==='td')S.trend=100;
  if(k.startsWith('shop')){S.shop=+k.slice(4);S.ext=0;if(S.shop>=1){S.ownF.wood=1;S.ownW.wood=1}S.items=S.items.filter(i=>ITEM[i.k].wall?i.y<ROWS():inRoom(i.x,i.y));streetC=null;bgC=null;syncStaff();fitCam();msg=NM(SH())}
  if(k==='ext'&&extTot()<10){if(isBig()){S.shop++;S.ext=0;if(S.shop>=1){S.ownF.wood=1;S.ownW.wood=1}syncStaff()}else S.ext=(S.ext||0)+1;streetC=null;bgC=null;fitCam();extFx={end:clock+6}}
