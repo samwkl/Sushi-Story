@@ -3301,7 +3301,7 @@ function spr(n,fix){let s=SPR[n];if(s)return s;const im=new Image();s=SPR[n]={im
  im.onload=()=>{const w=im.width,h=im.height,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,w,h).data;let x0=w,x1=-1,y1=-1;
   for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(d[(j*w+i)*4+3]>8){if(i<x0)x0=i;if(i>x1)x1=i;if(j>y1)y1=j}
   s.cx=fix?fix[0]:(x0+x1+1)/2;s.by=fix?fix[1]:y1+1;
-  if(/^(char|mary)/.test(n)){const id=x.getImageData(0,0,w,h),a=id.data;for(let i=0;i<a.length;i+=4){if(!a[i+3])continue;const r=a[i],g=a[i+1],b=a[i+2],gr=.3*r+.59*g+.11*b;a[i]=Math.round((gr+(r-gr)*.9)*.86);a[i+1]=Math.round((gr+(g-gr)*.9)*.86);a[i+2]=Math.round((gr+(b-gr)*.9)*.86)}x.putImageData(id,0,0);s.im=c}
+  if(/^(char|mary|leo)/.test(n)){const id=x.getImageData(0,0,w,h),a=id.data;for(let i=0;i<a.length;i+=4){if(!a[i+3])continue;const r=a[i],g=a[i+1],b=a[i+2],gr=.3*r+.59*g+.11*b;a[i]=Math.round((gr+(r-gr)*.9)*.86);a[i+1]=Math.round((gr+(g-gr)*.9)*.86);a[i+2]=Math.round((gr+(b-gr)*.9)*.86)}x.putImageData(id,0,0);s.im=c}
   s.ok=1};
  im.src='assets/sprites/'+n+'.png';return s}
 // game direction 0..3 = +x, +y, -x, -y on the grid = south-east, south-west, north-west, north-east on screen
