@@ -3739,7 +3739,7 @@ function tilePath(g,x,y,i=0){const a=P(x+i,y+i),b=P(x+1-i,y+i),c=P(x+1-i,y+1-i),
 function floorTile(g,x,y,st){
  const n=hash(x,y);
  if(st==='kitchen'){tilePath(g,x,y);g.fillStyle=S.shop?((x+y)%2?'#e9eef0':'#d8dfe3'):((x+y)%2?'#a8a39a':'#9c978d');g.fill();g.strokeStyle='rgba(0,0,0,.12)';g.lineWidth=1;g.stroke();return}
- if(st==='street'){tilePath(g,x,y);g.fillStyle=`hsl(215,8%,${32+n*5}%)`;g.fill();g.strokeStyle='rgba(0,0,0,.2)';g.lineWidth=1;g.stroke();return}
+ if(st==='street'){tilePath(g,x,y);g.fillStyle=`hsl(35,8%,${66+Math.floor(n*3)*2}%)`;g.fill();g.strokeStyle='rgba(0,0,0,.14)';g.lineWidth=1;g.stroke();return}
  tilePath(g,x,y);
  if(st==='concrete'){g.fillStyle='#6b5238';g.fill();g.save();g.clip();
   for(let k=0;k<4;k++){const h=hash(x*7+k,y*3+k),a=P(x,y+k/4),b=P(x+1,y+k/4),c=P(x+1,y+(k+1)/4),d=P(x,y+(k+1)/4);g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.lineTo(c.x,c.y);g.lineTo(d.x,d.y);g.closePath();g.fillStyle=`hsl(${28+h*8},${22+h*10}%,${38+h*14}%)`;g.fill();
@@ -3765,7 +3765,6 @@ function buildBg(){
  const b=roomBox();b.x0=Math.floor(b.x0);b.y0=Math.floor(b.y0);b.x1=Math.ceil(b.x1);b.y1=Math.ceil(b.y1);const bw=b.x1-b.x0,bh=b.y1-b.y0,sc=1;
  const c=document.createElement('canvas');c.width=Math.ceil(bw*sc);c.height=Math.ceil(bh*sc);const g=c.getContext('2d');g.setTransform(sc,0,0,sc,-b.x0*sc,-b.y0*sc);
  const lv=S.shop,cols=COLS(),rows=ROWS();
- for(let x=-1;x<=cols;x++)floorTile(g,x,rows,'street');
  wallSpace(g,'L',len=>wallPaint(g,S.wall,len,1));
  wallSpace(g,'R',len=>wallPaint(g,S.wall,len,0));
  // walls have thickness: a cap along the top and an end face at the front of each wall
