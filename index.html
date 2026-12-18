@@ -1548,9 +1548,11 @@ const SPKL={};let spkN=0;
 function spkCv(l){const id=++spkN;SPKL[id]=l;delete SPKL[id-60];return`<canvas class="spk" width="168" height="168" data-spk="${id}"></canvas>`}
 const spkBlock=w=>`<div class="spkm">${spkCv(w.l)}<b>${w.n}</b></div>`;
 // every small portrait is a zoomed-in front view of the face and shoulders
-function faceIc(g,cw,o,vec){const s=cw/40;g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,cw);g.setTransform(s,0,0,s,cw/2,cw*.42+52*s);(vec?person:personP)(g,0,0,{...o,dir:1});g.restore()}
+// the picture is made exactly as big as it is shown, and every sprite pixel is a whole number of screen pixels, so the pixels stay square and crisp
+function faceIc(g,cw,o,vec,cv){if(cv){const w=Math.round(cv.clientWidth);if(w>8&&cv.width!==w){cv.width=cv.height=w;g=cv.getContext('2d')}cw=cv.width}
+ const s=Math.max(2,Math.round(cw/36));g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,cw);g.imageSmoothingEnabled=false;g.setTransform(s,0,0,s,Math.round(cw/2),Math.round(cw*.46+52*s));(vec?person:personP)(g,0,0,{...o,dir:1});g.restore()}
 function paintSpk(c){const l=SPKL[c.dataset.spk];if(!l)return;const g=c.getContext('2d'),s=c.width/56*1.3;
- if(c.dataset.full){const k=c.height/74;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(k,0,0,k,0,0);personP(g,c.width/k/2+1,68,{...l,dir:1});return}g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);faceIc(g,c.width,l)}
+ if(c.dataset.full){const k=c.height/74;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(k,0,0,k,0,0);personP(g,c.width/k/2+1,68,{...l,dir:1});return}g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);faceIc(g,c.width,l,0,c)}
 function migrateStaff(){dropLv();S.cands=S.cands||[];if(S.clean==null)S.clean=100;S.branches=S.branches||[];
  for(const s of S.staff)if(s.ab&&s.ab.mgmt==null){s.ab.mgmt=Math.round((s.ab.bar||10)*.8)+(s.owner?15:0);delete s.ab.bar}
  for(const s of S.cands)if(s.ab&&s.ab.mgmt==null){s.ab.mgmt=Math.round((s.ab.bar||10)*.8);delete s.ab.bar}
@@ -4271,7 +4273,7 @@ function paintIcons0(){
  document.querySelectorAll('#pane canvas,#mbox canvas,#placeBar canvas').forEach(c=>{if(c.dataset.own)return;if(c.dataset.spk){paintSpk(c);return}const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,96,96);
   if(c.dataset.sup){supIcon(g,c.dataset.sup);return}
   if(c.dataset.ing){ingIcon(g,c.dataset.ing);return}
-  if(c.dataset.bks){const [r,m,pi,cc]=c.dataset.bks.split('|');faceIc(g,c.width,staffLook({r,mgr:+m,pi:pi===''?null:+pi,c:+cc}));return}
+  if(c.dataset.bks){const [r,m,pi,cc]=c.dataset.bks.split('|');faceIc(g,c.width,staffLook({r,mgr:+m,pi:pi===''?null:+pi,c:+cc}),0,c);return}
   if(c.dataset.dish){const d=DISH.find(d=>d.k===c.dataset.dish);dishIcon(g,d);return}
   if(c.dataset.drink){g.setTransform(2,0,0,2,0,0);drinkPic(g,24,40,DRINK.find(d=>d.k===c.dataset.drink),2.2);return}
   if(c.dataset.floor){g.setTransform(1.3,0,0,1.3,0,0);withOrigin(37,20,()=>{for(let y=0;y<2;y++)for(let x=0;x<2;x++)floorTile(g,x-.5,y-.5,c.dataset.floor)});return}
@@ -4282,9 +4284,9 @@ function paintIcons0(){
   if(c.dataset.item&&ITEM[c.dataset.item].wall){withOrigin(22,72,()=>{const a=P(0,0),b=P(1,0);poly(g,[[a.x,a.y],[b.x,b.y],[b.x,b.y-76],[a.x,a.y-76]],'#a87a52');itemParts(g,{k:c.dataset.item,x:0,y:0,l:1,r:1},0).forEach(p=>p.f())});return}
   withOrigin(38.7,c.dataset.item&&BK(c.dataset.item)==='part'?42:32,()=>{
    if(c.dataset.item)itemParts(g,{k:c.dataset.item,x:0,y:0,l:1,r:+(c.dataset.r||1)},0).sort((a,b)=>a.d-b.d).forEach(p=>p.f());
-   if(c.dataset.reg!=null){const [rl,ri]=c.dataset.reg.split(':'),ro=cxShop(rl),r=regList(rl,ro&&ro.reg)[+ri];faceIc(g,c.width,regLook(r),1)}
+   if(c.dataset.reg!=null){const [rl,ri]=c.dataset.reg.split(':'),ro=cxShop(rl),r=regList(rl,ro&&ro.reg)[+ri];faceIc(g,c.width,regLook(r),1,c)}
    if(c.dataset.staff){const cid=String(c.dataset.staff).replace('cand',''),cnd=String(c.dataset.staff).startsWith('cand');let st=(cnd?S.cands.find(s=>s.id==cid):S.staff.find(s=>s.id==c.dataset.staff))||{r:c.dataset.staff,c:2};if(c.dataset.asr)st={...st,r:c.dataset.asr};const q=P(.5,.5);
-     faceIc(g,c.width,{staff:1,...staffLook(st,cnd)})}
+     faceIc(g,c.width,{staff:1,...staffLook(st,cnd)},0,c)}
   })});
 }
 const btn=(act,label,cost,extra='',cls='')=>`<button class="btn ${cls}" data-act="${act}" ${extra} ${cost!=null?`data-cost="${cost}"`:''}>${label}</button>`;
