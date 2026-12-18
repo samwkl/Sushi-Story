@@ -4918,7 +4918,7 @@ function maryScene(btns){if(document.getElementById('cs'))return;
   g.drawImage(wallC,0,fy-WALL);
   for(let y=fy,i=0;y<lh;y+=8,i++){let x=-((i*37)%29);while(x<lw){const w=26+((x*7+i*13)%22),h=(x*31+i*17)%5;g.fillStyle=['#7a5632','#6b4a2a','#835d37','#5f4126','#74502d'][h];g.fillRect(x,y,w,7);g.fillStyle='#3d2817';g.fillRect(x,y,w,1);g.fillRect(x+w-1,y,1,7);if(h===3){g.fillStyle='#2a1a0e';g.fillRect(x+8,y+3,4,1)}x+=w}}
   g.fillStyle='#3a2a1c';g.fillRect(0,fy,lw,2);
-  if(!o.zoom)dr(g,spr('furn_table_1',FT_ANC[1]),lw*.15,fy+50),dr(g,spr('furn_chair_3',FC_ANC[3]),lw*.15+22,fy+44,0,FSCC);
+
   const cx=lw*(o.zoom?.78:.76);dr(g,spr('leo_walk_7_0',LEO_ANC[7]),cx,fy+(lh-fy)*.62);
   const wk=o.walk?Math.min(1,now/3):1,mv=wk<1,mx=-20+(lw*(o.zoom?.42:.44)+20)*wk;
   dr(g,o.bf>=0?spr('mary_bow_'+o.bf,[55,87]):spr('char_walk_1_'+(mv?Math.floor(now*8)%8:0),WALK_ANC[1]),mx,fy+(lh-fy)*.62+(o.bob||0),0);
