@@ -4898,30 +4898,35 @@ function maryScene(btns){if(document.getElementById('cs'))return;
  root.innerHTML='<canvas style="flex:1;width:100%;min-height:0;display:block"></canvas><div style="background:#1d140d;border-top:4px solid #3a2a1c;padding:14px 16px 18px;color:#f3e7d1;min-height:128px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;gap:12px;align-items:flex-start"><canvas class="csp" width="120" height="120" style="width:120px;height:120px;flex:none;border:3px solid #3a2a1c;background:#2a1c13;display:none"></canvas><div style="flex:1;min-width:0"><b class="csn" style="color:#e8b56a;font-size:15px"></b><div class="cst" style="font-size:16px;line-height:1.6;min-height:52px"></div></div></div><div class="csb" style="display:flex;flex-direction:column;gap:8px"></div></div>';
  document.body.appendChild(root);setTimeout(()=>root.style.opacity=1,30);
  const mc=root.querySelector('canvas'),cp=root.querySelector('.csp'),$n=root.querySelector('.csn'),$t=root.querySelector('.cst'),$b=root.querySelector('.csb');
- // the real shop is the set: the camera moves to the owner's chef counter and the game's own picture is shown
- const sv={x:cam.x,y:cam.y,z:cam.z};window.csHold=1;
- const ow=chefs.find(a=>a.s&&a.s.owner)||chefs[0],ob=ow?{x:ow.x,y:ow.y}:(kCounters()[0]?{x:kCounters()[0].x,y:kCounters()[0].y}:{x:2,y:2});
- let tg={x:ob.x-1.6,y:ob.y+1.6};for(const[dx,dy]of[[.2,2.2],[-2,2],[-1.6,1.6],[0,2.2],[1.3,1.3]]){const x=ob.x+dx,y=ob.y+dy;if(x>.5&&y>.5&&x<COLS()-.5&&y<ROWS()-.5&&!itemAt(Math.floor(x),Math.floor(y))){tg={x,y};break}}
- const cmid=P((ob.x+tg.x)/2,(ob.y+tg.y)/2),Z=Math.max(1.6,Math.min(2.8,W/330));
- let T0=Date.now(),li=-1,lt=0,done=0,alive=1,bowT=0;
- const finish=()=>{alive=0;window.csHold=0;cam.x=sv.x;cam.y=sv.y;cam.z=sv.z;root.remove()};
+ let T0=Date.now(),li=-1,lt=0,done=0,alive=1,bowT=0,wallC=null,wallW=0;window.csHold=1;
+ const finish=()=>{alive=0;window.csHold=0;root.remove()};
  const next=()=>{if(li>=0&&Date.now()-lt<LN[li][1].length*45){lt=0;return}li++;if(li>=LN.length){li=LN.length-1;showBtns();return}lt=Date.now();$n.textContent=LN[li][0];if(li===LN.length-1)bowT=Date.now()+400};
  function showBtns(){if(done)return;done=1;$b.innerHTML='';for(const b of btns){const e=document.createElement('button');e.textContent=b.t;e.style.cssText='border:3px solid #2a1d14;padding:10px;font-size:15px;font-weight:700;cursor:pointer;color:'+(b.ghost?'#f3e7d1':'#2a1d14')+';background:'+(b.ghost?'#3a2a1c':'#e8b56a');e.onclick=ev=>{ev.stopPropagation();root.style.opacity=0;bowT=Date.now();setTimeout(()=>{finish();b.fn&&b.fn()},900)};$b.appendChild(e)}}
  root.onclick=()=>{if(!done)next()};
- setTimeout(next,2600);
+ setTimeout(next,3000);
  function frame(){if(!alive)return;const now=(Date.now()-T0)/1000;
   let sp=0,tk=0;if(li>=0){const L=LN[li][1],n=Math.min(L.length,Math.floor((Date.now()-lt)/45));$t.textContent=L.slice(0,lt?n:L.length);sp=LN[li][2];tk=!!lt&&n<L.length}
   {const k=sp==='m'?'mary_front':sp==='l'?'leo_front':'';cp.style.display=k?'block':'none';if(k){const s=spr(k);if(s.ok){const c=cp.getContext('2d');c.imageSmoothingEnabled=false;c.clearRect(0,0,120,120);c.drawImage(s.im,30,16,40,40,0,0,120,120);if(tk){const f=[0,1,2,1][Math.floor(Date.now()/110)%4],my=sp==='m'?40:42;if(f){c.fillStyle=f===2?'#4a1f1f':'#7a3b3b';c.fillRect(19*3,(my-16)*3,3*3,f===2?6:3)}}}}}
   const bk=Date.now()-bowT,bow=bowT&&bk>0&&bk<1500?.3*Math.sin(Math.PI*bk/1500):0,bob=tk&&Math.floor(now*7)%2?-1:0;
   const cw=mc.clientWidth,ch=mc.clientHeight;
   if(cw&&ch){if(mc.width!==cw||mc.height!==ch){mc.width=cw;mc.height=ch}
-   const e=Math.min(1,now/1.4),k=e*e*(3-2*e);cam.z=sv.z+(Z-sv.z)*k;cam.x=sv.x+(cmid.x-(0)-sv.x)*k;cam.y=sv.y+((cmid.y+(H/2-ch*.56)/Z)-sv.y)*k;
-   draw();const g=mc.getContext('2d');g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.fillStyle='#120c08';g.fillRect(0,0,cw,ch);g.drawImage(cv,0,0,cv.width,Math.min(cv.height,ch*DPR),0,0,cw,Math.min(ch,cv.height/DPR));
-   const wx=(px)=>(px-cam.x)*cam.z+W/2,wy=(py)=>(py-cam.y)*cam.z+H/2;
-   const wk=Math.max(0,Math.min(1,(now-.6)/2.6)),mv=wk<1,tp=P(tg.x,tg.y),sx=wx(tp.x)-(1-wk)*cw*.8,sy=wy(tp.y),s=spr('char_walk_1_'+(mv?Math.floor(now*8)%8:0),WALK_ANC[1]);
-   if(s.ok){g.save();g.translate(Math.round(sx),Math.round(sy+(sp==='m'&&!mv?bob:0)*cam.z));if(!mv&&bow)g.rotate(bow);g.scale(cam.z,cam.z);g.imageSmoothingEnabled=false;g.drawImage(s.im,-s.cx,-s.by);g.restore()}
-   const vg=g.createRadialGradient(cw/2,ch*.5,ch*.25,cw/2,ch*.5,Math.max(cw,ch)*.75);vg.addColorStop(0,'rgba(20,10,0,0)');vg.addColorStop(1,'rgba(20,10,0,.55)');g.fillStyle=vg;g.fillRect(0,0,cw,ch);g.fillStyle='rgba(255,170,80,.07)';g.fillRect(0,0,cw,ch);
-   g.fillStyle='#000';g.fillRect(0,0,cw,ch*.07);g.fillRect(0,ch*.93,cw,ch*.07)}
+   const g=mc.getContext('2d'),sc=Math.max(2,Math.floor(cw/260)),lw=Math.ceil(cw/sc),lh=ch/sc;g.setTransform(sc,0,0,sc,0,0);g.imageSmoothingEnabled=false;g.fillStyle='#120c08';g.fillRect(0,0,lw,lh);
+   const fy=Math.round(Math.min(lh*.62,WALL+lh*.1));
+   // the shop's own old plaster wall and worn plank floor
+   if(!wallC||wallW!==lw){wallC=document.createElement('canvas');wallC.width=lw;wallC.height=WALL;wallPaint(wallC.getContext('2d'),'shabby',lw,0);wallW=lw}
+   g.drawImage(wallC,0,fy-WALL);
+   for(let y=fy,i=0;y<lh;y+=8,i++){let x=-((i*37)%29);while(x<lw){const w=26+((x*7+i*13)%22),h=(x*31+i*17)%5;g.fillStyle=['#7a5632','#6b4a2a','#835d37','#5f4126','#74502d'][h];g.fillRect(x,y,w,7);g.fillStyle='#3d2817';g.fillRect(x,y,w,1);g.fillRect(x+w-1,y,1,7);if(h===3){g.fillStyle='#2a1a0e';g.fillRect(x+8,y+3,4,1)}x+=w}}
+   g.fillStyle='#3a2a1c';g.fillRect(0,fy,lw,2);
+   const gl=g.createRadialGradient(lw*.5,fy-WALL*.7,4,lw*.5,fy-WALL*.7,lw*.55);gl.addColorStop(0,'rgba(255,200,120,.22)');gl.addColorStop(1,'rgba(255,200,120,0)');g.fillStyle=gl;g.fillRect(0,0,lw,lh);
+   const dr=(s,x,y,rot,sz)=>{if(s&&s.ok){g.save();g.translate(Math.round(x),Math.round(y));if(rot)g.rotate(rot);if(sz)g.scale(sz,sz);g.drawImage(s.im,-s.cx,-s.by);g.restore()}};
+   // real furniture sprites from the shop: a table and chair, and the chef counter with the owner behind it
+   dr(spr('furn_table_1',FT_ANC[1]),lw*.17,fy+50);dr(spr('furn_chair_3',FC_ANC[3]),lw*.17+22,fy+44,0,FSCC);
+   const cx=lw*.74;dr(spr('leo_walk_7_0',LEO_ANC[7]),cx,fy+24+(sp==='l'?bob:0));
+   dr(spr('furn_kc_1',FKC_ANC[1]),cx,fy+34,0,FKC_S);
+   const wk=Math.min(1,now/3),mv=wk<1,mx=-20+(lw*.44+20)*wk;
+   dr(spr('char_walk_1_'+(mv?Math.floor(now*8)%8:0),WALK_ANC[1]),mx,fy+(lh-fy)*.62+(sp==='m'&&!mv?bob:0),!mv?bow:0);
+   const vg=g.createRadialGradient(lw/2,lh*.5,lh*.3,lw/2,lh*.5,Math.max(lw,lh)*.7);vg.addColorStop(0,'rgba(20,10,0,0)');vg.addColorStop(1,'rgba(20,10,0,.5)');g.fillStyle=vg;g.fillRect(0,0,lw,lh);
+   g.fillStyle='#000';g.fillRect(0,0,lw,lh*.06);g.fillRect(0,lh*.94,lw,lh*.06)}
   requestAnimationFrame(frame)}
  frame()}
 function maryStory(force){if(!force&&(S.mary||S.maryAsk||S.maryLeft||!(S.year>1||S.month>=2)||quiet()||(S.maryT&&gDay()<S.maryT)))return;S.maryAsk=1;
