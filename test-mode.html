@@ -5033,7 +5033,7 @@ function storyScene(btns){if(document.getElementById('cs'))return;csStyle();
   {pg:6,k:'rep',w:1,x:T('老師傅……我想把這間店繼續開下去，可是我什麼都不懂。','Master... I want to keep this shop going, but I do not know anything at all.')},
   {pg:7,k:'om',w:1,nm:T('老師傅','Old Master'),x:T('我看見了你的熱情與抱負。我有五十多年的經驗，你的故事也深深打動了我。','I can see your passion and your ambition. I have more than fifty years of experience, and your story has moved me deeply.')},
   {pg:7,k:'omg',w:1,nm:T('老師傅','Old Master'),x:T('我願意用餘下的人生指引你，把壽司的精神傳承給你，助你建立屬於你的壽司帝國。','I will spend the rest of my life guiding you and passing the spirit of sushi on to you, to help you build your own sushi empire.')}];
- const root=document.createElement('div');root.id='cs';root.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(12,7,2,.62);opacity:0;transition:opacity .6s;color:#111';
+ const root=document.createElement('div');root.id='cs';root.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#0c0702;opacity:0;transition:opacity .6s;color:#111';
  root.innerHTML='<div class="cs-win"><div class="pgs" style="flex:1;position:relative;min-height:0;margin:10px 10px 0"></div><div class="csb" style="display:flex;flex-direction:column;gap:8px;padding:10px 12px 16px;min-height:44px"><div class="csh" style="text-align:center;font-size:12px;font-weight:700;color:#6b5a3e">'+T('輕觸畫面，顯示下一格','Tap for the next panel')+'</div></div></div>';
  document.body.appendChild(root);setTimeout(()=>root.style.opacity=1,30);
  const pgs=root.querySelector('.pgs'),$b=root.querySelector('.csb'),G=['1.3fr 1fr 1fr','1fr','1.2fr 1fr','1fr 1fr','1fr 1fr','1.2fr 1fr','1.3fr 1fr 1fr','1fr 1fr'],PG=[];
