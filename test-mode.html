@@ -5527,7 +5527,7 @@ addEventListener('keydown',e=>{
  if(e.key==='r'||e.key==='R'){if(placing||moving)turnPlan();else if(sel)rotateSel(sel)}
  if(e.key==='+'||e.key==='=')zoomAt(W/2,H/2,1.25);if(e.key==='-')zoomAt(W/2,H/2,.8);
 });
-$('#reset').onclick=()=>modal(T('<h2>重新開始？</h2><p>所有進度（包括成就）將被刪除，且無法復原。</p>','<h2>Restart?</h2><p>All progress, including achievements, will be deleted. This cannot be undone.</p>'),[{t:T('刪除並重新開始','Delete and restart'),fn:()=>{S=fresh({lang:S.lang,seen:1,acc:S.acc});migrate2();resetRuntime();applyTabs();save();render();welcome()}},{t:T('取消','Cancel')}]);
+$('#reset').onclick=()=>modal(T('<h2>重新開始？</h2><p>所有進度（包括成就）將被刪除，且無法復原。</p>','<h2>Restart?</h2><p>All progress, including achievements, will be deleted. This cannot be undone.</p>'),[{t:T('刪除並重新開始','Delete and restart'),fn:()=>{S=fresh({lang:S.lang,seen:1,acc:S.acc});migrate2();resetRuntime();applyTabs();save();render();openSet(1)}},{t:T('取消','Cancel')}]);
 function fitView(){const r=cv.getBoundingClientRect();W=Math.max(300,r.width);H=Math.max(300,r.height);document.documentElement.style.setProperty('--bot',$('#bottom').offsetHeight+'px');setPix()}
 addEventListener('resize',()=>{fitView();fitCam()});
 // the old master's box changes height with each step: the list leaves exactly that much room
