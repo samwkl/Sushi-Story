@@ -5024,7 +5024,7 @@ function storyScene(btns){if(document.getElementById('cs'))return;csStyle();
   {pg:3,k:'sad',x:T('短短半年，我便失去了他們兩個。','In only six months, I had lost them both.')},
   {pg:3,k:'paper',x:T('留給我的，只有這間殘舊的小店，和一份還未到期的租約。','All they left me is this shabby little shop and a lease that still has time to run.')},
   {pg:4,k:'coin',x:T('還有 ¥800 積蓄。','And ¥800 in savings.')},
-  {pg:4,k:'dawn',x:T('可是第二天清晨，陽光還是照進了小店。','But the next morning, the sun still came through the shop window.')},
+  {pg:5,k:'dawn',x:T('可是第二天清晨，陽光還是照進了小店。','But the next morning, the sun still came through the shop window.')},
   {pg:5,k:'vow',w:1,x:T('他們未做完的，就由我做下去。總有一天，我要把它變成全城最好的壽司店！','What they could not finish, I will carry on. One day it will be the best sushi shop in town!')},
   {pg:5,k:'ask',w:1,x:T('可是……究竟應該從哪裏開始呢？','But... where do I even start?')},
   {pg:6,k:'meet',x:T('就在這時，一位老師傅笑着推門走了進來，向我揮手。','Just then, an old master pushed the door open with a smile and waved at me.')},
@@ -5033,7 +5033,7 @@ function storyScene(btns){if(document.getElementById('cs'))return;csStyle();
  const root=document.createElement('div');root.id='cs';root.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(12,7,2,.62);opacity:0;transition:opacity .6s;color:#111';
  root.innerHTML='<div class="cs-win"><div class="pgs" style="flex:1;position:relative;min-height:0;margin:10px 10px 0"></div><div class="csb" style="display:flex;flex-direction:column;gap:8px;padding:10px 12px 16px;min-height:44px"><div class="csh" style="text-align:center;font-size:12px;font-weight:700;color:#6b5a3e">'+T('輕觸畫面，顯示下一格','Tap for the next panel')+'</div></div></div>';
  document.body.appendChild(root);setTimeout(()=>root.style.opacity=1,30);
- const pgs=root.querySelector('.pgs'),$b=root.querySelector('.csb'),G=['1.3fr 1fr 1fr','1fr','1.2fr 1fr','1fr 1fr 1fr','1fr 1fr','1.2fr 1fr','1.3fr 1fr 1fr'],PG=[];
+ const pgs=root.querySelector('.pgs'),$b=root.querySelector('.csb'),G=['1.3fr 1fr 1fr','1fr','1.2fr 1fr','1fr 1fr','1fr','1.3fr 1fr 1fr','1.3fr 1fr 1fr'],PG=[];
  for(let p=0;p<G.length;p++){const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;display:'+(p?'none':'grid')+';gap:8px;grid-template-columns:1fr;grid-template-rows:'+G[p];pgs.appendChild(d);PG.push(d)}
  for(const b of BT){const e=document.createElement('div');e.className='cs-pn';e.innerHTML='<canvas></canvas>'+(b.w?'<div class="cs-bub"></div><div class="cs-nm">'+(b.nm||O)+'</div>':'<div class="cs-cap"></div>');PG[b.pg].appendChild(e);b.el=e;b.cv=e.querySelector('canvas');b.bb=e.querySelector('.cs-bub,.cs-cap')}
  let T0=Date.now(),bi=-1,lt=0,done=0,alive=1,pgNow=0,wallC=null,wallW=0;window.csHold=1;
@@ -5078,16 +5078,24 @@ function storyScene(btns){if(document.getElementById('cs'))return;csStyle();
     drs(g,spr('mem_bed_'+(sl?3:1),[50,90]),bx,by,s);
     if(sl){for(let k=0;k<6;k++){const q=((e*.18+k*.17)%1),x=bx+Math.sin(q*6+k)*s*12+(k-3)*s*3,y=by-s*30-q*ch*.6,gr=g.createRadialGradient(x,y,0,x,y,6*s);gr.addColorStop(0,'rgba(255,255,255,'+(.9*Math.sin(q*3.14))+')');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(x-6*s,y-6*s,12*s,12*s)}}
     memFx(g,cw,ch,e,sl?.2:.05)}
-   else if(b.k==='om'){rays(g,cw,ch,'#e8dcc4','#d9c9a8');const sp=spr('oldm_front_'+(Math.floor(Date.now()/130)%8));if(sp.ok){const s=Math.max(2,Math.floor(Math.min(cw/40,ch*.78/40))),ox=Math.round((cw-40*s)/2),oy=ch-40*s;g.drawImage(sp.im,30,19,40,40,ox,oy,40*s,40*s)}}
+   else if(b.k==='om'){rays(g,cw,ch,'#e8dcc4','#d9c9a8');const sp=spr('oldm_front_0');if(sp.ok){const s=Math.max(2,Math.floor(Math.min(cw/40,ch*.78/40))),ox=Math.round((cw-40*s)/2),oy=ch-40*s;g.drawImage(sp.im,30,19,40,40,ox,oy,40*s,40*s)}}
    else if(b.k==='mem'){rays(g,cw,ch,'#ffe9c4','#ffd9a0');const s=Math.max(2,Math.floor(ch*.84/62)),by=ch-4;drs(g,spr('par_dad',[55.5,86]),cw*.38,by,s);drs(g,spr('par_mom',[50,81]),cw*.62,by,s);glow(g,cw,ch,cw/2,ch*.5,cw*.6,.25,'255,230,160');for(let k=0;k<7;k++){const t=(now*.5+k*.37)%1;g.fillStyle='rgba(255,255,255,'+(1-t)+')';g.fillRect(Math.round(cw*(.2+k*.1)),Math.round(ch*(.7-t*.55)),4,4)}}
    else if(b.k==='paper'){px(g,0,0,cw,ch,'#6b4a2a');for(let y=0;y<ch;y+=16)px(g,0,y,cw,2,'#5a3d22');const pw=Math.min(cw*.5,ch*1.1),ph=ch*.78,x0=(cw-pw)/2,y0=ch*.14;g.save();g.translate(cw/2,ch*.55);g.rotate(-.04);g.translate(-cw/2,-ch*.55);px(g,x0+4,y0+4,pw,ph,'rgba(0,0,0,.3)');px(g,x0,y0,pw,ph,'#f7f1df');px(g,x0,y0,pw,3,'#111');g.fillStyle='#111';g.font='900 '+Math.round(ph*.14)+'px "Noto Sans HK",sans-serif';g.textAlign='center';g.textBaseline='top';g.fillText(T('租約','LEASE'),cw/2,y0+ph*.08);for(let k=0;k<5;k++)px(g,x0+pw*.1,y0+ph*(.38+k*.11),pw*(k===4?.5:.8),2,'#8a8a8a');g.strokeStyle='#c4452f';g.lineWidth=3;const sx=x0+pw*.78,sy=y0+ph*.8,sr=ph*.1;g.beginPath();g.arc(sx,sy,sr,0,7);g.stroke();px(g,sx-sr*.5,sy-2,sr,4,'#c4452f');g.restore()}
-   else if(b.k==='coin'){rays(g,cw,ch,'#ffe9a8','#ffd86b');const u=Math.max(2,Math.floor(Math.min(cw/104,ch/60))),cx=Math.round(cw/2),by=Math.round(ch-16*u),R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(cx+x*u),Math.round(by+y*u),Math.round(w*u),Math.round(h*u))};
-    // an open cash drawer seen from above and the front: dark inside, eight 100-yen notes lying in it, a wooden front with a brass handle
-    g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(cx,by+1*u,50*u,4*u,0,0,7);g.fill();
-    R(-48,-40,96,6,'#3a2414');R(-48,-34,96,26,'#4a2f1a');R(-48,-34,96,2,'#2a190d');R(-48,-8,96,2,'#2a190d');R(-1,-34,2,26,'#2a190d');
-    for(let k=0;k<8;k++){const nx=-45+k*8.6,ny=-33+(k%2)*3+Math.sin(now*2.2+k)*.5;R(nx,ny,30,15,'#2a190d');R(nx+.6,ny+.6,28.8,13.8,k%2?'#cfe2a8':'#bfd896');R(nx+1.6,ny+1.6,26.8,11.8,k%2?'#dcebbc':'#cde3a4');R(nx+2,ny+2,3,3,'#6f8f5a');R(nx+25,ny+10,3,3,'#6f8f5a');R(nx+9,ny+4,12,7,'#7d9d66');R(nx+10,ny+5,10,5,k%2?'#dcebbc':'#cde3a4');R(nx+13,ny+6.5,4,2.5,'#6f8f5a')}
-    R(-52,-8,104,22,'#2a190d');R(-51,-7,102,20,'#9a6a3c');R(-51,-7,102,3,'#b98552');R(-51,10,102,3,'#7a5028');R(-12,-1,24,5,'#2a190d');R(-11,-.5,22,4,'#e2cf86');R(-11,-.5,22,1.4,'#f6ebb4');
-    g.fillStyle='#111';g.font='900 '+Math.round(6*u)+'px "Noto Sans HK",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('¥100 × 8',cx,Math.round(by+8*u))}
+   else if(b.k==='coin'){const e=cur?(Date.now()-lt)/1000:99,a0=Math.min(1,Math.max(0,(e-.4)/1.3)),a=a0*a0*(3-2*a0),u=Math.max(2,Math.floor(Math.min(cw/112,ch/84))),cx=Math.round(cw/2),by=Math.round((ch-68*u)/2+58*u),R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(cx+x*u),Math.round(by+y*u),Math.round(w*u),Math.round(h*u))};
+    // a bedroom: bed behind a small wooden bedside table; a hand pulls the drawer open and eight 100-yen notes lie inside
+    g.fillStyle='#eadfc9';g.fillRect(0,0,cw,ch);g.fillStyle='#bd8f5c';g.fillRect(0,Math.round(by+10*u),cw,ch);g.fillStyle='#a67a49';g.fillRect(0,Math.round(by+10*u),cw,Math.max(2,u));
+    R(-70,-70,140,16,'#f4ecdc');R(-70,-56,140,3,'#e1d4ba');R(-58,-88,34,20,'#f7f1e2');R(-58,-88,34,2,'#fff');R(-18,-86,30,18,'#f1e9d6');R(16,-88,40,20,'#2c4f9c');for(let i=0;i<5;i++)for(let j=0;j<3;j++)R(19+i*7.4,-85+j*6,3,3,'#8fb0ee');
+    g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(cx,Math.round(by+10*u),56*u,3*u,0,0,7);g.fill();
+    R(-50,-56,100,5,'#d6a96e');R(-50,-56,100,1.4,'#ecc88f');R(-50,-51,100,43,'#a87a4a');R(-50,-51,2,57,'#d8c27a');R(-46,-8,92,14,'#9a6c3c');R(-46,-8,92,1.5,'#7a5028');R(-44,6,5,5,'#7a5028');R(39,6,5,5,'#7a5028');
+    R(-44,-46,88,38,'#2a190d');
+    const pt=-46+a*26,ph=22+(1-a)*16;
+    R(-44,-46,88,6,'#3a2414');R(-44,-40,88,Math.max(0,pt+40),'#5a3b20');
+    if(a>.05){const sway=a>=1?Math.sin(e*1.6)*.35:0;for(let r=0;r<2;r++)for(let k=0;k<4;k++){const nx=-43+k*21.4+r*4,ny=pt-27+r*7+(k%2)*1.5+sway,fl=(k+r)%2;R(nx,ny,26,12,'#2a190d');R(nx+.6,ny+.6,24.8,10.8,fl?'#cfe2a8':'#bfd896');R(nx+1.6,ny+1.6,22.8,8.8,fl?'#dcebbc':'#cde3a4');R(nx+2,ny+2,3,3,'#6f8f5a');R(nx+21,ny+7,3,3,'#6f8f5a');R(nx+8,ny+3.5,10,5,'#7d9d66');R(nx+9,ny+4.5,8,3,fl?'#dcebbc':'#cde3a4')}}
+    R(-48,pt,96,ph,'#2a190d');R(-47,pt+1,94,ph-2,'#b98552');R(-47,pt+1,94,2.5,'#d29d68');R(-47,pt+ph-3,94,2,'#8a5c30');
+    R(-12,pt+7,24,5,'#2a190d');R(-11,pt+7.6,22,3.8,'#e2cf86');R(-11,pt+7.6,22,1.3,'#f6ebb4');
+    const sk='#e6b88e',sh='#c58f66';R(38,pt+2,40,14,'#2a190d');R(38,pt+3,40,12,'#f5f5f5');R(37,pt+2,3,14,'#d9d9d9');R(22,pt+5,17,9,sh);R(22,pt+5,17,7.5,sk);R(8,pt+2,18,14,'#2a190d');R(9,pt+3,16,12,sk);
+    for(let i=0;i<4;i++){R(-12,pt+3.5+i*3.4,24,3.6,'#2a190d');R(-11,pt+4+i*3.4,22,2.6,i%2?sk:'#ecc19a');R(-11,pt+5.8+i*3.4,22,.8,sh);R(-11,pt+4.3+i*3.4,2.2,2,'#f6dcc2')}
+    R(0,pt-3,18,5,'#2a190d');R(1,pt-2.2,16,3.4,sk);R(1,pt-2.2,3,2.4,'#f6dcc2')}
    else{const sp=spr('leo_front'),pal={rep:['#e8dcc4','#d9c9a8'],lone:['#3a465e','#2f3a50'],sad:['#9fb4c4','#86a0b3'],vow:['#ffd37a','#f7b955'],ask:['#e8dcc4','#d9c9a8']}[b.k];rays(g,cw,ch,pal[0],pal[1]);
     if(sp.ok){const s=Math.max(2,Math.floor(Math.min(cw/40,ch*.78/40))),ox=Math.round((cw-40*s)/2),oy=ch-40*s;g.drawImage(sp.im,30,16,40,40,ox,oy,40*s,40*s);
      if(b.k==='sad'||b.k==='lone'){const q=(x,y,c)=>{g.fillStyle=c;g.fillRect(ox+(x-30)*s,oy+(y-16)*s,s,s)},ty=Math.floor((now%2.4)/2.4*6);if(ty<5){q(43,40+ty,'#bfe6ff');q(43,39+ty,'#fff')}}
