@@ -5070,9 +5070,9 @@ function storyScene(btns){if(document.getElementById('cs'))return;csStyle();
      for(let yy=y0+wh;yy<ch*.46;yy+=wh*2.2)for(let xx=x0+ww*.8;xx<x1-ww*1.5;xx+=ww*1.9){g.fillStyle=((Math.floor(xx)*7+Math.floor(yy)*3)%5)<2?'#ffe9a8':'#dfe6f2';g.fillRect(Math.round(xx),Math.round(yy),ww,wh)}}
     poly('#c9ced9',[[0,up(0)-ch*.07],[cw,up(cw)-ch*.07],[cw,up(cw)],[0,up(0)]]);poly('#8a91a6',[[0,up(0)],[cw,up(cw)],[cw,lo(cw)],[0,lo(0)]]);poly('#a7aebf',[[0,lo(0)],[cw,lo(cw)],[cw,ch],[0,ch]]);
     g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.moveTo(0,up(0));g.lineTo(cw,up(cw));g.lineTo(cw,up(cw)+3);g.lineTo(0,up(0)+3);g.fill();
-    g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=3;g.setLineDash([22,26]);g.lineDashOffset=-e*30;g.beginPath();g.moveTo(0,ce(0));g.lineTo(cw,ce(cw));g.stroke();g.setLineDash([]);
+    g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=3;g.setLineDash([22,26]);g.lineDashOffset=0;g.beginPath();g.moveTo(0,ce(0));g.lineTo(cw,ce(cw));g.stroke();g.setLineDash([]);
     const lx=cw*.16,ly=up(lx)-ch*.01;g.fillStyle='#4a5160';g.fillRect(Math.round(lx),Math.round(ly-ch*.3),Math.max(3,s),Math.round(ch*.3));g.fillRect(Math.round(lx),Math.round(ly-ch*.3),Math.round(cw*.05),Math.max(3,s));glow(g,cw,ch,lx+cw*.05,ly-ch*.29,cw*.28,.35,'255,226,150');
-    const th=1.9,u=Math.min(1,e/th),dx=cw*.66,dy=ce(dx)+ch*.03,ex=dx-44*s,ey=dy+ch*.05,k=.305*ch/cw,tx=ex-(1-u)*90*s,ty=ey+(1-u)*90*s*k,tf=e<th?0:Math.min(8,1+Math.floor((e-th)/.13)),df=e<th?Math.floor(e*3)%2:Math.min(8,2+Math.floor((e-th)/.2));
+    const th=1.9,u=Math.min(1,e/th),dx=cw*.66,dy=ce(dx)+ch*.03,ex=dx-44*s+cw*.05,ey=dy+ch*.15,k=.305*ch/cw,tx=ex-(1-u)*90*s,ty=ey+(1-u)*90*s*k,tf=e<th?0:Math.min(8,1+Math.floor((e-th)/.13)),df=e<th?Math.floor(e*3)%2:Math.min(8,2+Math.floor((e-th)/.2));
     drs(g,spr('mem_dad_'+df,[56,84]),dx,dy,s*.7);drs(g,spr('mem_truck_'+tf,[50,87]),tx,ty,s);memFx(g,cw,ch,e,0)}
    else if(b.k==='sick'||b.k==='sleep'){const e=cur?(Date.now()-lt)/1000:99,sl=b.k==='sleep',s=Math.max(2,Math.floor(ch*.8/90)),bx=cw/2,by=ch*.9;memBg(g,cw,ch,e,sl?'#7f8fb2':'#b4bfd2');
     drs(g,spr('mem_bed_'+(sl?3:1),[50,90]),bx,by,s);
