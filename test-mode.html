@@ -1611,6 +1611,7 @@ function faceIc(g,cw,o,vec,cv){if(cv){const w=Math.round(cv.clientWidth);if(w>8&
   if(own){const t=spr('leo_front');if(t.ok){const sw=cw/s;g.drawImage(t.im,50-sw/2,16,sw,sw,0,0,cw,cw);g.restore();return}}
   else if(mary){const t=spr('mary_front');if(t.ok){const sw=cw/s;g.drawImage(t.im,50-sw/2,16,sw,sw,0,0,cw,cw);g.restore();return}}}g.setTransform(s,0,0,s,Math.round(cw/2),Math.round(cw*.46+52*s));(vec?person:personP)(g,0,0,{...o,dir:1});g.restore()}
 function paintSpk(c){const l=SPKL[c.dataset.spk];if(!l)return;const g=c.getContext('2d'),s=c.width/56*1.3;
+ if(l.oldm){const sp=spr('oldm_front_0');if(!sp.ok){setTimeout(()=>c.isConnected&&paintSpk(c),250);return}const w=Math.round(c.clientWidth);if(w>8&&c.width!==w){c.width=c.height=w}g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.imageSmoothingEnabled=false;const k=Math.max(1,Math.floor(c.width/36)),sw=Math.floor(c.width/k);g.drawImage(sp.im,50-sw/2,19+20-sw/2+2,sw,sw,Math.round((c.width-sw*k)/2),Math.round((c.height-sw*k)/2),sw*k,sw*k);return}
  if(c.dataset.full){const k=c.height/74;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(k,0,0,k,0,0);personP(g,c.width/k/2+1,68,{...l,dir:1});return}g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);faceIc(g,c.width,l,0,c)}
 function migrateStaff(){dropLv();S.cands=S.cands||[];if(S.clean==null)S.clean=100;S.branches=S.branches||[];
  for(const s of S.staff)if(s.ab&&s.ab.mgmt==null){s.ab.mgmt=Math.round((s.ab.bar||10)*.8)+(s.owner?15:0);delete s.ab.bar}
@@ -4539,13 +4540,13 @@ function renameDish(k,first){const d=DISH.find(x=>x.k===k),sg=dishSugs(d);
  renameBox(first?T('為新菜式命名','Name your new dish'):T('重新命名菜式','Rename dish'),T(`原名：${d.n}。名稱會顯示在餐牌上。`,`Default name: ${d.e}. This name shows on your menu.`),first?sg[0]:NM(d),sg,v=>{S.dname=S.dname||{};if(v)S.dname[k]=v;else delete S.dname[k]},first)}
 // ---- first-time tutorial: the old master explains each step, an arrow points at the button to tap ----
 // the assistant who tells the boss the news: the old master at the start, and Mary once she has joined the staff
-const OLDM={n:['老師傅','Old Master'],l:{kind:'chef',body:'#f7f7f7',hair:'#d8d8d8'}},maryStaff=()=>S&&S.staff&&S.staff.find(s=>s.mary);
+const OLDM={n:['老師傅','Old Master'],l:{kind:'chef',body:'#f7f7f7',hair:'#d8d8d8',oldm:1}},maryStaff=()=>S&&S.staff&&S.staff.find(s=>s.mary);
 const MENTOR={get n(){return maryStaff()?['瑪麗','Mary']:OLDM.n},get l(){const m=maryStaff();return m?staffLook(m):OLDM.l}},MENTORW=()=>({n:T(...MENTOR.n),l:MENTOR.l});
 const shOpen=t=>$('#sheet').classList.contains('on')&&tab===t;
 const seatN=()=>seats().length;
 const TT=(k,t)=>`#tabs [data-t="${k}"]`;
 const TUT=[
- {t:()=>['好名字！我們開始吧，跟著箭頭點擊就可以了。','A fine name! Let us begin: just tap where the arrow points.'],btn:['好，請教我','Yes, please']},
+ {t:()=>['這個名字既美好又有意義！我敢說，這間店將來一定會成為赫赫有名的壽司名店。我們開始吧，跟著箭頭點擊就可以了。','A wonderful and meaningful name! I bet this shop will become a famous sushi shop one day. Let us begin: just tap where the arrow points.'],btn:['好，請教我','Yes, please']},
  {t:()=>['先學做壽司。','First, learn to make sushi.'],lb:['點擊「研究」','Tap "Lab"'],sel:[TT('res')],ok:()=>shOpen('res')||has('d_tamago')},
  {t:()=>['玉子壽司不用研究點數，可以馬上學。','Tamago Nigiri costs no research points. Learn it now.'],lb:['學習','Learn'],sel:['[data-act="res"][data-k="d_tamago"]','[data-act="rcat"][data-k="dish"]',TT('res')],ok:()=>has('d_tamago')},
  {t:()=>['關上清單，等客人上門。','Close the list and wait for guests.'],lb:['關閉','Close'],sel:['#sheetX'],ok:()=>!$('#sheet').classList.contains('on')||S.life.served>0},
@@ -4680,7 +4681,7 @@ function tutTick(){if(S&&!S.m205){S.m205=1;if(S.gOn){S.gOn=0;S.tut=99}else if(ty
   // the arrow only points at things that can be tapped right now; anything else just gets the ring
   if(e){e.classList.add('tutgl');tutEl=(st.ar||e.matches('button,[data-act]'))&&!e.disabled?e:null;tutLb=e.matches(st.sel[0])&&st.lb?T(...st.lb):e.closest('#tabs')||e.matches('.cat,.rcatb')?T(`點擊「${e.textContent}」`,`Tap "${e.textContent}"`):T('點擊這裏','Tap here');
    if(tutScr!==S.tut&&so&&e.closest('#pane')){tutScr=S.tut;setTimeout(()=>e.isConnected&&e.scrollIntoView({block:'center',behavior:'smooth'}),300)}}}}
-$('#coach').onclick=e=>{const b=e.target.closest('[data-tut]');if(!b)return;if(b.dataset.tut==='skip')tutEnd();else{const st=TUT[S.tut];S.tut++;save();if(st.end||S.tut>=TUT.length||(S.gOn&&G_AT[S.gOn]&&S.tut>=G_AT[S.gOn].b))tutEnd();else tutTick()}};
+$('#coach').onclick=e=>{const ib=e.target.closest('[data-intro]');if(ib&&introFn){const f=introFn;introFn=null;$('#coach').classList.remove('on');f();return}const b=e.target.closest('[data-tut]');if(!b)return;if(b.dataset.tut==='skip')tutEnd();else{const st=TUT[S.tut];S.tut++;save();if(st.end||S.tut>=TUT.length||(S.gOn&&G_AT[S.gOn]&&S.tut>=G_AT[S.gOn].b))tutEnd();else tutTick()}};
 // the arrow follows its button every frame, so it stays put while the list scrolls
 {const arw=document.createElement('div');arw.id='tutArw';arw.innerHTML='<span></span><svg viewBox="0 0 40 48" width="40" height="48"><path d="M20 46 4 26h10V2h12v24h10z" fill="#f2a33a" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>';document.body.appendChild(arw);
  const lbl=arw.firstChild;
@@ -5589,13 +5590,17 @@ if('serviceWorker' in navigator&&window.top===window.self&&location.protocol!=='
 migrate2();applyTabs();fitView();resetRuntime();applyLang();
 // first-time welcome, with a button to switch language straight away
 // first-time story: you explain how you got here, then the old master offers to teach you
-const welcome=()=>storyScene([{t:T('下一頁','Next'),fn:masterHello}]);
+const welcome=()=>storyScene([{t:T('下一頁','Next'),fn:introName}]);
 // the very first screen: name yourself before the story starts
-const nameSelf=()=>{const o=S.staff.find(s=>s.owner);modal(`<h2 style="text-align:center">${T('鮨屋人生','Sushi Life')}</h2><p class="ds">${T('開始之前，請輸入你的名字。','Before you begin, enter your name.')}</p><input id="rnIn" class="rnin" maxlength="${EN()?20:12}" value="${o&&o.cn||''}" placeholder="${T('輸入你的名字','Type your name')}">${iosTip()}`,
- [{t:T('下一頁','Next'),fn:()=>{const v=$('#rnIn').value.replace(/[<>&"'`\\]/g,'').trim().slice(0,EN()?20:12);if(!v||!o){nameSelf();return}o.cn=v;save();render();welcome()}},{t:EN()?'中文':'English',fn:()=>{S.lang=EN()?'zh':'en';applyLang();save();nameSelf()}}])};
+const nameSelf=(cont)=>{cont=cont||introShop;const o=S.staff.find(s=>s.owner);modal(`<h2 style="text-align:center">${T('鮨屋人生','Sushi Life')}</h2><p class="ds">${T('開始之前，請輸入你的名字。','Before you begin, enter your name.')}</p><input id="rnIn" class="rnin" maxlength="${EN()?20:12}" value="${o&&o.cn||''}" placeholder="${T('輸入你的名字','Type your name')}">${iosTip()}`,
+ [{t:T('下一頁','Next'),fn:()=>{const v=$('#rnIn').value.replace(/[<>&"'`\\]/g,'').trim().slice(0,EN()?20:12);if(!v||!o){nameSelf(cont);return}o.cn=v;save();render();cont()}},{t:EN()?'中文':'English',fn:()=>{S.lang=EN()?'zh':'en';applyLang();save();nameSelf(cont)}}])};
+let introFn=null;
+const coachSay=(tx,btn,fn)=>{const box=$('#coach');introFn=fn;box.innerHTML=deco(`${spkCv(MENTOR.l)}<div class="ct"><b>${T(...MENTOR.n)}</b><p>${tx}</p><div class="acts"><button data-intro="1">${btn}</button></div></div>`);box.querySelectorAll('canvas[data-spk]').forEach(paintSpk);box.classList.add('on');box.style.visibility=''};
+const introName=()=>coachSay(T('年輕人，你叫什麼名字？','Young one, what is your name?'),T('告訴老師傅','Tell him'),()=>nameSelf());
+const introShop=()=>{const o=S.staff.find(s=>s.owner),n=o&&o.cn||'';coachSay(T(`${n}，這是個好名字。你應該為店舖起一個新名字，放下過去的傷心回憶，只保留父母的精神。`,`${n}, that is a fine name. You should give the shop a new name, to leave the sad memories behind and keep only your parents' spirit.`),T('為店舖命名','Name the shop'),()=>renameShop(1))};
 const masterHello=()=>modal(`${spkBlock({n:T(...MENTOR.n),l:MENTOR.l})}<p class="bub">${T('年輕人，看你一臉疑惑的樣子。我在這條街做了五十年壽司，就讓我來教你怎樣經營吧！<br><br>不過開店之前，先為你的店舖起一個名字。','Young one, you look rather lost. I have made sushi on this street for fifty years, so let me teach you how to run a shop!<br><br>But before you open, give your shop a name.')}</p>`,
  [{t:T('好，為店舖命名','OK, name my shop'),fn:()=>renameShop(1)}]);
-dropLv();if(!S.seen){S.seen=1;nameSelf()}else{if(!S.sname){const o=S.staff.find(s=>s.owner);if(o&&!o.cn)nameSelf();else renameShop(1)}}
+dropLv();if(!S.seen){S.seen=1;welcome()}else{if(!S.sname){const o=S.staff.find(s=>s.owner);if(o&&!o.cn)nameSelf();else renameShop(1)}}
 log(DISH.some(d=>S.dl[d.k])?T('今天開業，加油！','Open for business. Good luck!'):T('請先到「研究」學習製作玉子壽司！','First, learn Tamago Nigiri in "Lab"!'));
 // ---- hidden test panel (only with ?test=1) ----
 function testPanel(){const B=(k,zh,en)=>`<button class="btn alt" data-tst="${k}">${T(zh,en)}</button>`,G=a=>`<div class="tgrid">${a.join('')}</div>`;
