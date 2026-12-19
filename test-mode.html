@@ -5063,9 +5063,9 @@ function storyScene(btns){if(document.getElementById('cs'))return;csStyle();
     if(b.k==='dark'){g.fillStyle='rgba(4,6,18,.78)';g.fillRect(0,0,cw,ch);glow(g,cw,ch,p.x,p.y-ch*.35,Math.min(cw,ch)*.75,.30+Math.sin(now*3)*.03,'255,190,100');
      g.strokeStyle='rgba(170,200,235,.45)';g.lineWidth=1.5;g.beginPath();for(let k=0;k<26;k++){const rx=((k*97+now*260)%(cw+60))-30,ry=((k*53+now*520)%(ch+40))-20;g.moveTo(rx,ry);g.lineTo(rx-6,ry+14)}g.stroke()}
     else{g.save();g.globalCompositeOperation='lighter';g.fillStyle='rgba(255,214,120,.2)';g.beginPath();g.moveTo(cw*.05,0);g.lineTo(cw*.3,0);g.lineTo(cw*.72,ch);g.lineTo(cw*.3,ch);g.closePath();g.fill();g.restore();glow(g,cw,ch,cw*.12,ch*.1,Math.min(cw,ch)*.9,.35,'255,200,110')}}
-   else if(b.k==='car'){const e=cur?(Date.now()-lt)/1000:99,s=Math.max(2,Math.floor(ch/75)),gy=ch*.84;memBg(g,cw,ch,e);g.fillStyle='rgba(110,118,140,.55)';g.fillRect(0,gy-4*s,cw,ch);g.fillStyle='rgba(255,255,255,.7)';for(let x=-((e*40)%60);x<cw;x+=60)g.fillRect(Math.round(x),Math.round(gy+4*s),30,3);
-    const th=1.9,u=Math.min(1,e/th),tx=cw*(.02+.32*(1-(1-u)*(1-u))),tf=e<th?0:Math.min(8,1+Math.floor((e-th)/.13)),df=e<th?Math.floor(e*3)%2:Math.min(8,2+Math.floor((e-th)/.2));
-    drs(g,spr('mem_dad_'+df,[56,84]),cw*.7,gy,s);drs(g,spr('mem_truck_'+tf,[50,87]),tx,gy+2*s,s);memFx(g,cw,ch,e,0)}
+   else if(b.k==='car'){const e=cur?(Date.now()-lt)/1000:99,s=Math.max(2,Math.floor(ch/75)),gy=ch*.86;memBg(g,cw,ch,e);g.fillStyle='rgba(110,118,140,.55)';g.fillRect(0,ch*.58,cw,ch);g.fillStyle='rgba(255,255,255,.7)';for(let x=-((e*40)%60);x<cw;x+=60)g.fillRect(Math.round(x),Math.round(ch*.72),30,3);
+    const th=1.9,u=Math.min(1,e/th),ex=cw*.7-44*s,tx=ex-(1-u)*70*s,ty=gy+(1-u)*45*s,tf=e<th?0:Math.min(8,1+Math.floor((e-th)/.13)),df=e<th?Math.floor(e*3)%2:Math.min(8,2+Math.floor((e-th)/.2));
+    drs(g,spr('mem_dad_'+df,[56,84]),cw*.7,gy,s);drs(g,spr('mem_truck_'+tf,[50,87]),tx,ty,s);memFx(g,cw,ch,e,0)}
    else if(b.k==='sick'||b.k==='sleep'){const e=cur?(Date.now()-lt)/1000:99,sl=b.k==='sleep',s=Math.max(2,Math.floor(ch*.8/90)),bx=cw/2,by=ch*.9;memBg(g,cw,ch,e,sl?'#7f8fb2':'#b4bfd2');
     drs(g,spr('mem_bed_'+(sl?3:1),[50,90]),bx,by,s);
     if(sl){for(let k=0;k<6;k++){const q=((e*.18+k*.17)%1),x=bx+Math.sin(q*6+k)*s*12+(k-3)*s*3,y=by-s*30-q*ch*.6,gr=g.createRadialGradient(x,y,0,x,y,6*s);gr.addColorStop(0,'rgba(255,255,255,'+(.9*Math.sin(q*3.14))+')');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(x-6*s,y-6*s,12*s,12*s)}}
