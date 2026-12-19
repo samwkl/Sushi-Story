@@ -5017,7 +5017,7 @@ function storyScene(btns){if(document.getElementById('cs'))return;csStyle();
  const O=T('店主','Owner'),BT=[
   {pg:0,k:'dark',x:T('夜深了，街角的小店靜得只剩下雨聲。','Late at night, the little shop on the corner is so quiet that all I can hear is the rain.')},
   {pg:0,k:'lone',x:T('店裏只剩下我一個人。','I am the only one left in the shop.')},
-  {pg:1,k:'mem',x:T('爸爸媽媽為街角這間壽司小店簽下新租約時，笑着說要再做很多很多年。','When my parents signed a new lease on this little sushi shop on the corner, they laughed and said they would run it for many, many more years.')},
+  {pg:0,k:'mem',x:T('爸爸媽媽為街角這間壽司小店簽下新租約時，笑着說要再做很多很多年。','When my parents signed a new lease on this little sushi shop on the corner, they laughed and said they would run it for many, many more years.')},
   {pg:1,k:'car',x:T('可是那天傍晚，爸爸在回家的路上，被一輛貨車撞倒了。','But that evening, on his way home, my father was hit by a truck.')},
   {pg:2,k:'sick',x:T('媽媽傷心欲絕，身體一天比一天虛弱，終日臥病在床。','My mother was heartbroken. She grew weaker every day, and could no longer leave her bed.')},
   {pg:2,k:'sleep',x:T('在一個靜靜的夜裏，她在睡夢中離開了。','Then one quiet night, she slipped away in her sleep.')},
@@ -5033,7 +5033,7 @@ function storyScene(btns){if(document.getElementById('cs'))return;csStyle();
  const root=document.createElement('div');root.id='cs';root.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(12,7,2,.62);opacity:0;transition:opacity .6s;color:#111';
  root.innerHTML='<div class="cs-win"><div class="pgs" style="flex:1;position:relative;min-height:0;margin:10px 10px 0"></div><div class="csb" style="display:flex;flex-direction:column;gap:8px;padding:10px 12px 16px;min-height:44px"><div class="csh" style="text-align:center;font-size:12px;font-weight:700;color:#6b5a3e">'+T('輕觸畫面，顯示下一格','Tap for the next panel')+'</div></div></div>';
  document.body.appendChild(root);setTimeout(()=>root.style.opacity=1,30);
- const pgs=root.querySelector('.pgs'),$b=root.querySelector('.csb'),G=['1.3fr 1fr','1.3fr 1fr','1.2fr 1fr','1fr 1fr 1fr','1fr 1fr','1.2fr 1fr','1.3fr 1fr 1fr'],PG=[];
+ const pgs=root.querySelector('.pgs'),$b=root.querySelector('.csb'),G=['1.3fr 1fr 1fr','1fr','1.2fr 1fr','1fr 1fr 1fr','1fr 1fr','1.2fr 1fr','1.3fr 1fr 1fr'],PG=[];
  for(let p=0;p<G.length;p++){const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;display:'+(p?'none':'grid')+';gap:8px;grid-template-columns:1fr;grid-template-rows:'+G[p];pgs.appendChild(d);PG.push(d)}
  for(const b of BT){const e=document.createElement('div');e.className='cs-pn';e.innerHTML='<canvas></canvas>'+(b.w?'<div class="cs-bub"></div><div class="cs-nm">'+(b.nm||O)+'</div>':'<div class="cs-cap"></div>');PG[b.pg].appendChild(e);b.el=e;b.cv=e.querySelector('canvas');b.bb=e.querySelector('.cs-bub,.cs-cap')}
  let T0=Date.now(),bi=-1,lt=0,done=0,alive=1,pgNow=0,wallC=null,wallW=0;window.csHold=1;
@@ -5063,9 +5063,9 @@ function storyScene(btns){if(document.getElementById('cs'))return;csStyle();
     if(b.k==='dark'){g.fillStyle='rgba(4,6,18,.78)';g.fillRect(0,0,cw,ch);glow(g,cw,ch,p.x,p.y-ch*.35,Math.min(cw,ch)*.75,.30+Math.sin(now*3)*.03,'255,190,100');
      g.strokeStyle='rgba(170,200,235,.45)';g.lineWidth=1.5;g.beginPath();for(let k=0;k<26;k++){const rx=((k*97+now*260)%(cw+60))-30,ry=((k*53+now*520)%(ch+40))-20;g.moveTo(rx,ry);g.lineTo(rx-6,ry+14)}g.stroke()}
     else{g.save();g.globalCompositeOperation='lighter';g.fillStyle='rgba(255,214,120,.2)';g.beginPath();g.moveTo(cw*.05,0);g.lineTo(cw*.3,0);g.lineTo(cw*.72,ch);g.lineTo(cw*.3,ch);g.closePath();g.fill();g.restore();glow(g,cw,ch,cw*.12,ch*.1,Math.min(cw,ch)*.9,.35,'255,200,110')}}
-   else if(b.k==='car'){const e=cur?(Date.now()-lt)/1000:99,s=Math.max(2,Math.floor(ch/75)),gy=ch*.86;memBg(g,cw,ch,e);g.fillStyle='rgba(110,118,140,.55)';g.fillRect(0,ch*.58,cw,ch);g.fillStyle='rgba(255,255,255,.7)';for(let x=-((e*40)%60);x<cw;x+=60)g.fillRect(Math.round(x),Math.round(ch*.72),30,3);
-    const th=1.9,u=Math.min(1,e/th),ex=cw*.7-44*s,tx=ex-(1-u)*70*s,ty=gy+(1-u)*45*s,tf=e<th?0:Math.min(8,1+Math.floor((e-th)/.13)),df=e<th?Math.floor(e*3)%2:Math.min(8,2+Math.floor((e-th)/.2));
-    drs(g,spr('mem_dad_'+df,[56,84]),cw*.7,gy,s);drs(g,spr('mem_truck_'+tf,[50,87]),tx,ty,s);memFx(g,cw,ch,e,0)}
+   else if(b.k==='car'){const e=cur?(Date.now()-lt)/1000:99,s=Math.max(2,Math.min(Math.floor(ch/75),Math.floor(cw/125))),gy=ch*.74;memBg(g,cw,ch,e);g.fillStyle='rgba(110,118,140,.55)';g.fillRect(0,ch*.5,cw,ch);g.fillStyle='rgba(255,255,255,.7)';for(let x=-((e*40)%60);x<cw;x+=60)g.fillRect(Math.round(x),Math.round(ch*.62),30,3);
+    const th=1.9,u=Math.min(1,e/th),ex=cw*.7-44*s,tx=ex-(1-u)*90*s,ty=gy+(1-u)*80*s,tf=e<th?0:Math.min(8,1+Math.floor((e-th)/.13)),df=e<th?Math.floor(e*3)%2:Math.min(8,2+Math.floor((e-th)/.2));
+    drs(g,spr('mem_dad_'+df,[56,84]),cw*.7,gy,s*.7);drs(g,spr('mem_truck_'+tf,[50,87]),tx,ty,s);memFx(g,cw,ch,e,0)}
    else if(b.k==='sick'||b.k==='sleep'){const e=cur?(Date.now()-lt)/1000:99,sl=b.k==='sleep',s=Math.max(2,Math.floor(ch*.8/90)),bx=cw/2,by=ch*.9;memBg(g,cw,ch,e,sl?'#7f8fb2':'#b4bfd2');
     drs(g,spr('mem_bed_'+(sl?3:1),[50,90]),bx,by,s);
     if(sl){for(let k=0;k<6;k++){const q=((e*.18+k*.17)%1),x=bx+Math.sin(q*6+k)*s*12+(k-3)*s*3,y=by-s*30-q*ch*.6,gr=g.createRadialGradient(x,y,0,x,y,6*s);gr.addColorStop(0,'rgba(255,255,255,'+(.9*Math.sin(q*3.14))+')');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(x-6*s,y-6*s,12*s,12*s)}}
