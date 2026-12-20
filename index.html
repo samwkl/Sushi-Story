@@ -1839,7 +1839,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/20 20:43';
+const GAMEV='v238',BUILD='12/20 20:56';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3206,7 +3206,7 @@ function endMonth(){
  paintIcons();S.monthRev=0;S.monthIng=0;S.monthServed=0;S.monthVis=0;S.ingM={};gm=0;chainMonth();
 }
 function endYear(){
- const y=S.year,rows=RIVALS.map((r,i)=>({n:rivalN(i),v:r[1]*MDAYS/10*2.2**(y-1)})).concat({n:T('你的店舖','Your shop'),v:S.yearRev,me:1}).sort((a,b)=>b.v-a.v);
+ const y=S.year,rows=RIVALS.map((r,i)=>({n:rivalN(i),v:r[1]*MDAYS/10*2.2**(y-1)})).concat({n:shopN(),v:S.yearRev,me:1}).sort((a,b)=>b.v-a.v);
  const rank=rows.findIndex(r=>r.me)+1,rew=[0,[.08,80],[.05,40],[.03,20]][rank]||[0,5];
  const m=Math.round(S.yearRev*rew[0]),rp=Math.round(rew[1]*y);S.money+=m;S.rp+=rp;
  const tbl=`<table>${rows.map((r,i)=>`<tr class="${r.me?'me':''}"><td>${i+1}. ${r.n}</td><td class="n">¥${fmt(r.v)}</td></tr>`).join('')}</table>`;
@@ -4570,7 +4570,7 @@ function render(){
    h+=H.bd?`<div class="bls pg1">${bkLines(k,H)}</div>`:`<div class="ds">${T('這個月沒有細項紀錄。更新後的月份會逐項記錄。','No details were kept for this month. Newer months record every item.')}</div>`;
    h+=costChart(k,B)}
   else{
-  const rows=RIVALS.map((r,i)=>({n:rivalN(i),v:r[1]*MDAYS/10*2.2**(S.year-1)*((S.month-1)*MDAYS+S.day)/(12*MDAYS)})).concat({n:T('你的店舖','Your shop'),v:S.yearRev,me:1}).sort((a,b)=>b.v-a.v);
+  const rows=RIVALS.map((r,i)=>({n:rivalN(i),v:r[1]*MDAYS/10*2.2**(S.year-1)*((S.month-1)*MDAYS+S.day)/(12*MDAYS)})).concat({n:shopN(),v:S.yearRev,me:1}).sort((a,b)=>b.v-a.v);
   h+=bookTable(H)+salesChart();
   h+=`<h3>${T(`第${S.year}年 營業額排名（即時）`,`Year ${S.year} sales ranking (live)`)}</h3><table>${rows.map((r,i)=>`<tr class="${r.me?'me':''}"><td>${i+1}. ${r.n}</td><td class="n">¥${fmt(r.v)}</td></tr>`).join('')}</table>`}
  }
