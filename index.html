@@ -1605,7 +1605,7 @@ function tabNews(k){const tn=T(...EN_TXT.tabs[k]),M={
 const SPK={
  helper:{n:['店員','Staff']},guest:{n:['食客','Guest']},
  neighbour:{n:['街坊','Neighbour'],l:{body:'#a8b8c8',pants:'#4a4a5a',hair:'#8a8a8a',hs:4,skirt:1}},
- reporter:{n:['記者','Reporter'],l:{body:'#28304a',pants:'#28304a',hair:'#3a2a1a',hs:2,glasses:1,top:1,tie:'#b8323a',mic:1}},
+ reporter:{n:['記者蘿拉','Reporter Lara'],l:{ch:12,body:'#28304a',pants:'#28304a',hair:'#3a2a1a',hs:2,glasses:1,top:1,tie:'#b8323a',mic:1}},
  tv:{n:['電視台監製','TV producer'],l:{body:'#2f2f3a',pants:'#22222a',hair:'#1a1410',hs:3,glasses:1}},
  influencer:{n:['美食網紅','Food influencer'],l:{body:'#ff8fb1',pants:'#3a3a5a',hair:'#c98a4a',hs:1,skirt:1}},
  community:{n:['社區中心幹事','Community officer'],l:{body:'#4a8a5a',pants:'#3a3a3a',hair:'#2b2118',hs:0}},
@@ -1841,7 +1841,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/20 22:56';
+const GAMEV='v238',BUILD='12/20 23:00';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -1995,7 +1995,7 @@ function spawn(opt={}){
  if(opt.star!=null){const r=REG[opt.star];c.reg=r.id;c.star=1;c.look=regLook(r);regSt(r).seen=1;
   toast('⭐',T('包場貴賓到店','The VIP has arrived'),T(`老闆你好，${r.n}已經到了。今天全店只招待${r.n}一位，就拜託各位了！`,`Hello! ${r.ne} has arrived. The whole shop is theirs today, so please look after them!`),'',who('agent',{n:T(`${r.n}的經理人`,`${r.ne}'s manager`)}))}
  else if(regPend&&!c.critic&&!opt.iv){const r=pickReg();if(r){regPend=false;regArrive(c,r)}}
- if(opt.iv){c.iv=opt.iv;c.look={...c.look,ch:-1,...(opt.iv==='rep'?SPK.reporter.l:{body:'#3a6a4a',pants:'#2a2a30',hair:'#1e1610',hs:1,hat:{t:'C',c:'#2a2a30'}}),skirt:false};c.nm=opt.iv==='rep'?['記者','Reporter']:['攝影師','Photographer'];c.job=opt.iv==='rep'?['報館記者','Newspaper reporter']:['報館攝影師','Newspaper photographer']}else if(c.reg==null&&!c.critic)gstName(c);
+ if(opt.iv){c.iv=opt.iv;c.look={...c.look,ch:-1,...(opt.iv==='rep'?SPK.reporter.l:{body:'#3a6a4a',pants:'#2a2a30',hair:'#1e1610',hs:1,hat:{t:'C',c:'#2a2a30'}}),skirt:false};c.nm=opt.iv==='rep'?['蘿拉','Lara']:['攝影師','Photographer'];c.job=opt.iv==='rep'?['報館記者','Newspaper reporter']:['報館攝影師','Newspaper photographer']}else if(c.reg==null&&!c.critic)gstName(c);
  occ[s.id]=c;cust.push(c);if(!opt.iv)S.monthVis=(S.monthVis||0)+1;return c;
 }
 // ---- every guest can be tapped: who they are, how they feel, and what they think of the shop ----
@@ -2036,7 +2036,9 @@ function gstSay(c){const it=c.seat.it,s=gstSat(c),w=c.waitDone??c.wait??0,d=c.di
  if(s>=85)return d&&S.dl[d.k]>=10&&c.seed<.6?say('star',NM(d)):say('great');
  return say(s>=60?'good':'meh')}
 const gBar=(v,col)=>`<div class="gbar"><i style="width:${Math.round(clamp(v,0,1)*100)}%;background:${col}"></i></div>`;
-function guestCard(c){if(c.reg==null&&!c.critic&&!c.nm)gstName(c);const R=c.reg!=null?REG[c.reg]:null,st=R&&regSt(R),s=gstSat(c),[md,mv]=gstMood(c),n=Math.max(1,Math.min(5,Math.round(s/20))),col=v=>v>=.65?'#3a9a4a':v>=.4?'#e0932a':'#d8443a';
+function guestCard(c){
+ // the reporter and photographer are visitors, not customers: no liking and no review
+ if(c.iv&&c.iv!=='own'){modal(`<div class="prof gcard">${spkCv(c.look)}<h2>${T(...c.nm)}</h2><div class="ds">${T(...c.job)}</div><div class="pfr"><b>${T('此刻的心情','Mood right now')}</b><div>${gMoodH(c)}</div></div></div>`,[{t:T('關閉','Close')}]);paintIcons();return}if(c.reg==null&&!c.critic&&!c.nm)gstName(c);const R=c.reg!=null?REG[c.reg]:null,st=R&&regSt(R),s=gstSat(c),[md,mv]=gstMood(c),n=Math.max(1,Math.min(5,Math.round(s/20))),col=v=>v>=.65?'#3a9a4a':v>=.4?'#e0932a':'#d8443a';
  const nm=R?regName(R):c.critic?T('神秘食客','A mysterious diner'):T(...c.nm),job=R?(st.u||st.seen?regJob(R):''):c.critic?T('看起來很留意每一個細節','Seems to notice every detail'):T(...c.job);
  const aff=R?(st.u?1:(st.a||0)/100):s/100,affT=R?(st.u?T('熟客','A regular'):T(`熟悉中 ${st.a||0}／100`,`Getting to know you ${st.a||0}/100`)):T('初次光顧','First visit');
  modal(`<div class="prof gcard">${spkCv(c.look)}<h2>${nm}</h2>${job?`<div class="ds">${job}</div>`:''}
@@ -2438,7 +2440,7 @@ function mkCast(loc,o){const R=[];let si=0,mi=o+3,fi=o+3,km=o+2,kf=o+2,em=o+5,ef
  const fp=FAVS[loc][st];R.push({id:i,st,zh,en,u,g,n,ne,full,fe,nick,kz:!!kz,lk:L,why:[wz,we],loc,fav:fp[(i*7)%fp.length]})}));return R}
 const CASTS={home:mkCast('home',0),biz:mkCast('biz',7),sub:mkCast('sub',14),res:mkCast('res',21),sea:mkCast('sea',28)};
 // every piece of character art belongs to exactly one person (index = look.ch). Anyone without art shows a blank portrait
-const CHN=[['瑪麗','Mary'],['查莉','Charlie'],['雨果','Hugo'],['艾瑪','Emma'],['羅傑','Roger'],['約翰','John'],['潔西卡','Jessica'],['凱特琳','Caitlyn'],['班尼','Benny'],['洛奇','Rocky'],['馬丁','Martin'],['史葛','Scott']];
+const CHN=[['瑪麗','Mary'],['查莉','Charlie'],['雨果','Hugo'],['艾瑪','Emma'],['羅傑','Roger'],['約翰','John'],['潔西卡','Jessica'],['凱特琳','Caitlyn'],['班尼','Benny'],['洛奇','Rocky'],['馬丁','Martin'],['史葛','Scott'],['蘿拉','Lara']];
 // slot in the home cast, art, then the person: job, age, looks-of-life tags, why they like the shop, dream
 for(const [id,ch,zh,en,age,lk,why,dream] of [
  [19,1,'中三學生、舞蹈學徒','Secondary 3 student and trainee dancer',15,['f','yg'],['喜歡一邊吃壽司，一邊談現場音樂和韓國流行曲','they love chatting about live music and K-pop over sushi'],['成為一名職業舞者','become a professional dancer']],
@@ -2695,10 +2697,10 @@ const MAGS=[['食在街坊','Local Eats'],['味覺週刊','Taste Weekly'],['城�
 const ccost=b=>Math.round(b*(1+S.shop*2.5)/10)*10;
 const CHOICES=[
  {ok:()=>true,ic:'📰',t:['雜誌採訪邀請','Magazine interview request'],
-  who:()=>{curMag=pick(MAGS);return who('reporter',{n:T(`《${curMag[0]}》記者`,`${curMag[1]} reporter`)})},
+  who:()=>{curMag=pick(MAGS);return who('reporter',{n:T(`《${curMag[0]}》記者蘿拉`,`Lara, ${curMag[1]} reporter`)})},
   b:()=>{const m=curMag;return T(`你好！我是《${m[0]}》的記者。聽聞「${shopN()}」的壽司很出名，我們希望為貴店製作一個專題報道。請問老闆方便接受訪問嗎？`,`Hello! I'm a reporter from "${m[1]}". We hear the sushi at ${shopN()} is famous, and we'd love to run a feature on your shop. Would you be free for an interview?`)},
   hint:()=>T('接受：可能提升人氣，記者或會成為熟客｜拒絕：沒有變化','Accept: may raise fame, and the reporter may become a regular · Decline: nothing changes'),
-  yes:()=>{const f=10+S.shop*6;boost(f,20);toast('📰',T('專題報道刊出','Feature published'),T('老闆，專題報道已經刊出了！不少讀者看完都打電話來問店舖地址呢。','Boss, the feature is out! Lots of readers have been calling to ask where you are.'),fxTxt(f,20),who('reporter',{n:T(`《${curMag[0]}》記者`,`${curMag[1]} reporter`)}));const r=lockedReg('m');if(r)unlockReg(r,'m')}},
+  yes:()=>{const f=10+S.shop*6;boost(f,20);toast('📰',T('專題報道刊出','Feature published'),T('老闆，專題報道已經刊出了！不少讀者看完都打電話來問店舖地址呢。','Boss, the feature is out! Lots of readers have been calling to ask where you are.'),fxTxt(f,20),who('reporter',{n:T(`《${curMag[0]}》記者蘿拉`,`Lara, ${curMag[1]} reporter`)}));const r=lockedReg('m');if(r)unlockReg(r,'m')}},
  {ok:()=>S.shop>=1&&!!lockedReg('s'),pre:()=>lockedReg('s'),ic:'⭐',t:['明星包場請求','Celebrity buy-out request'],
   who:r=>who('agent',{n:T(`${r.n}的經理人`,`${r.ne}'s manager`)}),
   b:r=>T(`你好，我是${r.zh}「${r.n}」的經理人。${r.n}很喜歡貴店的壽司，希望明天包場用餐。包場當日只會招待這一位客人，不過費用絕對不會令你失望。請問可以安排嗎？`,`Hello, I manage ${r.ne} (${r.en}). ${r.ne} loves your sushi and would like to book the whole shop tomorrow. You would serve only this one guest all day, but the bill will not disappoint. Can you arrange it?`),
@@ -2757,7 +2759,7 @@ const IVQ=[
  [`最後，您將來有甚麼計劃？`,`Finally, what are your plans for the future?`,[[`繼續把店做好，讓更多人認識壽司的好。`,`Keep improving the shop so more people can enjoy good sushi.`],[`想把店面再擴大一點。`,`I would like to make the shop a little bigger.`],[`賺夠了就收工退休。`,`Earn enough, then retire.`]]]];
 // the call: asked at most every two months, and only once heat is open
 function ivAsk(){S.ivNext=gDay()+2*MDAYS;
- modal(`${spkBlock(who('reporter'))}<p class="bub">${T('老闆你好，我是報館的記者。我們想在 10 日後到店裏做一個採訪，大約會佔用你半日的時間，店裏的客人會少一半左右，生意多少會受到影響。方便嗎？','Hello, I am a reporter. We would like to interview you at the shop in 10 days. It would take about half a day, and about half your guests would be away, so business will take a small hit. Is that all right?')}</p>`,
+ modal(`${spkBlock(who('reporter'))}<p class="bub">${T('老闆你好，我是報館的記者蘿拉。我們想在 10 日後到店裏做一個採訪，大約會佔用你半日的時間，店裏的客人會少一半左右，生意多少會受到影響。方便嗎？','Hello, I am Lara, a reporter. We would like to interview you at the shop in 10 days. It would take about half a day, and about half your guests would be away, so business will take a small hit. Is that all right?')}</p>`,
   [{t:T('同意採訪','Accept'),fn:()=>{S.iv={at:gDay()+10};log(T('已答應記者採訪，10 日後到店。','You agreed to an interview in 10 days.'));save()}},{t:T('婉拒','Decline'),ghost:1}])}
 function ivDay(){if(!heatOn()||quiet())return;
  if(S.iv){if(!ivRun&&gDay()>=S.iv.at&&!S.buyout&&!S.tour&&!cust.some(c=>c.critic&&!c.gone)&&!$('#modal').classList.contains('on'))ivStart();return}
@@ -2959,13 +2961,13 @@ const REV_CAT={tasty:[1,'大家都說這裏的壽司好吃，食材新鮮','ever
 const REV_FIX={loobusy:['多添置一個洗手間','Add another toilet'],nomenu:['食材已齊的款式，到「研究」學會','Learn the ones whose ingredients you already have, in "Lab"'],nodrink:['檢查飲品雪櫃、飲品櫃檯和飲品員是否齊備','Check that the drinks fridge, drinks counter and drinks staff are all in place'],slow:['多請廚師和侍應，或者添置更好的廚具','Hire more chefs and waiters, or get better kitchen gear'],loo:['多請清潔員，或者增加洗手間','Hire more cleaners or add toilets'],noloo:['在店內設置洗手間','Put in a toilet'],nosink:['在洗手間附近放一個洗手盆','Put a hand sink near the toilet'],nowall:['用屏風把洗手間圍起來','Put partitions around the toilet']};
 function revSummary(list){const n={};list.forEach(k=>n[k]=(n[k]||0)+1);const isG=k=>REV_CAT[k]&&REV_CAT[k][0],good=list.filter(isG).length,bad=list.length-good,pos=good>=bad;
  const top=Object.keys(n).filter(k=>!!isG(k)===pos).sort((a,b)=>n[b]-n[a])[0]||(pos?'tasty':'slow'),C=REV_CAT[top],sh=shopN(),m=pick(MAGS);
- const src=pick([['reporter',T(`《${m[0]}》最新一期提到「${sh}」：`,`The latest "${m[1]}" mentions ${sh}: `),T(`《${m[0]}》記者`,`${m[1]} reporter`)],['reporter',T(`今天的報紙報道了「${sh}」：`,`Today's paper covers ${sh}: `),T('報館記者','Newspaper reporter')],['influencer',T(`社交媒體上不少人在討論「${sh}」：`,`Plenty of people on social media are discussing ${sh}: `),T('網上熱話','Trending online')],['neighbour',T(`附近的街坊最近都在議論「${sh}」：`,`The neighbours have been talking about ${sh}: `),T('街坊陳太','Mrs Carter next door')]]);
+ const src=pick([['reporter',T(`《${m[0]}》最新一期提到「${sh}」：`,`The latest "${m[1]}" mentions ${sh}: `),T(`《${m[0]}》記者蘿拉`,`Lara, ${m[1]} reporter`)],['reporter',T(`今天的報紙報道了「${sh}」：`,`Today's paper covers ${sh}: `),T('報館記者蘿拉','Lara, newspaper reporter')],['influencer',T(`社交媒體上不少人在討論「${sh}」：`,`Plenty of people on social media are discussing ${sh}: `),T('網上熱話','Trending online')],['neighbour',T(`附近的街坊最近都在議論「${sh}」：`,`The neighbours have been talking about ${sh}: `),T('街坊陳太','Mrs Carter next door')]]);
  const f=pos?10:-10,t=pos?8:-8;boost(f,t);
  modal(`${spkBlock(who(src[0],{n:src[2]}))}<h2>${pos?T('最近評價很好','Reviews are glowing'):T('最近評價欠佳','Reviews have soured')}</h2><p class="bub">${src[1]}${T(C[1],C[2])}${T('。','.')}</p><p>${T(`最近 ${list.length} 個評價：好評 ${good} 個，差評 ${bad} 個。`,`Last ${list.length} reviews: ${good} good, ${bad} bad.`)}${pos?T('店舖的口碑因此上升。','Word of mouth is lifting the shop.'):T('店舖的口碑因此下降。','Word of mouth is hurting the shop.')}</p>${!pos&&REV_FIX[top]?`<p class="ds">${T('改善方法：','How to fix it: ')}${T(...REV_FIX[top])}</p>`:''}<p>${fxTxt(f,t)}</p>`,[{t:T('知道了','Understood')}])}
-function newsEvent(){const sh=shopN(),m=pick(MAGS),opts=[['reporter',T('飲食雜誌報道','Magazine feature'),T(`你好，我是《${m[0]}》的記者。我們剛刊登了介紹「${sh}」的文章，讀者反應非常熱烈！`,`Hello, I'm a reporter from "${m[1]}". We just ran a piece on ${sh} and readers love it!`),12,15,T(`《${m[0]}》記者`,`${m[1]} reporter`)]];
+function newsEvent(){const sh=shopN(),m=pick(MAGS),opts=[['reporter',T('飲食雜誌報道','Magazine feature'),T(`你好，我是《${m[0]}》的記者蘿拉。我們剛刊登了介紹「${sh}」的文章，讀者反應非常熱烈！`,`Hello, I'm Lara, a reporter from "${m[1]}". We just ran a piece on ${sh} and readers love it!`),12,15,T(`《${m[0]}》記者蘿拉`,`Lara, ${m[1]} reporter`)]];
  if(S.fame>=30)opts.push(['influencer',T('網紅打卡','Influencer visit'),T('我昨天在你店裏拍的相片爆紅了！現在很多人都在問地址呢～','The photos I took at your shop yesterday went viral! Everyone is asking for the address~'),8,25]);
  if(S.fame>=150)opts.push(['tv',T('電視節目推介','TV spotlight'),T(`我們的美食節目剛剛介紹了「${sh}」的招牌壽司，收視很不錯！`,`Our food show just featured ${sh}'s signature sushi. The ratings were great!`),tvF(),TVH]);
- if(S.fame>=60)opts.push(['reporter',T('報紙專訪','Newspaper interview'),T('多謝你接受訪問！你由路邊攤起家的故事，今天登上了報紙。','Thank you for the interview! Your story, from street stall to today, is in the paper.'),15,12,T('報館記者','Newspaper reporter')]);
+ if(S.fame>=60)opts.push(['reporter',T('報紙專訪','Newspaper interview'),T('多謝你接受訪問！你由路邊攤起家的故事，今天登上了報紙。','Thank you for the interview! Your story, from street stall to today, is in the paper.'),15,12,T('報館記者蘿拉','Lara, newspaper reporter')]);
  const o=pick(opts);boost(o[3],o[4]);toast('',o[1],o[2],fxTxt(o[3],o[4]),who(o[0],o[5]?{n:o[5]}:null))}
 // everything TV does for the shop is capped: fame up by 5% of what you have, heat up by 5 points
 const tvF=()=>Math.max(1,Math.round(S.fame*.05)),TVH=5;
@@ -3439,12 +3441,15 @@ const NEWC={7:{p:'char8_',w:{1:[51.5,87],7:[52.5,87],5:[52,88.5],3:[52,88.5]},e:
  8:{p:'char9_',w:{1:[50,79],7:[50,79],5:[49,80],3:[51,80]},e:{1:[52,80],7:[48,80],5:[46.5,78],3:[53.5,78]},h:{1:[52.5,80],7:[47.5,80],5:[46,80],3:[54,80]}},
  9:{p:'char10_',w:{1:[50.5,81.5],7:[49.5,81.5],5:[49,80.5],3:[51,80.5]},e:{1:[53,84],7:[47,84],5:[46,81],3:[54,81]},h:{1:[52,83],7:[48,83],5:[44,82],3:[56,82]}},
  10:{p:'char11_',w:{1:[49.5,79.5],7:[50.5,79.5],5:[49,80],3:[51,80]},e:{1:[52,81],7:[48,81],5:[44,79],3:[56,79]},h:{1:[51.5,80],7:[48.5,80],5:[45,80],3:[55,80]}},
- 11:{p:'char12_',w:{1:[51.5,83],7:[49.5,83],5:[49.5,85.5],3:[51.5,85.5]},e:{1:[53,85.5],7:[48,85.5],5:[44,83],3:[57,83]},h:{1:[52,83.5],7:[49,83.5],5:[47,83.5],3:[54,83.5]}}};
+ 11:{p:'char12_',w:{1:[51.5,83],7:[49.5,83],5:[49.5,85.5],3:[51.5,85.5]},e:{1:[53,85.5],7:[48,85.5],5:[44,83],3:[57,83]},h:{1:[52,83.5],7:[49,83.5],5:[47,83.5],3:[54,83.5]}},
+ 12:{p:'char13_',w:{1:[56,85.5],7:[56,85.5],5:[56,86.5],3:[56,86]},e:{1:[58,86],7:[54,86],5:[50,86],3:[62,86]}}};
+// Lara the reporter: walking, sitting and holding out the microphone (not part of the guest pool)
+for(const k of [1,7,5,3]){for(let i=0;i<8;i++)spr('char13_walk_'+k+'_'+i,NEWC[12].w[k]);for(let i=0;i<9;i++)spr('char13_eat_'+k+'_'+i,NEWC[12].e[k]);spr('char13_ws_'+k+'_8',NEWC[12].e[k])}
 const LIDL={1:[55.5,86],3:[56,86],5:[56,86],7:[56.5,86]},LIDN={1:8,3:10,5:10,7:8};
 const MIDL={1:[54.5,86],3:[53,87],5:[59,87],7:[57.5,86]};
 const GUEST_CH=[1,2,3,5,6,7,8,9,10,11];
 // characters with their own front-facing picture, used for portraits (look number -> sprite)
-const FRONT_ART={1:'char2_front',2:'char3_front',3:'char4_front',4:'char5_front',5:'char6_front',6:'char7_front',7:'char8_front',8:'char9_front',9:'char10_front',10:'char11_front',11:'char12_front'};
+const FRONT_ART={1:'char2_front',2:'char3_front',3:'char4_front',4:'char5_front',5:'char6_front',6:'char7_front',7:'char8_front',8:'char9_front',9:'char10_front',10:'char11_front',11:'char12_front',12:'char13_front'};
 function spr(n,fix){let s=SPR[n];if(s)return s;const im=new Image();s=SPR[n]={im,ok:0,cx:0,by:0};
  im.onload=()=>{const w=im.width,h=im.height,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,w,h).data;let x0=w,x1=-1,y1=-1;
   for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(d[(j*w+i)*4+3]>8){if(i<x0)x0=i;if(i>x1)x1=i;if(j>y1)y1=j}
@@ -3487,6 +3492,7 @@ function personW(g,sx,sy,o){
  if(o.key){if(!o.sit)o.key._sp=null;if(!(o.moving&&!o.sit)){o.key._lx=sx;o.key._ly=sy}}
  if(o.sit){const fr=9;// no sitting-down animation: a guest simply appears seated (the last walk-to-sit frame is the seated pose)
   const EK=SPR_DIR[dir],PX=NEWC[o.ch]?NEWC[o.ch].p:o.ch===6?'char7_':o.ch===5?'char6_':o.ch===4?'char5_':o.ch===3?'char4_':o.ch===2?'char3_':o.ch?'char2_':'char_',EA=NEWC[o.ch]?NEWC[o.ch].e:o.ch===6?JS_EAT:o.ch===5?JN_EAT:o.ch===3?EM_EAT:o.ch>=2?HG_EAT:o.ch?CH_EAT:EAT_ANC;let en=null;if(fr>=9&&o.eat){const ne=!o.ch&&(EK===1||EK===7)?11:9,pe=2*ne-2,pc=16,u=Math.floor(clock*10)%(pe+pc),pp=(i,n)=>i<n?i:2*n-2-i;en=u<pe?PX+'eat_'+EK+'_'+pp(u,ne):PX+'chew_'+EK+'_'+pp(u-pe,9)}// while eating: raise the food to the mouth (eating), then chew; repeats
+  if(o.ch===12&&o.key&&o.key.st==='ivSit'){const u=Math.floor(clock*8)%40;if(u<17)en=PX+'eat_'+EK+'_'+(u<9?u:16-u)}// interviewing: holds the microphone out now and then
   const t=en?spr(en,EA[EK]):spr(PX+'ws_'+EK+'_'+Math.min(8,fr),EA[EK]);if(!t.ok)return;g.save();g.translate(Math.round(sx),Math.round(sy+2+(fr<9?(o.z||0)*(1-(fr+1)/9):0)));g.imageSmoothingEnabled=false;g.drawImage(t.im,-Math.round(t.cx),-t.by);g.restore();return}
  if(o.moving&&!o.sit){let wd=0;if(o.key){const k=o.key,d=k._lx==null?0:Math.hypot(sx-k._lx,sy-k._ly);if(d<80)k._wd=(k._wd||0)+d;k._lx=sx;k._ly=sy;wd=k._wd}// frame follows the distance walked, so the feet match the speed
   const f=Math.floor(wd/(WALK_PX/8))%8,t=NEWC[o.ch]?spr(NEWC[o.ch].p+'walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),NEWC[o.ch].w[SPR_DIR[dir]]):o.ch===6?spr('char7_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),JS_WALK[SPR_DIR[dir]]):o.ch===5?spr('char6_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),JN_WALK[SPR_DIR[dir]]):o.ch===4?spr('char5_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),RG_WALK[SPR_DIR[dir]]):o.ch===3?spr('char4_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),EM_WALK[SPR_DIR[dir]]):o.ch===2?spr('char3_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),HG_WALK[SPR_DIR[dir]]):o.ch?spr('char2_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),CH_WALK[SPR_DIR[dir]]):spr('char_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),WALK_ANC[SPR_DIR[dir]]);ell(g,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(g,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');if(!t.ok)return;g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(t.im,-t.cx,-t.by);g.restore();return}
