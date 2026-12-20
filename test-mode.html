@@ -1585,7 +1585,7 @@ const SPK={
  charity:{n:['慈善團體義工','Charity volunteer'],l:{body:'#e07a3a',pants:'#3a3a4a',hair:'#2b2118',hs:2}},
  tour:{n:['導遊','Tour guide'],l:{body:'#f2c14e',pants:'#2a3a5a',hair:'#1a1410',hs:0}},
  agent:{n:['經理人','Manager'],l:{body:'#1f2430',pants:'#151820',hair:'#111111',hs:3,glasses:1}},
- critic:{n:['食評家','Food critic'],l:{body:'#222222',pants:'#222222',hair:'#9a9a9a',hs:0,glasses:1,ch:4}},
+ critic:{n:['食評家羅傑','Food critic Roger'],l:{body:'#222222',pants:'#222222',hair:'#9a9a9a',hs:0,glasses:1,ch:4}},
  supplier:{n:['供應商','Supplier'],l:{body:'#6a8a4a',pants:'#3a3a3a',hair:'#5a5a5a',hs:0}},
  recruiter:{n:['招聘顧問','Recruiter'],l:{body:'#3a5a8a',pants:'#2a2a3a',hair:'#2b2118',hs:1,skirt:1}},
  builder:{n:['裝修師傅','Contractor'],l:{body:'#d98a3a',pants:'#4a4a4a',hair:'#2b2118',hs:0}},
@@ -1606,14 +1606,14 @@ const spkBlock=w=>`<div class="spkm">${spkCv(w.l)}<b>${w.n}</b></div>`;
 // every small portrait is a zoomed-in front view of the face and shoulders
 // the picture is made exactly as big as it is shown, and every sprite pixel is a whole number of screen pixels, so the pixels stay square and crisp
 function faceIc(g,cw,o,vec,cv){if(cv){const w=Math.round(cv.clientWidth);if(w>8&&cv.width!==w){cv.width=cv.height=w;g=cv.getContext('2d')}cw=cv.width}
- const s=Math.max(2,Math.round(cw/36));g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,cw);g.imageSmoothingEnabled=false;
+ if(USE_SPRITES&&noArt(o)){blankIc(g,cw,cw);return}const s=Math.max(2,Math.round(cw/36));g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,cw);g.imageSmoothingEnabled=false;
  // the owner (Leo) and Mary have their own front-facing artwork
- if(USE_SPRITES&&!vec){const fem=!!(o.skirt||o.hs===1||o.hs===4),own=o.body==='#5f7588'&&o.kind,mary=!own&&(o.mary||(!o.kind&&!o.staff&&(o.ch===0||(o.ch==null&&fem&&!(S&&S.mary)&&String(o.hair||'').charCodeAt(1)%4===0))));
+ if(USE_SPRITES){const own=o.body==='#5f7588'&&o.kind,mary=!own&&(o.mary||(!o.kind&&!o.staff&&o.ch===0));
   if(own){const t=spr('leo_front');if(t.ok){const sw=cw/s;g.drawImage(t.im,50-sw/2,16,sw,sw,0,0,cw,cw);g.restore();return}}
-  else if(mary){const t=spr('mary_front');if(t.ok){const sw=cw/s;g.drawImage(t.im,50-sw/2,16,sw,sw,0,0,cw,cw);g.restore();return}}}g.setTransform(s,0,0,s,Math.round(cw/2),Math.round(cw*.46+52*s));(vec?person:personP)(g,0,0,{...o,dir:1});g.restore()}
+  else if(mary){const t=spr('mary_front');if(t.ok){const sw=cw/s;g.drawImage(t.im,50-sw/2,16,sw,sw,0,0,cw,cw);g.restore();return}}}g.setTransform(s,0,0,s,Math.round(cw/2),Math.round(cw*.46+52*s));personP(g,0,0,{...o,dir:1});g.restore()}
 function paintSpk(c){const l=SPKL[c.dataset.spk];if(!l)return;const g=c.getContext('2d'),s=c.width/56*1.3;
  if(l.oldm){const sp=spr('oldm_front_0');if(!sp.ok){setTimeout(()=>c.isConnected&&paintSpk(c),250);return}const w=Math.round(c.clientWidth);if(w>8&&c.width!==w){c.width=c.height=w}g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.imageSmoothingEnabled=false;const k=Math.max(1,Math.floor(c.width/36)),sw=Math.floor(c.width/k);g.drawImage(sp.im,50-sw/2,19+20-sw/2+2,sw,sw,Math.round((c.width-sw*k)/2),Math.round((c.height-sw*k)/2),sw*k,sw*k);return}
- if(c.dataset.full){const k=c.height/74;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(k,0,0,k,0,0);personP(g,c.width/k/2+1,68,{...l,dir:1});return}g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);faceIc(g,c.width,l,0,c)}
+ if(c.dataset.full){if(USE_SPRITES&&noArt(l)){blankIc(g,c.width,c.height);return}const k=c.height/74;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(k,0,0,k,0,0);personP(g,c.width/k/2+1,68,{...l,dir:1});return}g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);faceIc(g,c.width,l,0,c)}
 function migrateStaff(){dropLv();S.cands=S.cands||[];if(S.clean==null)S.clean=100;S.branches=S.branches||[];
  for(const s of S.staff)if(s.ab&&s.ab.mgmt==null){s.ab.mgmt=Math.round((s.ab.bar||10)*.8)+(s.owner?15:0);delete s.ab.bar}
  for(const s of S.cands)if(s.ab&&s.ab.mgmt==null){s.ab.mgmt=Math.round((s.ab.bar||10)*.8);delete s.ab.bar}
@@ -1960,13 +1960,12 @@ function spawn(opt={}){
  if(opt.star!=null){const r=REG[opt.star];c.reg=r.id;c.star=1;c.look=regLook(r);regSt(r).seen=1;
   toast('⭐',T('包場貴賓到店','The VIP has arrived'),T(`老闆你好，${r.n}已經到了。今天全店只招待${r.n}一位，就拜託各位了！`,`Hello! ${r.ne} has arrived. The whole shop is theirs today, so please look after them!`),'',who('agent',{n:T(`${r.n}的經理人`,`${r.ne}'s manager`)}))}
  else if(regPend&&!c.critic&&!opt.iv){const r=pickReg();if(r){regPend=false;regArrive(c,r)}}
- if(opt.iv){c.iv=opt.iv;c.look={...c.look,...(opt.iv==='rep'?SPK.reporter.l:{body:'#3a6a4a',pants:'#2a2a30',hair:'#1e1610',hs:1,hat:{t:'C',c:'#2a2a30'}}),skirt:false};c.nm=opt.iv==='rep'?['記者','Reporter']:['攝影師','Photographer'];c.job=opt.iv==='rep'?['報館記者','Newspaper reporter']:['報館攝影師','Newspaper photographer']}else if(c.reg==null&&!c.critic)gstName(c);
+ if(opt.iv){c.iv=opt.iv;c.look={...c.look,ch:-1,...(opt.iv==='rep'?SPK.reporter.l:{body:'#3a6a4a',pants:'#2a2a30',hair:'#1e1610',hs:1,hat:{t:'C',c:'#2a2a30'}}),skirt:false};c.nm=opt.iv==='rep'?['記者','Reporter']:['攝影師','Photographer'];c.job=opt.iv==='rep'?['報館記者','Newspaper reporter']:['報館攝影師','Newspaper photographer']}else if(c.reg==null&&!c.critic)gstName(c);
  occ[s.id]=c;cust.push(c);if(!opt.iv)S.monthVis=(S.monthVis||0)+1;return c;
 }
 // ---- every guest can be tapped: who they are, how they feel, and what they think of the shop ----
-const GN_ZH='子晴,家朗,思穎,俊希,凱晴,梓軒,雅琪,浩賢,心怡,卓謙,樂瑤,志朗,穎彤,天佑,詩雅,健朗,欣妍,國樑,美琪,嘉俊,曉彤,永康,佩珊,澤宇'.split(','),
- GN_EN='Alex,Sam,Jordan,Taylor,Casey,Robin,Jamie,Morgan,Riley,Quinn,Charlie,Avery,Kai,Remy,Drew,Jesse,Rowan,Ellis,Frankie,Skyler,Hayden,Reese,Dana,Emery'.split(',');
-function gstName(c){const s=pick(SUR),i=Math.floor(Math.random()*GN_ZH.length),J=pick(RJOB[Math.min(S.shop,RJOB.length-1)].split(';')).split('|');c.nm=[s[0]+GN_ZH[i],GN_EN[i]+' '+s[1]];c.job=[J[0],J[1]]}
+function gstName(c){const ch=c.look.ch,r=artReg(ch),N=CHN[ch]||['食客','Guest'];c.nm=[...N];c.job=r?[r.zh,r.en]:['食客','Diner'];
+ if(r&&curLoc()==='home'&&regSt(r).u)regArrive(c,r)}
 // the guest drawn nearest the tap: a person stands on their feet and reaches about one tile up the screen
 function custAt(fx,fy){let b=null,bd=9;for(const c of cust){if(c.gone||c.st==='out')continue;const dx=c.x-fx,dy=c.y-fy,up=(dx+dy)/2,side=Math.abs(dx-dy)/2;if(up<-.35||up>1.25||side>.42)continue;const d=side+Math.abs(up-.45)*.3;if(d<bd){bd=d;b=c}}return b}
 // how pleased they would be if they paid right now (the same sum the bill uses)
@@ -2403,6 +2402,12 @@ function mkCast(loc,o){const R=[];let si=0,mi=o+3,fi=o+3,km=o+2,kf=o+2,em=o+5,ef
   const nk=kz?[kz,ke]:NICKJ[zh]||(i%4===1?(g?NICKF[kf++%NICKF.length]:NICKM[km++%NICKM.length]):null);if(nk){n=nk[0];nick=1;if(kz)ne=ke}}
  const fp=FAVS[loc][st];R.push({id:i,st,zh,en,u,g,n,ne,full,fe,nick,kz:!!kz,lk:L,why:[wz,we],loc,fav:fp[(i*7)%fp.length]})}));return R}
 const CASTS={home:mkCast('home',0),biz:mkCast('biz',7),sub:mkCast('sub',14),res:mkCast('res',21),sea:mkCast('sea',28)};
+// every piece of character art belongs to exactly one person (index = look.ch). Anyone without art shows a blank portrait
+const CHN=[['瑪麗','Mary'],['查莉','Charlie'],['雨果','Hugo'],['艾瑪','Emma'],['羅傑','Roger'],['約翰','John'],['潔西卡','Jessica'],['凱特琳','Caitlyn'],['班尼','Benny'],['洛奇','Rocky'],['馬丁','Martin']];
+for(const [id,ch] of [[19,1],[20,2],[6,3],[7,5],[15,6],[21,7],[3,8],[8,9],[14,10]]){const r=CASTS.home[id],[n,ne]=CHN[ch];Object.assign(r,{ch,n,ne,full:n,fe:ne,nick:0,kz:0})}
+const artReg=ch=>CASTS.home.find(r=>r.ch===ch);
+const noArt=o=>!o.mary&&!o.kind&&!o.staff&&o.body!=='#5f7588'&&(o.ch==null||o.ch<0);
+function blankIc(g,w,h){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,h);const u=Math.min(w,h),x=w/2,y=(h-u)/2;g.fillStyle='#bdb5a4';g.beginPath();g.arc(x,y+u*.38,u*.22,0,7);g.fill();g.beginPath();g.ellipse(x,y+u,u*.38,u*.36,0,Math.PI,0);g.fill();g.fillStyle='#fff';g.font='900 '+Math.round(u*.28)+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('?',x,y+u*.39);g.restore()}
 // guests won (or being won) before v121 stay exactly who they were
 const regList=(l,reg)=>CASTS[l].map(r=>reg&&reg[r.id]&&reg[r.id].o&&REGS[l][r.id]?REGS[l][r.id]:r);
 function regMig(){for(const [l,o] of [[curLoc(),S],...Object.entries((S.chain&&S.chain.shops)||{})]){if(o.m121)continue;o.m121=1;
@@ -2428,6 +2433,7 @@ function regReason(r,st){if(st.why==='c'||(r.u==='c'&&!st.why))return T(`暗戀�
  const x=r.why||REASONS[r.id%REASONS.length];return T(x[0],x[1])}
 const favName=r=>NM(DISH.find(d=>d.k===r.fav));
 function regLook(r){const h=k=>Math.floor(hash(r.id*3.7+k,k*1.3+r.id*.9)*1000),L={body:BODY[h(1)%BODY.length],pants:PANTS[h(2)%PANTS.length],hair:HAIR[h(3)%HAIR.length],hs:r.g?[1,4,2][h(4)%3]:[0,3,2][h(4)%3],skin:SKIN[h(5)%4],eye:EYES[h(6)%6],skirt:r.g&&h(7)%2===0,glasses:h(8)%6===0};
+ L.ch=r.ch??-1;
  if(r.hat)L.hat={t:r.hat[0],c:r.hat.slice(1)||'#333'};
  if(r.u==='s'){L.shades=1;L.glasses=0;L.body=['#c9a227','#8e2de2','#e0457b','#111111','#f2f2f2'][h(9)%5];L.pants=L.body==='#111111'?'#c9a227':'#1b1b1b'}
  if(r.lk){L.glasses=r.lk.includes('gl')?1:0;L.acc=[];
@@ -2479,9 +2485,9 @@ function regGlow(g,x,y,c){const k=c.star?1.4:1,gr=g.createRadialGradient(x,y-22,
 function regStar(g,x,y,c){star5(g,x,y-68+Math.sin(clock*3)*2,c.star?6.5:5,'#ffd65a');
  for(let i=0;i<3;i++){const a=clock*2+i*2.1,px=x+Math.cos(a)*15,py=y-24+Math.sin(a)*8,s=1.5+Math.sin(clock*6+i)*1;if(s>.6){g.fillStyle='#fff6c8';g.fillRect(px-s,py-.5,2*s,1);g.fillRect(px-.5,py-s,1,2*s)}}}
 // who walks in: unlocked regulars (fewer of them after a move), plus a few not-yet-regular guests who keep coming back
-function pickReg(){const busy=new Set(cust.filter(x=>!x.gone&&x.reg!=null).map(x=>x.reg));
+function pickReg(){const busy=new Set(cust.filter(x=>!x.gone&&x.reg!=null).map(x=>x.reg)),uch=chUsed();for(const r of REG)if(r.ch!=null&&uch.has(r.ch))busy.add(r.id);
  const un=REG.filter(r=>regSt(r).u&&r.st<=S.shop&&!busy.has(r.id));
- const pool=REG.filter(r=>(r.u==='v'||r.u==='c')&&r.st<=S.shop&&!regSt(r).u).sort((a,b)=>((b.st===S.shop)-(a.st===S.shop))||((regSt(b).v||0)-(regSt(a).v||0))||a.id-b.id).slice(0,3).filter(r=>!busy.has(r.id));
+ const pool=REG.filter(r=>(r.u==='v'||r.u==='c')&&r.st<=S.shop&&!regSt(r).u).sort((a,b)=>((b.ch!=null)-(a.ch!=null))||((b.st===S.shop)-(a.st===S.shop))||((regSt(b).v||0)-(regSt(a).v||0))||a.id-b.id).slice(0,3).filter(r=>!busy.has(r.id));
  const w=[...un.map(r=>[r,r.st===S.shop?2:.8]),...pool.map(r=>[r,r.st===S.shop?2.5:1.5])];if(!w.length)return null;
  let x=Math.random()*w.reduce((a,b)=>a+b[1],0);for(const [r,v] of w)if((x-=v)<=0)return r;return w[w.length-1][0]}
 function lockedReg(type){const l=REG.filter(r=>r.u===type&&r.st<=S.shop&&!regSt(r).u);return l.length?pick(l):null}
@@ -3398,6 +3404,8 @@ const WASH_ANC={char7_:{1:[50.2,83],7:[49.8,83],5:[49.4,82],3:[50.6,82]},char6_:
 for(const p of ['char2_','char3_','char4_','char6_'])spr(p+'front');spr('leo_front');spr('mary_front');spr('dish_tamago');spr('dish_tamago_1',[19,25]);for(let i=0;i<15;i++)spr('oldm_pledge_'+i);spr('par_dad',[55.5,86]);spr('par_mom',[50,81]);for(let i=0;i<8;i++)spr('oldm_front_'+i);for(let i=0;i<9;i++){spr('mem_truck_'+i,[50,87]);spr('mem_dad_'+i,[56,84]);if(i<8)spr('mem_bed_'+i,[50,90])}for(let i=0;i<17;i++)spr('mem_bed2_'+i,[50,88]);for(let i=0;i<8;i++){spr('oldm_walk_3_'+i,[51.5,80.5]);spr('oldm_wave_3_'+i,[57,86]);spr('oldm_wave_5_'+i,[55,86])}for(const k of SPR_DIR){for(let i=0;i<13;i++)spr('mary_idle_'+k+'_'+i,MIDL[k]);for(let i=0;i<LIDN[k];i++)spr('leo_idle_'+k+'_'+i,LIDL[k])}for(const n of [7,8,9,10]){const C=NEWC[n];for(const k of SPR_DIR){for(let i=0;i<8;i++)spr(C.p+'walk_'+k+'_'+i,C.w[k]);for(let i=0;i<9;i++){spr(C.p+'eat_'+k+'_'+i,C.e[k]);spr(C.p+'chew_'+k+'_'+i,C.e[k]);if(C.h)spr(C.p+'wash_'+k+'_'+i,C.h[k])}spr(C.p+'ws_'+k+'_8',C.e[k])}}for(let i=0;i<6;i++)spr('mary_bow_'+i,[55,87]);for(let i=0;i<8;i++)spr('mary_sw_'+i,[49,80]);spr('leo_idle_7_'+(Math.floor(Date.now()/140)%8),LIDL[7]);for(const k of SPR_DIR)for(let i=0;i<8;i++)spr('leo_walk_'+k+'_'+i,LEO_ANC[k]);for(const k of SPR_DIR){for(let i=0;i<8;i++)spr('char6_walk_'+k+'_'+i,JN_WALK[k]);for(let i=0;i<9;i++){spr('char6_eat_'+k+'_'+i,JN_EAT[k]);spr('char6_chew_'+k+'_'+i,JN_EAT[k])}spr('char6_ws_'+k+'_8',JN_EAT[k]);for(let i=0;i<8;i++)spr('char7_walk_'+k+'_'+i,JS_WALK[k]);for(let i=0;i<9;i++){spr('char7_eat_'+k+'_'+i,JS_EAT[k]);spr('char7_chew_'+k+'_'+i,JS_EAT[k])}spr('char7_ws_'+k+'_8',JS_EAT[k])}for(const p in WASH_ANC)for(const k of SPR_DIR)for(let i=0;i<9;i++)spr(p+'wash_'+k+'_'+i,WASH_ANC[p][k]);
 function personW(g,sx,sy,o){
  if(!USE_SPRITES)return person(g,sx,sy,o);
+ // nobody borrows another person's art: without their own, they are a plain grey figure
+ if(noArt(o))return person(g,sx,sy,{...o,body:'#b9b4aa',pants:'#8d887e',hair:'#6f6a62',skin:'#d8d3c8',cap:null,hat:null,acc:null,glasses:0,shades:0,beard:0,skirt:false,hs:0});
  if(o.mary&&o.kind==='cleaner'&&!o.sit){// Mary as a cleaner: mopping (112px frames, eight per direction) while she cleans, the chef walk between jobs
   if(o.key&&o.key.work>0){const K=SPR_DIR[o.dir??1],m=spr('mary_mop_'+K+'_'+Math.floor(clock*10)%8,MARY_ANC.mop[K]);ell(g,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(g,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');if(m.ok){g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(m.im,-Math.round(m.cx),-m.by);g.restore()}return}
   gx=g;return chefSpr(o,o.key,sx,sy,false)}
@@ -3417,7 +3425,7 @@ function personW(g,sx,sy,o){
  g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(s.im,-Math.round(s.cx),-s.by);g.restore()}
 // portraits and previews: the owner shows as the pixel boss, everyone else keeps the drawn look
 // portraits: the boss and every guest, regular or visitor, show as the pixel character (staff keep their drawn uniform)
-function personP(g,sx,sy,o){if(USE_SPRITES&&(o.mary||!o.kind&&!o.staff)&&o.body!=='#5f7588'){const fem=!!(o.skirt||o.hs===1||o.hs===4),ch=o.mary?0:o.ch!=null?o.ch:fem?(S&&S.mary?[1,3,6]:[0,1,3,6])[String(o.hair||'').charCodeAt(1)%(S&&S.mary?3:4)]:[2,5][String(o.hair||'').charCodeAt(1)%2];return personW(g,sx,sy,{...o,ch,moving:false,sit:false,key:null,dir:1,front:1})}
+function personP(g,sx,sy,o){if(USE_SPRITES&&(o.mary||!o.kind&&!o.staff)&&o.body!=='#5f7588'){const ch=o.mary?0:o.ch??-1;return personW(g,sx,sy,{...o,ch,moving:false,sit:false,key:null,dir:1,front:1})}
  return o.body==='#5f7588'&&USE_SPRITES?personW(g,sx,sy,o):person(g,sx,sy,o)}
 function person(g,sx,sy,o){
  const dir=o.dir??1,front=dir<2,flip=dir===1||dir===2,p=o.moving?Math.sin(o.ph||0):0;
