@@ -291,7 +291,7 @@ tr.me td{font-weight:900;color:var(--salmon)}
 .mbox h2,.mbox h3,#pane h3{color:#111}
 .mbox>h2:first-child,.mbox>.xcl+h2{position:sticky;top:-20px;z-index:3}
 .mbox>.xcl{position:sticky;top:-13px;z-index:4;display:flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;margin:-13px -12px -21px auto;background:#fff;color:#111;border:3px solid #111;border-radius:6px;cursor:pointer;flex:none}.mbox>.xcl:has(+h2){margin-bottom:-41px}.mbox{overflow-x:hidden}.mbox .tgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.mbox .tgrid .btn{white-space:normal!important;min-width:0;overflow-wrap:anywhere;line-height:1.25}
-.cv{color:#111;text-align:left}.cvtop{display:flex;gap:14px;align-items:center}.cv .cvtop canvas{width:96px;height:96px;flex:none}.cvid{min-width:0}.cvn{font-size:26px;font-weight:900;line-height:1.2;overflow-wrap:anywhere}.cvj{display:inline-block;background:#111;color:#ffe27a;font-weight:800;font-size:13px;padding:3px 10px;margin:4px 0}.cvj .ico{vertical-align:-3px}.cvg{font-weight:800;font-size:13px}.cvq{margin:12px 0;padding:9px 12px;background:#fff;border:3px solid #111;border-radius:12px;font-weight:800;line-height:1.5}.cvq.l{margin:0 0 6px;font-weight:700}.cvts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cvt{background:#fff;border:3px solid #111;padding:6px 8px;text-align:center}.cvt:last-child:nth-child(odd){grid-column:1/-1}.cvt small{display:block;font-size:11px;color:#6b5a3e;font-weight:700}.cvt b{font-size:16px;font-weight:900}.cvs{margin-top:14px}.cvs h3{display:inline-block;margin:0 0 6px;padding:3px 12px;background:#c4452f;color:#fff;border:2px solid #111;font-size:13px;letter-spacing:1px}.cvs p{margin:0;font-size:15px;line-height:1.6}.cvs ul{list-style:none;margin:0;padding:0;font-size:14px;font-weight:700;line-height:1.8}.cvs li{color:#6b5a3e}.cvs li.ok{color:#1f7a36}.cvm{height:12px;border:2px solid #111;background:#fff;margin-bottom:5px}.cvm i{display:block;height:100%}
+.cv{color:#111;text-align:left}.cvtop{display:flex;gap:14px;align-items:center}.cv .cvtop canvas{width:96px;height:96px;flex:none}.cvid{min-width:0}.cvn{font-size:26px;font-weight:900;line-height:1.2;overflow-wrap:anywhere}.cvj{display:inline-block;background:#111;color:#ffe27a;font-weight:800;font-size:13px;padding:3px 10px;margin:4px 0}.cvj .ico{vertical-align:-3px}.cvg{font-weight:800;font-size:13px}.cvq{margin:12px 0;padding:9px 12px;background:#fff;border:3px solid #111;border-radius:12px;font-weight:800;line-height:1.5}.cvq.l{margin:0 0 6px;font-weight:700}.cvts{display:flex;gap:6px}.cvt{flex:1;min-width:0;background:#fff;border:2px solid #111;padding:2px 4px;text-align:center;line-height:1.35}.cvt small{display:block;font-size:10px;color:#6b5a3e;font-weight:700}.cvt b{font-size:13px;font-weight:900}.cvs{margin-top:14px}.cvs h3{display:inline-block;margin:0 0 6px;padding:3px 12px;background:#c4452f;color:#fff;border:2px solid #111;font-size:13px;letter-spacing:1px}.cvs p{margin:0;font-size:15px;line-height:1.6}.cvs ul{list-style:none;margin:0;padding:0;font-size:14px;font-weight:700;line-height:1.8}.cvs li{color:#6b5a3e}.cvs li.ok{color:#1f7a36}.cvm{height:12px;border:2px solid #111;background:#fff;margin-bottom:5px}.cvm i{display:block;height:100%}
 .mbox h2{background:#c4452f;color:#fff!important;margin:-20px -20px 12px;padding:10px 16px;border-bottom:4px solid #111;font-size:20px;letter-spacing:2px}
 .mbox:has(.np) h2{display:none}.mbox:has(.np){padding:12px;background:#f3e8d0!important}
 .mbox:has(.dlb) h2,.mbox:has(.prof) h2{margin:0 0 8px}
@@ -1519,7 +1519,6 @@ function staffCard(s){if(!s)return;const P0=s.pi!=null?staffPool()[s.pi]:null,md
  const bio=s.owner?T('拿着家人給的 ¥800 開了這間小店，決心要好好經營。','Opened this little shop with ¥800 from the family, set on running it well.'):P0?L(BIO[P0.bio]):m?L(m.bio):'';
  const dream=s.owner?T('做出全城最好吃的壽司','Make the best sushi in town'):P0?L(ASP[P0.asp]):m?L(m.dream):'';
  const sk=s.sk&&SKL[s.sk]&&skFit(s,s.sk)?SKL[s.sk]:null;
- const best=ABK.reduce((x,k)=>ab(s,k)>ab(s,x)?k:x,ABK[0]),main=(ROLES[s.r]||[])[3]||ABK,weak=main.reduce((x,k)=>ab(s,k)<ab(s,x)?k:x,main[0]);
  // the road to manager only shows once that feature has opened
  const road=!s.owner&&!s.mgr&&S.staff.includes(s)&&((S.fg&&S.fg.promo)||S.tabs.fr||S.staff.some(x=>x.mgr)),step=(ok,t)=>`<li class="${ok?'ok':''}">${ok?'✓':'○'} ${t}</li>`;
  const think=P0?[L(IMP[P0.imp]),L(ATT[P0.att])]:m?[L(m.imp),L(m.att)]:null;
@@ -1530,7 +1529,7 @@ function staffCard(s){if(!s)return;const P0=s.pi!=null?staffPool()[s.pi]:null,md
  ${s.owner?'':sec(T('現在心情','Mood'),`<div class="cvm"><i style="width:${Math.max(4,Math.min(100,s.md??60))}%;background:${md[2]}"></i></div>`+para(`<b style="color:${md[2]}">${L(md)}</b>${moodBoost(s)>1?T('，幹勁十足，工作表現更好',', fired up and working better'):''}${s.snk?T('，而且很想偷吃壽司',', and eyeing the sushi'):''}`))}
  ${bio?sec(T('背景故事','Story'),para(bio)):''}${dream?sec(T('夢想','Dream'),para(dream)):''}
  ${sec(T('專長','Special skill'),sk?para(`<b style="color:${sk.c}">${L(sk.n)}</b>　${L(sk.d)}`):para(T('暫時未有特別專長。','No special skill yet.')))}
- ${sec(T('能力','Abilities'),radarSVG(s)+`<div class="cvts">${tile(T('最強項','Strongest'),T(...ABN[best])+' '+Math.floor(ab(s,best)))}${tile(T('要加強','To work on'),T(...ABN[weak])+' '+Math.floor(ab(s,weak)))}</div>`)}
+ ${sec(T('能力','Abilities'),radarSVG(s))}
  ${road?sec(T('升做店長的條件','Road to manager'),`<ul>${step(absum(s)>=400,T(`能力總和 400（現在 ${Math.floor(absum(s))}）`,`Total ability 400 (now ${Math.floor(absum(s))})`))}${step(ab(s,'mgmt')>=60,T(`管理 60（現在 ${Math.floor(ab(s,'mgmt'))}）`,`Management 60 (now ${Math.floor(ab(s,'mgmt'))})`))}${step(workM(s)>=12,T(`在職 12 個月（現在 ${workM(s)}）`,`12 months here (now ${workM(s)})`))}</ul>`):''}
  ${think?sec(T('對老闆的看法','What they think of you'),`<div class="cvq l">「${think[0].replace(/。$/,'')}」</div>`+para(`${T('態度：','Attitude: ')}<b>${think[1]}</b>`)):''}
  </div>`,[{t:T('改名','Rename'),fn:()=>renameStaff(s)},{t:T('關閉','Close'),ghost:1}]);$('#mbox').scrollTop=0;paintIcons()}
@@ -1837,7 +1836,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/20 18:53';
+const GAMEV='v238',BUILD='12/20 19:22';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
