@@ -291,6 +291,7 @@ tr.me td{font-weight:900;color:var(--salmon)}
 .mbox h2,.mbox h3,#pane h3{color:#111}
 .mbox>h2:first-child,.mbox>.xcl+h2{position:sticky;top:-20px;z-index:3}
 .mbox>.xcl{position:sticky;top:-13px;z-index:4;display:flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;margin:-13px -12px -21px auto;background:#fff;color:#111;border:3px solid #111;border-radius:6px;cursor:pointer;flex:none}.mbox>.xcl:has(+h2){margin-bottom:-41px}.mbox{overflow-x:hidden}.mbox .tgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.mbox .tgrid .btn{white-space:normal!important;min-width:0;overflow-wrap:anywhere;line-height:1.25}
+.cv{color:#111;text-align:left}.cvtop{display:flex;gap:14px;align-items:center}.cv .cvtop canvas{width:96px;height:96px;flex:none}.cvid{min-width:0}.cvn{font-size:26px;font-weight:900;line-height:1.2;overflow-wrap:anywhere}.cvj{display:inline-block;background:#111;color:#ffe27a;font-weight:800;font-size:13px;padding:3px 10px;margin:4px 0}.cvj .ico{vertical-align:-3px}.cvg{font-weight:800;font-size:13px}.cvq{margin:12px 0;padding:9px 12px;background:#fff;border:3px solid #111;border-radius:12px;font-weight:800;line-height:1.5}.cvq.l{margin:0 0 6px;font-weight:700}.cvts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cvt{background:#fff;border:3px solid #111;padding:6px 8px;text-align:center}.cvt:last-child:nth-child(odd){grid-column:1/-1}.cvt small{display:block;font-size:11px;color:#6b5a3e;font-weight:700}.cvt b{font-size:16px;font-weight:900}.cvs{margin-top:14px}.cvs h3{display:inline-block;margin:0 0 6px;padding:3px 12px;background:#c4452f;color:#fff;border:2px solid #111;font-size:13px;letter-spacing:1px}.cvs p{margin:0;font-size:15px;line-height:1.6}.cvs ul{list-style:none;margin:0;padding:0;font-size:14px;font-weight:700;line-height:1.8}.cvs li{color:#6b5a3e}.cvs li.ok{color:#1f7a36}.cvm{height:12px;border:2px solid #111;background:#fff;margin-bottom:5px}.cvm i{display:block;height:100%}
 .mbox h2{background:#c4452f;color:#fff!important;margin:-20px -20px 12px;padding:10px 16px;border-bottom:4px solid #111;font-size:20px;letter-spacing:2px}
 .mbox:has(.np) h2{display:none}.mbox:has(.np){padding:12px;background:#f3e8d0!important}
 .mbox:has(.dlb) h2,.mbox:has(.prof) h2{margin:0 0 8px}
@@ -1506,12 +1507,33 @@ function limCreature(g,i,col){g.lineWidth=3;g.strokeStyle='rgba(30,20,20,.8)';co
  g.beginPath();g.arc(-75,0,26,-1,1);g.stroke();E(-92,-10,8,8,'#fff');E(-92,-10,4,4,'#222')}
 // one line of a profile card: "Gender: Male", label in bold
 function pfRow(a,b){return`<div class="pfr"><b>${a}${T('：',': ')}</b>${String(b).replace(/^[a-z]/,x=>x.toUpperCase())}</div>`}
-function staffCard(s){if(!s)return;const P0=s.pi!=null?staffPool()[s.pi]:null,md=moodOf(s),L=a=>T(a[0],a[1]),row=pfRow;
- const body=s.owner?row(T('身份','Role'),T('店主','Owner'))+row(T('職位','Job'),ROLES[s.r][2]+' '+roleN(s.r))+row(T('志願','Aspiration'),T('做出全城最好吃的壽司','Make the best sushi in town'))+row(T('簡介','About'),T('拿着家人給的 ¥800 開了這間小店，決心要好好經營。','Opened this little shop with ¥800 from the family, set on running it well.'))
-  :row(T('等級','Grade'),grTag(s)||'—')+(P0?row(T('性別','Gender'),P0.fem?T('女','Female'):T('男','Male'))+row(T('年齡','Age'),P0.age+T(' 歲','')):'')+row(T('職位','Job'),s.mgr?`<b class="mgrn">${rankName(s)}</b>`:ROLES[s.r][2]+' '+rankName(s))+(S.staff.includes(s)?row(T('在職','Time here'),workT(s)):'')
-   +(P0?row(T('志願','Aspiration'),L(ASP[P0.asp]))+row(T('簡介','About'),L(BIO[P0.bio]))+row(T('對老闆的印象','What they think of you'),L(IMP[P0.imp]))+row(T('對老闆的態度','Attitude to you'),L(ATT[P0.att])):'')
-   +row(T('現在狀態','Mood now'),`<b style="color:${md[2]}">${L(md)}</b>${moodBoost(s)>1?T('，幹勁十足，工作表現更好',', fired up and working better'):''}${s.snk?T('，而且很想偷吃壽司',', and eyeing the sushi'):''}`);
- modal(`<div class="prof">${spkCv(staffLook(s))}<h2>${sName(s)}</h2>${body}</div>`,[{t:T('改名','Rename'),fn:()=>renameStaff(s)},{t:T('關閉','Close'),ghost:1}]);paintIcons()}
+// the staff card is a résumé in sections: who they are, their story and dream, skill, abilities and what they think of you
+const CVSAY=[['「其實……我在看別家店的招聘廣告。」','"To be honest... I have been reading job ads."'],['「再這樣下去，我真的要生氣了。」','"Much more of this and I will lose my temper."'],['「最近有點提不起勁。」','"I cannot seem to get going lately."'],['「有點累，想歇一歇。」','"A bit tired. I could use a break."'],['「今天也照常努力吧。」','"Another day, another effort."'],['「這裏的工作挺不錯。」','"I like working here."'],['「今天狀態很好，交給我吧！」','"I feel great today. Leave it to me!"']];
+const CVMARY={age:null,fem:1,bio:['原本是店裏的常客。沒有任何經驗，卻主動開口，說洗碗、打掃都可以，只想由最基本學起。','Started as a guest of the shop. With no experience at all, asked to join, happy to wash dishes or sweep and learn from the very basics.'],dream:['學會捏出令客人移不開眼睛的壽司','Make sushi that guests cannot look away from'],imp:['每次看老闆捏壽司，都移不開眼睛。','Cannot look away when you make sushi.'],att:['十分敬佩','Full of admiration']};
+function staffCard(s){if(!s)return;const P0=s.pi!=null?staffPool()[s.pi]:null,md=moodOf(s),mi=MOODS.indexOf(md),L=a=>T(a[0],a[1]),m=s.mary?CVMARY:null;
+ const sec=(t,h)=>`<div class="cvs"><h3>${t}</h3>${h}</div>`,tile=(a,b)=>`<div class="cvt"><small>${a}</small><b>${b}</b></div>`,para=t=>`<p>${t}</p>`;
+ const job=s.mgr?rankName(s):s.owner?roleN(s.r):rankName(s),female=P0?P0.fem:m?m.fem:null,age=P0?P0.age:null;
+ const tiles=s.owner?tile(T('身份','Role'),T('店主','Owner'))+tile(T('職位','Job'),roleN(s.r))
+  :(female!=null?tile(T('性別','Gender'),female?T('女','Female'):T('男','Male')):'')+(age?tile(T('年齡','Age'),age+T(' 歲','')):'')+(S.staff.includes(s)?tile(T('在職','Time here'),workT(s)):'')+tile(T('月薪','Wage'),'¥'+fmt(salary(s)));
+ const say=s.owner?T('「總有一天，這間小店會無人不曉。」','"One day everyone will know this little shop."'):L(CVSAY[mi]);
+ const bio=s.owner?T('拿着家人給的 ¥800 開了這間小店，決心要好好經營。','Opened this little shop with ¥800 from the family, set on running it well.'):P0?L(BIO[P0.bio]):m?L(m.bio):'';
+ const dream=s.owner?T('做出全城最好吃的壽司','Make the best sushi in town'):P0?L(ASP[P0.asp]):m?L(m.dream):'';
+ const sk=s.sk&&SKL[s.sk]&&skFit(s,s.sk)?SKL[s.sk]:null;
+ const best=ABK.reduce((x,k)=>ab(s,k)>ab(s,x)?k:x,ABK[0]),main=(ROLES[s.r]||[])[3]||ABK,weak=main.reduce((x,k)=>ab(s,k)<ab(s,x)?k:x,main[0]);
+ // the road to manager only shows once that feature has opened
+ const road=!s.owner&&!s.mgr&&S.staff.includes(s)&&((S.fg&&S.fg.promo)||S.tabs.fr||S.staff.some(x=>x.mgr)),step=(ok,t)=>`<li class="${ok?'ok':''}">${ok?'✓':'○'} ${t}</li>`;
+ const think=P0?[L(IMP[P0.imp]),L(ATT[P0.att])]:m?[L(m.imp),L(m.att)]:null;
+ modal(`<h2>${T('員工履歷','Staff profile')}</h2><div class="cv">
+ <div class="cvtop">${spkCv(staffLook(s))}<div class="cvid"><div class="cvn">${sName(s)}</div><span class="cvj">${ROLES[s.r][2]} ${job}</span><div class="cvg">${s.owner?'':`${T('等級','Grade')} ${grTag(s)||'—'}`}</div></div></div>
+ <div class="cvq">${say}</div>
+ <div class="cvts">${tiles}</div>
+ ${s.owner?'':sec(T('現在心情','Mood'),`<div class="cvm"><i style="width:${Math.max(4,Math.min(100,s.md??60))}%;background:${md[2]}"></i></div>`+para(`<b style="color:${md[2]}">${L(md)}</b>${moodBoost(s)>1?T('，幹勁十足，工作表現更好',', fired up and working better'):''}${s.snk?T('，而且很想偷吃壽司',', and eyeing the sushi'):''}`))}
+ ${bio?sec(T('背景故事','Story'),para(bio)):''}${dream?sec(T('夢想','Dream'),para(dream)):''}
+ ${sec(T('專長','Special skill'),sk?para(`<b style="color:${sk.c}">${L(sk.n)}</b>　${L(sk.d)}`):para(T('暫時未有特別專長。','No special skill yet.')))}
+ ${sec(T('能力','Abilities'),radarSVG(s)+`<div class="cvts">${tile(T('最強項','Strongest'),T(...ABN[best])+' '+Math.floor(ab(s,best)))}${tile(T('要加強','To work on'),T(...ABN[weak])+' '+Math.floor(ab(s,weak)))}</div>`)}
+ ${road?sec(T('升做店長的條件','Road to manager'),`<ul>${step(absum(s)>=400,T(`能力總和 400（現在 ${Math.floor(absum(s))}）`,`Total ability 400 (now ${Math.floor(absum(s))})`))}${step(ab(s,'mgmt')>=60,T(`管理 60（現在 ${Math.floor(ab(s,'mgmt'))}）`,`Management 60 (now ${Math.floor(ab(s,'mgmt'))})`))}${step(workM(s)>=12,T(`在職 12 個月（現在 ${workM(s)}）`,`12 months here (now ${workM(s)})`))}</ul>`):''}
+ ${think?sec(T('對老闆的看法','What they think of you'),`<div class="cvq l">「${think[0].replace(/。$/,'')}」</div>`+para(`${T('態度：','Attitude: ')}<b>${think[1]}</b>`)):''}
+ </div>`,[{t:T('改名','Rename'),fn:()=>renameStaff(s)},{t:T('關閉','Close'),ghost:1}]);$('#mbox').scrollTop=0;paintIcons()}
 // runs after every const exists (unlike migrateStaff, which runs while the save loads)
 // saves from the 10-day months: stored day counts move so the days still to run stay the same
 function mdayMig(){if(S.mdays===MDAYS)return;if(S.year){const d=MDAYS-10,o=((S.year-1)*12+S.month-1)*d,mv=(x,k)=>{if(x&&typeof x[k]==='number')x[k]+=o};
@@ -1815,7 +1837,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/20 18:42';
+const GAMEV='v238',BUILD='12/20 18:53';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
