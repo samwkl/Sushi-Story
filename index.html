@@ -50,6 +50,7 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ib:focus-visible,.big:focus-visible,.x:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .savest{display:none}
 .ic{width:1.2em;height:1.2em;vertical-align:-.22em;margin-right:4px;flex:none}
+.abar{height:8px;margin:4px 0 2px;background:#0000001f}.abar i{display:block;height:100%}
 /* bottom: ticker + Save / Menu */
 .bottom{position:absolute;left:0;right:0;bottom:0;max-width:760px;margin:auto;pointer-events:none}
 .ticker{pointer-events:auto;display:flex;align-items:center;gap:8px;background:#fffaf0;color:var(--ink2);border-radius:14px 14px 0 0;padding:6px 14px;font-size:14px;box-shadow:0 -4px 12px rgba(0,0,0,.18)}
@@ -60,7 +61,7 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .bar{pointer-events:auto;display:flex;gap:3px;padding:6px calc(env(safe-area-inset-right) + 6px) calc(env(safe-area-inset-bottom) + 6px) calc(env(safe-area-inset-left) + 6px);border-radius:0;background:var(--indigo);box-shadow:0 6px 14px rgba(0,0,0,.3)}
 .bar button{flex:1 1 0;min-height:50px;border:0;border-radius:10px;background:rgba(255,255,255,.1);color:#fff;font-weight:900;font-size:min(15px,3.3vw);padding:0 1px;white-space:nowrap;letter-spacing:-.01em}
 .bar button.on{background:var(--salmon)}
-#tabs{flex-wrap:wrap}#tabs button{flex:1 1 calc(12.5% - 3px)}#tabs button:is([data-t="reg"],[data-t="ad"],[data-t="ach"],[data-t="rv"]){order:2;flex-basis:calc(22% - 3px);min-height:38px}#tabs::after{content:'';order:1;flex-basis:100%;height:0;margin-top:-3px}#tabs button.due{position:relative}#tabs button.due::after{content:'';position:absolute;top:5px;right:8px;width:9px;height:9px;border-radius:50%;background:#e0554a;border:1.5px solid #fff}
+#tabs{flex-wrap:wrap}#tabs button{flex:1 1 calc(12.5% - 3px)}#tabs button:is([data-t="reg"],[data-t="ad"],[data-t="ach"],[data-t="ana"],[data-t="rv"]){order:2;flex-basis:calc(17% - 3px);min-height:38px}#tabs::after{content:'';order:1;flex-basis:100%;height:0;margin-top:-3px}#tabs button.due{position:relative}#tabs button.due::after{content:'';position:absolute;top:5px;right:8px;width:9px;height:9px;border-radius:50%;background:#e0554a;border:1.5px solid #fff}
 .bk,.bl{display:flex;justify-content:space-between;align-items:center;gap:10px}.bk>:last-child,.bl>:last-child{flex:none;font-weight:700;white-space:nowrap}.bk small,.bl small{display:block;font-size:12px;line-height:1.45;opacity:.8;font-weight:400}.bl s{opacity:.7}
 .bk>span:nth-last-child(2),.bl>span:nth-last-child(2){flex:1;min-width:0}.bl>canvas{width:40px;height:40px;flex:none}.bl>svg{width:30px;height:30px;margin:5px;flex:none}.bk>svg{width:24px;height:24px;flex:none}.bkt{font-size:15px}.bkt .bk{padding:6px 4px;border-bottom:1px solid var(--line)}.bkt summary{list-style:none;cursor:pointer}.bkt summary::-webkit-details-marker{display:none}.bkt summary::after{content:'›';display:inline-block;flex:none;width:14px;margin-left:6px;text-align:center;opacity:.65;font-size:22px;font-weight:700;line-height:1;transition:transform .2s}.bkt details[open]>summary::after{transform:rotate(90deg)}.bkt>.bk::after{content:'';width:14px;margin-left:6px;flex:none}
 .bls{background:rgba(255,255,255,.05);border-radius:0 0 10px 10px;padding:2px 10px;font-size:14px}.bls .bl{padding:6px 0;border-bottom:1px solid var(--line)}.bls .bl:last-child{border-bottom:0}.bls.pg1{border-radius:10px;margin:8px 0;font-size:15px}
@@ -337,7 +338,7 @@ tr.me td{font-weight:900;color:var(--salmon)}
   <div class="coach" id="coach" role="status"></div>
   <footer class="bottom" id="bottom">
     <div class="ticker"><span class="ev" id="ev"></span><span class="msg" id="log"></span><span class="today" id="today">今日 ¥0</span></div>
-    <nav class="bar tabs" id="tabs"><button data-t="build">建設</button><button data-t="deco">裝修</button><button data-t="menu">餐牌</button><button data-t="mkt">市場</button><button data-t="staff">員工</button><button data-t="res">研究</button><button data-t="goal">營運</button><button data-t="fr">連鎖</button><button data-t="reg">熟客</button><button data-t="ad">廣告</button><button data-t="ach">成就</button><button data-t="rv">評論</button></nav>
+    <nav class="bar tabs" id="tabs"><button data-t="build">建設</button><button data-t="deco">裝修</button><button data-t="menu">餐牌</button><button data-t="mkt">市場</button><button data-t="staff">員工</button><button data-t="res">研究</button><button data-t="goal">營運</button><button data-t="fr">連鎖</button><button data-t="reg">熟客</button><button data-t="ad">廣告</button><button data-t="ach">成就</button><button data-t="ana">市場分析</button><button data-t="rv">評論</button></nav>
   </footer>
   <section class="sheet" id="sheet" aria-label="選單">
     <div class="shead"><span class="stitle" id="sheetTitle"></span><button class="x" id="sheetX" aria-label="關閉"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
@@ -778,7 +779,7 @@ const EN_TXT={
  names:['Ben Harding','Amy Foster','Jack Winslow','Katie Walsh','David Porter','Grace Ellis','Ryan Bramwell','Lily Marsh','Tom Barlow','Megan Reed','Ethan Brooks','Alice Dawson','Sam Griffin','Chloe Webb','Peter Lawson','Hannah Doyle','Luke Palmer','Sarah Quinn'],
  ev:{festival:['夏日祭典！客人 x2（2 日）','Summer festival! Guests x2 (2 days)'],rain:['大雨，客人減少（1 日）','Heavy rain, fewer guests (1 day)'],tv:['電視台前來採訪！人氣 +5%，客人增加（2 日）','A TV crew visits! Fame +5%, more guests (2 days)'],critic:['聽說今天會有食評家光臨……','Word is a food critic is coming today…'],market:['魚市場特價！壽司升級 7 折（1 日）','Fish market sale! Sushi upgrades 30% off (1 day)']},
  mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
- tabs:{ad:['廣告','Ads'],build:['建設','Shop'],deco:['裝修','Decor'],menu:['餐牌','Menu'],mkt:['市場','Market'],staff:['員工','Staff'],res:['研究','Lab'],goal:['營運','Biz'],fr:['連鎖','Chain'],reg:['熟客','Regulars'],ach:['成就','Awards'],rv:['評論','Reviews']}
+ tabs:{ad:['廣告','Ads'],build:['建設','Shop'],deco:['裝修','Decor'],menu:['餐牌','Menu'],mkt:['市場','Market'],staff:['員工','Staff'],res:['研究','Lab'],goal:['營運','Biz'],fr:['連鎖','Chain'],reg:['熟客','Regulars'],ach:['成就','Awards'],ana:['市場分析','Analysis'],rv:['評論','Reviews']}
 };
 SHOP.forEach((s,i)=>{s.e=EN_TXT.shop[i][0];s.de=EN_TXT.shop[i][1]});
 Object.assign(EN_TXT.dish,{inari:'Inari Sushi',kani:'Crab Stick Nigiri',saba:'Mackerel Nigiri',cali:'California Roll',ika:'Squid Nigiri',tekka:'Tuna Roll',tako:'Octopus Nigiri',hotate:'Scallop Nigiri',oshinko:'Pickled Radish Roll',natto:'Natto Roll',prawn:'Prawn Nigiri',tai:'Sea Bream Nigiri',iwashi:'Sardine Nigiri',aji:'Horse Mackerel Nigiri',kanpachi:'Amberjack Nigiri',ume:'Plum and Shiso Roll',tobiko:'Flying Fish Roe Gunkan',hokki:'Surf Clam Nigiri',katsuo:'Bonito Nigiri',tsubu:'Whelk Nigiri',futo:'Thick Roll',botan:'Botan Shrimp Nigiri',akagai:'Ark Shell Nigiri',anago:'Conger Eel Nigiri',zuwai:'Snow Crab Nigiri',kazu:'Herring Roe Nigiri',kinme:'Alfonsino Nigiri',awabi:'Abalone Nigiri'});
@@ -1588,14 +1589,14 @@ function migrate2(){migWood();mdayMig();if(S.trash&&S.trash.length){const old=S.
   const D=DOOR(),fs=flood(floorSet(),D.x,D.y);for(const i of S.items)if(isKC(i.k)&&!okWay(i,fs,S.items)){const o=rot(i);i.r=[1,0,2,3].find(r=>okWay({...i,r},fs,S.items.filter(q=>q!==i)))??o}}
  for(const s of S.staff.concat(S.cands)){if(!s.ab)continue;if(!s.pt)s.pt=s.owner?{cook:150,serve:140,speed:140,clean:120,mgmt:150}:mkPot(s.ab,20,60);ABK.forEach(k=>s.pt[k]=Math.max(s.pt[k],Math.ceil(s.ab[k]||0)))}}
 // ---- tabs open one by one as the shop grows; someone comes to tell you ----
-const TABOK={ad:()=>(S.hist||[]).length>=1,mkt:()=>true,deco:()=>S.shop>=1||(S.ext||0)>=1||S.items.filter(i=>!ITEM[i.k].wall).length>=9||(S.store||[]).length>0,goal:()=>(S.hist||[]).length>=1,ach:()=>(S.hist||[]).length>=1,fr:()=>(S.shop>=4&&(S.ext||0)>=4)||S.plates>0||S.fr>0,reg:()=>REG.some(r=>regSt(r).u)};
+const TABOK={ad:()=>(S.hist||[]).length>=1,mkt:()=>true,deco:()=>S.shop>=1||(S.ext||0)>=1||S.items.filter(i=>!ITEM[i.k].wall).length>=9||(S.store||[]).length>0,goal:()=>(S.hist||[]).length>=1,ach:()=>(S.hist||[]).length>=1,ana:()=>(S.hist||[]).length>=1,fr:()=>(S.shop>=4&&(S.ext||0)>=4)||S.plates>0||S.fr>0,reg:()=>REG.some(r=>regSt(r).u)};
 function applyTabs(){let ch=0;document.querySelectorAll('#tabs button').forEach(b=>{const h=!S.tabs[b.dataset.t];if(b.hidden!==h){b.hidden=h;ch=1}});return ch}
 // the accountant only explains the first month report once; after that the report just pops up
-function checkTabs(){if(S.tut<99)return;let n=0;for(const k in TABOK)if(!S.tabs[k]&&TABOK[k]()){S.tabs[k]=1;n=1;if(k==='ach'||k==='goal'&&S.acc)continue;if(k==='goal')S.acc=1;tabNews(k)}if(applyTabs()||n)fitView()}
+function checkTabs(){if(S.tut<99)return;let n=0;for(const k in TABOK)if(!S.tabs[k]&&TABOK[k]()){S.tabs[k]=1;n=1;if(k==='ach'||k==='ana'||k==='goal'&&S.acc)continue;if(k==='goal')S.acc=1;tabNews(k)}if(applyTabs()||n)fitView()}
 function tabNews(k){const tn=T(...EN_TXT.tabs[k]),M={
  mkt:[who('supplier',{n:T('菜攤婆婆','Grandma from the veg stall'),l:{body:'#8a6a9a',pants:'#4a3a3a',hair:'#c8c8c8',hs:4,skirt:1}}),T('年輕人，你的小攤生意不錯啊！我在附近開菜攤，青瓜很新鮮。想合作的話，就到「市場」找我吧。','Young one, your stall is doing well! I run the veg stall nearby, and my cucumbers are lovely and fresh. Come and find me at the "Market" if you want to work together.')],
  deco:[who('builder'),T('老闆，想重新擺放傢俬，就到「裝修」用「佈置模式」吧！時間會暫停，客人和員工都不會阻住你，排好再按「儲存」。收起的傢俬亦在那裏的倉庫。','Boss, to rearrange your furniture, use "Layout mode" in "Decor"! Time stops and nobody gets in your way; press "Save" when you are done. Stored furniture is kept there too.')],
- goal:[who('accountant'),T('老闆，第一個月的帳目已經整理好了。每月收支和營業額排名都放在「營運」頁，成就就在旁邊的「成就」頁。另外，「研究」的「營運」可以學習廚藝技術。','Boss, your first month of accounts is ready. Monthly accounts and the sales ranking are in "Biz", and your achievements are in "Awards". Also, "Business" in the "Lab" teaches kitchen skills.')],
+ goal:[who('accountant'),T('老闆，第一個月的帳目已經整理好了。每月收支放在「營運」頁，與其他壽司店的營業額比較放在「市場分析」頁，成就在「成就」頁。另外，「研究」的「營運」可以學習廚藝技術。','Boss, your first month of accounts is ready. Monthly accounts are in "Biz", the comparison with other sushi shops is in "Analysis", and your achievements are in "Awards". Also, "Business" in the "Lab" teaches kitchen skills.')],
  fr:[who('consultant'),T('恭喜！由一個路邊小攤，做到全城最大的壽司店，你做到了！不過，故事還未完結。只要有一位能幹的店長，就可以開設連鎖分店，詳情請看「連鎖」頁。','Congratulations! From a roadside stall to the biggest sushi house in town: you made it! But the story is not over. With a capable manager you can open branches. See "Chain" for details.')],
  ad:[who('helper'),T('老闆，店舖開張滿一個月了！可以在新的「廣告」頁安排宣傳活動：派傳單、派試食、登報紙、發社交媒體貼文、請記者訪問，甚至租大型廣告牌。每個活動都會維持一段日子，期間客人會多一點。','Boss, the shop has been open a whole month! You can now run campaigns in the new "Ads" tab: flyers, free tastings, newspaper ads, social media posts, press interviews, even a big billboard. Each one lasts a while and brings in more guests.')],
  reg:[who('helper'),T('老闆，我們終於有第一位熟客了！熟客的資料我都記在「熟客」頁。','Boss, we finally have our first regular! I have written everything about them in "Regulars".')]}[k];
@@ -1839,7 +1840,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/20 20:56';
+const GAMEV='v238',BUILD='12/20 20:58';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3205,9 +3206,23 @@ function endMonth(){
   ${S.money<0?`<p style="color:#c0392b"><b>${T('戶口透支！請盡快賺回資金。','Your account is overdrawn! Earn it back fast.')}</b></p>`:''}`);
  paintIcons();S.monthRev=0;S.monthIng=0;S.monthServed=0;S.monthVis=0;S.ingM={};gm=0;chainMonth();
 }
+// market analysis: this shop's takings against the other sushi shops, what it takes to move up, and the year-end prizes
+const YREW=[[.08,80],[.05,40],[.03,20]];
+function anaHtml(){
+ const y=S.year,gone=((S.month-1)*MDAYS+S.day)/(12*MDAYS),full=i=>RIVALS[i][1]*MDAYS/10*2.2**(y-1),mine=S.yearRev;
+ const rows=RIVALS.map((r,i)=>({n:rivalN(i),v:full(i)*gone,end:full(i)})).concat({n:shopN(),v:mine,me:1}).sort((a,b)=>b.v-a.v);
+ const k=rows.findIndex(r=>r.me),up=rows[k-1],down=rows[k+1],total=rows.reduce((a,r)=>a+r.v,0)||1,pc=v=>(v/total*100).toFixed(1)+'%',yen=v=>`¥${fmt(Math.round(v))}`;
+ const daysLeft=Math.max(1,Math.round(12*MDAYS*(1-gone))),card=(a,b)=>`<div class="card gsv"><span>${a}</span>${b}</div>`;
+ let h=`<h3>${T(`第${y}年 市場概況`,`Year ${y} market`)}</h3>`;
+ h+=card(T('目前名次','Your place'),`<b class="gbig">${T(`第 ${k+1} 名`,`#${k+1}`)}</b><small>${T(`共 ${rows.length} 間壽司店｜市場佔有率 ${pc(mine)}`,`of ${rows.length} sushi shops · market share ${pc(mine)}`)}</small>`);
+ h+=up?card(T(`追過「${up.n}」尚欠`,`Behind ${up.n} by`),`<b class="cost gbig">${yen(up.v-mine)}</b><small>${T(`要在年底前超越對方，餘下 ${daysLeft} 日平均每日要賺 ${yen(Math.max(0,up.end-mine)/daysLeft)}`,`To pass them by year end, earn ${yen(Math.max(0,up.end-mine)/daysLeft)} a day over the ${daysLeft} days left`)}</small>`)
+  :card(T(`領先「${down.n}」`,`Ahead of ${down.n} by`),`<b class="inc gbig">${yen(mine-down.v)}</b><small>${T('目前是全城第一。','You are the best in town.')}</small>`);
+ h+=`<h3>${T('營業額排名（即時）','Sales ranking (live)')}</h3><table>${rows.map((r,i)=>{const d=r.v-mine;return`<tr class="${r.me?'me':''}"><td>${i+1}. ${r.n}<div class="abar"><i style="width:${Math.max(2,r.v/(rows[0].v||1)*100)}%;background:${r.me?'#c8432f':'#8a7a66'}"></i></div><small>${T('佔有率','share')} ${pc(r.v)}${r.me?'':T(`｜比你${d>=0?'多':'少'} ${yen(Math.abs(d))}`,` · ${yen(Math.abs(d))} ${d>=0?'more':'less'} than you`)}</small></td><td class="n">${yen(r.v)}</td></tr>`}).join('')}</table>`;
+ h+=`<h3>${T('年終獎勵','Year-end prizes')}</h3><table>${YREW.map((w,i)=>`<tr class="${k===i?'me':''}"><td>${T(`第 ${i+1} 名`,`#${i+1}`)}</td><td class="n">${T(`營業額 ${Math.round(w[0]*100)}%＋研究點 ${w[1]*y}`,`${Math.round(w[0]*100)}% of sales + ${w[1]*y} RP`)}</td></tr>`).join('')}<tr class="${k>2?'me':''}"><td>${T('其他名次','Other places')}</td><td class="n">${T(`研究點 ${5*y}`,`${5*y} RP`)}</td></tr></table>`;
+ return h}
 function endYear(){
  const y=S.year,rows=RIVALS.map((r,i)=>({n:rivalN(i),v:r[1]*MDAYS/10*2.2**(y-1)})).concat({n:shopN(),v:S.yearRev,me:1}).sort((a,b)=>b.v-a.v);
- const rank=rows.findIndex(r=>r.me)+1,rew=[0,[.08,80],[.05,40],[.03,20]][rank]||[0,5];
+ const rank=rows.findIndex(r=>r.me)+1,rew=YREW[rank-1]||[0,5];
  const m=Math.round(S.yearRev*rew[0]),rp=Math.round(rew[1]*y);S.money+=m;S.rp+=rp;
  const tbl=`<table>${rows.map((r,i)=>`<tr class="${r.me?'me':''}"><td>${i+1}. ${r.n}</td><td class="n">¥${fmt(r.v)}</td></tr>`).join('')}</table>`;
  modal(T(`<h2>第${y}年 壽司店排名</h2><p>你今年排第 <b>${rank}</b> 名！${rank===1?'全城第一，非常厲害！':rank<=3?'登上頒獎台！':'明年再努力！'}</p>${tbl}<p>獎勵：¥${fmt(m)}、研究點 ${rp}</p><p class="ds">對手每年都會變強。</p>`,
@@ -4570,10 +4585,9 @@ function render(){
    h+=H.bd?`<div class="bls pg1">${bkLines(k,H)}</div>`:`<div class="ds">${T('這個月沒有細項紀錄。更新後的月份會逐項記錄。','No details were kept for this month. Newer months record every item.')}</div>`;
    h+=costChart(k,B)}
   else{
-  const rows=RIVALS.map((r,i)=>({n:rivalN(i),v:r[1]*MDAYS/10*2.2**(S.year-1)*((S.month-1)*MDAYS+S.day)/(12*MDAYS)})).concat({n:shopN(),v:S.yearRev,me:1}).sort((a,b)=>b.v-a.v);
-  h+=bookTable(H)+salesChart();
-  h+=`<h3>${T(`第${S.year}年 營業額排名（即時）`,`Year ${S.year} sales ranking (live)`)}</h3><table>${rows.map((r,i)=>`<tr class="${r.me?'me':''}"><td>${i+1}. ${r.n}</td><td class="n">¥${fmt(r.v)}</td></tr>`).join('')}</table>`}
+  h+=bookTable(H)+salesChart()}
  }
+ else if(tab==='ana')h+=anaHtml();
  else if(tab==='rv'){h+=crHtml()}
  else if(tab==='ach'){
   h+=`<div class="card"><div class="nm">${T('已達成','Achieved')}：${ACH.filter(a=>S.ach[a[0]]).length}/${ACH.length}</div></div>`;
