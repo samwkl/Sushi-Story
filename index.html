@@ -4412,8 +4412,9 @@ function render(){
   if(reachBad)h+=`<div class="card"><span class="unl">⚠️ ${T(`有 ${reachBad} 件傢俬被圍住（頭上有紅色禁止標誌），客人和員工走不進去。點擊它，擋路的傢俬就會閃紅色。`,`${reachBad} pieces of furniture are boxed in (red no-entry sign). Guests and staff cannot reach them. Tap one and the furniture in its way flashes red.`)}</span></div>`;
   h+=`<div class="ds">${T(`座位 ${seats().length}｜總氣氛 ${totalAp().toFixed(0)}｜點擊店內傢俬可轉向、移位`,`Seats ${seats().length} · total mood ${totalAp().toFixed(0)} · tap furniture in the shop to rotate or move it`)}</div>`;
   if(S.shop>=1&&!facs('toilet').length)h+=`<div class="card"><span class="unl">⚠️ ${T('客人開始需要洗手間！請放置「洗手間」，最好再加「洗手盆」，並用「假牆」分類的間隔圍起來。','Guests now need a toilet! Place a "Toilet", ideally a "Hand Sink" too, and wall it off with a partition from the "Partitions" tab.')}</span></div>`;
-  if(bcat==='store')bcat='seat';
-  h+=`<div class="catw"><div class="cats"><button class="cat ext ${bcat==='ext'?'on':''}" data-act="bcat" data-k="ext">${T('擴建','Extend')}</button>${BCAT.filter(c=>c[0]!=='store').concat(BCAT2).map(c=>`<button class="cat ${bcat===c[0]?'on':''}" data-act="bcat" data-k="${c[0]}">${T(c[1],c[2])}</button>`).join('')}</div></div>`;
+  // before the first extension the shop only offers Extend, Kitchen and Seating; the rest are not shown at all
+  const early=!extTot();if(bcat==='store'||early&&!['ext','kit','seat'].includes(bcat))bcat='seat';
+  h+=`<div class="catw"><div class="cats"><button class="cat ext ${bcat==='ext'?'on':''}" data-act="bcat" data-k="ext">${T('擴建','Extend')}</button>${BCAT.filter(c=>c[0]!=='store').concat(BCAT2).filter(c=>!early||c[0]==='kit'||c[0]==='seat').map(c=>`<button class="cat ${bcat===c[0]?'on':''}" data-act="bcat" data-k="${c[0]}">${T(c[1],c[2])}</button>`).join('')}</div></div>`;
   if(bcat==='ext')h+=shopH;
   if(bcat==='floor'||bcat==='wallp')h+=`<div class="ds">${T('更換地板和牆身可提升整間店的氣氛。大型擴建後會解鎖更高級的款式。買過的款式可以隨時換回。','New floors and walls add mood to the whole shop. Big extensions unlock fancier styles. You can switch back to styles you own at any time.')}</div>`+(bcat==='floor'?styleList(FLOORS,S.ownF,S.floor,'F'):styleList(WALLS,S.ownW,S.wall,'W'));
   if(bcat!=='ext'&&bcat!=='floor'&&bcat!=='wallp')h+=`<div class="ds">${{kit:T(`廚師枱：${kCounters().length}／${kitMax()} 張（每位廚師需要一張）；雪櫃：${kCount('fridge')}／${kitMax()} 部。每完成一次擴建多放一張，大型擴建後上限更高。所有廚房設備（包括廚師枱）都可以放在店內任何位置；並且可以轉向。廚師只會站在廚師枱後的一格，那一格要有路走得到。冷凍櫃、雪櫃、備料枱等設備放在廚師周圍八格，會增加他的廚藝和速度。${dkOpen()?'員工會到飲品雪櫃拿飲品給客人，要留一條通道；飲品櫃檯由飲品員使用。':''}`,`Chef counters: ${kCounters().length}/${kitMax()} (one per chef); fridges: ${kCount('fridge')}/${kitMax()}. Every extension add one more, and big extensions raise the limit further. All kitchen equipment, chef counters included, can go anywhere in the shop and be turned. A chef stands only on the square behind the counter, so keep that square reachable. Freezers, fridges, prep counters and the like raise the cooking and speed of a chef standing within the 8 squares around them.${dkOpen()?' Staff fetch drinks from the drinks fridge for guests, so keep a way to it; the drinks counter is for drinks staff.':''}`),seat:T('座位越舒適，客人滿意度越高，付錢亦越多。','Comfier seats mean happier guests who pay more.'),hyg:T('擴建 2 次後，客人需要洗手間。較好的座廁要更多人次才會變髒，洗手盆亦可以增加氣氛。','From 2 extensions guests need a toilet. Better toilets take more visits before they get dirty; nicer sinks add mood.'),deco:T('擺放在地上的裝飾，會為附近 3×3 範圍內的座位增加氣氛；招財貓等還會令客人多付錢。','Floor decor adds mood to seats within its 3×3 area; lucky cats and the like make guests pay more.'),wall:T('牆上裝飾可以掛在左面或右面牆上，會為附近 3×3 範圍內的座位增加氣氛。按「放置」後點擊牆身即可掛上；點擊牆上的裝飾可以選取及移位。','Wall decor hangs on the left or right wall and adds mood to seats within its 3×3 area. Tap "Place", then tap a wall. Tap decor on a wall to select or move it.'),part:T('假牆用來分隔地方，例如圍起洗手間，客人會更舒適；部分款式亦有少量氣氛。','Partitions divide the floor, for example to wall off the toilet so guests feel at ease. Some styles add a little mood.')}[bcat]}</div>`;
@@ -4986,13 +4987,13 @@ function maryScene(btns){if(document.getElementById('cs'))return;
   {pg:0,k:'leo',w:'l',x:T('請說，我在聽。','Please, go ahead. I am listening.')},
   {pg:1,k:'mary',w:'m',x:T('我來過這裏好幾次了。每一次，我都看着你捏壽司，總覺得移不開眼睛。','I have come here many times. Each time I watch you make sushi and I cannot look away.')},
   {pg:1,k:'eyes',w:'m',x:T('我沒有經驗，但我願意從最基本的做起，洗碗、打掃都可以。','I have no experience, but I am willing to start from the very basics. Washing dishes or sweeping is fine.')},
-  {pg:1,k:'bow',w:'m',x:T('我真的很喜歡這裏的壽司，也很敬佩你。可以讓我加入嗎？','I truly love the sushi here, and I admire you. May I join you?')}];
+  {pg:2,k:'bow',w:'m',x:T('我真的很喜歡這裏的壽司，也很敬佩你。可以讓我加入嗎？','I truly love the sushi here, and I admire you. May I join you?')}];
  csStyle();
  const root=document.createElement('div');root.id='cs';root.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(12,7,2,.62);opacity:0;transition:opacity .6s;color:#111';
  root.innerHTML='<div class="cs-win"><div class="pgs" style="flex:1;position:relative;min-height:0;margin:10px 10px 0"></div><div class="csb" style="display:flex;flex-direction:column;gap:8px;padding:10px 12px 16px;min-height:44px"><div class="csh" style="text-align:center;font-size:12px;font-weight:700;color:#6b5a3e">'+T('輕觸畫面，顯示下一格','Tap for the next panel')+'</div></div></div>';
  document.body.appendChild(root);setTimeout(()=>root.style.opacity=1,30);
- const pgs=root.querySelector('.pgs'),$b=root.querySelector('.csb'),G=[[ 'grid-template-columns:1fr 1fr;grid-template-rows:1.2fr 1fr'],['grid-template-columns:1fr 1fr;grid-template-rows:1fr 1.15fr']],PG=[];
- for(let p=0;p<2;p++){const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;display:'+(p?'none':'grid')+';gap:8px;'+G[p][0];pgs.appendChild(d);PG.push(d)}
+ const pgs=root.querySelector('.pgs'),$b=root.querySelector('.csb'),G=['grid-template-columns:1fr 1fr;grid-template-rows:1fr 1.1fr','grid-template-columns:1fr;grid-template-rows:1fr 1fr','grid-template-columns:1fr 1fr;grid-template-rows:1fr'],PG=[];
+ for(let p=0;p<3;p++){const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;display:'+(p?'none':'grid')+';gap:8px;'+G[p][0];pgs.appendChild(d);PG.push(d)}
  for(const b of BT){const e=document.createElement('div');e.className='cs-pn';const full=(b.k==='wide'||b.k==='bow');if(full)e.style.gridColumn='1 / 3';e.innerHTML='<canvas></canvas>'+(b.k==='wide'?'<div class="cs-cap"></div>':'<div class="cs-bub"></div>')+(b.k==='bow'?'':'')+(b.w?'<div class="cs-nm">'+(b.w==='m'?M:O)+'</div>':'');PG[b.pg].appendChild(e);b.el=e;b.cv=e.querySelector('canvas');b.bb=e.querySelector('.cs-bub,.cs-cap')}
 
  let T0=Date.now(),bi=-1,lt=0,done=0,alive=1,bowT=0,wallC=null,wallW=0,pgNow=0;window.csHold=1;
@@ -5003,8 +5004,8 @@ function maryScene(btns){if(document.getElementById('cs'))return;
  setTimeout(next,900);
  const dr=(g,s,x,y,rot,sz)=>{if(s&&s.ok){g.save();g.translate(Math.round(x),Math.round(y));if(rot)g.rotate(rot);if(sz)g.scale(sz,sz);g.drawImage(s.im,-s.cx,-s.by);g.restore()}};
  const rays=(g,cw,ch,c1,c2)=>{g.fillStyle=c1;g.fillRect(0,0,cw,ch);g.fillStyle=c2;const cx=cw/2,cy=ch*.55,R=Math.hypot(cw,ch);for(let i=0;i<22;i++){const a=i/22*Math.PI*2,b=a+Math.PI/22;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);g.lineTo(cx+Math.cos(b)*R,cy+Math.sin(b)*R);g.closePath();g.fill()}};
- const stage=(g,cw,ch,now,o)=>{const sc=Math.max(2,Math.min(Math.floor(cw/(o.zoom?125:215)),Math.floor(ch/(o.zoom?105:100)))),lw=Math.ceil(cw/sc),lh=ch/sc;g.setTransform(sc,0,0,sc,0,0);g.imageSmoothingEnabled=false;g.fillStyle='#120c08';g.fillRect(0,0,lw,lh);
-  const fy=Math.round(Math.min(lh*.62,WALL+lh*.1));
+ const stage=(g,cw,ch,now,o)=>{const sc=Math.max(1,Math.min(Math.max(2,Math.min(Math.floor(cw/(o.zoom?125:215)),Math.floor(ch/(o.zoom?105:100)))),Math.floor(o.room/62))),lw=Math.ceil(cw/sc),lh=ch/sc;g.setTransform(sc,0,0,sc,0,0);g.imageSmoothingEnabled=false;g.fillStyle='#120c08';g.fillRect(0,0,lw,lh);
+  const fy=Math.round(Math.max(Math.min(lh*.62,WALL+lh*.1),lh-24));
   if(!wallC||wallW!==lw){wallC=document.createElement('canvas');wallC.width=lw;wallC.height=WALL;wallPaint(wallC.getContext('2d'),'shabby',lw,0);wallW=lw}
   g.drawImage(wallC,0,fy-WALL);
   for(let y=fy,i=0;y<lh;y+=8,i++){let x=-((i*37)%29);while(x<lw){const w=26+((x*7+i*13)%22),h=(x*31+i*17)%5;g.fillStyle=['#7a5632','#6b4a2a','#835d37','#5f4126','#74502d'][h];g.fillRect(x,y,w,7);g.fillStyle='#3d2817';g.fillRect(x,y,w,1);g.fillRect(x+w-1,y,1,7);if(h===3){g.fillStyle='#2a1a0e';g.fillRect(x+8,y+3,4,1)}x+=w}}
@@ -5017,19 +5018,19 @@ function maryScene(btns){if(document.getElementById('cs'))return;
  const mouth=(g,s,ox,oy,my)=>{const f=[0,1,2,1][Math.floor(Date.now()/110)%4];if(f){g.fillStyle=f===2?'#4a1f1f':'#7a3b3b';g.fillRect(ox+19*s,oy+(my-16)*s,3*s,f===2?2*s:s)}};
  function frame(){if(!alive)return;const now=(Date.now()-T0)/1000;
   const bk=Date.now()-bowT,bow=bowT&&bk>0?Math.min(5,Math.floor(bk/200)):-1;
-  BT.forEach((b,i)=>{if(i>bi||b.pg!==pgNow)return;const cur=i===bi,n=cur?Math.min(b.x.length,Math.floor((Date.now()-lt)/45)):b.x.length,txt=b.x.slice(0,cur&&lt?n:b.x.length),tk=cur&&!!lt&&n<b.x.length;if(b.bb.textContent!==txt)b.bb.textContent=txt;
-   const cw=b.cv.clientWidth,ch=b.cv.clientHeight;if(!cw||!ch)return;if(b.cv.width!==cw||b.cv.height!==ch){b.cv.width=cw;b.cv.height=ch}const g=b.cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;
-   if(b.k==='wide')stage(g,cw,ch,now-.4,{walk:1});
-   else if(b.k==='bow')stage(g,cw,ch,now,{zoom:1,bf:bow,bob:tk&&Math.floor(now*7)%2?-1:0});
+  BT.forEach((b,i)=>{if(i>bi||b.pg!==pgNow)return;const cur=i===bi,n=cur?Math.min(b.x.length,Math.floor((Date.now()-lt)/45)):b.x.length,txt=b.x.slice(0,cur&&lt?n:b.x.length),tk=cur&&!!lt&&n<b.x.length;if(b.said!==txt){b.said=txt;b.bb.textContent=txt;const rest=document.createElement('span');rest.style.visibility='hidden';rest.textContent=b.x.slice(txt.length);b.bb.appendChild(rest)}
+   const cw=b.cv.clientWidth,ch=b.cv.clientHeight;if(!cw||!ch)return;if(b.cv.width!==cw||b.cv.height!==ch){b.cv.width=cw;b.cv.height=ch}const g=b.cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;const top=b.bb.offsetTop+b.bb.offsetHeight+10,room=Math.max(40,ch-top);
+   if(b.k==='wide')stage(g,cw,ch,now-.4,{walk:1,room});
+   else if(b.k==='bow')stage(g,cw,ch,now,{zoom:1,room,bf:bow,bob:tk&&Math.floor(now*7)%2?-1:0});
    else{const mary=b.w==='m',sp=spr(mary?'mary_front':'leo_front');rays(g,cw,ch,mary?(b.k==='eyes'?'#ffb7a8':'#ffd37a'):'#9ec9d6',mary?(b.k==='eyes'?'#f59a8a':'#f7b955'):'#7fb3c3');
-    if(sp.ok){if(b.k==='eyes'){const s=Math.max(2,Math.floor(cw/40));const ox=Math.round((cw-40*s)/2),oy=Math.round(ch*.58-9*s);g.drawImage(sp.im,30,28,40,18,ox,oy,40*s,18*s);
+    if(sp.ok){if(b.k==='eyes'){const s=Math.max(2,Math.floor(Math.min(cw/40,room/18)));const ox=Math.round((cw-40*s)/2),oy=Math.round(ch-room/2-9*s);g.drawImage(sp.im,30,28,40,18,ox,oy,40*s,18*s);
      // a sad, pleading face drawn over her eyes: slanted worried brows, watery eyes with a pulsing shine, a tear rolling down and a small frown
      const px=(x,y,c)=>{g.fillStyle=c;g.fillRect(ox+(x-30)*s,oy+(y-28)*s,s,s)},BR='#1c0f0c',tm=Date.now()/1000;
      for(const[x,y]of[[43,34],[44,34],[45,33],[46,33],[47,32]]){px(x,y,BR);px(99-x,y,BR)}
      for(let x=43;x<=46;x++)px(x,39,'#a9d8f0');for(let x=52;x<=55;x++)px(x,39,'#a9d8f0');
      if(Math.floor(tm*2)%2){px(46,36,'#fff');px(52,36,'#fff')}else{px(45,36,'#fff');px(53,36,'#fff')}
      const ty=Math.floor((tm%2.4)/2.4*5);if(ty<4){px(43,40+ty,'#bfe6ff');px(43,39+ty,'#fff')}
-     px(49,41,'#9a4a4a');px(51,41,'#9a4a4a');px(50,40,'#fbcab0')}else{const s=Math.max(2,Math.floor(Math.min(cw/40,ch*.78/40))),ox=Math.round((cw-40*s)/2),oy=ch-40*s;g.drawImage(sp.im,30,16,40,40,ox,oy,40*s,40*s);if(tk)mouth(g,s,ox,oy,mary?40:42)}}}
+     px(49,41,'#9a4a4a');px(51,41,'#9a4a4a');px(50,40,'#fbcab0')}else{const s=Math.max(2,Math.floor(Math.min(cw/40,room/40))),ox=Math.round((cw-40*s)/2),oy=ch-40*s;g.drawImage(sp.im,30,16,40,40,ox,oy,40*s,40*s);if(tk)mouth(g,s,ox,oy,mary?40:42)}}}
    g.fillStyle='rgba(20,10,0,0)'});
   requestAnimationFrame(frame)}
  frame()}
