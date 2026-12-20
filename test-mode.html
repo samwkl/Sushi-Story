@@ -1841,7 +1841,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/20 22:49';
+const GAMEV='v238',BUILD='12/20 22:56';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -5732,7 +5732,7 @@ const welcome=()=>storyScene([{t:T('下一頁','Next'),fn:introName}]);
 // the very first screen: name yourself before the story starts
 const PNAME=[['阿明','Ken'],['小海','Sam'],['阿翔','Leo'],['大輔','Ryo'],['陽太','Alex'],['春樹','Max'],['小澄','Nina'],['阿晴','Mia'],['優','Yu'],['小風','Jay'],['海斗','Kai'],['阿誠','Ben']];
 const nameSelf=(cont)=>{cont=cont||introShop;const o=S.staff.find(s=>s.owner);modal(`<h2 style="text-align:center">${T('鮨屋人生','Sushi Life')}</h2><p class="ds">${T('開始之前，請輸入你的名字。','Before you begin, enter your name.')}</p><input id="rnIn" class="rnin" maxlength="${EN()?20:12}" value="${o&&o.cn||''}" placeholder="${T('輸入你的名字','Type your name')}"><div class="sugs">${T('建議：','Ideas: ')}${[...PNAME].sort(()=>Math.random()-.5).slice(0,4).map(x=>T(...x)).map(s=>`<button type="button" class="sug" onclick="document.getElementById('rnIn').value=this.textContent">${s}</button>`).join('')}</div>${iosTip()}`,
- [{t:T('下一頁','Next'),fn:()=>{const v=$('#rnIn').value.replace(/[<>&"'`\\]/g,'').trim().slice(0,EN()?20:12);if(!v||!o){nameSelf(cont);return}o.cn=v;save();render();cont()}},{t:EN()?'中文':'English',fn:()=>{S.lang=EN()?'zh':'en';applyLang();save();nameSelf(cont)}}])};
+ [{t:T('下一頁','Next'),fn:()=>{const v=$('#rnIn').value.replace(/[<>&"'`\\]/g,'').trim().slice(0,EN()?20:12);if(!v||!o){nameSelf(cont);return}o.cn=v;save();render();cont()}}])};
 let introFn=null;
 const coachSay=(tx,btn,fn)=>{const box=$('#coach');introFn=fn;box.innerHTML=deco(`${spkCv(MENTOR.l)}<div class="ct"><b>${T(...MENTOR.n)}</b><p>${tx}</p><div class="acts"><button data-intro="1">${btn}</button></div></div>`);box.querySelectorAll('canvas[data-spk]').forEach(paintSpk);box.classList.add('on');box.style.visibility=''};
 const introName=()=>coachSay(T('年輕人，你叫什麼名字？','Young one, what is your name?'),T('告訴老師傅','Tell him'),()=>nameSelf());
