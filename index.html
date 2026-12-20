@@ -2414,7 +2414,7 @@ for(const [id,ch,zh,en,age,lk,why,dream] of [
  [21,7,'花店店主','Flower shop owner',31,['f'],['往返花園和花店的途中，這裏是最好的歇腳處','it is the perfect stop between their garden and their shop'],['種出自己最滿意的花，擺滿整間花店','fill the shop with the best flowers from their own garden']],
  [3,8,'退休畫家、繪畫班學員','Retired, still painting at art class',68,['m','old'],['壽司擺盤像一幅畫，令人看得入神','each plate is arranged like a painting'],['舉辦一次個人畫展','hold a solo art exhibition']],
  [8,9,'健身教練','Personal trainer at the local gym',30,['m'],['魚肉蛋白質豐富，最適合訓練之後食用','fresh fish is just the protein they need after training'],['開設屬於自己的健身室','open a gym of their own']],
- [14,10,'富家子弟、遊手好閒','Living at leisure on family money',27,['m'],['閒着沒事，喜歡來這裏坐坐，和大家聊天','with nothing to do, they like to sit here and chat with everyone'],['沒有甚麼大志，只想每天過得舒舒服服','no great ambition, just a comfortable day every day']]]){
+ [14,10,'富家子弟、遊手好閒','Living at leisure on family money',27,['m'],['像個大孩子一樣，閒着沒事就來這裏坐坐，對每個人都很友善','a big kid at heart with nothing to do, they drop by and are friendly to everyone'],['沒有甚麼大志，只想每天過得舒舒服服','no great ambition, just a comfortable day every day']]]){
  const [n,ne]=CHN[ch];Object.assign(CASTS.home[id],{ch,n,ne,full:n,fe:ne,nick:0,kz:0,zh,en,age,lk,why,dream})}
 const artReg=ch=>CASTS.home.find(r=>r.ch===ch);
 const noArt=o=>!o.mary&&!o.kind&&!o.staff&&o.body!=='#5f7588'&&(o.ch==null||o.ch<0);
