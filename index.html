@@ -1188,8 +1188,8 @@ const GRS=[[5,18,30,50],[12,26,45,66],[22,38,60,84],[34,52,76,102],[48,66,94,120
 const GRW=[1,1,1,1.1,1.3,1.8,2.5],GRN=[15,14,13,12,11,10,5];
 const ASP=[['開一間屬於自己的壽司店','Open a sushi shop of their own'],['成為名震全城的大廚','Become a famous head chef'],['儲錢環遊世界','Save up and travel the world'],['早日買樓','Buy a flat one day'],['養活一家大小','Support the whole family'],['去日本拜師學藝','Train under a master in Japan'],['成為美食網紅','Become a food influencer'],['找到真愛','Find true love'],['早日退休去釣魚','Retire early and go fishing'],['證明給父母看','Prove their parents wrong'],['發明一款新口味壽司','Invent a new kind of sushi'],['成為全城最快的侍應','Be the fastest server in town'],['考取調酒師牌照','Get a bartender licence'],['學好日文','Learn Japanese properly']];
 const BIO=[['以前在小餐館工作了五年，手腳很快。','Worked five years in a diner and is very quick.'],['剛剛大學畢業，對壽司一竅不通，但很肯學。','Fresh out of university: knows nothing about sushi but keen to learn.'],['曾經在酒店廚房做學徒，刀工不錯。','Trained in a hotel kitchen and is handy with a knife.'],['做過速遞員，對附近的街道瞭如指掌。','Used to be a courier and knows every street around here.'],['在家中排行第五，最擅長照顧別人。','Fifth of six children and great at looking after people.'],['曾經在烹飪比賽中得到亞軍，至今仍然耿耿於懷。','Came second in a cooking contest and still talks about it.'],['退休後覺得太悶，於是重出江湖。','Got bored in retirement and came back to work.'],['每天第一個上班，最後一個下班。','First in every morning, last out every night.'],['夢想是做歌手，上班時經常哼歌。','Dreams of being a singer and hums at work.'],['有潔癖，看到污漬就忍不住要抹乾淨。','A neat freak who cannot leave a stain alone.'],['從日本回流，略懂日文和壽司禮儀。','Back from Japan; knows some Japanese and sushi manners.'],['曾經在多間名店工作，履歷非常漂亮。','Has worked at several famous shops and has a fine CV.'],['養了三隻貓，休息時只會看貓的影片。','Has three cats and only watches cat videos on breaks.'],['說話很少，但做事非常仔細。','Says little but is very careful.'],['很會說笑話，客人都喜歡和這位員工聊天。','Tells good jokes; guests love a chat.'],['曾經在漁船上工作，對魚非常熟悉。','Used to work on a fishing boat and knows fish inside out.']];
-const IMP=[['覺得老闆人很好，只是有點囉嗦。','Thinks you are kind, if a bit of a nag.'],['懷疑老闆其實不太懂得切魚。','Suspects you cannot really fillet a fish.'],['認為老闆將來一定會成為壽司之神。','Believes you will be a sushi legend one day.'],['覺得老闆的髮型很有個性。','Finds your haircut very… unique.'],['記得老闆欠自己一頓飯，一直耿耿於懷。','Remembers you owe them a meal.'],['覺得老闆太拼搏，擔心老闆的健康。','Worries you work too hard.'],['認為老闆的笑話一點也不好笑。','Thinks your jokes are not funny at all.'],['覺得老闆是全城最公道的老闆。','Thinks you are the fairest boss in town.'],['懷疑老闆偷偷吃了員工的零食。','Suspects you eat the staff snacks.'],['欣賞老闆白手興家的志氣。','Admires you for starting from nothing.'],['覺得老闆對魚比對人更溫柔。','Thinks you are gentler with fish than with people.'],['認為老闆應該加人工。','Thinks you should raise wages.']];
-const ATT=[['忠心耿耿','Totally loyal'],['十分尊敬','Very respectful'],['一般','Neutral'],['有點不服','A little defiant'],['表面服從','Polite to your face'],['非常崇拜','Hero worship'],['當老闆是朋友','Treats you as a friend'],['只為薪水','Only here for the pay']];
+const IMP=[['覺得老闆人很好，只是有點囉嗦。','Thinks the Boss is kind, if a bit of a nag.'],['懷疑老闆其實不太懂得切魚。','Suspects the Boss cannot really fillet a fish.'],['認為老闆將來一定會成為壽司之神。','Believes the Boss will be a sushi legend one day.'],['覺得老闆的髮型很有個性。','Finds the haircut of the Boss very… unique.'],['記得老闆欠自己一頓飯，一直耿耿於懷。','Remembers the Boss owes them a meal.'],['覺得老闆太拼搏，擔心老闆的健康。','Worries the Boss works too hard.'],['認為老闆的笑話一點也不好笑。','Thinks the jokes of the Boss are not funny at all.'],['覺得老闆是全城最公道的老闆。','Thinks this is the fairest Boss in town.'],['懷疑老闆偷偷吃了員工的零食。','Suspects the Boss eats the staff snacks.'],['欣賞老闆白手興家的志氣。','Admires the Boss for starting from nothing.'],['覺得老闆對魚比對人更溫柔。','Thinks the Boss is gentler with fish than with people.'],['認為老闆應該加人工。','Thinks the Boss should raise wages.']];
+const ATT=[['忠心耿耿','Totally loyal'],['十分尊敬','Very respectful'],['一般','Neutral'],['有點不服','A little defiant'],['表面服從','Polite to the face of the Boss'],['非常崇拜','Hero worship'],['當老闆是朋友','Treats the Boss as a friend'],['只為薪水','Only here for the pay']];
 const MOODS=[['準備跳槽','Ready to quit','#d8443a'],['憤怒','Angry','#e0632a'],['不滿','Grumpy','#e0932a'],['疲倦','Tired','#9a8a7a'],['普通','Okay','#8a9aa6'],['滿足','Content','#4f9a8a'],['開心','Happy','#3a9a4a']];
 let POOL=null;
 function staffPool(){if(POOL)return POOL;POOL=[];let i=0;const en=[0,0];
@@ -1228,10 +1228,12 @@ const moodTarget=s=>clamp(60+((s.wm||1)-1)*80+(cleanPct()-80)*.3+(s.rk||0)*3,10,
 const moodBoost=s=>{const m=s&&!s.owner?s.md??60:0;return m>=80?1.05+(m-80)/20*.05:1};
 const trayN=s=>1+(ab(s,'serve')>=50?1:0)+(ab(s,'serve')>=100?1:0)+(skOn(s,'two')?1:0);
 const abw=(s,k)=>ab(s,k)*moodBoost(s);
-function moodDay(){let asked=false;for(const s of S.staff){if(s.owner)continue;s.md=clamp((s.md??60)+(Math.random()*14-7)+(moodTarget(s)-(s.md??60))*.08,5,100);s.snk=Math.random()<.08?1:0;
+// Mary is steady by nature: never below 50, never poached, never leaves unless you let her go
+const moodFloor=s=>s.mary?50:5;
+function moodDay(){let asked=false;for(const s of S.staff){if(s.owner)continue;s.md=clamp((s.md??60)+(Math.random()*14-7)+(moodTarget(s)-(s.md??60))*.08,moodFloor(s),100);s.snk=Math.random()<.08?1:0;
  // three bad days in a row: a rival shop starts sounding them out (at most once a month per worker, one at a time)
  s.lowD=s.md<30?(s.lowD||0)+1:0;
- if(!asked&&s.lowD>=3&&!quiet()&&(s.pchM==null||monthsNow()>s.pchM)){asked=true;s.lowD=0;s.pchM=monthsNow();setTimeout(()=>poach(s),1200)}}}
+ if(!asked&&!s.mary&&s.lowD>=3&&!quiet()&&(s.pchM==null||monthsNow()>s.pchM)){asked=true;s.lowD=0;s.pchM=monthsNow();setTimeout(()=>poach(s),1200)}}}
 function poach(s){if(!S.staff.includes(s))return;const who={n:T('熟客','A regular')},cost=Math.round(salary(s)/2);
  modal(`<h2>${T('可靠消息','A tip-off')}</h2><p class="bub">${T(`老闆，我聽說對面街有間店想挖走 ${sName(s)}。${sName(s)} 最近心情很差，看來真的有意離開。`,`Boss, word is a shop across the street wants to poach ${sName(s)}. ${sName(s)} has been unhappy lately and may really go.`)}</p><p class="ds">${T('你打算怎樣處理？','What will you do?')}</p>`,
  [{t:T('加薪挽留','Give a raise'),fn:()=>{s.wm=+((s.wm||1)*1.1).toFixed(3);s.md=Math.min(100,s.md+30);save();render();
@@ -1509,7 +1511,7 @@ function limCreature(g,i,col){g.lineWidth=3;g.strokeStyle='rgba(30,20,20,.8)';co
 function pfRow(a,b){return`<div class="pfr"><b>${a}${T('：',': ')}</b>${String(b).replace(/^[a-z]/,x=>x.toUpperCase())}</div>`}
 // the staff card is a résumé in sections: who they are, their story and dream, skill, abilities and what they think of you
 const CVSAY=[['「其實……我在看別家店的招聘廣告。」','"To be honest... I have been reading job ads."'],['「再這樣下去，我真的要生氣了。」','"Much more of this and I will lose my temper."'],['「最近有點提不起勁。」','"I cannot seem to get going lately."'],['「有點累，想歇一歇。」','"A bit tired. I could use a break."'],['「今天也照常努力吧。」','"Another day, another effort."'],['「這裏的工作挺不錯。」','"I like working here."'],['「今天狀態很好，交給我吧！」','"I feel great today. Leave it to me!"']];
-const CVMARY={age:null,fem:1,bio:['原本是店裏的常客。沒有任何經驗，卻主動開口，說洗碗、打掃都可以，只想由最基本學起。','Started as a guest of the shop. With no experience at all, asked to join, happy to wash dishes or sweep and learn from the very basics.'],dream:['學會捏出令客人移不開眼睛的壽司','Make sushi that guests cannot look away from'],imp:['每次看老闆捏壽司，都移不開眼睛。','Cannot look away when you make sushi.'],att:['十分敬佩','Full of admiration']};
+const CVMARY={age:null,fem:1,bio:['原本是店裏的常客。沒有任何經驗，卻主動開口，說洗碗、打掃都可以，只想由最基本學起。','Started as a guest of the shop. With no experience at all, asked to join, happy to wash dishes or sweep and learn from the very basics.'],dream:['學會捏出令客人移不開眼睛的壽司','Make sushi that guests cannot look away from'],imp:['每次看老闆捏壽司，都移不開眼睛。','Cannot look away when the Boss makes sushi.'],att:['十分敬佩','Full of admiration']};
 function staffCard(s){if(!s)return;const P0=s.pi!=null?staffPool()[s.pi]:null,md=moodOf(s),mi=MOODS.indexOf(md),L=a=>T(a[0],a[1]),m=s.mary?CVMARY:null;
  const sec=(t,h)=>`<div class="cvs"><h3>${t}</h3>${h}</div>`,tile=(a,b)=>`<div class="cvt"><small>${a}</small><b>${b}</b></div>`,para=t=>`<p>${t}</p>`;
  const job=s.mgr?rankName(s):s.owner?roleN(s.r):rankName(s),female=P0?P0.fem:m?m.fem:null,age=P0?P0.age:null;
@@ -1531,7 +1533,7 @@ function staffCard(s){if(!s)return;const P0=s.pi!=null?staffPool()[s.pi]:null,md
  ${sec(T('專長','Special skill'),sk?para(`<b style="color:${sk.c}">${L(sk.n)}</b>　${L(sk.d)}`):para(T('暫時未有特別專長。','No special skill yet.')))}
  ${sec(T('能力','Abilities'),radarSVG(s))}
  ${road?sec(T('升做店長的條件','Road to manager'),`<ul>${step(absum(s)>=400,T(`能力總和 400（現在 ${Math.floor(absum(s))}）`,`Total ability 400 (now ${Math.floor(absum(s))})`))}${step(ab(s,'mgmt')>=60,T(`管理 60（現在 ${Math.floor(ab(s,'mgmt'))}）`,`Management 60 (now ${Math.floor(ab(s,'mgmt'))})`))}${step(workM(s)>=12,T(`在職 12 個月（現在 ${workM(s)}）`,`12 months here (now ${workM(s)})`))}</ul>`):''}
- ${think?sec(T('對老闆的看法','What they think of you'),`<div class="cvq l">「${think[0].replace(/。$/,'')}」</div>`+para(`${T('態度：','Attitude: ')}<b>${think[1]}</b>`)):''}
+ ${think?sec(T('對老闆的看法','What they think of the Boss'),`<div class="cvq l">「${think[0].replace(/。$/,'')}」</div>`+para(`${T('態度：','Attitude: ')}<b>${think[1]}</b>`)):''}
  </div>`,[{t:T('改名','Rename'),fn:()=>renameStaff(s)},{t:T('關閉','Close'),ghost:1}]);$('#mbox').scrollTop=0;paintIcons()}
 // runs after every const exists (unlike migrateStaff, which runs while the save loads)
 // saves from the 10-day months: stored day counts move so the days still to run stay the same
@@ -1836,7 +1838,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/20 19:22';
+const GAMEV='v238',BUILD='12/20 19:27';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -5188,12 +5190,13 @@ function fireList(){const st=S.staff.filter(s=>!s.owner),bt=[];if(!st.length)ret
  modal(`<h2>${T('辭退員工','Let staff go')}</h2><p class="ds">${T('選擇要辭退的員工，對方會立即離開。','Pick who to let go. They leave right away.')}</p><div class="trows">${rows.join('')}</div>`,bt.concat([{t:T('取消','Cancel')}]))}
 function radarSVG(s,hk){const main=(ROLES[s.r]||[])[3]||[],cur=ABK.map(k=>ab(s,k)),need=ABK.map(k=>main.includes(k)?100:40),M=Math.max(100,...cur)*1.08,cx=150,cy=118,R=80,
  pt=(i,v)=>{const a=-Math.PI/2+i*Math.PI*2/5,r=R*v/M;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]},poly=vs=>vs.map((v,i)=>pt(i,v).map(n=>n.toFixed(1)).join(',')).join(' ');
- let h='<svg class="radar" viewBox="0 0 300 232">';
+ const en=EN(),lab=i=>{const [lx,ly]=pt(i,M*1.24);if(!en||(i!==1&&i!==4))return{x:lx,y:ly,a:'middle',two:0,mid:lx,w:80};const [vx,vy]=pt(i,M),d=i===1?1:-1;return{x:vx+d*9,y:vy-4,a:d>0?'start':'end',two:1,mid:vx+d*44,w:74}},
+  txt=(k,i)=>{const L=lab(i),x=L.x.toFixed(1);return `<text x="${x}" y="${(L.y+4).toFixed(1)}" text-anchor="${L.a}" fill="#2a1c10" font-size="${en?11.5:13}" font-weight="900">${T(...ABN[k])}${L.two?`<tspan x="${x}" dy="16"`:' <tspan'} fill="#1f7a36" font-size="${en?14:15}">${Math.floor(cur[i])}</tspan></text>`};
+ let h=`<svg class="radar" viewBox="${en?'-16 0 332 232':'0 0 300 232'}">`;
  for(const f of [1,.75,.5,.25])h+=`<polygon points="${poly(ABK.map(()=>M*f))}" fill="${f===1?'#fffaf0':'none'}" stroke="${f===1?'#6b5236':'#c8b18a'}" stroke-width="${f===1?1.8:1}"/>`;
- ABK.forEach((k,i)=>{const [x,y]=pt(i,M),[lx,ly]=pt(i,M*1.24);h+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#c8b18a"/><text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="middle" fill="#2a1c10" font-size="13" font-weight="900">${T(...ABN[k])} <tspan fill="#1f7a36" font-size="15">${Math.floor(cur[i])}</tspan></text>`});
+ ABK.forEach((k,i)=>{const [x,y]=pt(i,M);h+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#c8b18a"/>`+txt(k,i)});
  const hi=ABK.indexOf(hk);
- if(hi>=0){const [x,y]=pt(hi,M),[lx,ly]=pt(hi,M*1.24);h+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#c4452f" stroke-width="5" stroke-linecap="round"/><rect x="${(lx-40).toFixed(1)}" y="${(ly-13).toFixed(1)}" width="80" height="25" rx="5" fill="#ffd95e" stroke="#c4452f" stroke-width="2.5"/><circle cx="${(lx+40).toFixed(1)}" cy="${(ly-13).toFixed(1)}" r="9" fill="#c4452f"/><text x="${(lx+40).toFixed(1)}" y="${(ly-8).toFixed(1)}" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">!</text>`}
- ABK.forEach((k,i)=>{const [lx,ly]=pt(i,M*1.24);if(k===hk)h+=`<text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="middle" fill="#2a1c10" font-size="13" font-weight="900">${T(...ABN[k])} <tspan fill="#1f7a36" font-size="15">${Math.floor(cur[i])}</tspan></text>`});
+ if(hi>=0){const [x,y]=pt(hi,M),L=lab(hi),rx=L.mid-L.w/2,ry=L.y-13,rh=L.two?38:25;h+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#c4452f" stroke-width="5" stroke-linecap="round"/><rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${L.w}" height="${rh}" rx="5" fill="#ffd95e" stroke="#c4452f" stroke-width="2.5"/><circle cx="${(rx+L.w).toFixed(1)}" cy="${ry.toFixed(1)}" r="9" fill="#c4452f"/><text x="${(rx+L.w).toFixed(1)}" y="${(ry+5).toFixed(1)}" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">!</text>`+txt(hk,hi)}
  h+=`<polygon points="${poly(need)}" fill="rgba(242,185,48,.34)" stroke="#c98a0a" stroke-width="2.5" stroke-linejoin="round"/><polygon points="${poly(cur)}" fill="rgba(46,154,72,.55)" stroke="#1f7a36" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
  return h+`<div class="rleg"><span><i style="background:#e8a81e"></i>${ROLES[s.r]?T(`${ROLES[s.r][0]}所需能力`,`What a ${ROLES[s.r][1].toLowerCase()} needs`):''}</span><span><i style="background:#2e9a48"></i>${T('現時能力','Current abilities')}</span></div>`}
 const ABTIP={cook:['影響做壽司的快慢和味道。想壽司更好吃、出得更快，就培訓廚藝。','sets how fast the sushi is made and how good it tastes. For tastier, quicker sushi, train Cooking.'],
@@ -5740,7 +5743,7 @@ function testAct(k){const closeP=()=>$('#modal').classList.remove('on');let msg=
  if(k==='sp1')S.speed=1;if(k==='sp5')S.speed=5;
  {const crew=S.staff.filter(s=>!s.owner);
   if(['mdHi','mdMid','mdLo','poach'].includes(k)&&!crew.length)msg=T('請先聘請員工','Hire someone first');
-  else{if(k==='mdHi')crew.forEach(s=>{s.md=100;s.lowD=0});if(k==='mdMid')crew.forEach(s=>{s.md=60;s.lowD=0});if(k==='mdLo')crew.forEach(s=>{s.md=10});
+  else{if(k==='mdHi')crew.forEach(s=>{s.md=100;s.lowD=0});if(k==='mdMid')crew.forEach(s=>{s.md=60;s.lowD=0});if(k==='mdLo')crew.forEach(s=>{s.md=s.mary?50:10});
    if(k==='poach'){closeP();const s=pick(crew);s.pchM=monthsNow();poach(s);return}}}
  if(k==='mon'){S.month=S.month%12+1;const sz=Object.keys(SEASON).filter(inSeason).map(ingName);msg=T(`現在是 ${S.month} 月。當造：${sz.join('、')||'沒有'}`,`Now month ${S.month}. In season: ${sz.join(', ')||'none'}`)}
  if(k==='szn'){closeP();modal(`<h2>${T('時令表','Season chart')}</h2><p class="ds">${T(`現在是 ${S.month} 月，綠色是當造。`,`It is month ${S.month}; green is in season.`)}</p>${Object.keys(SEASON).map(i=>`<div class="ds">${inSeason(i)?`<b style="color:#2e9a48">${ingName(i)}</b>`:ingName(i)}　${T(SEASON[i].join('、')+' 月','months '+SEASON[i].join(', '))}</div>`).join('')}`,[{t:T('關閉','Close')}]);return}
