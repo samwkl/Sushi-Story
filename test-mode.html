@@ -1609,14 +1609,17 @@ function spkCv(l){const id=++spkN;SPKL[id]=l;delete SPKL[id-60];return`<canvas c
 const spkBlock=w=>`<div class="spkm">${spkCv(w.l)}<b>${w.n}</b></div>`;
 // every small portrait is a zoomed-in front view of the face and shoulders
 // the picture is made exactly as big as it is shown, and every sprite pixel is a whole number of screen pixels, so the pixels stay square and crisp
-function faceIc(g,cw,o,vec,cv){if(cv){const w=Math.round(cv.clientWidth);if(w>8&&cv.width!==w){cv.width=cv.height=w;g=cv.getContext('2d')}cw=cv.width}
- if(USE_SPRITES&&noArt(o)){blankIc(g,cw,cw);return}const s=Math.max(2,Math.round(cw/36));g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,cw);g.imageSmoothingEnabled=false;
+const FACE_W=46,FACE_Y=14;
+function faceIc(g,cw,o,vec,cv){if(cv){const w=Math.round(cv.clientWidth*(window.devicePixelRatio||1));if(w>8){if(cv.width!==w){cv.width=cv.height=w;g=cv.getContext('2d')}cv.style.imageRendering='pixelated'}cw=cv.width}
+ if(USE_SPRITES&&noArt(o)){blankIc(g,cw,cw);return}
+ // every portrait shows the same FACE_W art pixels, so each head is whole and the same size
+ const s=cw/FACE_W;g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,cw);g.imageSmoothingEnabled=false;
  // the owner (Leo) and Mary have their own front-facing artwork
  if(USE_SPRITES){const own=o.body==='#5f7588'&&o.kind,mary=!own&&(o.mary||(!o.kind&&!o.staff&&o.ch===0));
-  if(own){const t=spr('leo_front');if(t.ok){const sw=cw/s;g.drawImage(t.im,50-sw/2,16,sw,sw,0,0,cw,cw);g.restore();return}}
-  else if(mary){const t=spr('mary_front');if(t.ok){const sw=cw/s;g.drawImage(t.im,50-sw/2,16,sw,sw,0,0,cw,cw);g.restore();return}}}g.setTransform(s,0,0,s,Math.round(cw/2),Math.round(cw*.46+52*s));personP(g,0,0,{...o,dir:1});g.restore()}
-function paintSpk(c){const l=SPKL[c.dataset.spk];if(!l)return;const g=c.getContext('2d'),s=c.width/56*1.3;
- if(l.oldm){const sp=spr('oldm_front_0');if(!sp.ok){setTimeout(()=>c.isConnected&&paintSpk(c),250);return}const w=Math.round(c.clientWidth);if(w>8&&c.width!==w){c.width=c.height=w}g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.imageSmoothingEnabled=false;const k=Math.max(1,Math.floor(c.width/36)),sw=Math.floor(c.width/k);g.drawImage(sp.im,50-sw/2,19+20-sw/2+2,sw,sw,Math.round((c.width-sw*k)/2),Math.round((c.height-sw*k)/2),sw*k,sw*k);return}
+  if(own){const t=spr('leo_front');if(t.ok){g.drawImage(t.im,50-FACE_W/2,FACE_Y,FACE_W,FACE_W,0,0,cw,cw);g.restore();return}}
+  else if(mary){const t=spr('mary_front');if(t.ok){g.drawImage(t.im,50-FACE_W/2,FACE_Y,FACE_W,FACE_W,0,0,cw,cw);g.restore();return}}}g.setTransform(s,0,0,s,Math.round(cw/2),Math.round(cw/2+42*s));personP(g,0,0,{...o,dir:1});g.restore()}
+function paintSpk(c){const l=SPKL[c.dataset.spk];if(!l)return;const g=c.getContext('2d');
+ if(l.oldm){const sp=spr('oldm_front_0');if(!sp.ok){setTimeout(()=>c.isConnected&&paintSpk(c),250);return}const w=Math.round(c.clientWidth*(window.devicePixelRatio||1));if(w>8&&c.width!==w)c.width=c.height=w;c.style.imageRendering='pixelated';g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.imageSmoothingEnabled=false;g.drawImage(sp.im,50-FACE_W/2,FACE_Y,FACE_W,FACE_W,0,0,c.width,c.width);return}
  if(c.dataset.full){if(USE_SPRITES&&noArt(l)){blankIc(g,c.width,c.height);return}const k=c.height/74;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(k,0,0,k,0,0);personP(g,c.width/k/2+1,68,{...l,dir:1});return}g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);faceIc(g,c.width,l,0,c)}
 function migrateStaff(){dropLv();S.cands=S.cands||[];if(S.clean==null)S.clean=100;S.branches=S.branches||[];
  for(const s of S.staff)if(s.ab&&s.ab.mgmt==null){s.ab.mgmt=Math.round((s.ab.bar||10)*.8)+(s.owner?15:0);delete s.ab.bar}
