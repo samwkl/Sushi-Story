@@ -1638,11 +1638,12 @@ const FACE_W=46,FACE_Y=14;
 function faceIc(g,cw,o,vec,cv){if(cv){const w=Math.round(cv.clientWidth*(window.devicePixelRatio||1));if(w>8){if(cv.width!==w){cv.width=cv.height=w;g=cv.getContext('2d')}cv.style.imageRendering='pixelated'}cw=cv.width}
  if(USE_SPRITES&&noArt(o)){blankIc(g,cw,cw);return}
  // every portrait shows the same FACE_W art pixels, so each head is whole and the same size
- const s=cw/FACE_W;g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,cw);g.imageSmoothingEnabled=false;
+ // Scott's head is small for their build, so their portrait is taken a little closer
+ const near=o.ch===11,s=cw/(near?36:FACE_W);g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,cw);g.imageSmoothingEnabled=false;
  // the owner (Leo) and Mary have their own front-facing artwork
  if(USE_SPRITES){const own=o.body==='#5f7588'&&o.kind,mary=!own&&(o.mary||(!o.kind&&!o.staff&&o.ch===0));
   if(own){const t=spr('leo_front');if(t.ok){g.drawImage(t.im,50-FACE_W/2,FACE_Y,FACE_W,FACE_W,0,0,cw,cw);g.restore();return}}
-  else if(mary){const t=spr('mary_front');if(t.ok){g.drawImage(t.im,50-FACE_W/2,FACE_Y,FACE_W,FACE_W,0,0,cw,cw);g.restore();return}}}g.setTransform(s,0,0,s,Math.round(cw/2),Math.round(cw/2+42*s));personP(g,0,0,{...o,dir:1});g.restore()}
+  else if(mary){const t=spr('mary_front');if(t.ok){g.drawImage(t.im,50-FACE_W/2,FACE_Y,FACE_W,FACE_W,0,0,cw,cw);g.restore();return}}}g.setTransform(s,0,0,s,Math.round(cw/2),Math.round(cw/2+(near?45:42)*s));personP(g,0,0,{...o,dir:1});g.restore()}
 function paintSpk(c){const l=SPKL[c.dataset.spk];if(!l)return;const g=c.getContext('2d');
  if(l.oldm){const sp=spr('oldm_front_0');if(!sp.ok){setTimeout(()=>c.isConnected&&paintSpk(c),250);return}const w=Math.round(c.clientWidth*(window.devicePixelRatio||1));if(w>8&&c.width!==w)c.width=c.height=w;c.style.imageRendering='pixelated';g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.imageSmoothingEnabled=false;g.drawImage(sp.im,50-FACE_W/2,FACE_Y,FACE_W,FACE_W,0,0,c.width,c.width);return}
  if(c.dataset.full){if(USE_SPRITES&&noArt(l)){blankIc(g,c.width,c.height);return}const k=c.height/74;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(k,0,0,k,0,0);personP(g,c.width/k/2+1,68,{...l,dir:1});return}g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);faceIc(g,c.width,l,0,c)}
@@ -1840,7 +1841,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/20 20:58';
+const GAMEV='v238',BUILD='12/20 22:42';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2437,7 +2438,7 @@ function mkCast(loc,o){const R=[];let si=0,mi=o+3,fi=o+3,km=o+2,kf=o+2,em=o+5,ef
  const fp=FAVS[loc][st];R.push({id:i,st,zh,en,u,g,n,ne,full,fe,nick,kz:!!kz,lk:L,why:[wz,we],loc,fav:fp[(i*7)%fp.length]})}));return R}
 const CASTS={home:mkCast('home',0),biz:mkCast('biz',7),sub:mkCast('sub',14),res:mkCast('res',21),sea:mkCast('sea',28)};
 // every piece of character art belongs to exactly one person (index = look.ch). Anyone without art shows a blank portrait
-const CHN=[['瑪麗','Mary'],['查莉','Charlie'],['雨果','Hugo'],['艾瑪','Emma'],['羅傑','Roger'],['約翰','John'],['潔西卡','Jessica'],['凱特琳','Caitlyn'],['班尼','Benny'],['洛奇','Rocky'],['馬丁','Martin']];
+const CHN=[['瑪麗','Mary'],['查莉','Charlie'],['雨果','Hugo'],['艾瑪','Emma'],['羅傑','Roger'],['約翰','John'],['潔西卡','Jessica'],['凱特琳','Caitlyn'],['班尼','Benny'],['洛奇','Rocky'],['馬丁','Martin'],['史葛','Scott']];
 // slot in the home cast, art, then the person: job, age, looks-of-life tags, why they like the shop, dream
 for(const [id,ch,zh,en,age,lk,why,dream] of [
  [19,1,'中三學生、舞蹈學徒','Secondary 3 student and trainee dancer',15,['f','yg'],['喜歡一邊吃壽司，一邊談現場音樂和韓國流行曲','they love chatting about live music and K-pop over sushi'],['成為一名職業舞者','become a professional dancer']],
@@ -2448,7 +2449,8 @@ for(const [id,ch,zh,en,age,lk,why,dream] of [
  [21,7,'花店店主','Flower shop owner',31,['f'],['往返花園和花店的途中，這裏是最好的歇腳處','it is the perfect stop between their garden and their shop'],['種出自己最滿意的花，擺滿整間花店','fill the shop with the best flowers from their own garden']],
  [3,8,'退休畫家、繪畫班學員','Retired, still painting at art class',68,['m','old'],['壽司擺盤像一幅畫，令人看得入神','each plate is arranged like a painting'],['舉辦一次個人畫展','hold a solo art exhibition']],
  [8,9,'健身教練','Personal trainer at the local gym',30,['m'],['魚肉蛋白質豐富，最適合訓練之後食用','fresh fish is just the protein they need after training'],['開設屬於自己的健身室','open a gym of their own']],
- [14,10,'富家子弟、遊手好閒','Living at leisure on family money',27,['m'],['像個大孩子一樣，閒着沒事就來這裏坐坐，對每個人都很友善','a big kid at heart with nothing to do, they drop by and are friendly to everyone'],['沒有甚麼大志，只想每天過得舒舒服服','no great ambition, just a comfortable day every day']]]){
+ [14,10,'富家子弟、遊手好閒','Living at leisure on family money',27,['m'],['像個大孩子一樣，閒着沒事就來這裏坐坐，對每個人都很友善','a big kid at heart with nothing to do, they drop by and are friendly to everyone'],['沒有甚麼大志，只想每天過得舒舒服服','no great ambition, just a comfortable day every day']],
+ [0,11,'火車司機','Train driver',45,['m'],['末班列車到站後，只有這裏還亮着燈','this is the only light still on after the last train'],['駕駛列車帶家人作一次長途旅行','take their family on a long trip on a train they drive themselves']]]){
  const [n,ne]=CHN[ch];Object.assign(CASTS.home[id],{ch,n,ne,full:n,fe:ne,nick:0,kz:0,zh,en,age,lk,why,dream})}
 const artReg=ch=>CASTS.home.find(r=>r.ch===ch);
 const noArt=o=>!o.mary&&!o.kind&&!o.staff&&o.body!=='#5f7588'&&(o.ch==null||o.ch<0);
@@ -3436,10 +3438,13 @@ const SPR={};let HIDE_ST=null;
 const NEWC={7:{p:'char8_',w:{1:[51.5,87],7:[52.5,87],5:[52,88.5],3:[52,88.5]},e:{1:[48,84],7:[52,84],5:[50,84],3:[50,84]}},
  8:{p:'char9_',w:{1:[50,79],7:[50,79],5:[49,80],3:[51,80]},e:{1:[52,80],7:[48,80],5:[46.5,78],3:[53.5,78]},h:{1:[52.5,80],7:[47.5,80],5:[46,80],3:[54,80]}},
  9:{p:'char10_',w:{1:[50.5,81.5],7:[49.5,81.5],5:[49,80.5],3:[51,80.5]},e:{1:[53,84],7:[47,84],5:[46,81],3:[54,81]},h:{1:[52,83],7:[48,83],5:[44,82],3:[56,82]}},
- 10:{p:'char11_',w:{1:[49.5,79.5],7:[50.5,79.5],5:[49,80],3:[51,80]},e:{1:[52,81],7:[48,81],5:[44,79],3:[56,79]},h:{1:[51.5,80],7:[48.5,80],5:[45,80],3:[55,80]}}};
+ 10:{p:'char11_',w:{1:[49.5,79.5],7:[50.5,79.5],5:[49,80],3:[51,80]},e:{1:[52,81],7:[48,81],5:[44,79],3:[56,79]},h:{1:[51.5,80],7:[48.5,80],5:[45,80],3:[55,80]}},
+ 11:{p:'char12_',w:{1:[46,74],7:[44,74],5:[44,76],3:[46,76]},e:{1:[47,76],7:[43,76],5:[39,74],3:[51,74]},h:{1:[46.5,74.5],7:[43.5,74.5],5:[42,74.5],3:[48,74.5]}}};
 const LIDL={1:[55.5,86],3:[56,86],5:[56,86],7:[56.5,86]},LIDN={1:8,3:10,5:10,7:8};
 const MIDL={1:[54.5,86],3:[53,87],5:[59,87],7:[57.5,86]};
-const GUEST_CH=[1,2,3,5,6,7,8,9,10];
+const GUEST_CH=[1,2,3,5,6,7,8,9,10,11];
+// characters with their own front-facing picture, used for portraits (look number -> sprite)
+const FRONT_ART={1:'char2_front',2:'char3_front',3:'char4_front',5:'char6_front',11:'char12_front'};
 function spr(n,fix){let s=SPR[n];if(s)return s;const im=new Image();s=SPR[n]={im,ok:0,cx:0,by:0};
  im.onload=()=>{const w=im.width,h=im.height,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,w,h).data;let x0=w,x1=-1,y1=-1;
   for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(d[(j*w+i)*4+3]>8){if(i<x0)x0=i;if(i>x1)x1=i;if(j>y1)y1=j}
@@ -3469,7 +3474,7 @@ for(let i=0;i<8;i++)spr('char_idle_dir'+i);for(const k of SPR_DIR){for(let i=0;i
 const MARY_ANC={make:{1:[48.4,80],7:[51.6,80],5:[51.4,80],3:[48.6,80]},hold:{1:[49.8,80],7:[50.2,80],5:[51,81],3:[46.9,80]},slice:{1:[49.4,80],7:[50.6,80],5:[51.9,80],3:[48.1,80]},walk:{1:[48.9,81],7:[51.1,81],5:[51.8,80],3:[48.2,80]},mop:{1:[57.6,90.5],7:[54.4,90.5],5:[51.4,85.5],3:[60.5,85.5]}};
 for(const k of SPR_DIR){for(let i=0;i<9;i++){spr('mary_make_'+k+'_'+i,MARY_ANC.make[k]);spr('mary_hold_'+k+'_'+i,MARY_ANC.hold[k]);spr('mary_slice_'+k+'_'+i,MARY_ANC.slice[k])}for(let i=0;i<8;i++){spr('mary_chefwalk_'+k+'_'+i,MARY_ANC.walk[k]);spr('mary_mopwalk_'+k+'_'+i,MARY_ANC.walk[k]);spr('mary_mop_'+k+'_'+i,MARY_ANC.mop[k])}}
 const WASH_ANC={char7_:{1:[50.2,83],7:[49.8,83],5:[49.4,82],3:[50.6,82]},char6_:{1:[51.2,82],7:[48.8,82],5:[45.5,82],3:[54.5,82]},char_:{1:[50.2,80],3:[48.8,80],5:[51.2,80],7:[49.8,80]},char2_:{1:[49.7,81],3:[51.3,81],5:[48.7,81],7:[50.3,81]},char3_:{1:[51.4,80],7:[48.6,80],5:[47.1,80],3:[52.9,80]},char4_:{1:[51.1,80],3:[53.5,80],5:[46.5,80],7:[48.9,80]},char5_:{1:[51.4,81],3:[53.3,81],5:[46.7,81],7:[48.6,81]}};
-for(const p of ['char2_','char3_','char4_','char6_'])spr(p+'front');spr('leo_front');spr('mary_front');spr('dish_tamago');spr('dish_tamago_1',[19,25]);for(let i=0;i<15;i++)spr('oldm_pledge_'+i);spr('par_dad',[55.5,86]);spr('par_mom',[50,81]);for(let i=0;i<8;i++)spr('oldm_front_'+i);for(let i=0;i<9;i++){spr('mem_truck_'+i,[50,87]);spr('mem_dad_'+i,[56,84]);if(i<8)spr('mem_bed_'+i,[50,90])}for(let i=0;i<17;i++)spr('mem_bed2_'+i,[50,88]);for(let i=0;i<8;i++){spr('oldm_walk_3_'+i,[51.5,80.5]);spr('oldm_wave_3_'+i,[57,86]);spr('oldm_wave_5_'+i,[55,86])}for(const k of SPR_DIR){for(let i=0;i<13;i++)spr('mary_idle_'+k+'_'+i,MIDL[k]);for(let i=0;i<LIDN[k];i++)spr('leo_idle_'+k+'_'+i,LIDL[k])}for(const n of [7,8,9,10]){const C=NEWC[n];for(const k of SPR_DIR){for(let i=0;i<8;i++)spr(C.p+'walk_'+k+'_'+i,C.w[k]);for(let i=0;i<9;i++){spr(C.p+'eat_'+k+'_'+i,C.e[k]);spr(C.p+'chew_'+k+'_'+i,C.e[k]);if(C.h)spr(C.p+'wash_'+k+'_'+i,C.h[k])}spr(C.p+'ws_'+k+'_8',C.e[k])}}for(let i=0;i<6;i++)spr('mary_bow_'+i,[55,87]);for(let i=0;i<8;i++)spr('mary_sw_'+i,[49,80]);spr('leo_idle_7_'+(Math.floor(Date.now()/140)%8),LIDL[7]);for(const k of SPR_DIR)for(let i=0;i<8;i++)spr('leo_walk_'+k+'_'+i,LEO_ANC[k]);for(const k of SPR_DIR){for(let i=0;i<8;i++)spr('char6_walk_'+k+'_'+i,JN_WALK[k]);for(let i=0;i<9;i++){spr('char6_eat_'+k+'_'+i,JN_EAT[k]);spr('char6_chew_'+k+'_'+i,JN_EAT[k])}spr('char6_ws_'+k+'_8',JN_EAT[k]);for(let i=0;i<8;i++)spr('char7_walk_'+k+'_'+i,JS_WALK[k]);for(let i=0;i<9;i++){spr('char7_eat_'+k+'_'+i,JS_EAT[k]);spr('char7_chew_'+k+'_'+i,JS_EAT[k])}spr('char7_ws_'+k+'_8',JS_EAT[k])}for(const p in WASH_ANC)for(const k of SPR_DIR)for(let i=0;i<9;i++)spr(p+'wash_'+k+'_'+i,WASH_ANC[p][k]);
+for(const n in FRONT_ART)spr(FRONT_ART[n]);spr('leo_front');spr('mary_front');spr('dish_tamago');spr('dish_tamago_1',[19,25]);for(let i=0;i<15;i++)spr('oldm_pledge_'+i);spr('par_dad',[55.5,86]);spr('par_mom',[50,81]);for(let i=0;i<8;i++)spr('oldm_front_'+i);for(let i=0;i<9;i++){spr('mem_truck_'+i,[50,87]);spr('mem_dad_'+i,[56,84]);if(i<8)spr('mem_bed_'+i,[50,90])}for(let i=0;i<17;i++)spr('mem_bed2_'+i,[50,88]);for(let i=0;i<8;i++){spr('oldm_walk_3_'+i,[51.5,80.5]);spr('oldm_wave_3_'+i,[57,86]);spr('oldm_wave_5_'+i,[55,86])}for(const k of SPR_DIR){for(let i=0;i<13;i++)spr('mary_idle_'+k+'_'+i,MIDL[k]);for(let i=0;i<LIDN[k];i++)spr('leo_idle_'+k+'_'+i,LIDL[k])}for(const n of [7,8,9,10,11]){const C=NEWC[n];for(const k of SPR_DIR){for(let i=0;i<8;i++)spr(C.p+'walk_'+k+'_'+i,C.w[k]);for(let i=0;i<9;i++){spr(C.p+'eat_'+k+'_'+i,C.e[k]);spr(C.p+'chew_'+k+'_'+i,C.e[k]);if(C.h)spr(C.p+'wash_'+k+'_'+i,C.h[k])}spr(C.p+'ws_'+k+'_8',C.e[k])}}for(let i=0;i<6;i++)spr('mary_bow_'+i,[55,87]);for(let i=0;i<8;i++)spr('mary_sw_'+i,[49,80]);spr('leo_idle_7_'+(Math.floor(Date.now()/140)%8),LIDL[7]);for(const k of SPR_DIR)for(let i=0;i<8;i++)spr('leo_walk_'+k+'_'+i,LEO_ANC[k]);for(const k of SPR_DIR){for(let i=0;i<8;i++)spr('char6_walk_'+k+'_'+i,JN_WALK[k]);for(let i=0;i<9;i++){spr('char6_eat_'+k+'_'+i,JN_EAT[k]);spr('char6_chew_'+k+'_'+i,JN_EAT[k])}spr('char6_ws_'+k+'_8',JN_EAT[k]);for(let i=0;i<8;i++)spr('char7_walk_'+k+'_'+i,JS_WALK[k]);for(let i=0;i<9;i++){spr('char7_eat_'+k+'_'+i,JS_EAT[k]);spr('char7_chew_'+k+'_'+i,JS_EAT[k])}spr('char7_ws_'+k+'_8',JS_EAT[k])}for(const p in WASH_ANC)for(const k of SPR_DIR)for(let i=0;i<9;i++)spr(p+'wash_'+k+'_'+i,WASH_ANC[p][k]);
 function personW(g,sx,sy,o){
  if(!USE_SPRITES)return person(g,sx,sy,o);
  // nobody borrows another person's art: without their own, they are a plain grey figure
@@ -3486,7 +3491,7 @@ function personW(g,sx,sy,o){
  if(o.moving&&!o.sit){let wd=0;if(o.key){const k=o.key,d=k._lx==null?0:Math.hypot(sx-k._lx,sy-k._ly);if(d<80)k._wd=(k._wd||0)+d;k._lx=sx;k._ly=sy;wd=k._wd}// frame follows the distance walked, so the feet match the speed
   const f=Math.floor(wd/(WALK_PX/8))%8,t=NEWC[o.ch]?spr(NEWC[o.ch].p+'walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),NEWC[o.ch].w[SPR_DIR[dir]]):o.ch===6?spr('char7_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),JS_WALK[SPR_DIR[dir]]):o.ch===5?spr('char6_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),JN_WALK[SPR_DIR[dir]]):o.ch===4?spr('char5_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),RG_WALK[SPR_DIR[dir]]):o.ch===3?spr('char4_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),EM_WALK[SPR_DIR[dir]]):o.ch===2?spr('char3_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),HG_WALK[SPR_DIR[dir]]):o.ch?spr('char2_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),CH_WALK[SPR_DIR[dir]]):spr('char_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),WALK_ANC[SPR_DIR[dir]]);ell(g,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(g,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');if(!t.ok)return;g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(t.im,-t.cx,-t.by);g.restore();return}
  if(!o.sit&&!o.moving&&o.key&&o.key.st==='wash'&&(!NEWC[o.ch]||NEWC[o.ch].h)){const WP=NEWC[o.ch]?NEWC[o.ch].p:o.ch===6?'char7_':o.ch===5?'char6_':o.ch===4?'char5_':o.ch===3?'char4_':o.ch===2?'char3_':o.ch?'char2_':'char_',K=SPR_DIR[dir],w=spr(WP+'wash_'+K+'_'+Math.floor(clock*8)%9,(NEWC[o.ch]?NEWC[o.ch].h:WASH_ANC[WP])[K]);ell(g,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(g,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');if(w.ok){g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(w.im,-Math.round(w.cx),-w.by);g.restore();return}}
- if(o.front&&((o.ch>=1&&o.ch<=3)||o.ch===5)){const t=spr(['','char2_','char3_','char4_','','char6_'][o.ch]+'front');ell(g,sx,sy,11,4.5,'rgba(0,0,0,.16)');if(t.ok){g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(t.im,-Math.round(t.cx),-t.by);g.restore()}return}
+ if(o.front&&FRONT_ART[o.ch]){const t=spr(FRONT_ART[o.ch]);ell(g,sx,sy,11,4.5,'rgba(0,0,0,.16)');if(t.ok){g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(t.im,-Math.round(t.cx),-t.by);g.restore()}return}
  const s=NEWC[o.ch]?spr(NEWC[o.ch].p+'walk_'+SPR_DIR[dir]+'_0',NEWC[o.ch].w[SPR_DIR[dir]]):o.ch===6?spr('char7_walk_'+SPR_DIR[dir]+'_0',JS_WALK[SPR_DIR[dir]]):o.ch===5?spr('char6_walk_'+SPR_DIR[dir]+'_0',JN_WALK[SPR_DIR[dir]]):o.ch===4?spr('char5_stand_'+SPR_DIR[dir],RG_STAND[SPR_DIR[dir]]):o.ch===3?spr('char4_walk_'+SPR_DIR[dir]+'_0',EM_WALK[SPR_DIR[dir]]):o.ch===2?spr('char3_walk_'+SPR_DIR[dir]+'_0',HG_WALK[SPR_DIR[dir]]):o.ch?spr('char2_walk_'+SPR_DIR[dir]+'_0',CH_WALK[SPR_DIR[dir]]):spr('char_idle_dir'+(o.front?0:SPR_DIR[dir]));// standing, not walking
  ell(g,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(g,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');
  if(!s.ok)return;
