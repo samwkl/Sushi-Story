@@ -1838,7 +1838,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/20 19:27';
+const GAMEV='v238',BUILD='12/20 19:29';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -5190,7 +5190,7 @@ function fireList(){const st=S.staff.filter(s=>!s.owner),bt=[];if(!st.length)ret
  modal(`<h2>${T('辭退員工','Let staff go')}</h2><p class="ds">${T('選擇要辭退的員工，對方會立即離開。','Pick who to let go. They leave right away.')}</p><div class="trows">${rows.join('')}</div>`,bt.concat([{t:T('取消','Cancel')}]))}
 function radarSVG(s,hk){const main=(ROLES[s.r]||[])[3]||[],cur=ABK.map(k=>ab(s,k)),need=ABK.map(k=>main.includes(k)?100:40),M=Math.max(100,...cur)*1.08,cx=150,cy=118,R=80,
  pt=(i,v)=>{const a=-Math.PI/2+i*Math.PI*2/5,r=R*v/M;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]},poly=vs=>vs.map((v,i)=>pt(i,v).map(n=>n.toFixed(1)).join(',')).join(' ');
- const en=EN(),lab=i=>{const [lx,ly]=pt(i,M*1.24);if(!en||(i!==1&&i!==4))return{x:lx,y:ly,a:'middle',two:0,mid:lx,w:80};const [vx,vy]=pt(i,M),d=i===1?1:-1;return{x:vx+d*9,y:vy-4,a:d>0?'start':'end',two:1,mid:vx+d*44,w:74}},
+ const en=EN(),lab=i=>{const [lx,ly]=pt(i,M*1.24);if(i!==1&&i!==4)return{x:lx,y:ly,a:'middle',two:0,mid:lx,w:80};const [vx,vy]=pt(i,M),d=i===1?1:-1;return{x:vx+d*9,y:vy-4,a:d>0?'start':'end',two:1,mid:vx+d*(en?44:28),w:en?74:44}},
   txt=(k,i)=>{const L=lab(i),x=L.x.toFixed(1);return `<text x="${x}" y="${(L.y+4).toFixed(1)}" text-anchor="${L.a}" fill="#2a1c10" font-size="${en?11.5:13}" font-weight="900">${T(...ABN[k])}${L.two?`<tspan x="${x}" dy="16"`:' <tspan'} fill="#1f7a36" font-size="${en?14:15}">${Math.floor(cur[i])}</tspan></text>`};
  let h=`<svg class="radar" viewBox="${en?'-16 0 332 232':'0 0 300 232'}">`;
  for(const f of [1,.75,.5,.25])h+=`<polygon points="${poly(ABK.map(()=>M*f))}" fill="${f===1?'#fffaf0':'none'}" stroke="${f===1?'#6b5236':'#c8b18a'}" stroke-width="${f===1?1.8:1}"/>`;
