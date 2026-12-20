@@ -4564,7 +4564,7 @@ function renameDish(k,first){const d=DISH.find(x=>x.k===k),sg=dishSugs(d);
 // the assistant who tells the boss the news: the old master at the start, and Mary once she has joined the staff
 const OLDM={n:['老師傅','Old Master'],l:{kind:'chef',body:'#f7f7f7',hair:'#d8d8d8',oldm:1}},maryStaff=()=>S&&S.staff&&S.staff.find(s=>s.mary);
 // the old master never says "boss": he calls the player by name. He also teaches the lesson about Mary joining, since she cannot introduce herself
-const oldTalks=()=>!maryStaff()||S.gOn==='mary';
+const oldTalks=()=>!maryStaff()||['mary','promo','drink'].includes(S.gOn)||S.htut===1;
 const byName=tx=>{const o=S.staff.find(s=>s.owner),n=o&&o.cn||T('年輕人','Young one');return tx.replace(/老闆|Boss\b/g,()=>n)},mSay=tx=>oldTalks()?byName(tx):tx;
 const MENTOR={get n(){return !oldTalks()?['瑪麗','Mary']:OLDM.n},get l(){const m=!oldTalks()&&maryStaff();return m?staffLook(m):OLDM.l}},MENTORW=()=>({n:T(...MENTOR.n),l:MENTOR.l});
 const shOpen=t=>$('#sheet').classList.contains('on')&&tab===t;
@@ -4861,7 +4861,7 @@ function haggle(s){const base=salary(s),les=!S.hired;window.__hagP=0;
     else{S.cands=S.cands.filter(c=>c!==s);save();render();modal(`${spkBlock(who)}<h2 style="text-align:center">${T('對方拒絕了 Offer','Offer refused')}</h2><p class="bub">${hagLine(HAG_NO,p)}</p>`,[{t:T('確定','OK')}])}}},
    {t:T('取消','Cancel')}]);
  const r=$('#hagR');if(!r)return;const go=$('#mbox .acts').querySelector('button'),up=()=>{const p=+r.value,fee=Math.round(base*(1+p/100)),poor=S.money<fee;
-  if(les){S.hagS=S.hagS||0;if(S.hagS===0&&p>=25)S.hagS=1;else if(S.hagS===1&&p<=-25)S.hagS=2;else if(S.hagS===2&&p>=0)S.hagS=3;$('#hagT').textContent=T(...HAGT[S.hagS]);r.classList.toggle('tutgl',S.hagS<3);go.classList.toggle('tutgl',S.hagS===3&&!poor)}
+  if(les){S.hagS=S.hagS||0;if(S.hagS===0&&p>=25)S.hagS=1;else if(S.hagS===1&&p<=-25)S.hagS=2;else if(S.hagS===2&&p>=0)S.hagS=3;$('#hagT').textContent=mSay(T(...HAGT[S.hagS]));r.classList.toggle('tutgl',S.hagS<3);go.classList.toggle('tutgl',S.hagS===3&&!poor)}
   go.disabled=poor;$('#hagC').classList.toggle('bad',poor);window.__hagP=p;$('#hagV').innerHTML=`¥${fmt(Math.round(base*(1+p/100)))}`;$('#hagC').style.color=poor?'':hagCol(p);$('#hagC').textContent=poor?T('資金不足以支付簽約費（一個月薪金）','Not enough money for the signing fee (one month\'s wage)'):hagWord(p)};r.oninput=up;up()}
 // ---- supplier bargaining: every company selling the ingredient is on the line at once, and they compete for your order.
 // It plays out as a conversation, in the same window style as the fish market auction, only here the price goes down ----
@@ -5639,6 +5639,7 @@ function testPanel(){const B=(k,zh,en)=>`<button class="btn alt" data-tst="${k}"
  <h3>${T('意外好事','Lucky surprises')}</h3>${G(HAPS.filter(h=>h.g).map(h=>B('hap_'+h.k,h.t[0],h.t[1])))}
  <h3>${T('意外壞事','Unlucky surprises')}</h3>${G(HAPS.filter(h=>!h.g).map(h=>B('hap_'+h.k,h.t[0],h.t[1])).concat(B('hapX','清除意外的影響','Clear the effect')))}
  <h3>${T('劇情','Story')}</h3>${G([B('openStory','開局漫畫（重播）','Opening comic (replay)'),B('maryAsk','瑪麗求職（重播）','Mary asks for a job (replay)'),B('maryReset','瑪麗回復客人身分','Mary back to being a guest')])}
+ <h3>${T('員工教學','Staff lessons')}</h3>${G([B('st_mary','1. 瑪麗加入','1. Mary joins'),B('st_radar','2. 五邊形能力圖','2. Ability pentagon'),B('st_hire','3. 招聘新員工及出價','3. Hiring and making an offer'),B('st_promo','4. 升為店長','4. Promote to manager'),B('st_drink','5. 飲品與飲品員','5. Drinks and drinks staff')])}
  <h3>${T('熟客','Regulars')}</h3>${G([B('reg','熟客到店','A regular visits'),B('regU','解鎖一位熟客','Unlock one regular'),B('regAll','解鎖全部熟客','Unlock all regulars'),B('regReset','重設熟客圖鑑','Reset regulars book')])}
  <h3>${T('員工心情','Staff mood')}</h3>${G([B('mdHi','全員心情最好（幹勁十足）','Everyone at top mood'),B('mdMid','全員心情普通','Everyone at okay mood'),B('mdLo','全員心情最差','Everyone at worst mood'),B('poach','立即出現挖角消息','Poaching tip-off now')])}
  <h3>${T('時令與拍賣','Seasons and auction')}</h3>${G([B('mon','轉到下個月份（不結算）','Next month (no settlement)'),B('szn','查看時令表','Season chart'),B('auc','立即舉行魚市拍賣','Fish auction now'),B('limX','取消極上食材及客人流失','Clear prime lot and guest loss')])}
@@ -5646,6 +5647,16 @@ function testPanel(){const B=(k,zh,en)=>`<button class="btn alt" data-tst="${k}"
  <h3>${T('時間','Time')}</h3>${G([B('day','下一日','Next day'),B('month','跳到月尾結算','Jump to month end'),B('sp1','正常速度','Normal speed'),B('sp5','5 倍速度','5× speed')])}
  <h3>${T('存檔','Save')}</h3>${G([B('reset','重設測試存檔','Reset test save')])}`,[{t:T('關閉','Close')}])}
 function testAct(k){const closeP=()=>$('#modal').classList.remove('on');let msg=T('完成','Done');
+ if(k.startsWith('st_')){closeP();$('#coach').classList.remove('on');sheet(false);
+  if(k==='st_drink'&&S.shop<2){testAct('shop2');$('#modal').classList.remove('on')}
+  S.tut=99;S.htut=0;S.gOn=0;S.tutSc=S.tutT2=S.tutTr=0;tutShown='';S.sname=S.sname||T('測試小店','Test shop');S.fg=S.fg||{};S.money=Math.max(S.money,50000);
+  if(!S.staff.some(s=>s.mary)){maryJoin('chef');document.querySelectorAll('.mpost').forEach(e=>e.remove());$('#modal').classList.remove('on')}
+  S.fg.mary=1;S.tabs.staff=1;applyTabs();const m=S.staff.find(s=>s.mary);
+  if(k==='st_radar'){S.rdTut=0;radarTalk();return}
+  if(k==='st_hire'){S.staff=S.staff.filter(s=>s.owner||s.mary);S.cands=[];S.pendRec=null;S.hired=0;S.hagS=0;S.htut=1;S.tut=MAIN_N;syncStaff()}
+  else{if(k==='st_promo'){S.staff.forEach(s=>delete s.mgr);ABK.forEach(a=>{m.ab[a]=Math.max(m.ab[a],100)});m.jn=monthsNow()-13}
+   const g=G_AT[k==='st_mary'?'mary':k.slice(3)];S.fg[k==='st_mary'?'mary':k.slice(3)]=1;S.gOn=k==='st_mary'?'mary':k.slice(3);S.tut=g.a}
+  save();render();tutTick();return}
  if(k==='openStory'){closeP();storyScene([{t:T('完成','Done'),fn:()=>{}}]);return}
  if(k==='maryAsk'){S.staff=S.staff.filter(s=>!s.mary);S.mary=0;S.maryAsk=0;S.maryT=0;S.maryLeft=0;if(S.fg)delete S.fg.mary;syncStaff();closeP();maryStory(1);return}
  if(k==='maryReset'){S.staff=S.staff.filter(s=>!s.mary);S.mary=0;S.maryAsk=0;S.maryT=0;S.maryLeft=0;if(S.fg)delete S.fg.mary;if(S.staff.length<=1&&!S.cands.length&&!S.hired)S.tabs.staff=0;applyTabs();syncStaff();msg=T('瑪麗已離開，會再以客人身分出現','Mary is a guest again')}
