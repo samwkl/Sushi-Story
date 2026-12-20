@@ -226,6 +226,7 @@ h3{margin:16px 0 4px;font-size:17px}
 .coach{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 122px);margin:auto;width:min(94%,440px);display:none;gap:10px;align-items:flex-start;background:#fffaf0;color:#2a1d14;border-radius:14px;padding:10px 12px;border:3px solid #f2a33a;box-shadow:0 8px 22px rgba(0,0,0,.35);z-index:6}
 .coach.on{display:flex}.coach .ct{flex:1;min-width:0}.coach b{display:block;font-size:13px;color:#a8601a}.coach p{margin:3px 0 0;font-size:15px;line-height:1.45}.coach .cst{font-size:12px;opacity:.6;margin-top:4px}
 .coach .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.coach .acts button{border:0;border-radius:10px;padding:7px 12px;font:inherit;font-weight:900;background:var(--salmon);color:#fff;cursor:pointer}.coach .acts button.gh{background:#e8dcc4;color:#2a1d14}
+.coach .cnav{display:flex;align-items:center;gap:8px;margin-top:4px}.coach .cnav .cst{margin:0}.coach .cnav button,.lnav button{min-width:40px;min-height:34px;padding:2px 10px;background:#fff;color:#111;border:3px solid #111;font:inherit;font-weight:900;cursor:pointer}.coach .cnav button:disabled,.lnav button:disabled{opacity:.3}.lnav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px;font-weight:800}.lnav button{min-width:64px;min-height:44px;font-size:18px}.lnav button.go{background:#ffd37a;font-size:15px}
 .coach .x{position:absolute;right:6px;top:4px;border:0;background:none;font:inherit;font-size:12px;color:#8a7a6a;cursor:pointer;text-decoration:underline}
 body.tuton .toast{top:calc(env(safe-area-inset-top) + 260px)}
 .coach{transition:top .18s ease}#app:has(.sheet.on) .coach{top:calc(env(safe-area-inset-top) + 80px);padding:7px 10px}#app:has(.sheet.on) .coach p{font-size:14px;line-height:1.38;margin-top:1px}#app:has(.sheet.on) .coach canvas{width:50px;height:50px}#app:has(.sheet.on) .coach .acts{margin-top:5px}#app:has(.sheet.on) .coach .acts button{padding:6px 12px}#app:has(.sheet.on) .coach .cst{margin-top:2px}#app:has(.sheet.on) .coach .x{top:5px;right:8px;padding:0;min-width:0;min-height:0;line-height:1.3}#app:has(.sheet.on) .coach .acts:not(:has(.gh))+.cst{margin-top:-24px;margin-bottom:6px;pointer-events:none}
@@ -4607,8 +4608,10 @@ TUT.push(
 const hireNeed=()=>(S.cands.length||S.pendRec?0:chanCost('news'))+500+rentNow()+POWER[S.shop]+WATER[S.shop];
 const hireShort=()=>S.htut===1&&!S.gOn&&!S.hired&&!S.pendRec&&S.tut>=MAIN_N&&S.tut<HIRE_END-1&&(S.cands.length?S.money<Math.min(...S.cands.map(salary)):S.tut===MAIN_N+4||S.money<chanCost('news'));
 function hireTutCheck(){if(S.tut===99&&!S.htut&&!S.hired&&(S.mary?!!(S.fg&&S.fg.mary)&&!S.gOn:!!S.tabs.staff)&&S.staff.filter(s=>!s.mary).length===1&&gDay()>=(S.tutEnd==null?-99:S.tutEnd)+4&&S.money>=hireNeed()){S.htut=1;S.tut=MAIN_N;save();tutTick()}}
-let tutShown='',tutScr=-1,tutEl=null,tutLb='';
-function tutEnd(){if(S.gOn)S.gOn=0;else if(S.htut===1)S.htut=2;else S.tutEnd=gDay();S.tut=99;save();tutTick()}
+let tutShown='',tutScr=-1,tutEl=null,tutLb='',tutRv=null;
+// first step of the lesson that is running, so the back arrow stops there
+const tutFrom=()=>S.gOn&&G_AT[S.gOn]?G_AT[S.gOn].a:S.tut>=MAIN_N?MAIN_N:0;
+function tutEnd(){tutRv=null;if(S.gOn)S.gOn=0;else if(S.htut===1)S.htut=2;else S.tutEnd=gDay();S.tut=99;save();tutTick()}
 // ---- new feature guides: whenever something new opens up, the old master comes back and points at it ----
 const HIRE_END=TUT.length,TG=(zh,en)=>()=>[zh,en],GOT=['明白了','Got it'],TEACH=['好，請教我','Show me'];
 const hasToilet=()=>facs('toilet').length>0,nxShop=()=>SHOP[S.shop+1];
@@ -4653,8 +4656,7 @@ const GUIDES=[
  {k:'mary',ok:()=>!!S.mary&&!!S.tabs.staff,s:[
   {t:TG('老闆，瑪麗成為你第一位員工了！員工是店裏的好幫手，我教你怎樣照顧他們。','Boss, Mary is your first staff member! Staff are a great help in the shop. Let me show you how to look after them.'),btn:TEACH},
   {t:TG('「員工」頁開放了，先點擊進去。','The "Staff" tab is open now. Tap it.'),lb:['點擊「員工」','Tap "Staff"'],sel:[TT('staff')],ok:()=>shOpen('staff')},
-  {t:TG('點擊員工頭像，可以看員工卡。','Tap a staff portrait to see the staff card.'),lb:['員工頭像','Portrait'],sel:['#pane .pcard',TT('staff')],ok:()=>!!S.tutSc},
-  {t:TG('員工有五項能力，數值越高，做得越好。想提升哪一項，就點擊「培訓」，替員工報讀課程。','Staff have five abilities: the higher the number, the better they work. To raise one, tap "Train" and sign them up for a course.'),btn:GOT},
+  {t:TG('先看看瑪麗有甚麼本領。點擊瑪麗旁邊的「培訓」。','Let us see what Mary can do. Tap "Train" beside Mary.'),lb:['點擊「培訓」','Tap "Train"'],sel:()=>[`#pane [data-act="trainM"][data-id="${(maryStaff()||{}).id}"]`,TT('staff')],ok:()=>!!S.tutT2},
   {t:TG('員工每月要發薪金，心情太低還會想離開，所以要多留意。員工名額可以在「研究」的「營運」增加，之後也可以到「員工」登報招聘新人。','Staff are paid every month, and a worker in a low mood may want to leave, so keep an eye on them. You can add staff slots in "Lab" under "Biz", and later hire more people from "Staff".'),btn:GOT,end:1}]},
  {k:'goal',ok:()=>!!S.tabs.goal,s:[
   {t:TG('「營運」頁開放了。薪金、食材、舖租等每項支出都有自己的頁面。','The "Biz" tab is open. Wages, groceries, rent and every other cost have their own page.'),lb:['點擊「營運」','Tap "Biz"'],sel:[TT('goal')],ok:()=>shOpen('goal')},
@@ -4693,24 +4695,25 @@ const GUIDES=[
 const G_AT={};for(const g of GUIDES){g.a=TUT.length;TUT.push(...g.s);g.b=TUT.length;G_AT[g.k]=g}
 function guideCheck(){if(!S||S.tut!==99||!S.sname||$('#modal').classList.contains('on')||$('#aucFx'))return;S.fg=S.fg||{};
  if(S.fgInit){for(const g of GUIDES)if(g.ok())S.fg[g.k]=1;delete S.fgInit;save();return}
- for(const g of GUIDES)if(!S.fg[g.k]&&g.ok()){S.fg[g.k]=1;S.gOn=g.k;S.tut=g.a;save();tutTick();return}}
+ for(const g of GUIDES)if(!S.fg[g.k]&&g.ok()){S.fg[g.k]=1;S.gOn=g.k;S.tut=g.a;S.tutT2=0;save();tutTick();return}}
 function tutTick(){if(S&&!S.m205){S.m205=1;if(S.gOn){S.gOn=0;S.tut=99}else if(typeof S.tut==='number'&&S.tut<99)S.tut=S.tut>=18?S.tut-3:S.tut>=14?14:S.tut;save()}{const g=S.gOn&&G_AT[S.gOn];if(g&&S.tut!==99&&(S.tut>=g.b||S.tut<g.a)){tutEnd();return}}if(hireShort()&&!$('#modal').classList.contains('on')){S.tut=99;S.htut=0;save()}
  const on=S.sname&&typeof S.tut==='number'&&S.tut<TUT.length;
  document.querySelectorAll('.tutgl').forEach(e=>e.classList.remove('tutgl'));document.body.classList.toggle('tuton',!!on);tutEl=null;
  const box=$('#coach');if(!on){if(tutShown){box.classList.remove('on');tutShown=''}return}
  while(S.tut<TUT.length&&TUT[S.tut].ok&&TUT[S.tut].ok()){S.tut++;save();if(S.gOn&&G_AT[S.gOn]&&S.tut>=G_AT[S.gOn].b)return tutEnd()}
  if(S.tut>=TUT.length){return tutEnd()}
- const st=TUT[S.tut],tx=mSay(T(...st.t())),key=S.tut+'|'+tx;
+ if(tutRv!=null&&(tutRv>=S.tut||tutRv<tutFrom()))tutRv=null;
+ const rv=tutRv!=null,at=rv?tutRv:S.tut,st=TUT[at],tx=mSay(T(...st.t())),key=S.tut+'|'+at+'|'+tx;
  if(tutShown!==key){tutShown=key;
-  box.innerHTML=deco(`${spkCv(MENTOR.l)}<div class="ct"><b>${T(...MENTOR.n)}</b><p>${tx}</p>${st.btn?`<div class="acts"><button data-tut="next">${T(...st.btn)}</button>${S.tut===0?`<button class="gh" data-tut="skip">${T('不用了，我自己來','No thanks, I will work it out')}</button>`:''}</div>`:''}<div class="cst">${S.tut<MAIN_N?T(`教學 ${S.tut+1}／${MAIN_N}`,`Tutorial ${S.tut+1}/${MAIN_N}`):S.gOn&&G_AT[S.gOn]?T(`新功能教學 ${S.tut-G_AT[S.gOn].a+1}／${G_AT[S.gOn].b-G_AT[S.gOn].a}`,`New feature ${S.tut-G_AT[S.gOn].a+1}/${G_AT[S.gOn].b-G_AT[S.gOn].a}`):T(`請人教學 ${S.tut-MAIN_N+1}／${HIRE_END-MAIN_N}`,`Hiring ${S.tut-MAIN_N+1}/${HIRE_END-MAIN_N}`)}</div></div>${S.tut?`<button class="x" data-tut="skip">${T('跳過教學','Skip')}</button>`:''}`);
+  box.innerHTML=deco(`${spkCv(MENTOR.l)}<div class="ct"><b>${T(...MENTOR.n)}</b><p>${tx}</p>${st.btn&&!rv?`<div class="acts"><button data-tut="next">${T(...st.btn)}</button>${at===0?`<button class="gh" data-tut="skip">${T('不用了，我自己來','No thanks, I will work it out')}</button>`:''}</div>`:''}<div class="cnav">${S.tut>tutFrom()?`<button data-tut="back" aria-label="${T('上一步','Back')}"${at>tutFrom()?'':' disabled'}>◀</button>`:''}<div class="cst">${at<MAIN_N?T(`教學 ${at+1}／${MAIN_N}`,`Tutorial ${at+1}/${MAIN_N}`):S.gOn&&G_AT[S.gOn]?T(`新功能教學 ${at-G_AT[S.gOn].a+1}／${G_AT[S.gOn].b-G_AT[S.gOn].a}`,`New feature ${at-G_AT[S.gOn].a+1}/${G_AT[S.gOn].b-G_AT[S.gOn].a}`):T(`請人教學 ${at-MAIN_N+1}／${HIRE_END-MAIN_N}`,`Hiring ${at-MAIN_N+1}/${HIRE_END-MAIN_N}`)}</div>${rv?`<button data-tut="fwd" aria-label="${T('下一步','Next')}">▶</button>`:''}</div></div>${S.tut?`<button class="x" data-tut="skip">${T('跳過教學','Skip')}</button>`:''}`);
   box.querySelectorAll('canvas[data-spk]').forEach(paintSpk);box.classList.add('on')}
  const mo=$('#modal').classList.contains('on');box.style.visibility=mo?'hidden':'';
- if(st.sel&&!mo){const so=$('#sheet').classList.contains('on');let e=null;
-  for(const q of st.sel){const c=document.querySelector(q);if(c&&(!c.closest('#pane')||so)){e=c;break}}
+ if(st.sel&&!mo&&!rv){const so=$('#sheet').classList.contains('on');let e=null;
+  const qs=typeof st.sel==='function'?st.sel():st.sel;for(const q of qs){const c=document.querySelector(q);if(c&&(!c.closest('#pane')||so)){e=c;break}}
   // the arrow only points at things that can be tapped right now; anything else just gets the ring
-  if(e){e.classList.add('tutgl');tutEl=(st.ar||e.matches('button,[data-act]'))&&!e.disabled?e:null;tutLb=e.matches(st.sel[0])&&st.lb?T(...st.lb):e.closest('#tabs')||e.matches('.cat,.rcatb')?T(`點擊「${e.textContent}」`,`Tap "${e.textContent}"`):T('點擊這裏','Tap here');
+  if(e){e.classList.add('tutgl');tutEl=(st.ar||e.matches('button,[data-act]'))&&!e.disabled?e:null;tutLb=e.matches(qs[0])&&st.lb?T(...st.lb):e.closest('#tabs')||e.matches('.cat,.rcatb')?T(`點擊「${e.textContent}」`,`Tap "${e.textContent}"`):T('點擊這裏','Tap here');
    if(tutScr!==S.tut&&so&&e.closest('#pane')){tutScr=S.tut;setTimeout(()=>e.isConnected&&e.scrollIntoView({block:'center',behavior:'smooth'}),300)}}}}
-$('#coach').onclick=e=>{const ib=e.target.closest('[data-intro]');if(ib&&introFn){const f=introFn;introFn=null;$('#coach').classList.remove('on');f();return}const b=e.target.closest('[data-tut]');if(!b)return;if(b.dataset.tut==='skip')tutEnd();else{const st=TUT[S.tut];S.tut++;save();if(st.end||S.tut>=TUT.length||(S.gOn&&G_AT[S.gOn]&&S.tut>=G_AT[S.gOn].b))tutEnd();else tutTick()}};
+$('#coach').onclick=e=>{const ib=e.target.closest('[data-intro]');if(ib&&introFn){const f=introFn;introFn=null;$('#coach').classList.remove('on');f();return}const b=e.target.closest('[data-tut]');if(!b)return;const d=b.dataset.tut;if(d==='back'||d==='fwd'){const at=(tutRv??S.tut)+(d==='back'?-1:1);tutRv=at>=S.tut?null:Math.max(tutFrom(),at);tutTick();return}if(d==='skip')tutEnd();else{const st=TUT[S.tut];S.tut++;save();if(st.end||S.tut>=TUT.length||(S.gOn&&G_AT[S.gOn]&&S.tut>=G_AT[S.gOn].b))tutEnd();else tutTick()}};
 // the arrow follows its button every frame, so it stays put while the list scrolls
 {const arw=document.createElement('div');arw.id='tutArw';arw.innerHTML='<span></span><svg viewBox="0 0 40 48" width="40" height="48"><path d="M20 46 4 26h10V2h12v24h10z" fill="#f2a33a" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>';document.body.appendChild(arw);
  const lbl=arw.firstChild;
@@ -5159,13 +5162,27 @@ function farewell(s){if(s.mary){maryBye(s);return}const m=s.md??60,w=FAREWELL.ma
 function fireList(){const st=S.staff.filter(s=>!s.owner),bt=[];if(!st.length)return;
  const rows=st.map(s=>{const i=bt.length;bt.push({hide:1,fn:()=>fireAsk(s,fireList)});return`<button class="trow" data-m="${i}"><span><b>${sName(s)}</b><small>${rankName(s)}${T('｜月薪 ¥',' · wage ¥')}${fmt(salary(s))}</small></span><span class="cost">${T('辭退','Fire')}</span></button>`});
  modal(`<h2>${T('辭退員工','Let staff go')}</h2><p class="ds">${T('選擇要辭退的員工，對方會立即離開。','Pick who to let go. They leave right away.')}</p><div class="trows">${rows.join('')}</div>`,bt.concat([{t:T('取消','Cancel')}]))}
-function radarSVG(s){const main=(ROLES[s.r]||[])[3]||[],cur=ABK.map(k=>ab(s,k)),need=ABK.map(k=>main.includes(k)?100:40),M=Math.max(100,...cur)*1.08,cx=150,cy=118,R=80,
+function radarSVG(s,hk){const main=(ROLES[s.r]||[])[3]||[],cur=ABK.map(k=>ab(s,k)),need=ABK.map(k=>main.includes(k)?100:40),M=Math.max(100,...cur)*1.08,cx=150,cy=118,R=80,
  pt=(i,v)=>{const a=-Math.PI/2+i*Math.PI*2/5,r=R*v/M;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]},poly=vs=>vs.map((v,i)=>pt(i,v).map(n=>n.toFixed(1)).join(',')).join(' ');
  let h='<svg class="radar" viewBox="0 0 300 232">';
  for(const f of [1,.75,.5,.25])h+=`<polygon points="${poly(ABK.map(()=>M*f))}" fill="${f===1?'#fffaf0':'none'}" stroke="${f===1?'#6b5236':'#c8b18a'}" stroke-width="${f===1?1.8:1}"/>`;
  ABK.forEach((k,i)=>{const [x,y]=pt(i,M),[lx,ly]=pt(i,M*1.24);h+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#c8b18a"/><text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="middle" fill="#2a1c10" font-size="13" font-weight="900">${T(...ABN[k])} <tspan fill="#1f7a36" font-size="15">${Math.floor(cur[i])}</tspan></text>`});
+ const hi=ABK.indexOf(hk);
+ if(hi>=0){const [x,y]=pt(hi,M),[lx,ly]=pt(hi,M*1.24);h+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#c4452f" stroke-width="5" stroke-linecap="round"/><rect x="${(lx-40).toFixed(1)}" y="${(ly-13).toFixed(1)}" width="80" height="25" rx="5" fill="#ffd95e" stroke="#c4452f" stroke-width="2.5"/><circle cx="${(lx+40).toFixed(1)}" cy="${(ly-13).toFixed(1)}" r="9" fill="#c4452f"/><text x="${(lx+40).toFixed(1)}" y="${(ly-8).toFixed(1)}" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">!</text>`}
+ ABK.forEach((k,i)=>{const [lx,ly]=pt(i,M*1.24);if(k===hk)h+=`<text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="middle" fill="#2a1c10" font-size="13" font-weight="900">${T(...ABN[k])} <tspan fill="#1f7a36" font-size="15">${Math.floor(cur[i])}</tspan></text>`});
  h+=`<polygon points="${poly(need)}" fill="rgba(242,185,48,.34)" stroke="#c98a0a" stroke-width="2.5" stroke-linejoin="round"/><polygon points="${poly(cur)}" fill="rgba(46,154,72,.55)" stroke="#1f7a36" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
  return h+`<div class="rleg"><span><i style="background:#e8a81e"></i>${ROLES[s.r]?T(`${ROLES[s.r][0]}所需能力`,`What a ${ROLES[s.r][1].toLowerCase()} needs`):''}</span><span><i style="background:#2e9a48"></i>${T('現時能力','Current abilities')}</span></div>`}
+const ABTIP={cook:['影響做壽司的快慢和味道。想壽司更好吃、出得更快，就培訓廚藝。','sets how fast the sushi is made and how good it tastes. For tastier, quicker sushi, train Cooking.'],
+ serve:['影響客人的評分和付出的金額，低於 40 客人更會扣分。想客人更滿意，就培訓服務。','changes what guests score and pay, and below 40 they take points off. For happier guests, train Service.'],
+ speed:['影響走動和做事的快慢。想客人不用久等，就培訓速度。','sets how fast they move and work. So that guests do not wait, train Speed.'],
+ clean:['影響打掃的快慢，清潔員最需要。想店舖保持乾淨，就培訓清潔。','sets how fast they clean, which matters most for a cleaner. For a spotless shop, train Cleaning.'],
+ mgmt:['是升做店長的條件之一。想將來由員工替你管理店舖，就培訓管理。','is one of the things needed to become a manager. If you want staff to run a shop for you one day, train Management.']};
+function radarLesson(s,i){const r=ROLES[s.r],main=r[3],n=sName(s),N=ABK.length+2,last=i===N-1,k=i>0&&!last?ABK[i-1]:null,list=main.map(a=>T(...ABN[a])).join(T('和',' and '));
+ const tx=i===0?T(`這個五角形，就是${n}的能力圖。五個角代表五項能力，越向外，能力越高。<br><br><b style="color:#c08a10">黃色</b>是${r[0]}需要的能力。<br><b style="color:#2e9a48">綠色</b>是${n}現在的能力。`,`This pentagon is ${n}'s ability chart. Each corner is one ability: the further out, the stronger.<br><br><b style="color:#c08a10">Yellow</b> is what a ${r[1].toLowerCase()} needs.<br><b style="color:#2e9a48">Green</b> is what ${n} has now.`)
+  :k?T(`<b>${ABN[k][0]}</b>（現在 ${Math.floor(ab(s,k))}）：${ABTIP[k][0]}${main.includes(k)?`<br><br><b>${r[0]}最需要這一項！</b>`:''}`,`<b>${ABN[k][1]}</b> (now ${Math.floor(ab(s,k))}) ${ABTIP[k][1]}${main.includes(k)?`<br><br><b>A ${r[1].toLowerCase()} needs this one most!</b>`:''}`)
+  :T(`記住：黃色突出、綠色落後的地方，就先培訓。${n}是${r[0]}，先提升<b>${list}</b>吧！`,`Remember: where yellow sticks out and green lags behind, train that first. ${n} is a ${r[1].toLowerCase()}, so raise <b>${list}</b> first!`);
+ modal(`<h2>${ICO_R} ${T(`${n}的能力`,`${n}'s abilities`)}</h2>${radarSVG(s,k)}${spkBlock({n:T(...OLDM.n),l:OLDM.l})}<p class="bub">${tx}</p><div class="lnav"><button data-m="0" aria-label="${T('上一頁','Back')}"${i?'':' disabled'}>◀</button><span>${i+1}／${N}</span>${last?`<button class="go" data-m="2">${T('看課程','See courses')}</button>`:`<button data-m="1" aria-label="${T('下一頁','Next')}">▶</button>`}</div>`,
+  [{hide:1,fn:()=>radarLesson(s,i-1)},{hide:1,fn:()=>radarLesson(s,i+1)},{hide:1,fn:()=>trainBox(s)}])}
 function trainBox(s){if(!s)return;radarTalk();const rows=[],bt=[];s.mx=s.mx||{};
  // one row per ability: tap a row to sign up for that course
  for(const k of ABK){const v=Math.floor(ab(s,k)),c=courseCost(s,k),mx=s.mx[k],ok=!mx&&S.money>=c,i=bt.length;
@@ -5390,7 +5407,7 @@ const onAct=e=>{
  if(a==='mcat'){mcat=k;$('#pane').scrollTop=0;render();return}
  if(a==='drinkUp'){const d=DRINK.find(d=>d.k===k),l=dkLv(d),c=dishCost(d,l);if(dkOwn(d)&&l<DMAX&&S.money>=c){S.money-=c;(S.kl=S.kl||{})[k]=l+1;upFx(`Lv${l+1}${l+1===10||l+1===DMAX?'！':''}`,`+¥${fmt(dkPrice(d,l+1)-dkPrice(d,l))}`,l+1===10||l+1===DMAX,b);if(l+1===10)log(T(`${d.n} 到 Lv10，售價翻倍！`,`${d.e} hit Lv10: price doubled!`));save();render()}return}
  if(a==='rcat'){rcat=k;$('#pane').scrollTop=0;render();return}
- if(a==='trainM'){if(S.tut<99)S.tutTr=S.tutT2=1;trainBox(S.staff.find(s=>s.id==b.dataset.id));return}
+ if(a==='trainM'){if(S.tut<99)S.tutTr=S.tutT2=1;const m=S.staff.find(s=>s.id==b.dataset.id);if(S.gOn==='mary'&&m&&m.mary){S.rdTut=1;save();radarLesson(m,0)}else trainBox(m);return}
 
  if(a==='recruit'){const c=chanCost(k);if(S.money>=c&&!S.pendRec){S.money-=c;const ch=CHANNEL[k];S.pendRec={k,d:gDay()};S.cands=[];
   toast('',T(ch[1],ch[2]),T(`你好，我是${ch[1]}的招聘顧問。已經收到你的委託，有消息再通知你。`,`Hi, I'm a recruiter from the ${ch[2]}. We have your request and will let you know when we hear back.`),'','recruiter');save()}}
