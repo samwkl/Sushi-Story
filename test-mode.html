@@ -1839,7 +1839,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/20 19:31';
+const GAMEV='v238',BUILD='12/20 20:28';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3958,7 +3958,7 @@ function bldgOld(g,x0,y0,x1,y1,h,wall,side,roof,win){
  for(let f=0;f*28+30<h;f++){const z0=f*28+12,z1=z0+15;
   for(let u=x0+.25;u<x1-.3;u+=1){const on=hash(u*7,f+y0)>.45,pp=[L(u,y1,z0),L(u+.5,y1,z0),L(u+.5,y1,z1),L(u,y1,z1)];poly(g,pp,on?'#c9d6e2':'#3d4654',.6);if(on&&LG)poly(LG,pp,win)}
   for(let v=y0+.25;v<y1-.3;v+=1){const on=hash(v*5,f+x1)>.5,pp=[L(x1,v,z0),L(x1,v+.5,z0),L(x1,v+.5,z1),L(x1,v,z1)];poly(g,pp,on?'#b9c6d2':'#353d4a',.6);if(on&&LG)poly(LG,pp,win)}}}
-function tree(g,x,y){const p0=P(x,y);g.save();g.translate(p0.x,p0.y);g.scale(1.6,1.6);const p={x:0,y:0};ell(g,p.x,p.y,10,5,'rgba(0,0,0,.2)');rr(g,p.x-2.5,p.y-26,5,26,2,'#6b4426',.8);ell(g,p.x,p.y-36,15,13,'#4f8a3a',1);ell(g,p.x-5,p.y-40,8,7,'#68a84d');g.restore()}
+function tree(g,x,y){const p0=P(x,y);g.save();g.translate(p0.x,p0.y);g.scale(1.6,1.6);const p={x:0,y:0};ell(g,p.x,p.y,10,5,'rgba(0,0,0,.2)');rr(g,p.x-2.5,p.y-26,5,26,2,'#6b4426',.8);ell(g,p.x,p.y-36,15,13,'#4f8a3a',1);ell(g,p.x-5,p.y-40,8,7,'#68a84d');for(let i=0;i<26;i++){const u=hash(i,x*3+1)*24-12,v=hash(x*3+2,i)*19-10;if(u*u/150+v*v/100<.85)g.fillStyle=v<-u*.4?'#86c060':'#3a6e2a',g.fillRect(Math.round(p.x+u),Math.round(p.y-36+v),2,1)}g.restore()}
 function lamp(g,x,y){const p=P(x,y);
  if(LG){ell(LG,p.x+10,p.y-58,4,3,'#fff4c8');const gl=LG.createRadialGradient(p.x+8,p.y-20,2,p.x+8,p.y-20,60);gl.addColorStop(0,'rgba(255,226,150,.55)');gl.addColorStop(1,'rgba(255,226,150,0)');LG.fillStyle=gl;LG.fillRect(p.x-55,p.y-80,125,130)}}
 function carOld(g,x,y,col){const L=(a,b,z)=>{const p=P(a,b);return[p.x,p.y-z]};
@@ -4018,12 +4018,29 @@ function car(g,x,y,col){const L=(a,b,z)=>{const p=P(a,b);return[p.x,p.y-z*2.6]},
  poly(g,[L(x+1.7,y+.72,7),L(x+1.7,y+.52,7),L(x+1.7,y+.52,9),L(x+1.7,y+.72,9)],'#ffe9a0');poly(g,[L(x+1.7,y+.28,7),L(x+1.7,y+.08,7),L(x+1.7,y+.08,9),L(x+1.7,y+.28,9)],'#ffe9a0');
  poly(g,[L(x+1.72,y+.8,3),L(x+1.72,y,3),L(x+1.72,y,5),L(x+1.72,y+.8,5)],'#555b63',1);
 }
+// hard-edged drawing for the street: the same calls as a canvas, but every edge lands on whole pixels (no smoothing), so buildings match the characters
+function hardCtx(g){
+ let paths=[],cur=null,k=1,tx=0,ty=0;const stack=[],X=x=>x*k+tx,Y=y=>y*k+ty,add=(x,y)=>{if(!cur){cur=[];paths.push(cur)}cur.push([X(x),Y(y)])};
+ const o={fillStyle:'#000',strokeStyle:'#000',lineWidth:1,
+  save(){stack.push([k,tx,ty])},restore(){const a=stack.pop();if(a)[k,tx,ty]=a},translate(x,y){tx+=x*k;ty+=y*k},scale(a){k*=a},
+  beginPath(){paths=[];cur=null},moveTo(x,y){cur=null;add(x,y)},lineTo(x,y){add(x,y)},closePath(){if(cur&&cur.length){cur.push(cur[0].slice());cur=null}},
+  ellipse(x,y,rx,ry){cur=null;const n=Math.max(12,Math.ceil((rx+ry)*k));for(let i=0;i<=n;i++){const a=i/n*Math.PI*2;add(x+Math.cos(a)*rx,y+Math.sin(a)*ry)}cur=null},
+  roundRect(x,y,w,h){const c=Math.min(1,w/3,h/3);cur=null;[[x+c,y],[x+w-c,y],[x+w,y+c],[x+w,y+h-c],[x+w-c,y+h],[x+c,y+h],[x,y+h-c],[x,y+c],[x+c,y]].forEach(q=>add(q[0],q[1]));cur=null},
+  createRadialGradient(...a){return g.createRadialGradient(...a)},
+  fillRect(x,y,w,h){g.fillStyle=o.fillStyle;g.fillRect(Math.round(X(x)),Math.round(Y(y)),Math.max(1,Math.round(w*k)),Math.max(1,Math.round(h*k)))},
+  fill(){let lo=1e9,hi=-1e9;for(const p of paths)for(const q of p){if(q[1]<lo)lo=q[1];if(q[1]>hi)hi=q[1]}g.fillStyle=o.fillStyle;
+   for(let y=Math.floor(lo);y<hi;y++){const c=y+.5,xs=[];for(const p of paths)for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];if((a[1]<=c)!==(b[1]<=c))xs.push(a[0]+(c-a[1])*(b[0]-a[0])/(b[1]-a[1]))}
+    xs.sort((a,b)=>a-b);for(let i=0;i+1<xs.length;i+=2){const l=Math.round(xs[i]),r=Math.round(xs[i+1]);if(r>l)g.fillRect(l,y,r-l,1)}}},
+  stroke(){const w=Math.max(1,Math.round(o.lineWidth*k)),h=w>>1,seen=new Set();g.fillStyle=o.strokeStyle;
+   for(const p of paths)for(let i=0;i+1<p.length;i++){let x=Math.floor(p[i][0]),y=Math.floor(p[i][1]);const x1=Math.floor(p[i+1][0]),y1=Math.floor(p[i+1][1]),dx=Math.abs(x1-x),dy=-Math.abs(y1-y),ix=x<x1?1:-1,iy=y<y1?1:-1;let e=dx+dy;
+    for(let n=0;n<6000;n++){const id=(y+20000)*100000+x+20000;if(!seen.has(id)){seen.add(id);g.fillRect(x-h,y-h,w,w)}if(x===x1&&y===y1)break;const e2=2*e;if(e2>=dy){e+=dy;x+=ix}if(e2<=dx){e+=dx;y+=iy}}}}};
+ return o}
 function buildStreet(){
  const cols=COLS(),rows=ROWS(),X0=-12,X1=cols+12,Y0=-10,Y1=rows+13,road=[rows+2,rows+5],side=[cols+2,cols+5];
  const a=P(X0,Y1),b=P(X1,Y0),c0=P(X0,Y0),d=P(X1,Y1),box={x0:Math.floor(a.x),x1:Math.ceil(b.x),y0:Math.floor(c0.y-360),y1:Math.ceil(d.y)};
  const bw=box.x1-box.x0,bh=box.y1-box.y0,sc=1;
- const c=document.createElement('canvas');c.width=Math.ceil(bw*sc);c.height=Math.ceil(bh*sc);const g=c.getContext('2d');g.setTransform(sc,0,0,sc,-box.x0*sc,-box.y0*sc);
- const lc=document.createElement('canvas');lc.width=c.width;lc.height=c.height;LG=lc.getContext('2d');LG.setTransform(sc,0,0,sc,-box.x0*sc,-box.y0*sc);c.lights=lc;
+ const c=document.createElement('canvas');c.width=Math.ceil(bw*sc);c.height=Math.ceil(bh*sc);const g0=c.getContext('2d');g0.setTransform(sc,0,0,sc,-box.x0*sc,-box.y0*sc);const g=hardCtx(g0);
+ const lc=document.createElement('canvas');lc.width=c.width;lc.height=c.height;{const q=lc.getContext('2d');q.setTransform(sc,0,0,sc,-box.x0*sc,-box.y0*sc);LG=hardCtx(q)}c.lights=lc;
  g.fillStyle='#3a414c';g.fillRect(box.x0,box.y0,bw,bh);
  for(let y=Y0;y<Y1;y++)for(let x=X0;x<X1;x++){const onR=y>=road[0]&&y<road[1],onS=x>=side[0]&&x<side[1]&&y<road[0],n=hash(x,y);tilePath(g,x,y);
   if(onR||onS){g.fillStyle=`hsl(220,6%,${27+n*3}%)`;g.fill()}else{g.fillStyle=`hsl(35,8%,${66+Math.floor(n*3)*2}%)`;g.fill();g.strokeStyle='rgba(0,0,0,.14)';g.lineWidth=1;g.stroke()}}
@@ -4045,7 +4062,7 @@ function buildStreet(){
  for(let x=X0+3;x<X1;x+=6)if(x<side[0]-1||x>side[1]+1)lamp(g,x,road[0]-.4);
  car(g,X0+3,road[0]+.15,'#c0392b');car(g,cols+8,road[1]-1,'#3b6fb6');car(g,-6,road[1]-1,'#e0b03a');
  for(const [x0,y0] of [[X0+3,road[0]+.15],[cols+8,road[1]-1],[-6,road[1]-1]]){const p=P(x0+1.7,y0+.4);const gl=LG.createRadialGradient(p.x+16,p.y+6,2,p.x+16,p.y+6,30);gl.addColorStop(0,'rgba(255,245,200,.6)');gl.addColorStop(1,'rgba(255,245,200,0)');LG.fillStyle=gl;LG.fillRect(p.x-20,p.y-30,70,70)}
- LG=null;{const pz=(cv,q)=>{const cx=cv.getContext('2d'),im=cx.getImageData(0,0,cv.width,cv.height),a=im.data;for(let i=0;i<a.length;i+=4){a[i+3]=q?Math.round(a[i+3]/64)*64>255?255:Math.round(a[i+3]/64)*64:(a[i+3]>110?255:0);a[i]=Math.min(255,Math.round(a[i]/8)*8);a[i+1]=Math.min(255,Math.round(a[i+1]/8)*8);a[i+2]=Math.min(255,Math.round(a[i+2]/8)*8)}cx.putImageData(im,0,0)};pz(c,0);pz(lc,1)}// the street is drawn at one pixel per unit and posterised, so it reads as pixel art like the shop
+ LG=null;{const pz=(cv,q)=>{const cx=cv.getContext('2d'),im=cx.getImageData(0,0,cv.width,cv.height),a=im.data;for(let i=0;i<a.length;i+=4){a[i+3]=q?Math.round(a[i+3]/64)*64>255?255:Math.round(a[i+3]/64)*64:(a[i+3]>110?255:0);a[i]=Math.min(255,Math.round(a[i]/8)*8);a[i+1]=Math.min(255,Math.round(a[i+1]/8)*8);a[i+2]=Math.min(255,Math.round(a[i+2]/8)*8)}if(!q){const W0=cv.width;for(let i=0;i<a.length;i+=4){const x=(i/4)%W0,y=(i/4/W0)|0,n=hash((x+(y>>1&2))>>2,y>>1),f=n>.86?.93:n<.1?1.07:1;if(f!==1){a[i]=Math.min(255,a[i]*f);a[i+1]=Math.min(255,a[i+1]*f);a[i+2]=Math.min(255,a[i+2]*f)}}}cx.putImageData(im,0,0)};pz(c,0);pz(lc,1)}// the street is drawn at one pixel per unit and posterised, so it reads as pixel art like the shop
  c.box=box;c.key=cols+'x'+rows;return c}
 function buildVig(){const c=document.createElement('canvas');c.width=W*DPR;c.height=H*DPR;const g=c.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);const v=g.createRadialGradient(W/2,H*.55,H*.35,W/2,H*.55,W*.62);v.addColorStop(0,'rgba(10,15,5,0)');v.addColorStop(1,'rgba(10,15,5,.12)');g.fillStyle=v;g.fillRect(0,0,W,H);return c}
 function kitchenParts(g){
@@ -4396,11 +4413,11 @@ function pixelIcon(c){const t=document.createElement('canvas');t.width=48;t.heig
 function paintIcons(){paintIcons0();document.querySelectorAll('#pane canvas,#mbox canvas,#placeBar canvas').forEach(c=>{const d=c.dataset;if(d.own||d.spk||d.dish||d.item||d.staff||c.width!==96)return;pixelIcon(c)})}
 function paintIcons0(){
  document.querySelectorAll('#pane canvas,#mbox canvas,#placeBar canvas').forEach(c=>{if(c.dataset.own)return;if(c.dataset.spk){paintSpk(c);return}const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,96,96);
-  if(c.dataset.sup){supIcon(g,c.dataset.sup);return}
-  if(c.dataset.ing){ingIcon(g,c.dataset.ing);return}
+  if(c.dataset.sup){supIcon(g,c.dataset.sup);pixCanvas(c);return}
+  if(c.dataset.ing){ingIcon(g,c.dataset.ing);pixCanvas(c);return}
   if(c.dataset.bks){const [r,m,pi,cc,my]=c.dataset.bks.split('|');faceIc(g,c.width,staffLook({r,mgr:+m,pi:pi===''?null:+pi,c:+cc,mary:+my}),0,c);return}
-  if(c.dataset.dish){const d=DISH.find(d=>d.k===c.dataset.dish);dishIcon(g,d);return}
-  if(c.dataset.drink){g.setTransform(2,0,0,2,0,0);drinkPic(g,24,40,DRINK.find(d=>d.k===c.dataset.drink),2.2);return}
+  if(c.dataset.dish){const d=DISH.find(d=>d.k===c.dataset.dish);dishIcon(g,d);pixCanvas(c);return}
+  if(c.dataset.drink){g.setTransform(2,0,0,2,0,0);drinkPic(g,24,40,DRINK.find(d=>d.k===c.dataset.drink),2.2);pixCanvas(c);return}
   if(c.dataset.floor){g.setTransform(1.3,0,0,1.3,0,0);withOrigin(37,20,()=>{for(let y=0;y<2;y++)for(let x=0;x<2;x++)floorTile(g,x-.5,y-.5,c.dataset.floor)});return}
   if(c.dataset.wall){g.setTransform(2,0,0,2*48/WALL,0,0);wallPaint(g,c.dataset.wall,48,0);return}
   if(c.dataset.item&&seatKind(c.dataset.item)){const it={k:c.dataset.item,x:0,y:0,l:1,r:+(c.dataset.r||1)},L=cellsOf(it),mx=L.reduce((a,q)=>a+q[0],0)/L.length+.5,my=L.reduce((a,q)=>a+q[1],0)/L.length+.5,sc=L.length>3?.68:L.length>2?.82:1;
@@ -4414,6 +4431,26 @@ function paintIcons0(){
      faceIc(g,c.width,{staff:1,...staffLook(st,cnd)},0,c)}
   })});
 }
+// pixel icons: every small drawn icon is repainted on a coarse grid (about one game pixel per cell) with solid edges and flat colours
+const PXI=new Map();
+function pixGrid(src,n,m){const c=document.createElement('canvas');c.width=n;c.height=m;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(src,0,0,n,m);const im=g.getImageData(0,0,n,m),d=im.data;
+ for(let i=0;i<d.length;i+=4){if(d[i+3]>=100){for(let j=0;j<3;j++)d[i+j]=Math.min(255,Math.round(d[i+j]/24)*24);d[i+3]=255}else d[i+3]=0}g.putImageData(im,0,0);return c}
+function pixCanvas(cv,n=36){const c=pixGrid(cv,n,Math.max(1,Math.round(n*cv.height/cv.width))),g=cv.getContext('2d');g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.imageSmoothingEnabled=false;g.drawImage(c,0,0,cv.width,cv.height);g.restore()}
+function pixSvg(el){
+ if(el.dataset.px||el.classList.contains('radar')||el.classList.contains('cmap')||el.classList.contains('lpic'))return;
+ const vb=(el.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);if(vb.length!==4||!(vb[2]>0&&vb[2]<=64&&vb[3]<=64))return;
+ const w=el.getBoundingClientRect().width;if(w>72)return;el.dataset.px='1';
+ const cs=getComputedStyle(el),n=Math.max(14,Math.min(30,Math.round((w||20)/1.3))),m=Math.max(1,Math.round(n*vb[3]/vb[2])),color=cs.color;
+ const key=el.innerHTML+'|'+vb+'|'+n+'|'+color;
+ const put=url=>{if(el.dataset.pxk!==key)return;el.innerHTML=`<image x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" href="${url}" preserveAspectRatio="none"/>`};
+ el.dataset.pxk=key;const have=PXI.get(key);if(typeof have==='string'){put(have);return}if(have){have.push(put);return}
+ const wait=[put];PXI.set(key,wait);const img=new Image();
+ img.onload=()=>{const small=pixGrid(img,n,m),big=document.createElement('canvas');big.width=n*6;big.height=m*6;const g=big.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(small,0,0,big.width,big.height);const url=big.toDataURL();PXI.set(key,url);wait.forEach(f=>f(url))};
+ img.onerror=()=>PXI.delete(key);
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" width="${n*8}" height="${m*8}" color="${color}">${el.innerHTML}</svg>`)}
+{const scan=r=>{if(r.nodeType!==1)return;if(r.tagName.toLowerCase()==='svg')pixSvg(r);else r.querySelectorAll('svg').forEach(pixSvg)};
+ new MutationObserver(L=>{for(const x of L)x.addedNodes.forEach(scan)}).observe(document.documentElement,{childList:true,subtree:true});
+ addEventListener('load',()=>scan(document.body));setTimeout(()=>scan(document.body),0)}
 const btn=(act,label,cost,extra='',cls='')=>`<button class="btn ${cls}" data-act="${act}" ${extra} ${cost!=null?`data-cost="${cost}"`:''}>${label}</button>`;
 let paneH='',barH='';
 const KCTIP=()=>T('點擊格子預覽。半透明的廚師就是他站的位置，按「轉向」可以換另一邊。黃色格子要先轉向才可以放。','Tap a square to preview. The see-through chef shows where the chef will stand; "Turn" moves the chef to another side. Yellow squares need a turn first.');
