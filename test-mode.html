@@ -1638,12 +1638,12 @@ const FACE_W=46,FACE_Y=14;
 function faceIc(g,cw,o,vec,cv){if(cv){const w=Math.round(cv.clientWidth*(window.devicePixelRatio||1));if(w>8){if(cv.width!==w){cv.width=cv.height=w;g=cv.getContext('2d')}cv.style.imageRendering='pixelated'}cw=cv.width}
  if(USE_SPRITES&&noArt(o)){blankIc(g,cw,cw);return}
  // every portrait shows the same FACE_W art pixels, so each head is whole and the same size
- // Scott's head is small for their build, so their portrait is taken a little closer
- const near=o.ch===11,s=cw/(near?36:FACE_W);g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,cw);g.imageSmoothingEnabled=false;
+ // [art pixels shown, height of the middle above the feet]: closer for Scott's small head, wider for Caitlyn's sun hat
+ const FV={7:[52,48],11:[36,45]}[o.ch]||[FACE_W,42],s=cw/FV[0];g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,cw);g.imageSmoothingEnabled=false;
  // the owner (Leo) and Mary have their own front-facing artwork
  if(USE_SPRITES){const own=o.body==='#5f7588'&&o.kind,mary=!own&&(o.mary||(!o.kind&&!o.staff&&o.ch===0));
   if(own){const t=spr('leo_front');if(t.ok){g.drawImage(t.im,50-FACE_W/2,FACE_Y,FACE_W,FACE_W,0,0,cw,cw);g.restore();return}}
-  else if(mary){const t=spr('mary_front');if(t.ok){g.drawImage(t.im,50-FACE_W/2,FACE_Y,FACE_W,FACE_W,0,0,cw,cw);g.restore();return}}}g.setTransform(s,0,0,s,Math.round(cw/2),Math.round(cw/2+(near?45:42)*s));personP(g,0,0,{...o,dir:1});g.restore()}
+  else if(mary){const t=spr('mary_front');if(t.ok){g.drawImage(t.im,50-FACE_W/2,FACE_Y,FACE_W,FACE_W,0,0,cw,cw);g.restore();return}}}g.setTransform(s,0,0,s,Math.round(cw/2),Math.round(cw/2+FV[1]*s));personP(g,0,0,{...o,dir:1});g.restore()}
 function paintSpk(c){const l=SPKL[c.dataset.spk];if(!l)return;const g=c.getContext('2d');
  if(l.oldm){const sp=spr('oldm_front_0');if(!sp.ok){setTimeout(()=>c.isConnected&&paintSpk(c),250);return}const w=Math.round(c.clientWidth*(window.devicePixelRatio||1));if(w>8&&c.width!==w)c.width=c.height=w;c.style.imageRendering='pixelated';g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.imageSmoothingEnabled=false;g.drawImage(sp.im,50-FACE_W/2,FACE_Y,FACE_W,FACE_W,0,0,c.width,c.width);return}
  if(c.dataset.full){if(USE_SPRITES&&noArt(l)){blankIc(g,c.width,c.height);return}const k=c.height/74;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(k,0,0,k,0,0);personP(g,c.width/k/2+1,68,{...l,dir:1});return}g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);faceIc(g,c.width,l,0,c)}
@@ -1841,7 +1841,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/20 22:42';
+const GAMEV='v238',BUILD='12/20 22:45';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3444,7 +3444,7 @@ const LIDL={1:[55.5,86],3:[56,86],5:[56,86],7:[56.5,86]},LIDN={1:8,3:10,5:10,7:8
 const MIDL={1:[54.5,86],3:[53,87],5:[59,87],7:[57.5,86]};
 const GUEST_CH=[1,2,3,5,6,7,8,9,10,11];
 // characters with their own front-facing picture, used for portraits (look number -> sprite)
-const FRONT_ART={1:'char2_front',2:'char3_front',3:'char4_front',5:'char6_front',11:'char12_front'};
+const FRONT_ART={1:'char2_front',2:'char3_front',3:'char4_front',4:'char5_front',5:'char6_front',6:'char7_front',7:'char8_front',8:'char9_front',9:'char10_front',10:'char11_front',11:'char12_front'};
 function spr(n,fix){let s=SPR[n];if(s)return s;const im=new Image();s=SPR[n]={im,ok:0,cx:0,by:0};
  im.onload=()=>{const w=im.width,h=im.height,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,w,h).data;let x0=w,x1=-1,y1=-1;
   for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(d[(j*w+i)*4+3]>8){if(i<x0)x0=i;if(i>x1)x1=i;if(j>y1)y1=j}
