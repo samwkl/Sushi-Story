@@ -1815,7 +1815,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238';
+const GAMEV='v238',BUILD='12/20 18:42';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -5517,7 +5517,7 @@ function openSet(pre){$('#modal').classList.toggle('pre',!!pre);const on=v=>v?' 
   <button class="setb" id="sSave"><span>${T('立即儲存','Save now')}</span><em>›</em></button>
   <button class="setb" id="sTest"><span>${TEST?T('返回正式版','Back to the real game'):T('測試模式','Test mode')}</span><em>›</em></button>
   <button class="setb danger" id="sReset"><span>${T('重新開始','Restart')}</span><em>›</em></button></div>`}
- <p class="setver">${T('版本','Version')} ${GAMEV}</p>`,pre?[{t:T('開始遊戲','Start game'),fn:()=>{$('#modal').classList.remove('pre');welcome()}}]:[{t:T('取消','Cancel')}]);
+ <p class="setver">${T('版本','Version')} ${GAMEV}・${T('更新','Updated')} ${BUILD}</p>`,pre?[{t:T('開始遊戲','Start game'),fn:()=>{$('#modal').classList.remove('pre');welcome()}}]:[{t:T('取消','Cancel')}]);
  const M=$('#mbox'),close=()=>$('#modal').classList.remove('on');
  $('#sMus').onclick=e=>{S.mus=(S.mus??1)?0:1;e.currentTarget.classList.toggle('on',!!S.mus);e.currentTarget.setAttribute('aria-checked',!!S.mus);$('#sVolR').classList.toggle('dim',!S.mus);$('#sVol').disabled=!S.mus;BGM.set();save()};
  $('#sVol').oninput=e=>{S.volP=+e.target.value;$('#sVolN').textContent=S.volP;BGM.set()};$('#sVol').onchange=()=>save();
@@ -5728,7 +5728,7 @@ function testAct(k){const closeP=()=>$('#modal').classList.remove('on');let msg=
  if(k==='reset'){closeP();S=fresh({lang:S.lang,seen:1,acc:S.acc});migrateSup();migrateStaff();migrate2();applyTabs();for(const k in S.dl)S.dl[k]=Math.min(20,S.dl[k]);resetRuntime();save();render();renameShop(1);return}
  dirty=1;save();render();toast('💡',T('測試','Test'),msg,'')}
 if(TEST){const b=document.createElement('button');b.className='ib';b.id='ztest';b.textContent=T('測試','Test');$('#zset').after(b);b.onclick=testPanel;
- document.addEventListener('click',e=>{const t=e.target.closest('[data-tst]');if(t)testAct(t.dataset.tst)});log(T('測試模式已開啟','Test mode is on'))}
+ document.addEventListener('click',e=>{const t=e.target.closest('[data-tst]');if(t)testAct(t.dataset.tst)});log(T('測試模式・更新 '+BUILD,'Test mode, updated '+BUILD))}
 function frame(now){
  requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;clock+=dt;S.saved=Date.now();
  let rem=S.sname&&!layM&&!window.csHold&&!(ivRun&&['q','ask','asknone'].includes(ivRun.ph))?dt*S.speed:0;while(rem>0){const s=Math.min(rem,.05);step(s);rem-=s}
