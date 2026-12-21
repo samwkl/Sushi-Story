@@ -1854,7 +1854,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/22 08:54';
+const GAMEV='v238',BUILD='12/22 09:01';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2890,8 +2890,8 @@ function ivStep(dt){const R=ivRun;if(R.ph==='ask'||R.ph==='asknone'||R.ph==='q')
  if(R.t>120&&R.ph!=='end')ivStop()}
 // the interview is told as one comic panel: rays behind the reporter, who speaks in a bubble
 function ivPanel(txt){csStyle();setTimeout(ivPaint,40);return `<div class="cs-pn on ivpn" style="height:150px;margin:0 0 8px"><canvas width="440" height="150"></canvas><div class="cs-bub" style="display:block;right:auto;width:62%">${txt}</div><div class="cs-nm">${T('記者蘿拉','Reporter Lara')}</div></div>`}
-function ivPaint(){const cv=document.querySelector('#mbox .ivpn canvas');if(!cv)return;const g=cv.getContext('2d'),w=cv.width,h=cv.height;g.fillStyle='#f6d98a';g.fillRect(0,0,w,h);g.fillStyle='#efc468';const cx=w*.8,cy=h*.55,R=Math.hypot(w,h);for(let i=0;i<22;i++){const a=i/22*Math.PI*2,b=a+Math.PI/22;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);g.lineTo(cx+Math.cos(b)*R,cy+Math.sin(b)*R);g.closePath();g.fill()}
- const s=spr(FRONT_ART[12]);if(s.ok){const q=Math.max(1,Math.floor(h/72));g.save();g.imageSmoothingEnabled=false;g.translate(Math.round(w*.8),h+4);g.scale(q,q);g.drawImage(s.im,-Math.round(s.cx),-s.by);g.restore()}else setTimeout(ivPaint,200)}
+function ivPaint(){const cv=document.querySelector('#mbox .ivpn canvas');if(!cv)return;const pn=cv.parentNode;if(pn.clientWidth>20&&(cv.width!==pn.clientWidth||cv.height!==pn.clientHeight)){cv.width=pn.clientWidth;cv.height=pn.clientHeight}const g=cv.getContext('2d'),w=cv.width,h=cv.height;g.fillStyle='#f6d98a';g.fillRect(0,0,w,h);g.fillStyle='#efc468';const cx=w*.8,cy=h*.55,R=Math.hypot(w,h);for(let i=0;i<22;i++){const a=i/22*Math.PI*2,b=a+Math.PI/22;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);g.lineTo(cx+Math.cos(b)*R,cy+Math.sin(b)*R);g.closePath();g.fill()}
+ const s=spr(FRONT_ART[12]);if(s.ok){const q=h/84;g.save();g.imageSmoothingEnabled=false;g.translate(Math.round(w*.8),h-2);g.scale(q,q);g.drawImage(s.im,-Math.round(s.cx),-s.by);g.restore()}else setTimeout(ivPaint,200)}
 // one question = one comic page of two panels: the reporter asks, and the boss listens. After the answer: her reaction, beside what the boss said
 function ivDuo(a,b){csStyle();setTimeout(ivDuoPaint,40);const nm=T('記者蘿拉','Reporter Lara'),ow=T('你','You');
  return `<div class="ivpg" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 8px;height:150px"><div class="cs-pn" data-k="r"><canvas width="215" height="150"></canvas><div class="cs-bub" style="font-size:12.5px;padding:6px 8px">${a}</div><div class="cs-nm">${nm}</div></div><div class="cs-pn" data-k="o"><canvas width="215" height="150"></canvas><div class="cs-bub" style="font-size:12.5px;padding:6px 8px;text-align:center">${b}</div><div class="cs-nm">${ow}</div></div></div>`}
@@ -2912,7 +2912,7 @@ function ivScene(n,txt,opt){csStyle();const [li,P]=opt&&opt.P?[3,opt.P]:IVS[n%IV
  const big=li===2?0:null,sp=li===0?0:li===1?2:null;// first layout: the first panel is wide; second: the last is wide; third: the first is tall
  const css=(i)=>li===0&&i===0?'grid-column:1/3':li===1&&i===2?'grid-column:1/3':li===2&&i===0?'grid-row:1/3':'';
  const nm=T('記者蘿拉','Reporter Lara');
- const html=P.map((p,i)=>{const q=p.endsWith('*'),a=p==='bossa',k=a?'boss':p.replace('*',''),cap=!a&&IVCAP[k]?T(...IVCAP[k]):'';return `<div class="cs-pn" data-t="${k}" data-a="${a?1:''}" data-b="${(n+i)%IVBG.length}" style="${css(i)}"><canvas></canvas>${q||a?`<div class="cs-bub" style="font-size:15px;padding:7px 11px;max-width:66%;left:8px;right:auto">${q?txt:ans}</div><div class="cs-nm">${q?nm:T('你','You')}</div>`:cap?`<div class="cs-cap" style="font-size:11.5px;padding:3px 8px">${cap}</div>`:''}</div>`}).join('');
+ const html=P.map((p,i)=>{const q=p.endsWith('*'),a=p==='bossa',k=a?'boss':p.replace('*',''),cap=!a&&IVCAP[k]?T(...IVCAP[k]):'';return `<div class="cs-pn" data-t="${k}" data-a="${a?1:''}" data-b="${(n+i)%IVBG.length}" style="${css(i)}"><canvas></canvas>${q||a?`<div class="cs-bub" style="font-size:15px;padding:7px 11px;max-width:54%;left:8px;right:auto">${q?txt:ans}</div><div class="cs-nm">${q?nm:T('你','You')}</div>`:cap?`<div class="cs-cap" style="font-size:11.5px;padding:3px 8px">${cap}</div>`:''}</div>`}).join('');
  setTimeout(ivScenePaint,40);
  return `<div class="ivpg" style="display:grid;${IVL[li]};gap:8px;height:100%">${html}</div>`}
 function ivScenePaint(){cancelAnimationFrame(ivRaf);const pg=document.querySelector('.ivpg');if(!pg)return;const ps=[...pg.querySelectorAll('.cs-pn')];
@@ -2928,13 +2928,13 @@ function ivScenePaint(){cancelAnimationFrame(ivRaf);const pg=document.querySelec
   wide:(g,w,h,t)=>{const fy=Math.round(h*.4),q=Math.min(h/92,w/300),cx=w/2;room(g,w,h,fy);const by=Math.round(h*.66);
    
    const lk=(u=>u<17?'char13_eat_3_'+(u<9?u:16-u):'char13_ws_3_8')(Math.floor(t*8)%40);// the game's diagonal seating: the reporter faces up-right (we see her back), the boss faces down-left, the cameraman stands behind the reporter
-   put(g,'char16_film_1',NEWC[15].w[1],cx-w*.3,by-2,q);
-   put(g,'furn_pchair_7',FQ_ANC[7],cx+w*.2,by-4,q*.9);put(g,'leo_idle_7_'+(Math.floor(t*7)%8),LIDL[7],cx+w*.2,by-8,q);
+   put(g,'char16_film_1',NEWC[15].w[1],cx-w*.14,by-6,q);
+   put(g,'furn_pchair_7',FQ_ANC[7],cx+w*.1,by-12,q*.9);put(g,'leo_idle_7_'+(Math.floor(t*7)%8),LIDL[7],cx+w*.1,by-16,q);
    put(g,'furn_ptable_1',FP_ANC[1],cx,by+2,q*FPS);
    put(g,'furn_pchair_3',FQ_ANC[3],cx-w*.2,by+18,q*.9);put(g,lk,NEWC[12].e[3],cx-w*.2,by+18,q)},
-  lara:(g,w,h,t,c)=>{rays(g,w,h,w*.7,...IVBG[c],t*.15);put(g,FRONT_ART[12],null,w*.74,h-2,h/84)},
-  mic:(g,w,h,t,c)=>{rays(g,w,h,w*.6,...IVBG[c],-t*.12);const q=Math.max(1.2,h/84);put(g,lara(t),NEWC[12].e[1],w*.72,h-4,q)},
-  boss:(g,w,h,t,c,a)=>{rays(g,w,h,w*.4,...IVBG[c],t*.1);put(g,'leo_front',null,a?w*.72:w*.5,h-2,h/84);g.fillStyle='#fff';g.strokeStyle='#111';g.lineWidth=2;if(!a)for(let i=0;i<3;i++){g.beginPath();g.arc(w*.2+i*14,h*.4,3+i*1.2,0,7);g.fill();g.stroke()}},
+  lara:(g,w,h,t,c)=>{rays(g,w,h,w*.7,...IVBG[c],t*.15);put(g,FRONT_ART[12],null,w*.8,h-2,h/90)},
+  mic:(g,w,h,t,c)=>{rays(g,w,h,w*.6,...IVBG[c],-t*.12);const q=Math.max(1.2,h/84);put(g,lara(t),NEWC[12].e[1],w*.8,h-4,q)},
+  boss:(g,w,h,t,c,a)=>{rays(g,w,h,w*.4,...IVBG[c],t*.1);put(g,'leo_front',null,a?w*.8:w*.5,h-2,h/90);g.fillStyle='#fff';g.strokeStyle='#111';g.lineWidth=2;if(!a)for(let i=0;i<3;i++){g.beginPath();g.arc(w*.2+i*14,h*.4,3+i*1.2,0,7);g.fill();g.stroke()}},
   cam:(g,w,h,t,c)=>{rays(g,w,h,w*.35,...IVBG[c],-t*.1);put(g,'char16_film_7',NEWC[15].w[7],w*.5,h+Math.round(h*.05),h/66);g.fillStyle='#e0402a';g.beginPath();g.arc(w-14,14,5,0,7);g.fill();g.fillStyle='#111';g.font='bold 11px sans-serif';g.fillText('REC',w-44,18)}};
  const loop=()=>{const pg2=document.querySelector('.ivpg');if(!pg2)return;const t=(performance.now()-t0)/1000;ps.forEach(p=>{if(!p.classList.contains('on'))return;const cv=p.querySelector('canvas'),g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);draw[p.dataset.t](g,cv.width,cv.height,t,+p.dataset.b,p.dataset.a)});ivRaf=requestAnimationFrame(loop)};
  ivRaf=requestAnimationFrame(loop)}
