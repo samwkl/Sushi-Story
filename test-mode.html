@@ -1739,14 +1739,14 @@ const seatAp=it=>seatNear(it)+decoAp()/6;
 const seatTip=it=>near(it).reduce((a,o)=>a+(ITEM[o.k].tip||0)*(1+.2*(o.l-1)),0);
 const totalAp=()=>S.items.reduce((a,i)=>a+(ITEM[i.k].seats?0:decorAp(i)*(locDeco(i.k)?1.35:1)),0)+decoAp()+(locDeco(S.floor)?FLOORS[S.floor].ap*.35:0)+(locDeco(S.wall)?WALLS[S.wall].ap*.35:0);
 function tableOf(it){const f=chairDir(it);return f<0?null:itemAt(it.x+DV4[f][0],it.y+DV4[f][1])}
-function seatDefs(it){if(isCh(it.k)){const f=chairDir(it);if(f<0)return[];const t=tableOf(it);if(S.items.filter(c=>c!==it&&isCh(c.k)&&c.id<it.id&&tableOf(c)===t).length>=(t&&t.k==='ptable'?2:1))return[];return[{dx:.5,dy:.5,f,z:0}]}const K=BK(it.k),z=K==='chair'?(ITEM[it.k].hi?22:15):K==='booth'?10:4;
+function seatDefs(it){if(isCh(it.k)){const f=chairDir(it);if(f<0)return[];const t=tableOf(it);if(S.items.filter(c=>c!==it&&isCh(c.k)&&c.id<it.id&&tableOf(c)===t).length>=(t&&t.k==='ptable'?2:1))return[];return[{dx:.5,dy:.5,f,z:it.k==='pchair'?SEAT_PZ:0}]}const K=BK(it.k),z=K==='chair'?(ITEM[it.k].hi?22:15):K==='booth'?10:4;
  if(K==='pstool'||K==='chair')return[{dx:.5,dy:.5,f:rot(it),z}];
  if(!seatKind(it.k))return[];
  const ay=axisY(it),ws=K==='booth'?[.5,1.5]:[.5],ends=K==='booth'?[.35,1.65]:[-.4,1.4],L=[],[ox,oy]=K==='booth'?[0,0]:DV4[rot(it)];
  for(const [a,f] of [[ends[0],ay?1:0],[ends[1],ay?3:2]])for(const w of ws)L.push(ay?{dx:w+ox,dy:a+oy,f,z}:{dx:a+ox,dy:w+oy,f,z});
  return L}
 // the wooden set drawn from sprites: a chair faces the table it touches (the first one found, starting from the way it was turned)
-const FSC=1,FSCC=.9,FT_H=22,CH_BACK=40,CH_X={3:[0,35],5:[30,34]},CH_POST={3:[29,7],5:[28,7]},CH_POST_Y=53,CH_SIDE={3:[35,7],5:[22,7]},FNS={1:.8,7:.8,5:.68,3:.68},FN_KEEP=31,FN_KEEP5=25,FN_POST=[23,31],FN_PY=22,FN_ANC={1:[28,46],7:[28,46],5:[28,46],3:[28,46]},FF5_ANC={1:[32,55],7:[31,55],5:[31,55],3:[32,55]},FF4_S=1,FF4_ANC={1:[35,60],7:[31,61],5:[35,57],3:[33,57]},FSK_S=1,FSK_ANC={1:[32,53],7:[31,53],5:[30,52],3:[32,52]},FSK_W=[31,53],FSK_TAP={7:[29,19],5:[31,18],3:[30,18]},FWC_S=1,FWC_ANC={1:[31,52],7:[32,52],5:[32,48],3:[31,48]},FKC_S=1,FKC_ANC={1:[32,44],7:[32,44],5:[32,44],3:[32,44]},FPS=1.3,FP_ANC={1:[31,43],7:[31,43],5:[31,43],3:[31,43]},FQ_ANC={1:[32,45],7:[31,45],5:[30.5,45],3:[32,45]},FO_H=16,FO_ANC={1:[32,45],7:[32,45],5:[32,45],3:[32,45]},FT_ANC={1:[34,52],7:[34,52],5:[34,50],3:[34,50]},FC_ANC={1:[33,45],7:[30,45],5:[30,45],3:[32,45]};
+const FSC=1,FSCC=.9,FT_H=22,CH_BACK=40,CH_X={3:[0,35],5:[30,34]},CH_POST={3:[29,7],5:[28,7]},CH_POST_Y=53,CH_SIDE={3:[35,7],5:[22,7]},FNS={1:.8,7:.8,5:.68,3:.68},FN_KEEP=31,FN_KEEP5=25,FN_POST=[23,31],FN_PY=22,FN_ANC={1:[28,46],7:[28,46],5:[28,46],3:[28,46]},FF5_ANC={1:[32,55],7:[31,55],5:[31,55],3:[32,55]},FF4_S=1,FF4_ANC={1:[35,60],7:[31,61],5:[35,57],3:[33,57]},FSK_S=1,FSK_ANC={1:[32,53],7:[31,53],5:[30,52],3:[32,52]},FSK_W=[31,53],FSK_TAP={7:[29,19],5:[31,18],3:[30,18]},FWC_S=1,FWC_ANC={1:[31,52],7:[32,52],5:[32,48],3:[31,48]},FKC_S=1,FKC_ANC={1:[32,44],7:[32,44],5:[32,44],3:[32,44]},SEAT_PZ=-3,FPS=1.3,FP_ANC={1:[31,43],7:[31,43],5:[31,43],3:[31,43]},FQ_ANC={1:[32,45],7:[31,45],5:[30.5,45],3:[32,45]},FO_H=16,FO_ANC={1:[32,45],7:[32,45],5:[32,45],3:[32,45]},FT_ANC={1:[34,52],7:[34,52],5:[34,50],3:[34,50]},FC_ANC={1:[33,45],7:[30,45],5:[30,45],3:[32,45]};
 function chairDir(it){const r=rot(it);for(let n=0;n<4;n++){const f=(r+n)%4,t=itemAt(it.x+DV4[f][0],it.y+DV4[f][1]);if(t&&isTb(t.k)&&t!==it)return f}return-1}
 function furnParts(g,it,add,b,c){const isT=isTb(it.k),isO=it.k==='otable',isP=it.k==='ptable',isQ=it.k==='pchair',f=isT?0:Math.max(0,chairDir(it)),K=isT?SPR_DIR[(it.x*3+it.y)%4]:SPR_DIR[f],A=isO?FO_ANC[K]:isP?FP_ANC[K]:isT?FT_ANC[K]:isQ?FQ_ANC[K]:it.k==='nchair'?FN_ANC[K]:FC_ANC[K];
  add(isT?b:b-.02,()=>{const q=isP?FPS:isT?FSC:it.k==='nchair'?FNS[K]:FSCC;if(!isO)ell(g,c.x,c.y,isT?19:12,isT?9:6,'rgba(0,0,0,.16)');const s=spr((isO?'furn_otable_':isP?'furn_ptable_':isT?'furn_table_':isQ?'furn_pchair_':it.k==='nchair'?'furn_nchair_':'furn_chair_')+K,A);if(!s.ok)return;g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(c.x-s.cx*q),Math.round(c.y-s.by*q),Math.round(s.im.width*q),Math.round(s.im.height*q));g.restore()});
@@ -1853,7 +1853,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/21 15:26';
+const GAMEV='v238',BUILD='12/21 15:29';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3517,7 +3517,7 @@ const SPR={};let HIDE_ST=null;
 const NEWC={7:{p:'char8_',w:{1:[51.5,87],7:[52.5,87],5:[52,88.5],3:[52,88.5]},e:{1:[48,84],7:[52,84],5:[50,84],3:[50,84]}},
  8:{p:'char9_',w:{1:[50,79],7:[50,79],5:[49,80],3:[51,80]},e:{1:[52,80],7:[48,80],5:[46.5,78],3:[53.5,78]},h:{1:[52.5,80],7:[47.5,80],5:[46,80],3:[54,80]}},
  9:{p:'char10_',w:{1:[50.5,81.5],7:[49.5,81.5],5:[49,80.5],3:[51,80.5]},e:{1:[53,84],7:[47,84],5:[46,81],3:[54,81]},h:{1:[52,83],7:[48,83],5:[44,82],3:[56,82]}},
- 10:{p:'char11_',w:{1:[49.5,79.5],7:[50.5,79.5],5:[49,80],3:[51,80]},e:{1:[52,81],7:[48,81],5:[44,79],3:[56,79]},h:{1:[51.5,80],7:[48.5,80],5:[45,80],3:[55,80]}},
+ 10:{p:'char11_',w:{1:[49.5,79.5],7:[50.5,79.5],5:[49,80],3:[51,80]},e:{1:[46,81],7:[48,81],5:[44,79],3:[56,79]},h:{1:[51.5,80],7:[48.5,80],5:[45,80],3:[55,80]}},
  11:{p:'char12_',w:{1:[51.5,83],7:[49.5,83],5:[49.5,85.5],3:[51.5,85.5]},e:{1:[53,85.5],7:[48,85.5],5:[44,83],3:[52,83]},h:{1:[52,83.5],7:[49,83.5],5:[47,83.5],3:[54,83.5]}},
  12:{p:'char13_',w:{1:[56,85.5],7:[56,85.5],5:[56,86.5],3:[56,86]},e:{1:[58,86],7:[54,86],5:[50,86],3:[62,86]}},
  15:{p:'char16_',w:{1:[50.5,81.5],7:[50,80],5:[50,81],3:[50.5,81]}}};
