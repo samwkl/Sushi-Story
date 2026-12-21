@@ -1853,7 +1853,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/21 15:23';
+const GAMEV='v238',BUILD='12/21 15:26';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2848,7 +2848,7 @@ function ivOwner(){for(const L of [chefs,waiters,bars,cleaners]){const i=L.findI
 const ivIdle=a=>!a.o&&!a.dk&&!(a.q&&a.q.length)&&['idle','back','return'].includes(a.st);
 // the owner steps out of the work lists and sits down as a guest-like figure; afterwards the real one goes back to work from that spot
 function ivOwnerSit(R){const {a,L,i}=R.ow,os=R.seats[1];L.splice(L.indexOf(a),1);R.own=a;R.ownI=i;
- const c={x:a.x,y:a.y,path:route(a.x,a.y,os.x,os.y),st:'in',seat:os,dir:a.dir??1,seed:Math.random(),pen:0,wait:0,iv:'own',look:{...staffLook(a.s),eye:EYES[(a.s.c+2)%6]},nm:[sName(a.s),sName(a.s)],job:['老闆','Owner']};
+ const c={x:a.x,y:a.y,path:route(a.x,a.y,os.x,os.y),st:'in',seat:os,dir:a.dir??1,seed:Math.random(),pen:0,wait:0,iv:'own',look:{...staffLook(a.s),eye:EYES[(a.s.c+2)%6],ch:0},nm:[sName(a.s),sName(a.s)],job:['老闆','Owner']};
  occ[os.id]=c;cust.push(c);R.ownC=c}
 function ivOwnerBack(R){if(!R||!R.own)return;const a=R.own,r=a.s.r,L=r==='chef'?chefs:r==='waiter'?waiters:r==='bar'?bars:cleaners,c=R.ownC;
  if(c){a.x=c.x;a.y=c.y;c.del=1;if(occ[c.seat.id]===c)delete occ[c.seat.id]}
@@ -2859,16 +2859,16 @@ function ivStand(R){const [a,b]=R.seats,mx=(a.x+b.x)/2,my=(a.y+b.y)/2,C=COLS(),R
  for(let ty=Math.floor(my)-2;ty<=Math.floor(my)+2;ty++)for(let tx=Math.floor(mx)-2;tx<=Math.floor(mx)+2;tx++){if(!walkT(tx,ty)||!RS.has(ty*C+tx)||st.has(ty*C+tx))continue;const d=Math.hypot(tx+.5-mx,ty+.5-my);if(d>=.9&&d<bd){bd=d;best=[tx+.5,ty+.5]}}
  return best}
 // the reporter and the owner sit side by side, so the interview needs a double stool (any "stool" kind seat for two) with both seats reachable
-function ivPair(){const by={};for(const s of useSeats())if(BK(s.it.k)==='stool')(by[s.it.id]=by[s.it.id]||[]).push(s);const ow=ivOwner(),p=ow?ow.a:{x:0,y:0};
+function ivPair(){const by={};for(const s of useSeats()){if(BK(s.it.k)==='stool')(by[s.it.id]=by[s.it.id]||[]).push(s);else if(isCh(s.it.k)){const tb=tableOf(s.it);if(tb&&tb.k==='ptable')(by['t'+tb.id]=by['t'+tb.id]||[]).push(s)}}const ow=ivOwner(),p=ow?ow.a:{x:0,y:0};
  return Object.values(by).filter(a=>a.length>=2).sort((a,b)=>Math.hypot(a[0].x-p.x,a[0].y-p.y)-Math.hypot(b[0].x-p.x,b[0].y-p.y))[0]||null}
 function ivAskReady(){const R=ivRun;if(!R)return;
  if(ivPair()){R.ph='ask';modal(`${spkBlock(who('reporter'))}<p class="bub">${T('老闆，我們來了！可以坐下，開始訪問了嗎？','Boss, we are here! May we sit down and begin the interview?')}</p>`,[{t:T('請坐，開始訪問','Please sit, let us begin'),fn:()=>{if(ivRun&&ivRun.ph==='ask'){ivRun.ph='clear';ivRun.t=0}}}])}
- else{R.ph='asknone';modal(`${spkBlock(who('reporter'))}<p class="bub">${T('老闆，我們來了！訪問想和你並排坐下來慢慢談，可是店裏沒有雙人凳。可以先準備一張雙人凳嗎？','Boss, we are here! We would like to sit side by side with you for the interview, but the shop has no double stool. Could you set one up first?')}</p>`,
+ else{R.ph='asknone';modal(`${spkBlock(who('reporter'))}<p class="bub">${T('老闆，我們來了！訪問想和你並排坐下來慢慢談，可是店裏沒有雙人凳，也沒有配上兩張餐椅的餐枱。可以先準備一張嗎？','Boss, we are here! We would like to sit side by side with you for the interview, but the shop has no double stool or dining table with two chairs. Could you set one up first?')}</p>`,
   [{t:T('我去準備','I will set one up'),fn:()=>{if(ivRun){ivRun.ph='prep';ivRun.t=0;ivRun.day=gDay()}}},{t:T('取消訪問','Cancel the interview'),ghost:1,fn:()=>{ivRun=null;S.iv=null;log(T('你婉拒了今天的採訪。','You turned down today\'s interview.'))}}])}}
 function ivStart(){ivRun={ph:'ask',t:0,ord:[]};ivAskReady()}
 // waiting for the player to place a double stool: the shop keeps running meanwhile
 function ivPrep(dt){const R=ivRun;R.t+=dt;if(R.t<1)return;R.t=0;
- if(gDay()>R.day+2){log(T('記者等不到雙人凳，改天再約吧。','The reporter could not wait for a double stool and will try another day.'));ivRun=null;S.iv=null;return}
+ if(gDay()>R.day+2){log(T('記者等不到座位，改天再約吧。','The reporter could not wait for a seat and will try another day.'));ivRun=null;S.iv=null;return}
  if(ivPair()&&!$('#modal').classList.contains('on')&&!placing&&!moving&&!layM)ivAskReady()}
 function ivStop(){if(!ivRun)return;ivOwnerBack(ivRun);for(const c of[ivRun.rep,ivRun.cam])if(c&&!c.gone)leave(c);ivRun=null;S.iv=null;S.lull=DAY/4}
 function ivStep(dt){const R=ivRun;if(R.ph==='ask'||R.ph==='asknone'||R.ph==='q')return;R.t+=dt;
