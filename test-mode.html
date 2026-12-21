@@ -1854,7 +1854,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/22 00:19';
+const GAMEV='v238',BUILD='12/22 07:59';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2856,8 +2856,8 @@ function ivOwnerBack(R){if(!R||!R.own)return;const a=R.own,r=a.s.r,L=r==='chef'?
  for(let k=L.length-1;k>=0;k--)if(L[k].s===a.s)L.splice(k,1);
  a.path=[];a.st='idle';a.o=null;a.hk='';L.splice(Math.min(R.ownI||0,L.length),0,a);R.own=null;R.ownC=null}
 // a free floor square near the two seats, not a seat itself, where the photographer stands
-function ivStand(R){const [a,b]=R.seats,mx=(a.x+b.x)/2,my=(a.y+b.y)/2,C=COLS(),RS=reachSet(),st=new Set(seats().map(s=>Math.floor(s.y)*C+Math.floor(s.x)));let best=null,bd=9;
- for(let ty=Math.floor(my)-2;ty<=Math.floor(my)+2;ty++)for(let tx=Math.floor(mx)-2;tx<=Math.floor(mx)+2;tx++){if(!walkT(tx,ty)||!RS.has(ty*C+tx)||st.has(ty*C+tx))continue;const d=Math.hypot(tx+.5-mx,ty+.5-my);if(d>=.9&&d<bd){bd=d;best=[tx+.5,ty+.5]}}
+function ivStand(R){const [a,b]=R.seats,mx=(a.x+b.x)/2,my=(a.y+b.y)/2,C=COLS(),RS=reachSet(),st=new Set(seats().map(s=>Math.floor(s.y)*C+Math.floor(s.x)));let best=null,bd=99;
+ for(let ty=Math.floor(my)-2;ty<=Math.floor(my)+2;ty++)for(let tx=Math.floor(mx)-2;tx<=Math.floor(mx)+2;tx++){if(!walkT(tx,ty)||!RS.has(ty*C+tx)||st.has(ty*C+tx))continue;const d=Math.hypot(tx+.5-mx,ty+.5-my);if(d<1.2||d>3.2)continue;const sc=Math.abs(tx+.5-mx)*2+(ty+.5>my?0:2)+d*.5;if(sc<bd){bd=sc;best=[tx+.5,ty+.5]}}
  return best}
 // the reporter and the owner sit side by side, so the interview needs a double stool (any "stool" kind seat for two) with both seats reachable
 function ivPair(){const by={};for(const s of useSeats()){if(BK(s.it.k)==='stool')(by[s.it.id]=by[s.it.id]||[]).push(s);else if(isCh(s.it.k)){const tb=tableOf(s.it);if(tb&&tb.k==='ptable')(by['t'+tb.id]=by['t'+tb.id]||[]).push(s)}}const ow=ivOwner(),p=ow?ow.a:{x:0,y:0};
