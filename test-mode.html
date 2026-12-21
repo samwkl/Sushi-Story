@@ -1854,7 +1854,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/22 08:41';
+const GAMEV='v238',BUILD='12/22 08:46';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2856,8 +2856,8 @@ function ivOwnerBack(R){if(!R||!R.own)return;const a=R.own,r=a.s.r,L=r==='chef'?
  for(let k=L.length-1;k>=0;k--)if(L[k].s===a.s)L.splice(k,1);
  a.path=[];a.st='idle';a.o=null;a.hk='';L.splice(Math.min(R.ownI||0,L.length),0,a);R.own=null;R.ownC=null}
 // a free floor square near the two seats, not a seat itself, where the photographer stands
-function ivStand(R){const [a,b]=R.seats,mx=(a.x+b.x)/2,my=(a.y+b.y)/2,C=COLS(),RS=reachSet(),st=new Set(seats().map(s=>Math.floor(s.y)*C+Math.floor(s.x)));let best=null,bd=99;
- for(let ty=Math.floor(my)-2;ty<=Math.floor(my)+2;ty++)for(let tx=Math.floor(mx)-2;tx<=Math.floor(mx)+2;tx++){if(!walkT(tx,ty)||!RS.has(ty*C+tx)||st.has(ty*C+tx))continue;const d=Math.hypot(tx+.5-mx,ty+.5-my);if(d<1.2||d>3.2)continue;const sc=Math.abs(tx+.5-mx)*2+(ty+.5>my?0:2)+d*.5;if(sc<bd){bd=sc;best=[tx+.5,ty+.5]}}
+function ivStand(R){const [a,b]=R.seats,mx=(a.x+b.x)/2,my=(a.y+b.y)/2,C=COLS(),RS=reachSet(),st=new Set(seats().map(s=>Math.floor(s.y)*C+Math.floor(s.x)));let best=null,bd=9;
+ for(let ty=Math.floor(my)-2;ty<=Math.floor(my)+2;ty++)for(let tx=Math.floor(mx)-2;tx<=Math.floor(mx)+2;tx++){if(!walkT(tx,ty)||!RS.has(ty*C+tx)||st.has(ty*C+tx))continue;const d=Math.hypot(tx+.5-mx,ty+.5-my);if(d>=.9&&d<bd){bd=d;best=[tx+.5,ty+.5]}}
  return best}
 // the reporter and the owner sit side by side, so the interview needs a double stool (any "stool" kind seat for two) with both seats reachable
 function ivPair(){const by={};for(const s of useSeats()){if(BK(s.it.k)==='stool')(by[s.it.id]=by[s.it.id]||[]).push(s);else if(isCh(s.it.k)){const tb=tableOf(s.it);if(tb&&tb.k==='ptable')(by['t'+tb.id]=by['t'+tb.id]||[]).push(s)}}const ow=ivOwner(),p=ow?ow.a:{x:0,y:0};
@@ -2926,14 +2926,14 @@ function ivScenePaint(){cancelAnimationFrame(ivRaf);const pg=document.querySelec
  const room=(g,w,h,fy)=>{g.fillStyle='#ead9b6';g.fillRect(0,0,w,fy);g.fillStyle='#d6bf94';for(let x=0;x<w;x+=18)g.fillRect(x,0,2,fy);g.fillStyle='#9c6b3f';g.fillRect(0,fy,w,h-fy);g.fillStyle='#8a5b33';for(let y=fy+10;y<h;y+=12)g.fillRect(0,y,w,2);g.fillStyle='#5b3a1f';g.fillRect(0,fy-2,w,3)};
  const draw={
   wide:(g,w,h,t)=>{const fy=Math.round(h*.4),q=Math.min(h/92,w/300),cx=w/2;room(g,w,h,fy);const by=Math.round(h*.8)-8;
-   put(g,'char16_film_1',NEWC[15].w[1],w*.9,fy+Math.round(h*.3),q);
+   put(g,'char16_film_7',NEWC[15].w[7],w*.88,fy+Math.round(h*.32),q);
    put(g,'furn_ptable_1',FP_ANC[1],cx,by-6,q*FPS);
    put(g,'furn_pchair_1',FQ_ANC[1],cx-w*.22,by+10,q*.9);put(g,lara(t),NEWC[12].e[1],cx-w*.22,by+10,q);
    put(g,'furn_pchair_7',FQ_ANC[7],cx+w*.22,by+10,q*.9);put(g,'leo_idle_7_'+(Math.floor(t*7)%8),LIDL[7],cx+w*.22,by+6,q)},
-  lara:(g,w,h,t,c)=>{rays(g,w,h,w*.7,...IVBG[c],t*.15);put(g,FRONT_ART[12],null,w*.74,h-2,h/58)},
-  mic:(g,w,h,t,c)=>{rays(g,w,h,w*.6,...IVBG[c],-t*.12);const q=Math.max(1.4,h/72);put(g,lara(t),NEWC[12].e[1],w*.72,h-4,q)},
-  boss:(g,w,h,t,c,a)=>{rays(g,w,h,w*.4,...IVBG[c],t*.1);put(g,'leo_front',null,a?w*.72:w*.5,h-2,h/58);g.fillStyle='#fff';g.strokeStyle='#111';g.lineWidth=2;if(!a)for(let i=0;i<3;i++){g.beginPath();g.arc(w*.2+i*14,h*.4,3+i*1.2,0,7);g.fill();g.stroke()}},
-  cam:(g,w,h,t,c)=>{rays(g,w,h,w*.35,...IVBG[c],-t*.1);put(g,'char16_film_1',NEWC[15].w[1],w*.4,h+Math.round(h*.08),Math.max(2,Math.floor(h/46)));g.fillStyle='#e0402a';g.beginPath();g.arc(w-14,14,5,0,7);g.fill();g.fillStyle='#111';g.font='bold 11px sans-serif';g.fillText('REC',w-44,18)}};
+  lara:(g,w,h,t,c)=>{rays(g,w,h,w*.7,...IVBG[c],t*.15);put(g,FRONT_ART[12],null,w*.74,h-2,h/84)},
+  mic:(g,w,h,t,c)=>{rays(g,w,h,w*.6,...IVBG[c],-t*.12);const q=Math.max(1.2,h/84);put(g,lara(t),NEWC[12].e[1],w*.72,h-4,q)},
+  boss:(g,w,h,t,c,a)=>{rays(g,w,h,w*.4,...IVBG[c],t*.1);put(g,'leo_front',null,a?w*.72:w*.5,h-2,h/84);g.fillStyle='#fff';g.strokeStyle='#111';g.lineWidth=2;if(!a)for(let i=0;i<3;i++){g.beginPath();g.arc(w*.2+i*14,h*.4,3+i*1.2,0,7);g.fill();g.stroke()}},
+  cam:(g,w,h,t,c)=>{rays(g,w,h,w*.35,...IVBG[c],-t*.1);put(g,'char16_film_7',NEWC[15].w[7],w*.5,h+Math.round(h*.05),h/66);g.fillStyle='#e0402a';g.beginPath();g.arc(w-14,14,5,0,7);g.fill();g.fillStyle='#111';g.font='bold 11px sans-serif';g.fillText('REC',w-44,18)}};
  const loop=()=>{const pg2=document.querySelector('.ivpg');if(!pg2)return;const t=(performance.now()-t0)/1000;ps.forEach(p=>{if(!p.classList.contains('on'))return;const cv=p.querySelector('canvas'),g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);draw[p.dataset.t](g,cv.width,cv.height,t,+p.dataset.b,p.dataset.a)});ivRaf=requestAnimationFrame(loop)};
  ivRaf=requestAnimationFrame(loop)}
 function ivPage(txt){return ivDuo(txt,'……')}
