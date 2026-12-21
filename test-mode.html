@@ -1854,7 +1854,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/22 08:51';
+const GAMEV='v238',BUILD='12/22 08:54';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2927,9 +2927,11 @@ function ivScenePaint(){cancelAnimationFrame(ivRaf);const pg=document.querySelec
  const draw={
   wide:(g,w,h,t)=>{const fy=Math.round(h*.4),q=Math.min(h/92,w/300),cx=w/2;room(g,w,h,fy);const by=Math.round(h*.66);
    
-   put(g,'char16_film_1',NEWC[15].w[1],cx-w*.37,by-6,q);put(g,'furn_ptable_1',FP_ANC[1],cx,by-6,q*FPS);
-   put(g,'furn_pchair_1',FQ_ANC[1],cx-w*.22,by+10,q*.9);put(g,lara(t),NEWC[12].e[1],cx-w*.22,by+10,q);
-   put(g,'furn_pchair_7',FQ_ANC[7],cx+w*.22,by+10,q*.9);put(g,'leo_idle_7_'+(Math.floor(t*7)%8),LIDL[7],cx+w*.22,by+6,q)},
+   const lk=(u=>u<17?'char13_eat_3_'+(u<9?u:16-u):'char13_ws_3_8')(Math.floor(t*8)%40);// the game's diagonal seating: the reporter faces up-right (we see her back), the boss faces down-left, the cameraman stands behind the reporter
+   put(g,'char16_film_1',NEWC[15].w[1],cx-w*.3,by-2,q);
+   put(g,'furn_pchair_7',FQ_ANC[7],cx+w*.2,by-4,q*.9);put(g,'leo_idle_7_'+(Math.floor(t*7)%8),LIDL[7],cx+w*.2,by-8,q);
+   put(g,'furn_ptable_1',FP_ANC[1],cx,by+2,q*FPS);
+   put(g,'furn_pchair_3',FQ_ANC[3],cx-w*.2,by+18,q*.9);put(g,lk,NEWC[12].e[3],cx-w*.2,by+18,q)},
   lara:(g,w,h,t,c)=>{rays(g,w,h,w*.7,...IVBG[c],t*.15);put(g,FRONT_ART[12],null,w*.74,h-2,h/84)},
   mic:(g,w,h,t,c)=>{rays(g,w,h,w*.6,...IVBG[c],-t*.12);const q=Math.max(1.2,h/84);put(g,lara(t),NEWC[12].e[1],w*.72,h-4,q)},
   boss:(g,w,h,t,c,a)=>{rays(g,w,h,w*.4,...IVBG[c],t*.1);put(g,'leo_front',null,a?w*.72:w*.5,h-2,h/84);g.fillStyle='#fff';g.strokeStyle='#111';g.lineWidth=2;if(!a)for(let i=0;i<3;i++){g.beginPath();g.arc(w*.2+i*14,h*.4,3+i*1.2,0,7);g.fill();g.stroke()}},
