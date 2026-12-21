@@ -1854,7 +1854,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/21 15:37';
+const GAMEV='v238',BUILD='12/21 15:40';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2548,11 +2548,11 @@ function regStar(g,x,y,c){const R=c.star?6.5:5;pxo(g,x,y-68+Math.sin(clock*3)*2,
  for(let i=0;i<3;i++){const a=clock*2+i*2.1,px=x+Math.cos(a)*15,py=y-24+Math.sin(a)*8,s=1.5+Math.sin(clock*6+i)*1;if(s>.6){g.fillStyle='#fff6c8';g.fillRect(px-s,py-.5,2*s,1);g.fillRect(px-.5,py-s,1,2*s)}}}
 // who walks in: unlocked regulars (fewer of them after a move), plus a few not-yet-regular guests who keep coming back
 function pickReg(){const busy=new Set(cust.filter(x=>!x.gone&&x.reg!=null).map(x=>x.reg)),uch=chUsed();for(const r of REG)if(r.ch!=null&&uch.has(r.ch))busy.add(r.id);
- const un=REG.filter(r=>regSt(r).u&&r.st<=S.shop&&!busy.has(r.id));
- const pool=REG.filter(r=>(r.u==='v'||r.u==='c')&&r.st<=S.shop&&!regSt(r).u).sort((a,b)=>((b.ch!=null)-(a.ch!=null))||((b.st===S.shop)-(a.st===S.shop))||((regSt(b).v||0)-(regSt(a).v||0))||a.id-b.id).slice(0,3).filter(r=>!busy.has(r.id));
+ const un=REG.filter(r=>r.ch>=0&&regSt(r).u&&r.st<=S.shop&&!busy.has(r.id));// nobody without their own pixel art walks in
+ const pool=REG.filter(r=>r.ch>=0&&(r.u==='v'||r.u==='c')&&r.st<=S.shop&&!regSt(r).u).sort((a,b)=>((b.ch!=null)-(a.ch!=null))||((b.st===S.shop)-(a.st===S.shop))||((regSt(b).v||0)-(regSt(a).v||0))||a.id-b.id).slice(0,3).filter(r=>!busy.has(r.id));
  const w=[...un.map(r=>[r,r.st===S.shop?2:.8]),...pool.map(r=>[r,r.st===S.shop?2.5:1.5])];if(!w.length)return null;
  let x=Math.random()*w.reduce((a,b)=>a+b[1],0);for(const [r,v] of w)if((x-=v)<=0)return r;return w[w.length-1][0]}
-function lockedReg(type){const l=REG.filter(r=>r.u===type&&r.st<=S.shop&&!regSt(r).u);return l.length?pick(l):null}
+function lockedReg(type){const l=REG.filter(r=>r.ch>=0&&r.u===type&&r.st<=S.shop&&!regSt(r).u);return l.length?pick(l):null}
 // visits are counted quietly; no pop-up until the story
 function regArrive(c,r){c.reg=r.id;c.look=regLook(r);regSt(r).seen=1;S.regDay=(S.regDay||0)+1}
 function unlockReg(r,why,extra){const st=regSt(r);if(st.u)return;st.u=1;st.why=why;st.x=extra||'';st.seen=1;boost(5,5);
@@ -2863,8 +2863,8 @@ function ivStand(R){const [a,b]=R.seats,mx=(a.x+b.x)/2,my=(a.y+b.y)/2,C=COLS(),R
 function ivPair(){const by={};for(const s of useSeats()){if(BK(s.it.k)==='stool')(by[s.it.id]=by[s.it.id]||[]).push(s);else if(isCh(s.it.k)){const tb=tableOf(s.it);if(tb&&tb.k==='ptable')(by['t'+tb.id]=by['t'+tb.id]||[]).push(s)}}const ow=ivOwner(),p=ow?ow.a:{x:0,y:0};
  return Object.values(by).filter(a=>a.length>=2).sort((a,b)=>Math.hypot(a[0].x-p.x,a[0].y-p.y)-Math.hypot(b[0].x-p.x,b[0].y-p.y))[0]||null}
 function ivAskReady(){const R=ivRun;if(!R)return;
- if(ivPair()){R.ph='ask';modal(`${spkBlock(who('reporter'))}<p class="bub">${T('老闆，我們來了！可以坐下，開始訪問了嗎？','Boss, we are here! May we sit down and begin the interview?')}</p>`,[{t:T('請坐，開始訪問','Please sit, let us begin'),fn:()=>{if(ivRun&&ivRun.ph==='ask'){ivRun.ph='clear';ivRun.t=0}}}])}
- else{R.ph='asknone';modal(`${spkBlock(who('reporter'))}<p class="bub">${T('老闆，我們來了！訪問想和你並排坐下來慢慢談，可是店裏沒有雙人凳，也沒有配上兩張餐椅的餐枱。可以先準備一張嗎？','Boss, we are here! We would like to sit side by side with you for the interview, but the shop has no double stool or dining table with two chairs. Could you set one up first?')}</p>`,
+ if(ivPair()){R.ph='ask';modal(ivPanel(T('老闆，我們來了！可以坐下，開始訪問了嗎？','Boss, we are here! May we sit down and begin the interview?')),[{t:T('請坐，開始訪問','Please sit, let us begin'),fn:()=>{if(ivRun&&ivRun.ph==='ask'){ivRun.ph='clear';ivRun.t=0}}}])}
+ else{R.ph='asknone';modal(ivPanel(T('老闆，我們來了！訪問想和你並排坐下來慢慢談，可是店裏沒有雙人凳，也沒有配上兩張餐椅的餐枱。可以先準備一張嗎？','Boss, we are here! We would like to sit side by side with you for the interview, but the shop has no double stool or dining table with two chairs. Could you set one up first?')),
   [{t:T('我去準備','I will set one up'),fn:()=>{if(ivRun){ivRun.ph='prep';ivRun.t=0;ivRun.day=gDay()}}},{t:T('取消訪問','Cancel the interview'),ghost:1,fn:()=>{ivRun=null;S.iv=null;log(T('你婉拒了今天的採訪。','You turned down today\'s interview.'))}}])}}
 function ivStart(){ivRun={ph:'ask',t:0,ord:[]};ivAskReady()}
 // waiting for the player to place a double stool: the shop keeps running meanwhile
@@ -2888,9 +2888,13 @@ function ivStep(dt){const R=ivRun;if(R.ph==='ask'||R.ph==='asknone'||R.ph==='q')
  else if(R.ph==='pose'){R.cd-=dt;if(R.cd<=0){R.ph='q';ivQ(0,20)}}
  else if(R.ph==='end'){if(!cust.includes(R.rep)&&!cust.includes(R.cam)){ivRun=null;S.iv=null;S.lull=DAY/4;S.ivN=(S.ivN||0)+1}}
  if(R.t>120&&R.ph!=='end')ivStop()}
+// the interview is told as one comic panel: rays behind the reporter, who speaks in a bubble
+function ivPanel(txt){csStyle();setTimeout(ivPaint,40);return `<div class="cs-pn on ivpn" style="height:190px;margin:0 0 10px"><canvas width="440" height="190"></canvas><div class="cs-bub" style="display:block;right:auto;width:62%">${txt}</div><div class="cs-nm">${T('記者蘿拉','Reporter Lara')}</div></div>`}
+function ivPaint(){const cv=document.querySelector('#mbox .ivpn canvas');if(!cv)return;const g=cv.getContext('2d'),w=cv.width,h=cv.height;g.fillStyle='#f6d98a';g.fillRect(0,0,w,h);g.fillStyle='#efc468';const cx=w*.8,cy=h*.55,R=Math.hypot(w,h);for(let i=0;i<22;i++){const a=i/22*Math.PI*2,b=a+Math.PI/22;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);g.lineTo(cx+Math.cos(b)*R,cy+Math.sin(b)*R);g.closePath();g.fill()}
+ const s=spr(FRONT_ART[12]);if(s.ok){const q=Math.max(1,Math.floor(h/72));g.save();g.imageSmoothingEnabled=false;g.translate(Math.round(w*.8),h+4);g.scale(q,q);g.drawImage(s.im,-Math.round(s.cx),-s.by);g.restore()}else setTimeout(ivPaint,200)}
 function ivQ(n,bar,d){const R=ivRun;if(!R)return;if(n>=IVQ.length){ivDone(bar);return}
  const q=IVQ[n],ord=R.ord[n]||(R.ord[n]=[0,1,2].sort(()=>Math.random()-.5)),prev=R.shown==null?bar:R.shown;R.shown=bar;
- modal(`${spkBlock(who('reporter'))}<div class="ds" style="margin-top:6px"><b>${T('熱度','Heat')} ${Math.round(bar)}%</b>${d?` <span>${T('（上一題 ','(last answer ')}${d>0?'+':'−'}${Math.abs(d)}${T('）',')')}</span>`:''}</div><div class="ivbar"><i style="width:${Math.round(prev)}%"></i></div><h2>${T(`第 ${n+1}／${IVQ.length} 題`,`Question ${n+1} of ${IVQ.length}`)}</h2><p class="bub">${T(q[0],q[1])}</p>`,
+ modal(`<div class="ds" style="margin:0 0 6px"><b>${T('熱度','Heat')} ${Math.round(bar)}%</b>${d?` <span>${T('（上一題 ','(last answer ')}${d>0?'+':'−'}${Math.abs(d)}${T('）',')')}</span>`:''}</div><div class="ivbar"><i style="width:${Math.round(prev)}%"></i></div><h2>${T(`第 ${n+1}／${IVQ.length} 題`,`Question ${n+1} of ${IVQ.length}`)}</h2>${ivPanel(T(q[0],q[1]))}`,
   ord.map(i=>({t:T(...q[2][i]),ghost:1,fn:()=>ivQ(n+1,clamp(bar+IVV[i],0,100),IVV[i])})));
  setTimeout(()=>{const e=document.querySelector('#mbox .ivbar i');if(e)e.style.width=Math.round(bar)+'%'},60)}
 function ivDone(bar){const R=ivRun;if(!R)return;let f,h,tx;
@@ -2898,7 +2902,7 @@ function ivDone(bar){const R=ivRun;if(!R)return;let f,h,tx;
  else if(bar>=60){h=Math.round((bar-50)/2);f=Math.round(S.fame*.02);tx=T('訪問很順利，稿件這幾天就會刊出，謝謝你！','It went smoothly. The article runs in a few days. Thank you!')}
  else{h=Math.round((bar-50)/2);f=0;tx=T('謝謝你抽空接受訪問。稿件我們會盡量寫好……','Thank you for your time. We will do our best with the article…')}
  boost(f,h);R.ph='end';ivOwnerBack(R);leave(R.rep);leave(R.cam);R.shown=null;
- modal(`${spkBlock(who('reporter'))}<div class="ds" style="margin-top:6px"><b>${T('熱度','Heat')} ${Math.round(bar)}%</b></div><div class="ivbar"><i style="width:${Math.round(bar)}%"></i></div><p class="bub">${tx}</p><p class="ds" style="display:flex;gap:12px;justify-content:center">${fxTxt(f,h)}</p>`,[{t:T('好的','OK')}])}
+ modal(`<div class="ds" style="margin:0 0 6px"><b>${T('熱度','Heat')} ${Math.round(bar)}%</b></div><div class="ivbar"><i style="width:${Math.round(bar)}%"></i></div>${ivPanel(tx)}<p class="ds" style="display:flex;gap:12px;justify-content:center">${fxTxt(f,h)}</p>`,[{t:T('好的','OK')}])}
 function camPic(g,x,y){pxo(g,x,y-30,'cam',20,20,t=>{t.fillStyle='#3a3a42';t.fillRect(-7,-4,14,10);t.fillRect(-3,-7,6,3);ell(t,0,1,3.4,3.4,'#9fdcf5')})}
 function ivSeat(free,opt){const p=opt.iv==='cam'?opt.near:(chefs.find(a=>a.s&&a.s.owner)||chefs[0]||{x:0,y:0});return free.slice().sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0]}
 function looPerson(g,c){const t=c.looIt;if(!t)return;const q=P(t.x+.5,t.y+.5),lg=looC.getContext('2d'),sg=looS.getContext('2d');lg.setTransform(1,0,0,1,0,0);lg.clearRect(0,0,100,110);
@@ -5870,7 +5874,7 @@ function testAct(k){const closeP=()=>$('#modal').classList.remove('on');let msg=
  if(k.startsWith('ch')){closeP();choiceEvent(+k.slice(2));return}
  if(k.startsWith('hap_')){closeP();hapRun(k.slice(4));return}
  if(k==='hapX'&&S.hap)S.hap.fx=null;
- if(k==='buyNow'){const r=lockedReg('s')||REG.find(r=>r.u==='s');S.buyout={reg:r.id,wait:0,on:1};msg=T('今日由'+r.n+'包場','Buy-out by '+r.ne)}
+ if(k==='buyNow'){const r=lockedReg('s')||REG.find(r=>r.u==='s'&&r.ch>=0);if(!r)return;S.buyout={reg:r.id,wait:0,on:1};msg=T('今日由'+r.n+'包場','Buy-out by '+r.ne)}
  if(k==='critic'){critic=true;spawn()}
  if(k==='news')newsEvent();
  if(k==='tabsAll'){for(const t of ['ad','build','deco','menu','mkt','staff','res','goal','fr','reg','ach','rv'])S.tabs[t]=1;applyTabs()}
