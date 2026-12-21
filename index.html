@@ -1854,7 +1854,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/21 23:04';
+const GAMEV='v238',BUILD='12/21 23:12';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2892,9 +2892,20 @@ function ivStep(dt){const R=ivRun;if(R.ph==='ask'||R.ph==='asknone'||R.ph==='q')
 function ivPanel(txt){csStyle();setTimeout(ivPaint,40);return `<div class="cs-pn on ivpn" style="height:190px;margin:0 0 10px"><canvas width="440" height="190"></canvas><div class="cs-bub" style="display:block;right:auto;width:62%">${txt}</div><div class="cs-nm">${T('記者蘿拉','Reporter Lara')}</div></div>`}
 function ivPaint(){const cv=document.querySelector('#mbox .ivpn canvas');if(!cv)return;const g=cv.getContext('2d'),w=cv.width,h=cv.height;g.fillStyle='#f6d98a';g.fillRect(0,0,w,h);g.fillStyle='#efc468';const cx=w*.8,cy=h*.55,R=Math.hypot(w,h);for(let i=0;i<22;i++){const a=i/22*Math.PI*2,b=a+Math.PI/22;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);g.lineTo(cx+Math.cos(b)*R,cy+Math.sin(b)*R);g.closePath();g.fill()}
  const s=spr(FRONT_ART[12]);if(s.ok){const q=Math.max(1,Math.floor(h/72));g.save();g.imageSmoothingEnabled=false;g.translate(Math.round(w*.8),h+4);g.scale(q,q);g.drawImage(s.im,-Math.round(s.cx),-s.by);g.restore()}else setTimeout(ivPaint,200)}
+// one question = one comic page: a wide shot, then the reporter asks, then the owner listens; the panels pop in one by one
+function ivPage(txt){csStyle();setTimeout(ivPagePaint,40);const nm=T('記者蘿拉','Reporter Lara'),ow=T('你','You');
+ return `<div class="ivpg" style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:84px 150px;gap:6px;margin:0 0 10px"><div class="cs-pn" data-k="w" style="grid-column:1/3"><canvas width="440" height="84"></canvas></div><div class="cs-pn" data-k="r"><canvas width="215" height="150"></canvas><div class="cs-bub" style="font-size:12.5px;padding:6px 8px">${txt}</div><div class="cs-nm">${nm}</div></div><div class="cs-pn" data-k="o"><canvas width="215" height="150"></canvas><div class="cs-bub" style="font-size:13px;padding:6px 8px;text-align:center">……</div><div class="cs-nm">${ow}</div></div></div>`}
+function ivPagePaint(){const pg=document.querySelector('#mbox .ivpg');if(!pg)return;const ps=[...pg.querySelectorAll('.cs-pn')];
+ const rays=(g,w,h,cx,c1,c2)=>{g.fillStyle=c1;g.fillRect(0,0,w,h);g.fillStyle=c2;const cy=h*.55,R=Math.hypot(w,h);for(let i=0;i<20;i++){const a=i/20*Math.PI*2,b=a+Math.PI/20;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);g.lineTo(cx+Math.cos(b)*R,cy+Math.sin(b)*R);g.closePath();g.fill()}};
+ const put=(g,nm,x,y,q)=>{const s=spr(nm);if(s.ok){g.save();g.imageSmoothingEnabled=false;g.translate(Math.round(x),Math.round(y));g.scale(q,q);g.drawImage(s.im,-Math.round(s.cx),-s.by);g.restore();return 1}return 0};
+ let ok=1;const draw={w:g=>{rays(g,440,84,220,'#bcd7ea','#a9c8df');ok&=put(g,'char16_front',120,86,1.1);ok&=put(g,FRONT_ART[12],220,86,1.1);ok&=put(g,'char_idle_dir0',320,86,1.1)},
+  r:g=>{rays(g,215,150,150,'#f6d98a','#efc468');ok&=put(g,FRONT_ART[12],150,160,2)},
+  o:g=>{rays(g,215,150,65,'#d9e6cf','#c9dcbc');ok&=put(g,'char_idle_dir0',65,160,2)}};
+ ps.forEach((p,i)=>{const g=p.querySelector('canvas').getContext('2d');draw[p.dataset.k](g);setTimeout(()=>{p.classList.add('on');const b=p.querySelector('.cs-bub');if(b)b.style.display='block'},250+i*650)});
+ if(!ok)setTimeout(()=>{if(document.querySelector('#mbox .ivpg'))ivPagePaint()},400)}
 function ivQ(n,bar,d){const R=ivRun;if(!R)return;if(n>=IVQ.length){ivDone(bar);return}
  const q=IVQ[n],ord=R.ord[n]||(R.ord[n]=[0,1,2].sort(()=>Math.random()-.5)),prev=R.shown==null?bar:R.shown;R.shown=bar;
- modal(`<div class="ds" style="margin:0 0 6px"><b>${T('熱度','Heat')} ${Math.round(bar)}%</b>${d?` <span>${T('（上一題 ','(last answer ')}${d>0?'+':'−'}${Math.abs(d)}${T('）',')')}</span>`:''}</div><div class="ivbar"><i style="width:${Math.round(prev)}%"></i></div><h2>${T(`第 ${n+1}／${IVQ.length} 題`,`Question ${n+1} of ${IVQ.length}`)}</h2>${ivPanel(T(q[0],q[1]))}`,
+ modal(`<div class="ds" style="margin:0 0 6px"><b>${T('熱度','Heat')} ${Math.round(bar)}%</b>${d?` <span>${T('（上一題 ','(last answer ')}${d>0?'+':'−'}${Math.abs(d)}${T('）',')')}</span>`:''}</div><div class="ivbar"><i style="width:${Math.round(prev)}%"></i></div><h2>${T(`第 ${n+1}／${IVQ.length} 題`,`Question ${n+1} of ${IVQ.length}`)}</h2>${ivPage(T(q[0],q[1]))}`,
   ord.map(i=>({t:T(...q[2][i]),ghost:1,fn:()=>ivQ(n+1,clamp(bar+IVV[i],0,100),IVV[i])})));
  setTimeout(()=>{const e=document.querySelector('#mbox .ivbar i');if(e)e.style.width=Math.round(bar)+'%'},60)}
 function ivDone(bar){const R=ivRun;if(!R)return;let f,h,tx;
