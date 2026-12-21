@@ -1849,7 +1849,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/20 23:56';
+const GAMEV='v238',BUILD='12/21 15:06';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2003,7 +2003,7 @@ function spawn(opt={}){
  if(opt.star!=null){const r=REG[opt.star];c.reg=r.id;c.star=1;c.look=regLook(r);regSt(r).seen=1;
   toast('⭐',T('包場貴賓到店','The VIP has arrived'),T(`老闆你好，${r.n}已經到了。今天全店只招待${r.n}一位，就拜託各位了！`,`Hello! ${r.ne} has arrived. The whole shop is theirs today, so please look after them!`),'',who('agent',{n:T(`${r.n}的經理人`,`${r.ne}'s manager`)}))}
  else if(regPend&&!c.critic&&!opt.iv){const r=pickReg();if(r){regPend=false;regArrive(c,r)}}
- if(opt.iv){c.iv=opt.iv;c.look={...c.look,ch:-1,...(opt.iv==='rep'?SPK.reporter.l:{body:'#3a6a4a',pants:'#2a2a30',hair:'#1e1610',hs:1,hat:{t:'C',c:'#2a2a30'}}),skirt:false};c.nm=opt.iv==='rep'?['蘿拉','Lara']:['攝影師','Photographer'];c.job=opt.iv==='rep'?['報館記者','Newspaper reporter']:['報館攝影師','Newspaper photographer']}else if(c.reg==null&&!c.critic)gstName(c);
+ if(opt.iv){c.iv=opt.iv;c.look={...c.look,ch:-1,...(opt.iv==='rep'?SPK.reporter.l:{ch:15,body:'#3a6a4a',pants:'#2a2a30',hair:'#1e1610',hs:1,hat:{t:'C',c:'#2a2a30'}}),skirt:false};c.nm=opt.iv==='rep'?['蘿拉','Lara']:['史提芬','Stephen'];c.job=opt.iv==='rep'?['報館記者','Newspaper reporter']:['報館攝影師','Newspaper photographer']}else if(c.reg==null&&!c.critic)gstName(c);
  occ[s.id]=c;cust.push(c);if(!opt.iv)S.monthVis=(S.monthVis||0)+1;return c;
 }
 // ---- every guest can be tapped: who they are, how they feel, and what they think of the shop ----
@@ -2380,7 +2380,7 @@ const LSTORY={home:[
   [`掛在最顯眼的位置`,`Hang it in pride of place`,[34,0,3,0,0]],
   [`花錢請人翻新後再掛`,`Pay to have it restored first`,[34,-6,3,4,0]],
   [`收下來，說有合適位置再掛`,`Keep it for when there is a good spot`,[0,0,0,0,0]]]],
- [`巴士停駛，{n}想在店裏坐到通車為止。`,`The buses have stopped, and {n} wants to stay until they run again.`,[
+ [`最後一班車已經開走，{n}想在店裏坐到天亮。`,`The last ride has gone, and {n} wants to stay until morning.`,[
   [`陪對方等，熱茶不斷`,`Wait with them and keep the tea coming`,[34,-2,0,0,0]],
   [`請對方坐到角落，不用點餐`,`Offer a corner, no order needed`,[18,0,0,0,0]],
   [`邀請對方幫忙摺餐巾，邊做邊聊`,`Invite them to fold napkins and chat`,[10,0,0,0,0]]]],
@@ -2448,7 +2448,7 @@ function mkCast(loc,o){const R=[];let si=0,mi=o+3,fi=o+3,km=o+2,kf=o+2,em=o+5,ef
  const fp=FAVS[loc][st];R.push({id:i,st,zh,en,u,g,n,ne,full,fe,nick,kz:!!kz,lk:L,why:[wz,we],loc,fav:fp[(i*7)%fp.length]})}));return R}
 const CASTS={home:mkCast('home',0),biz:mkCast('biz',7),sub:mkCast('sub',14),res:mkCast('res',21),sea:mkCast('sea',28)};
 // every piece of character art belongs to exactly one person (index = look.ch). Anyone without art shows a blank portrait
-const CHN=[['瑪麗','Mary'],['查莉','Charlie'],['雨果','Hugo'],['艾瑪','Emma'],['羅傑','Roger'],['約翰','John'],['潔西卡','Jessica'],['凱特琳','Caitlyn'],['班尼','Benny'],['洛奇','Rocky'],['馬丁','Martin'],['史葛','Scott'],['蘿拉','Lara'],['阿志','Chi'],['阿宏','Hiro']];
+const CHN=[['瑪麗','Mary'],['查莉','Charlie'],['雨果','Hugo'],['艾瑪','Emma'],['羅傑','Roger'],['約翰','John'],['潔西卡','Jessica'],['凱特琳','Caitlyn'],['班尼','Benny'],['洛奇','Rocky'],['馬丁','Martin'],['史葛','Scott'],['蘿拉','Lara'],['阿志','Chi'],['阿宏','Hiro'],['史提芬','Stephen']];
 // slot in the home cast, art, then the person: job, age, looks-of-life tags, why they like the shop, dream
 for(const [id,ch,zh,en,age,lk,why,dream] of [
  [19,1,'中三學生、舞蹈學徒','Secondary 3 student and trainee dancer',15,['f','yg'],['喜歡一邊吃壽司，一邊談現場音樂和韓國流行曲','they love chatting about live music and K-pop over sushi'],['成為一名職業舞者','become a professional dancer']],
@@ -2653,11 +2653,76 @@ function rgApply(st,e){const [a,m,f,h,rp]=e,cash=Math.round(m*Math.max(40,hapInc
 // regulars chat at most once every few days in total, and each one waits several visits between chats
 const RGGAP=3,dayNo=()=>((S.year*12+S.month)*MDAYS+S.day);
 const regDue=(r,st)=>(r.u==='v'||r.u==='c')&&!storyOn&&st.v>=(st.a==null?2:st.next||2)&&dayNo()-(S.rgd??-99)>=RGGAP;
+// personal questions: each character with their own art asks about their own life (three to ask in turn, then the deciding one). Order of answers: the kind one first
+const PQE={A:[[34,-3,0,0,0],[18,0,0,0,0],[-8,0,0,0,0]],B:[[34,0,3,0,0],[18,0,0,0,0],[0,0,0,0,0]],C:[[34,0,0,4,0],[18,0,0,0,0],[-8,0,0,0,0]],D:[[34,-4,0,0,0],[22,0,0,0,0],[0,0,0,0,0]]};
+const PQ={};
+(raw=>{for(const ch in raw)PQ[ch]=raw[ch].map(([zh,en,e,...o])=>[zh,en,o.map((x,i)=>[x[0],x[1],PQE[e][i]])])})({
+// Charlie: secondary school student, trainee dancer, loves live music and K-pop
+1:[
+ [`{n}一邊吃一邊用筷子打着拍子：「我下星期要在學校匯演跳舞，緊張死了。」`,`{n} taps a beat with chopsticks: "I am dancing at the school show next week and I am so nervous."`,'B',[`「你一定可以的，吃飽才有力氣跳。」`,`"You will be great. Eat well and you will have the energy to dance."`],[`「緊張的話，先深呼吸，再慢慢吃。」`,`"If you are nervous, breathe deeply and eat slowly."`],[`「別吃太多，小心跳不動。」`,`"Do not eat too much, or you will not be able to dance."`]],
+ [`{n}戴着耳機，興奮地說：「我喜歡的樂隊這個週末開演唱會，可是門票賣光了！」`,`{n} says excitedly through headphones: "My favourite band plays this weekend, and the tickets are sold out!"`,'C',[`「我在店裏放他們的歌，你來聽吧。」`,`"I will play their songs in the shop. Come and listen."`],[`「真可惜，下次一定有機會。」`,`"What a shame. There will be another chance."`],[`「功課做完了嗎？」`,`"Have you finished your homework?"`]],
+ [`{n}小聲說：「我想當職業舞者，可是爸媽希望我先考好試。」`,`{n} says quietly: "I want to be a professional dancer, but my parents want me to pass my exams first."`,'B',[`「兩樣都努力，你一定做到。」`,`"Work hard at both, and you will manage."`],[`「好好和爸媽談一談，他們會明白的。」`,`"Talk to your parents properly. They will understand."`],[`「先考好試，跳舞以後再說。」`,`"Pass the exams first. Dancing can wait."`]],
+ [`{n}認真地問：「如果我將來成為舞者，你會來看我表演嗎？」`,`{n} asks earnestly: "If I become a dancer one day, will you come to see me perform?"`,'A',[`「一定會，我還會帶全店員工一起去！」`,`"Of course, and I will bring the whole staff!"`],[`「那要看票價多少。」笑着說`,`"That depends on the ticket price," with a smile`],[`「到時候再說吧。」`,`"We will see when the time comes."`]]],
+// Hugo: sporty university student
+2:[
+ [`{n}剛打完球，滿身是汗：「今天輸了比賽，吃甚麼才能恢復體力？」`,`{n} comes in sweaty from a match: "We lost today. What should I eat to get my strength back?"`,'D',[`「多吃一點，我給你加一碟。」`,`"Eat plenty. I will add a plate for you."`],[`「先喝口水，慢慢吃。」`,`"Have some water first, then eat slowly."`],[`「輸了就不要吃那麼多。」`,`"After a loss, you should not eat so much."`]],
+ [`{n}說：「下個月大學聯賽決賽，我是主力。」`,`{n} says: "The university league final is next month, and I am a starter."`,'B',[`「那天我給你留位，賽後來慶祝。」`,`"I will keep a seat for you that day. Come and celebrate after."`],[`「加油，我給你準備補充體力的壽司。」`,`"Good luck. I will prepare sushi to restore your strength."`],[`「聽說對手很強。」`,`"I hear the other side is strong."`]],
+ [`{n}翻着課本：「我明天要考試，可是只想去訓練。」`,`{n} flips through a textbook: "I have an exam tomorrow, but I would rather go training."`,'B',[`「先溫書，考完再來吃，我等你。」`,`"Study first and come after the exam. I will wait."`],[`「吃完就在這裏溫習吧。」`,`"Finish eating and revise right here."`],[`「訓練重要，考試無所謂。」`,`"Training matters. The exam does not."`]],
+ [`{n}問：「如果我們學校贏了，可以來店裏慶祝一個晚上嗎？」`,`{n} asks: "If our university wins, may we celebrate at your shop for a whole evening?"`,'A',[`「當然，我還送一碟賀禮。」`,`"Of course, and a plate of congratulations on the house."`],[`「可以，但要提早預約。」`,`"Yes, but please book ahead."`],[`「人那麼多，太吵了。」`,`"With that many people, it would be too noisy."`]]],
+// Emma: primary school teacher, polite and well educated, loves children
+3:[
+ [`{n}放下一疊作業：「今天有學生送了我一幅畫，我捨不得丟掉。」`,`{n} puts down a pile of homework: "A pupil gave me a drawing today, and I cannot bear to throw it away."`,'B',[`「好好收起來，那是很珍貴的心意。」`,`"Keep it safe. It is a precious thought."`],[`「掛在店裏的牆上吧。」`,`"Hang it on the wall here."`],[`「畫得好看嗎？」`,`"Is it a good drawing?"`]],
+ [`{n}有禮貌地問：「下個月學校想帶學生來參觀，認識魚是怎樣來的，可以嗎？」`,`{n} asks politely: "Next month the school would like to bring pupils to see where fish comes from. Would that be possible?"`,'C',[`「歡迎，我可以教孩子們認識魚。」`,`"You are welcome. I can teach the children about fish."`],[`「人數不要太多就可以。」`,`"As long as it is not too many at once."`],[`「小孩太吵，恐怕不方便。」`,`"Children are noisy. I am afraid it would be inconvenient."`]],
+ [`{n}整理着筆記：「班上有個學生說不喜歡吃魚，我不知道怎麼勸他。」`,`{n} tidies some notes: "A pupil in my class says they do not like fish, and I do not know how to persuade them."`,'B',[`「讓孩子親手捏一次壽司，也許就喜歡了。」`,`"Let the child make a piece of sushi by hand. They might come to like it."`],[`「慢慢來，不用勉強。」`,`"Take it slowly. There is no need to force it."`],[`「不吃就算了。」`,`"If they will not eat it, so be it."`]],
+ [`{n}認真地說：「我想為班上的孩子辦一堂『壽司課』，你願意當客席老師嗎？」`,`{n} says earnestly: "I would like to hold a sushi lesson for my class. Would you be our guest teacher?"`,'A',[`「樂意之至，我會準備安全又好玩的課。」`,`"Gladly. I will prepare a lesson that is safe and fun."`],[`「好啊，不過我不太會教小孩。」`,`"Yes, though I am not very good with children."`],[`「店裏很忙，恐怕沒時間。」`,`"The shop is busy. I am afraid I have no time."`]]],
+// John: fresh graduate, looking for work
+5:[
+ [`{n}低着頭說：「今天又面試失敗了。」`,`{n} says with a lowered head: "Another interview failed today."`,'D',[`「今天這一碟算我請，明天再試。」`,`"This plate is on me. Try again tomorrow."`],[`「想聊一聊嗎？」`,`"Would you like to talk about it?"`],[`「可能是你不夠努力。」`,`"Maybe you did not try hard enough."`]],
+ [`{n}苦笑：「我投了五十份履歷，只有兩間公司回覆。」`,`{n} smiles wryly: "I sent fifty résumés and only two companies replied."`,'A',[`「慢慢來，合適的總會出現。」`,`"Take your time. The right one will turn up."`],[`「要不要我幫你看看履歷？」`,`"Shall I take a look at your résumé?"`],[`「可能是要求太高了。」`,`"Perhaps you are asking for too much."`]],
+ [`{n}小聲說：「錢快用完了，今天只夠點一碟。」`,`{n} says quietly: "My money is nearly gone. I can only afford one plate today."`,'D',[`「照常點，我多放兩片魚。」`,`"Order as usual. I will add two extra slices."`],[`「那就點一碟，慢慢吃。」`,`"Then have one plate, and eat slowly."`],[`「那下次有錢再來吧。」`,`"Then come back when you have the money."`]],
+ [`{n}挺起胸膛說：「我拿到面試機會了！明天去一間我很想去的公司。」`,`{n} stands tall: "I have an interview tomorrow, at a company I really want!"`,'A',[`「今晚吃飽，明天一定順利！」`,`"Eat well tonight, and tomorrow will go smoothly!"`],[`「面試完回來告訴我結果。」`,`"Come back and tell me how it went."`],[`「別高興得太早。」`,`"Do not celebrate too early."`]]],
+// Jessica: fashion designer with her own local boutique
+6:[
+ [`{n}拿出布料樣本：「我正在設計新一季的衣服，想用壽司的顏色做靈感。」`,`{n} takes out fabric swatches: "I am designing the new season and want sushi colours for inspiration."`,'B',[`「這碟三文魚的橙色，配深藍很好看。」`,`"The orange of this salmon would look lovely with navy."`],[`「你慢慢看，每碟的顏色都不同。」`,`"Take a good look. Every plate has its own colours."`],[`「衣服怎麼會像魚呢？」`,`"How could clothes ever look like fish?"`]],
+ [`{n}輕嘆一口氣：「小店這個月客人不多。」`,`{n} sighs: "The boutique has had few customers this month."`,'C',[`「放一張你的名片在這裏，客人看到會去的。」`,`"Leave a card here. Guests who see it will visit."`],[`「慢慢來，好的衣服總會被發現。」`,`"Take your time. Good clothes always get noticed."`],[`「不如減價吧。」`,`"Why not lower the prices?"`]],
+ [`{n}笑着說：「我想為店裏的員工設計一套制服，不收費。」`,`{n} says with a smile: "I would like to design a uniform for your staff, free of charge."`,'B',[`「好啊，我很期待。」`,`"Yes please. I am looking forward to it."`],[`「讓我先看看設計吧。」`,`"Let me see the design first."`],[`「制服不用換，現在這樣就好。」`,`"The uniform does not need changing. It is fine as it is."`]],
+ [`{n}認真地問：「下個月是我小店的週年，可以請你為派對準備壽司拼盤嗎？」`,`{n} asks seriously: "My boutique has its anniversary next month. Could you prepare a sushi platter for the party?"`,'A',[`「當然，我會做得像一件作品。」`,`"Of course. I will make it look like a piece of design."`],[`「可以，不過要提早通知我。」`,`"Yes, but let me know in good time."`],[`「外賣我們不做。」`,`"We do not do takeaway."`]]],
+// Caitlyn: flower shop owner with her own garden
+7:[
+ [`{n}帶着一小束花：「今早剛從花園剪下來的，送給你。」`,`{n} brings a small bunch of flowers: "Cut from the garden this morning. They are for you."`,'B',[`「謝謝，我放在櫃枱最顯眼的地方。」`,`"Thank you. I will put them where everyone can see."`],[`「很漂亮，插在花瓶裏吧。」`,`"They are lovely. Let me put them in a vase."`],[`「店裏不方便放花。」`,`"There is no room for flowers in the shop."`]],
+ [`{n}擦着汗說：「花園今天種了新品種的玫瑰，可是蟲子很多。」`,`{n} wipes a brow: "I planted a new kind of rose today, but there are so many bugs."`,'D',[`「辛苦了，先吃點東西再說。」`,`"You must be tired. Eat something first."`],[`「我認識賣園藝用品的朋友，介紹給你。」`,`"I know someone who sells garden supplies. I will introduce you."`],[`「用農藥不就行了。」`,`"Why not just use pesticide?"`]],
+ [`{n}看着窗外：「雨下個不停，花店今天一個客人也沒有。」`,`{n} looks out of the window: "It has rained all day, and the flower shop had not one customer."`,'B',[`「那就多坐一會，我泡茶給你。」`,`"Then sit a while longer. I will make you tea."`],[`「雨天也有雨天的好。」`,`"Rainy days have their charm too."`],[`「下雨天，本來就不該開店。」`,`"On rainy days, a shop should stay shut."`]],
+ [`{n}認真地問：「我想在花店旁邊辦一個小小的花市，你願意擺一個壽司攤位嗎？」`,`{n} asks earnestly: "I want to hold a small flower market beside my shop. Would you set up a sushi stall?"`,'A',[`「願意，我們一起把花市辦好。」`,`"Gladly. Let us make the flower market a success."`],[`「好，不過要看我們有沒有空。」`,`"Yes, if we can spare the time."`],[`「擺攤太麻煩了。」`,`"A stall is too much trouble."`]]],
+// Benny: retired painter, still goes to painting class
+8:[
+ [`{n}望着碟子：「這塊玉子的黃色，像我年輕時畫過的向日葵。」`,`{n} gazes at the plate: "The yellow of this egg is like the sunflowers I painted when I was young."`,'B',[`「那我下次擺盤，也向畫家學一學。」`,`"Then I shall learn from a painter when I plate it next time."`],[`「喜歡就好。」`,`"I am glad you like it."`],[`「畫畫的人就是想得多。」`,`"Painters do think too much."`]],
+ [`{n}拿出速寫簿：「可以畫一畫你工作嗎？繪畫班下星期要交作業。」`,`{n} takes out a sketchbook: "May I draw you at work? The painting class has homework due next week."`,'D',[`「當然，我做慢一點，讓你畫。」`,`"Of course. I will work more slowly so you can draw."`],[`「好，不過別畫太久。」`,`"Yes, but not for too long."`],[`「我很忙，不方便。」`,`"I am busy. It is not convenient."`]],
+ [`{n}輕聲說：「我最近手有點抖，畫不出以前的線條了。」`,`{n} says softly: "My hand has been shaking lately, and I cannot draw my old lines."`,'C',[`「畫不直也有自己的味道。」`,`"A line that is not straight has its own character."`],[`「休息一會，慢慢來。」`,`"Rest a while, and take it slowly."`],[`「年紀大了，別勉強了。」`,`"You are getting on. Do not push yourself."`]],
+ [`{n}笑着說：「我想辦一次個人畫展，你願意掛一幅畫在店裏嗎？」`,`{n} says with a smile: "I want to hold a solo exhibition. Would you hang one painting in your shop?"`,'A',[`「當然，就掛在最顯眼的牆上。」`,`"Of course. It will go on the most visible wall."`],[`「好，先給我看看是哪一幅。」`,`"Yes, but show me the painting first."`],[`「牆上位置不夠了。」`,`"There is no space left on the walls."`]]],
+// Rocky: personal trainer at the local gym
+9:[
+ [`{n}看着菜單：「今天練腿，我要計算一下蛋白質。」`,`{n} studies the menu: "It was leg day, so I need to count my protein."`,'D',[`「那我推薦{f}，蛋白質夠，味道也好。」`,`"Then I recommend the {f}. Plenty of protein and it tastes good too."`],[`「照你的需要點吧。」`,`"Order whatever you need."`],[`「吃得那麼計較，多沒趣。」`,`"Counting everything like that takes the fun out of it."`]],
+ [`{n}興奮地說：「我有個學員一個月瘦了五公斤！」`,`{n} says excitedly: "One of my clients lost five kilos in a month!"`,'B',[`「厲害！是你教得好。」`,`"Impressive! You are a good coach."`],[`「替他高興，你自己也要保重。」`,`"Good for them. Look after yourself too."`],[`「瘦得太快，對身體不好吧。」`,`"Losing weight that fast cannot be good for the body."`]],
+ [`{n}小聲說：「我想開自己的健身室，可是租金太貴了。」`,`{n} says quietly: "I want to open my own gym, but the rent is too high."`,'C',[`「一步一步來，我相信你能做到。」`,`"One step at a time. I believe you can do it."`],[`「先存錢，租金也會變的。」`,`"Save up first. Rents change too."`],[`「別做夢了。」`,`"Stop dreaming."`]],
+ [`{n}認真地問：「健身室開張那天，可以請你準備一批訓練後的壽司餐嗎？」`,`{n} asks seriously: "On the day my gym opens, could you prepare post-workout sushi sets?"`,'A',[`「當然，我會設計一份高蛋白的套餐。」`,`"Of course. I will design a high-protein set."`],[`「可以，不過要提早訂。」`,`"Yes, but order in good time."`],[`「那太麻煩了。」`,`"That would be too much trouble."`]]],
+// Martin: from a wealthy family, not working, a big kid who is kind to everyone
+10:[
+ [`{n}笑嘻嘻地說：「今天做甚麼好呢？想了一整天，還是來吃吧。」`,`{n} grins: "What shall I do today? I thought about it all day and came here to eat."`,'B',[`「歡迎，你來我就開心。」`,`"Welcome. I am always glad when you come."`],[`「慢慢坐，沒有人趕你。」`,`"Sit as long as you like. Nobody is rushing you."`],[`「你不用找點事做嗎？」`,`"Do you not need something to do?"`]],
+ [`{n}說：「我請全店的客人喝一杯吧！」`,`{n} says: "Let me buy every guest a drink!"`,'D',[`「心意收下了，不如請大家吃一碟小點。」`,`"We appreciate the thought. How about a small plate for everyone instead?"`],[`「好，記在你的帳上。」`,`"All right, on your bill."`],[`「不必了。」`,`"No need."`]],
+ [`{n}托着腮：「你每天都那麼忙，不覺得悶嗎？」`,`{n} rests a chin on a hand: "You are so busy every day. Do you never get bored?"`,'C',[`「做自己喜歡的事，一點也不悶。」`,`"Doing what I love is never boring."`],[`「有你這樣的客人，就不悶。」`,`"With guests like you, never."`],[`「悶的是你吧，每天沒事做。」`,`"You are the bored one, with nothing to do every day."`]],
+ [`{n}忽然問：「你說，我是不是應該找點事做？」`,`{n} suddenly asks: "Do you think I should find something to do?"`,'A',[`「你這樣開心，已經是一種福氣。」`,`"Being this happy is a blessing in itself."`],[`「不妨試一件小事，看看喜不喜歡。」`,`"Try one small thing and see if you like it."`],[`「對，別再浪費時間了。」`,`"Yes. Stop wasting time."`]]],
+// Scott: train driver
+11:[
+ [`{n}摘下帽子：「剛下班，今天一共開了十趟車，一趟都沒有晚點。」`,`{n} takes off the cap: "Just off shift. Ten runs today and not one late."`,'D',[`「準時的人最難得，今天這碟請你。」`,`"Punctual people are rare. This plate is on me."`],[`「辛苦了，慢慢吃。」`,`"Well done. Take your time."`],[`「準時是應該的。」`,`"Being on time is simply expected."`]],
+ [`{n}看着手錶：「再過二十分鐘，我又要回去報到了。」`,`{n} checks a watch: "In twenty minutes I have to report back."`,'B',[`「我先做你的{f}，一定趕得上。」`,`"I will make your {f} first. You will make it."`],[`「慢慢吃，別噎着。」`,`"Eat slowly. Do not choke."`],[`「那你快一點吧。」`,`"Then you had better hurry."`]],
+ [`{n}輕聲說：「夜裏開車經過這一帶，只有你這家店還亮着燈，看着很安心。」`,`{n} says softly: "Driving through here at night, yours is the only shop still lit. It is reassuring."`,'C',[`「這盞燈就是為你留的。」`,`"That light is left on for you."`],[`「謝謝，我會一直亮着。」`,`"Thank you. I will keep it on."`],[`「那只是省不了電費而已。」`,`"That is only because I cannot save on electricity."`]],
+ [`{n}認真地問：「我想帶家人坐一次長途火車旅行，你願意替我們準備壽司便當嗎？」`,`{n} asks earnestly: "I want to take my family on a long train journey. Would you prepare sushi bento boxes for us?"`,'A',[`「當然，我會準備最好的。」`,`"Of course. I will prepare the best."`],[`「可以，不過要提早預訂。」`,`"Yes, but please order early."`],[`「便當不是我們的強項。」`,`"Bento is not our strength."`]]]
+});
 function regStory(r){const st=regSt(r);storyOn=true;S.rgd=dayNo();st.next=(st.v||0)+Math.round(needV(r)*.55);st.a=st.a||0;const n=st.tries=(st.tries||0)+1,last=st.a>=66;
  if(r.u==='c'&&!st.x){const cand=S.staff.filter(s=>!s.owner);st.x=cand.length?sName(pick(cand)):T('主廚','the head chef')}
  let k=(r.id+n*5)%STORIES.length;if(k===7&&n<2)k=8;// nobody complains about "last time" on a first visit
  let j=(r.id+(n>>1))%3;if(r.lk&&r.lk.includes('yg')){if(k===6)k=3;if(curLoc()==='res'&&j===2)j=0}// students do not bring children
- save();regShow({r,st,q:last?pick(STORY2):n%2?LSTORY[curLoc()][j]:STORIES[k],last,n,why:regReason(r,{why:r.u==='c'?'c':'v',x:st.x})})}
+ save();regShow({r,st,q:PQ[r.ch]?(last?PQ[r.ch][3]:PQ[r.ch][(n-1)%3]):last?pick(STORY2):n%2?LSTORY[curLoc()][j]:STORIES[k],last,n,why:regReason(r,{why:r.u==='c'?'c':'v',x:st.x})})}
 // wait for any open window; the deciding question gets a short opening of its own
 async function regShow(R){while($('#modal').classList.contains('on')||$('#aucFx')||S.tut<99)await aucWait(400);const r=R.r;modal(`<div id="rgW"></div>`,[{t:'',hide:1}]);
  if(R.last){rgDraw(R,`<div class="dlst rg">${T('關鍵時刻！','Make or break!')}</div><p class="rgp">${T(`${r.n}經常光顧，原來是因為${R.why}。只差一步，對方就會成為你的熟客！`,`${r.ne} keeps coming back. It turns out ${R.why}. One more step and they will be a regular!`)}</p><div class="acts"><button class="btn">${T('上前招呼','Go and greet them')}</button></div>`);$('#rgW .btn').onclick=()=>rgAsk(R)}
@@ -3450,14 +3515,17 @@ const NEWC={7:{p:'char8_',w:{1:[51.5,87],7:[52.5,87],5:[52,88.5],3:[52,88.5]},e:
  9:{p:'char10_',w:{1:[50.5,81.5],7:[49.5,81.5],5:[49,80.5],3:[51,80.5]},e:{1:[53,84],7:[47,84],5:[46,81],3:[54,81]},h:{1:[52,83],7:[48,83],5:[44,82],3:[56,82]}},
  10:{p:'char11_',w:{1:[49.5,79.5],7:[50.5,79.5],5:[49,80],3:[51,80]},e:{1:[52,81],7:[48,81],5:[44,79],3:[56,79]},h:{1:[51.5,80],7:[48.5,80],5:[45,80],3:[55,80]}},
  11:{p:'char12_',w:{1:[51.5,83],7:[49.5,83],5:[49.5,85.5],3:[51.5,85.5]},e:{1:[53,85.5],7:[48,85.5],5:[44,83],3:[57,83]},h:{1:[52,83.5],7:[49,83.5],5:[47,83.5],3:[54,83.5]}},
- 12:{p:'char13_',w:{1:[56,85.5],7:[56,85.5],5:[56,86.5],3:[56,86]},e:{1:[58,86],7:[54,86],5:[50,86],3:[62,86]}}};
+ 12:{p:'char13_',w:{1:[56,85.5],7:[56,85.5],5:[56,86.5],3:[56,86]},e:{1:[58,86],7:[54,86],5:[50,86],3:[62,86]}},
+ 15:{p:'char16_',w:{1:[50.5,81.5],7:[50,80],5:[50,81],3:[50.5,81]}}};
+// Stephen the photographer: walking, and filming from a tripod (one picture per direction) while the boss is interviewed
+for(const k of [1,7,5,3]){for(let i=0;i<8;i++)spr('char16_walk_'+k+'_'+i,NEWC[15].w[k]);spr('char16_film_'+k,NEWC[15].w[k])}
 // Lara the reporter: walking, sitting and holding out the microphone (not part of the guest pool)
 for(const k of [1,7,5,3]){for(let i=0;i<8;i++)spr('char13_walk_'+k+'_'+i,NEWC[12].w[k]);for(let i=0;i<9;i++)spr('char13_eat_'+k+'_'+i,NEWC[12].e[k]);spr('char13_ws_'+k+'_8',NEWC[12].e[k])}
 const LIDL={1:[55.5,86],3:[56,86],5:[56,86],7:[56.5,86]},LIDN={1:8,3:10,5:10,7:8};
 const MIDL={1:[54.5,86],3:[53,87],5:[59,87],7:[57.5,86]};
 const GUEST_CH=[1,2,3,5,6,7,8,9,10,11];
 // characters with their own front-facing picture, used for portraits (look number -> sprite)
-const FRONT_ART={1:'char2_front',2:'char3_front',3:'char4_front',4:'char5_front',5:'char6_front',6:'char7_front',7:'char8_front',8:'char9_front',9:'char10_front',10:'char11_front',11:'char12_front',12:'char13_front',13:'char14_front',14:'char15_front'};
+const FRONT_ART={1:'char2_front',2:'char3_front',3:'char4_front',4:'char5_front',5:'char6_front',6:'char7_front',7:'char8_front',8:'char9_front',9:'char10_front',10:'char11_front',11:'char12_front',12:'char13_front',13:'char14_front',14:'char15_front',15:'char16_front'};
 function spr(n,fix){let s=SPR[n];if(s)return s;const im=new Image();s=SPR[n]={im,ok:0,cx:0,by:0};
  im.onload=()=>{const w=im.width,h=im.height,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,w,h).data;let x0=w,x1=-1,y1=-1;
   for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(d[(j*w+i)*4+3]>8){if(i<x0)x0=i;if(i>x1)x1=i;if(j>y1)y1=j}
@@ -3505,6 +3573,7 @@ function personW(g,sx,sy,o){
  if(o.moving&&!o.sit){let wd=0;if(o.key){const k=o.key,d=k._lx==null?0:Math.hypot(sx-k._lx,sy-k._ly);if(d<80)k._wd=(k._wd||0)+d;k._lx=sx;k._ly=sy;wd=k._wd}// frame follows the distance walked, so the feet match the speed
   const f=Math.floor(wd/(WALK_PX/8))%8,t=NEWC[o.ch]?spr(NEWC[o.ch].p+'walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),NEWC[o.ch].w[SPR_DIR[dir]]):o.ch===6?spr('char7_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),JS_WALK[SPR_DIR[dir]]):o.ch===5?spr('char6_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),JN_WALK[SPR_DIR[dir]]):o.ch===4?spr('char5_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),RG_WALK[SPR_DIR[dir]]):o.ch===3?spr('char4_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),EM_WALK[SPR_DIR[dir]]):o.ch===2?spr('char3_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),HG_WALK[SPR_DIR[dir]]):o.ch?spr('char2_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),CH_WALK[SPR_DIR[dir]]):spr('char_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),WALK_ANC[SPR_DIR[dir]]);ell(g,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(g,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');if(!t.ok)return;g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(t.im,-t.cx,-t.by);g.restore();return}
  if(!o.sit&&!o.moving&&o.key&&o.key.st==='wash'&&(!NEWC[o.ch]||NEWC[o.ch].h)){const WP=NEWC[o.ch]?NEWC[o.ch].p:o.ch===6?'char7_':o.ch===5?'char6_':o.ch===4?'char5_':o.ch===3?'char4_':o.ch===2?'char3_':o.ch?'char2_':'char_',K=SPR_DIR[dir],w=spr(WP+'wash_'+K+'_'+Math.floor(clock*8)%9,(NEWC[o.ch]?NEWC[o.ch].h:WASH_ANC[WP])[K]);ell(g,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(g,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');if(w.ok){g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(w.im,-Math.round(w.cx),-w.by);g.restore();return}}
+ if(o.ch===15&&o.key&&o.key.st==='ivCam'&&!o.moving){const t=spr('char16_film_'+SPR_DIR[dir]);ell(g,sx,sy,11,4.5,'rgba(0,0,0,.16)');if(t.ok){g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(t.im,-Math.round(t.cx),-t.by);g.restore()}return}
  if(o.front&&FRONT_ART[o.ch]){const t=spr(FRONT_ART[o.ch]);ell(g,sx,sy,11,4.5,'rgba(0,0,0,.16)');if(t.ok){g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(t.im,-Math.round(t.cx),-t.by);g.restore()}return}
  const s=NEWC[o.ch]?spr(NEWC[o.ch].p+'walk_'+SPR_DIR[dir]+'_0',NEWC[o.ch].w[SPR_DIR[dir]]):o.ch===6?spr('char7_walk_'+SPR_DIR[dir]+'_0',JS_WALK[SPR_DIR[dir]]):o.ch===5?spr('char6_walk_'+SPR_DIR[dir]+'_0',JN_WALK[SPR_DIR[dir]]):o.ch===4?spr('char5_stand_'+SPR_DIR[dir],RG_STAND[SPR_DIR[dir]]):o.ch===3?spr('char4_walk_'+SPR_DIR[dir]+'_0',EM_WALK[SPR_DIR[dir]]):o.ch===2?spr('char3_walk_'+SPR_DIR[dir]+'_0',HG_WALK[SPR_DIR[dir]]):o.ch?spr('char2_walk_'+SPR_DIR[dir]+'_0',CH_WALK[SPR_DIR[dir]]):spr('char_idle_dir'+(o.front?0:SPR_DIR[dir]));// standing, not walking
  ell(g,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(g,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');
@@ -4193,7 +4262,7 @@ function draw(){
 
   if(S.mary&&c.look&&!c.look.ch&&!c.look.kind&&!c.look.mary&&c.iv!=='own')c.look.ch=pick(chFree().length?chFree():GUEST_CH);// once Mary is staff, the guest version of her never visits again
   parts.push({d:c.x+c.y+.005,f:()=>{const q=P(c.x,c.y),zz=seated?c.seat.z:0,gl=c.reg!=null&&(c.star||regSt(REG[c.reg]).u);if(gl)regGlow(g,q.x,q.y-zz,c);
-  personW(g,q.x,q.y-zz,{key:c,...c.look,dir:seated?c.seat.f:c.dir,sit:seated,low:zz<8,z:zz,tbl:seated,moving:!seated&&c.st!=='wash'&&c.st!=='ivCam',carry:c.st==='wash',ph:clock*12,sip:c.st==='drink'&&c.dk?{up:Math.max(0,Math.sin(c.dt*2.6)),d:c.dk}:null,eat:c.st==='eat'?{p:1-c.eatT/c.eatMax,dish:c.dish,seed:c.seed}:null});if(c.iv==='cam')camPic(g,q.x,q.y-zz);if(gl)regStar(g,q.x,q.y-zz,c);}})}
+  personW(g,q.x,q.y-zz,{key:c,...c.look,dir:seated?c.seat.f:c.dir,sit:seated,low:zz<8,z:zz,tbl:seated,moving:!seated&&c.st!=='wash'&&c.st!=='ivCam',carry:c.st==='wash',ph:clock*12,sip:c.st==='drink'&&c.dk?{up:Math.max(0,Math.sin(c.dt*2.6)),d:c.dk}:null,eat:c.st==='eat'?{p:1-c.eatT/c.eatMax,dish:c.dish,seed:c.seed}:null});if(c.iv==='cam'&&c.look.ch!==15)camPic(g,q.x,q.y-zz);if(gl)regStar(g,q.x,q.y-zz,c);}})}
  if(!layM)for(const p of peds)parts.push({d:p.x+p.y+.005,f:()=>{const q=P(p.x,p.y);personW(g,q.x,q.y,{key:p,...p.look,dir:p.dir,moving:true,ph:clock*12})}});
  for(const w of waiters)parts.push({d:w.x+w.y+.005,f:()=>{const q=P(w.x,w.y),cr=w.o&&w.st==='go',mv=w.path.length>0;
   personW(g,q.x,q.y,{key:w,...staffLook(w.s),eye:EYES[(w.s.c+4)%6],dir:w.dir,moving:mv,ph:clock*12,carry:cr||dkCarry(w)});if(dkCarry(w))dkHand(g,w,q);
