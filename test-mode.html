@@ -1747,7 +1747,7 @@ function seatDefs(it){if(isCh(it.k)){const f=chairDir(it);if(f<0)return[];const 
  for(const [a,f] of [[ends[0],ay?1:0],[ends[1],ay?3:2]])for(const w of ws)L.push(ay?{dx:w+ox,dy:a+oy,f,z}:{dx:a+ox,dy:w+oy,f,z});
  return L}
 // the wooden set drawn from sprites: a chair faces the table it touches (the first one found, starting from the way it was turned)
-const FSC=.8,FSCC=.9,FT_H=22,CH_BACK=40,CH_X={3:[0,35],5:[30,34]},CH_POST={3:[29,7],5:[28,7]},CH_POST_Y=53,CH_SIDE={3:[35,7],5:[22,7]},FNS={1:.8,7:.8,5:.68,3:.68},FN_KEEP=31,FN_KEEP5=25,FN_POST=[23,31],FN_PY=22,FN_ANC={1:[28,46],7:[28,46],5:[28,46],3:[28,46]},FF5_ANC={1:[32,55],7:[31,55],5:[31,55],3:[32,55]},FF4_S=1,FF4_ANC={1:[35,60],7:[31,61],5:[35,57],3:[33,57]},FSK_S=1,FSK_ANC={1:[32,53],7:[31,53],5:[30,52],3:[32,52]},FSK_W=[31,53],FSK_TAP={7:[29,19],5:[31,18],3:[30,18]},FWC_S=1,FWC_ANC={1:[31,52],7:[32,52],5:[32,48],3:[31,48]},FKC_S=1,FKC_ANC={1:[32,44],7:[32,44],5:[32,44],3:[32,44]},SEAT_PZ=-3,FPS=1.3,FP_ANC={1:[31,43],7:[31,43],5:[31,43],3:[31,43]},FQ_ANC={1:[32,45],7:[31,45],5:[30.5,45],3:[32,45]},FO_H=19,FO_ANC={1:[32,46],7:[31,46],5:[31,46],3:[31,46]},FT_ANC={1:[34,52],7:[34,52],5:[34,50],3:[34,50]},FC_ANC={1:[33,45],7:[30,45],5:[30,45],3:[32,45]};
+const FSC=.72,FSCC=.9,FT_H=22,CH_BACK=40,CH_X={3:[0,35],5:[30,34]},CH_POST={3:[29,7],5:[28,7]},CH_POST_Y=53,CH_SIDE={3:[35,7],5:[22,7]},FNS={1:.8,7:.8,5:.68,3:.68},FN_KEEP=31,FN_KEEP5=25,FN_POST=[23,31],FN_PY=22,FN_ANC={1:[28,46],7:[28,46],5:[28,46],3:[28,46]},FF5_ANC={1:[32,55],7:[31,55],5:[31,55],3:[32,55]},FF4_S=1,FF4_ANC={1:[35,60],7:[31,61],5:[35,57],3:[33,57]},FSK_S=1,FSK_ANC={1:[32,53],7:[31,53],5:[30,52],3:[32,52]},FSK_W=[31,53],FSK_TAP={7:[29,19],5:[31,18],3:[30,18]},FWC_S=1,FWC_ANC={1:[31,52],7:[32,52],5:[32,48],3:[31,48]},FKC_S=1,FKC_ANC={1:[32,44],7:[32,44],5:[32,44],3:[32,44]},SEAT_PZ=-3,FPS=1.3,FP_ANC={1:[31,43],7:[31,43],5:[31,43],3:[31,43]},FQ_ANC={1:[32,45],7:[31,45],5:[30.5,45],3:[32,45]},FO_H=19,FO_ANC={1:[32,46],7:[31,46],5:[31,46],3:[31,46]},FT_ANC={1:[34,52],7:[34,52],5:[34,50],3:[34,50]},FC_ANC={1:[33,45],7:[30,45],5:[30,45],3:[32,45]};
 function chairDir(it){const r=rot(it);for(let n=0;n<4;n++){const f=(r+n)%4,t=itemAt(it.x+DV4[f][0],it.y+DV4[f][1]);if(t&&isTb(t.k)&&t!==it)return f}return-1}
 function furnParts(g,it,add,b,c){const isT=isTb(it.k),isO=it.k==='otable',isP=it.k==='ptable',isQ=it.k==='pchair',f=isT?0:Math.max(0,chairDir(it)),K=isT?SPR_DIR[(it.x*3+it.y+(it.r||0))%4]:SPR_DIR[f],A=isO?FO_ANC[K]:isP?FP_ANC[K]:isT?FT_ANC[K]:isQ?FQ_ANC[K]:it.k==='nchair'?FN_ANC[K]:FC_ANC[K];
  add(isT?b:b-.02,()=>{const q=isP?FPS:isT?FSC:it.k==='nchair'?FNS[K]:FSCC;ell(g,c.x,c.y,isT?19:12,isT?9:6,'rgba(0,0,0,.16)');const s=spr((isO?'furn_otable_':isP?'furn_ptable_':isT?'furn_table_':isQ?'furn_pchair_':it.k==='nchair'?'furn_nchair_':'furn_chair_')+K,A);if(!s.ok)return;g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(c.x-s.cx*q),Math.round(c.y-s.by*q),Math.round(s.im.width*q),Math.round(s.im.height*q));g.restore()});
@@ -1854,7 +1854,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/22 07:59';
+const GAMEV='v238',BUILD='12/22 08:41';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4318,7 +4318,7 @@ function draw(){
    if(tags)nameTag(g,q.x,q.y-80-(cooking?8:0),sName(a.s))}});
   if(a.st==='cook')parts.push({d:(a.H?a.H.kd:Math.floor(a.x)+1)+1.03,f:()=>cookOverlay(g,a)});}
  for(const o of ready)if(!o.c.gone)parts.push({d:(o.kd??Math.floor(o.x)+1)+1.01,f:()=>{const q=P(o.x,o.y??1.66);pxPlate(g,q.x,q.y-24);trio(g,q.x,q.y-24,o.d);if(primeD(o.d))primeSpark(g,q.x,q.y-29,12)}});
- for(const c of cust){if(c.st==='eat'){const it=c.seat.it,F=DV4[c.seat.f],px=c.seat.x+F[0]*(isCh(it.k)?((tableOf(it)||{}).k==='ptable'?.74:.86):seatKind(it.k)===3?.66:.8),py=c.seat.y+F[1]*(isCh(it.k)?((tableOf(it)||{}).k==='ptable'?.74:.86):seatKind(it.k)===3?.66:.8),hh=isCh(it.k)&&(tableOf(it)||{}).k==='otable'?FO_H:isCh(it.k)&&(tableOf(it)||{}).k==='wtable'?Math.round(FT_H*.8):tblH(it.k),left=Math.ceil(c.eatT/c.eatMax*3),d=c.dish;
+ for(const c of cust){if(c.st==='eat'){const it=c.seat.it,F=DV4[c.seat.f],px=c.seat.x+F[0]*(isCh(it.k)?((tableOf(it)||{}).k==='ptable'?.74:.86):seatKind(it.k)===3?.66:.8),py=c.seat.y+F[1]*(isCh(it.k)?((tableOf(it)||{}).k==='ptable'?.74:.86):seatKind(it.k)===3?.66:.8),hh=isCh(it.k)&&(tableOf(it)||{}).k==='otable'?FO_H:isCh(it.k)&&(tableOf(it)||{}).k==='wtable'?Math.round(FT_H*.72):tblH(it.k),left=Math.ceil(c.eatT/c.eatMax*3),d=c.dish;
   parts.push({d:seatKind(it.k)===3?it.x+it.y+2.01:Math.floor(px)+Math.floor(py)+1.01,f:()=>{const m=P(px,py);pxPlate(g,m.x,m.y-hh);for(let i=0;i<left;i++)sushi(g,m.x-3.5+i*3.4,m.y-hh-1.5,d,.24);if(primeD(d))primeSpark(g,m.x,m.y-hh-3,9)}})}
   if(c.st==='inLoo'){parts.push({d:c.x+c.y+.02,f:()=>looPerson(g,c)});continue}
   const seated=c.st==='ivSit'||['wait','eat','dWait','drink'].includes(c.st);
