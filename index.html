@@ -1867,7 +1867,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/23 01:04';
+const GAMEV='v238',BUILD='12/23 01:12';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4446,7 +4446,7 @@ function draw(){
    if(tags)nameTag(g,q.x,q.y-80-(cooking?8:0),sName(a.s))}});
   if(a.st==='cook')parts.push({d:(a.H?a.H.kd:Math.floor(a.x)+1)+1.03,f:()=>cookOverlay(g,a)});}
  for(const o of ready)if(!o.c.gone)parts.push({d:(o.kd??Math.floor(o.x)+1)+1.01,f:()=>{const q=P(o.x,o.y??1.66);pxPlate(g,q.x,q.y-24);trio(g,q.x,q.y-24,o.d);if(primeD(o.d))primeSpark(g,q.x,q.y-29,12)}});
- for(const c of cust){if(c.st==='eat'){const it=c.seat.it,F=DV4[c.seat.f],px=c.seat.x+F[0]*(isCh(it.k)?(isPT((tableOf(it)||{}).k)?.74:.86):seatKind(it.k)===3?.66:.8),py=c.seat.y+F[1]*(isCh(it.k)?(isPT((tableOf(it)||{}).k)?.74:.86):seatKind(it.k)===3?.66:.8),hh=isCh(it.k)&&isPT((tableOf(it)||{}).k)?14:isCh(it.k)&&(tableOf(it)||{}).k==='otable'?FO_H:isCh(it.k)&&(tableOf(it)||{}).k==='wtable'?Math.round(FT_H*.72):tblH(it.k),left=Math.ceil(c.eatT/c.eatMax*3),d=c.dish;
+ for(const c of cust){if(c.st==='eat'){const it=c.seat.it,F=DV4[c.seat.f],px=c.seat.x+F[0]*(isCh(it.k)?(isPT((tableOf(it)||{}).k)?.9:.86):seatKind(it.k)===3?.66:.8),py=c.seat.y+F[1]*(isCh(it.k)?(isPT((tableOf(it)||{}).k)?.9:.86):seatKind(it.k)===3?.66:.8),hh=isCh(it.k)&&isPT((tableOf(it)||{}).k)?16:isCh(it.k)&&(tableOf(it)||{}).k==='otable'?FO_H:isCh(it.k)&&(tableOf(it)||{}).k==='wtable'?Math.round(FT_H*.72):tblH(it.k),left=Math.ceil(c.eatT/c.eatMax*3),d=c.dish;
   parts.push({d:seatKind(it.k)===3?it.x+it.y+2.01:Math.floor(px)+Math.floor(py)+1.01,f:()=>{const m=P(px,py);pxPlate(g,m.x,m.y-hh);for(let i=0;i<left;i++)sushi(g,m.x-3.5+i*3.4,m.y-hh-1.5,d,.24);if(primeD(d))primeSpark(g,m.x,m.y-hh-3,9)}})}
   if(c.st==='inLoo'){parts.push({d:c.x+c.y+.02,f:()=>looPerson(g,c)});continue}
   const seated=c.st==='ivSit'||['wait','eat','dWait','drink'].includes(c.st);
