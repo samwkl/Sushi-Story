@@ -510,6 +510,7 @@ Object.assign(ITEM,{
  jbooth:{n:'翡翠卡位',e:'Jade Booth',v:'booth',cost:45000,seats:4,cm:14,ms:4,pad:'#2f8a6a',tb:'#1e1612',d:'翡翠綠絲絨卡位',de:'A booth in jade-green velvet.'}});
 // one-of-a-kind gifts (uq): never sold or researched, they only arrive through a lucky event and go to storage; otherwise they behave like any other furniture
 Object.assign(ITEM,{
+ magstand:{n:'雜誌架',e:'Magazine Stand',uq:1,cost:3000,ap:12,tip:.08,ms:0,d:'報館送的禮物。放着刊登過你店舖的雜誌，附近客人多付 8%',de:'A gift from the media company, holding the magazines that wrote about you. Nearby guests pay 8% more.'},
  udaruma:{n:'百年達摩',e:'Century Daruma',uq:1,cost:3000,ap:10,tip:.12,ms:0,d:'獨一無二的禮物。福氣滿滿，附近客人多付 12%',de:'A one-of-a-kind gift full of luck. Nearby guests pay 12% more.'},
  ufish:{n:'木雕鯛魚',e:'Carved Sea Bream',uq:1,cost:3000,ap:14,ms:0,d:'獨一無二的禮物。老漁夫親手雕刻，十分有氣氛',de:'A one-of-a-kind gift, carved by an old fisherman. Very atmospheric.'},
  ushell:{n:'夜光寶貝',e:'Glowing Pearl Shell',uq:1,cost:3000,ap:16,ms:0,d:'獨一無二的禮物。來自深海，晚上會發出柔和的光',de:'A one-of-a-kind gift from the deep sea that glows softly.'},
@@ -588,6 +589,7 @@ const GCAT=[
  ['wat','水費煤氣','Water & gas',svgI('<path d="M20 4c6 9 10 14 10 20a10 10 0 0 1-20 0c0-6 4-11 10-20z" fill="#6ec6ee"/><path d="M15 25a5 5 0 0 0 5 5" fill="none" stroke="#fff"/>')]];
 // pictures for the business research
 const RICO={ad_sample:svgI('<ellipse cx="20" cy="27" rx="15" ry="6" fill="#fffaf0"/><rect x="10" y="19" width="8" height="5" rx="2" fill="#fffaf0"/><rect x="10" y="17" width="8" height="3" rx="1" fill="#ff8a5c"/><rect x="22" y="19" width="8" height="5" rx="2" fill="#fffaf0"/><rect x="22" y="17" width="8" height="3" rx="1" fill="#f2c14e"/><path d="M14 17V9M26 17V9" fill="none"/>'),
+ ad_mag:svgI('<rect x="8" y="6" width="24" height="30" rx="2" fill="#e0457b"/><rect x="12" y="9" width="16" height="5" fill="#fffaf0"/><circle cx="20" cy="25" r="7" fill="#ffe27a"/>'),
  ad_paper:svgI('<path d="M6 8h24v24H10a4 4 0 0 1-4-4z" fill="#fffaf0"/><path d="M30 14h4v14a4 4 0 0 1-4 4" fill="#e8dcc4"/><path d="M10 13h16" fill="none"/><rect x="10" y="17" width="8" height="8" fill="#9fdcf5"/><path d="M21 18h5M21 22h5M10 28h16" fill="none"/>'),
  ad_post:svgI('<rect x="11" y="3" width="18" height="34" rx="4" fill="#3a5a8a"/><rect x="14" y="8" width="12" height="22" fill="#dff0ff"/><rect x="16" y="11" width="8" height="7" fill="#ff8a5c" stroke-width="1.200"/><path d="M16 22h8M16 26h5" fill="none" stroke-width="1.400"/>'),
  ad_press:svgI('<rect x="15" y="4" width="10" height="16" rx="5" fill="#8a9298"/><path d="M11 16a9 9 0 0 0 18 0M20 25v8M14 34h12" fill="none"/><path d="M17 9h6M17 13h6" fill="none" stroke-width="1.200"/>'),
@@ -1094,15 +1096,16 @@ const itemOk=k=>{const d=ITEM[k];if(d.seats&&d.xt!=null)return extTot()*2>=d.xt|
 const ADS=[
  {k:'flyer',n:'派傳單',e:'Hand out flyers',c:15,dy:8,g:20,ic:'flyer',d:'請人在街口派傳單，附近的人會多來一點。',de:'Someone hands out flyers at the corner. A few more locals drop by.'},
  {k:'sample',n:'派試食',e:'Free tastings',c:30,dy:12,g:15,s:5,d:'在門口請路人試食。客人會多一點，亦會更喜歡你的壽司。',de:'Passers-by get a free bite at the door. More guests come, and they like your sushi more.'},
- {k:'paper',n:'報紙廣告',e:'Newspaper ad',c:60,dy:20,g:30,ms:1,d:'在本地報紙刊登廣告，全區的人都會看到。',de:'An ad in the local paper. The whole district sees it.'},
+ {k:'mag',n:'雜誌廣告',e:'Magazine ad',c:45,dy:16,g:25,f:.3,d:'在飲食雜誌登一頁廣告。熱度上升，愛吃的讀者會記住你的店。',de:'A page in a food magazine. Heat rises and food lovers remember your shop.'},
+ {k:'paper',n:'報紙廣告',e:'Newspaper ad',c:60,dy:20,g:30,d:'在本地報紙刊登廣告，全區的人都會看到。',de:'An ad in the local paper. The whole district sees it.'},
  {k:'post',n:'社交媒體貼文',e:'Social media post',c:90,dy:16,g:40,ms:1,ic:'sns',d:'請人拍照寫貼文，年輕人會一傳十、十傳百。',de:'Photos and a post online. Young people share it with their friends.'},
- {k:'press',n:'蘿拉的專欄',e:'Lara\'s column',c:40,dy:20,g:25,f:.5,d:'請好朋友蘿拉在專欄介紹你的店。熱度上升，每位客人帶來的人氣亦更多。',de:'Your friend Lara writes about the shop in her column. Heat rises and each guest brings more fame.'},
+ {k:'press',n:'蘿拉的網誌',e:'Lara\'s blog',c:40,dy:20,g:25,f:.5,d:'好朋友蘿拉在網誌介紹你的店。熱度上升，每位客人帶來的人氣亦更多。',de:'Your friend Lara writes about the shop on her blog. Heat rises and each guest brings more fame.'},
  {k:'board',n:'大型廣告牌',e:'Big billboard',c:300,dy:40,g:60,ms:3,d:'在大街租一塊大型廣告牌，整整四個月都有人看到。',de:'A huge billboard on the main road. People see it for four whole months.'}];
 // after a campaign ends, the same one needs three months to work again
 const AD_REST=3*MDAYS;
 const adCost=a=>Math.round(a.c*[1,1.5,2,3,4][Math.min(4,S.shop)]),// paid in research points (bulbs), not money
 
- adOn=k=>!!(S.ads&&S.ads[k]>gDay()),adOk=a=>S.shop>=(a.ms||0)&&(a.k!=='press'||!!S.ivEver),
+ adOn=k=>!!(S.ads&&S.ads[k]>gDay()),adOk=a=>!!S.ivEver&&(a.k==='mag'||a.k==='paper'||a.k==='press'&&!!S.laraHappy),
  adFx=f=>ADS.reduce((s,a)=>s+(adOn(a.k)?(a[f]||0):0),0),
  adWait=k=>!!(S.ads&&S.ads[k]&&!adOn(k)&&S.ads[k]+AD_REST>gDay()),
  adEnd=(k,x=0)=>{const e=S.ads[k]+x-1;return T(`${Math.floor((e-1)/MDAYS)%12+1}月${(e-1)%MDAYS+1}日`,`${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Math.floor((e-1)/MDAYS)%12]} ${(e-1)%MDAYS+1}`)};
@@ -1603,7 +1606,7 @@ function migrate2(){migWood();mdayMig();if(S.trash&&S.trash.length){const old=S.
  for(const s of S.staff.concat(S.cands)){if(!s.ab)continue;if(!s.pt)s.pt=s.owner?{cook:150,serve:140,speed:140,clean:120,mgmt:150}:mkPot(s.ab,20,60);ABK.forEach(k=>s.pt[k]=Math.max(s.pt[k],Math.ceil(s.ab[k]||0)))}}
 // ---- tabs open one by one as the shop grows; someone comes to tell you ----
 const TABOK={ad:()=>!!S.ivEver,mkt:()=>true,deco:()=>S.shop>=1||(S.ext||0)>=1||S.items.filter(i=>!ITEM[i.k].wall).length>=9||(S.store||[]).length>0,goal:()=>(S.hist||[]).length>=1,ach:()=>(S.hist||[]).length>=1,ana:()=>(S.hist||[]).length>=1,fr:()=>(S.shop>=4&&(S.ext||0)>=4)||S.plates>0||S.fr>0,reg:()=>REG.some(r=>regSt(r).u)};
-function applyTabs(){let ch=0;document.querySelectorAll('#tabs button').forEach(b=>{const h=!S.tabs[b.dataset.t];if(b.hidden!==h){b.hidden=h;ch=1}});return ch}
+function applyTabs(){let ch=0;if(S.tabs.ad&&!S.ivEver)S.tabs.ad=0;document.querySelectorAll('#tabs button').forEach(b=>{const h=!S.tabs[b.dataset.t];if(b.hidden!==h){b.hidden=h;ch=1}});return ch}
 // the accountant only explains the first month report once; after that the report just pops up
 function checkTabs(){if(S.tut<99)return;let n=0;for(const k in TABOK)if(!S.tabs[k]&&TABOK[k]()){S.tabs[k]=1;n=1;if(k==='ach'||k==='ana'||k==='goal'&&S.acc)continue;if(k==='goal')S.acc=1;tabNews(k)}if(applyTabs()||n)fitView()}
 function tabNews(k){const tn=T(...EN_TXT.tabs[k]),M={
@@ -1854,7 +1857,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/22 16:59';
+const GAMEV='v238',BUILD='12/22 17:08';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2467,6 +2470,7 @@ for(const [id,ch,zh,en,age,lk,why,dream] of [
  [14,10,'富家子弟、遊手好閒','Living at leisure on family money',27,['m'],['像個大孩子一樣，閒着沒事就來這裏坐坐，對每個人都很友善','a big kid at heart with nothing to do, they drop by and are friendly to everyone'],['沒有甚麼大志，只想每天過得舒舒服服','no great ambition, just a comfortable day every day']],
  [0,11,'火車司機','Train driver',45,['m'],['末班列車到站後，只有這裏還亮着燈','this is the only light still on after the last train'],['駕駛列車帶家人作一次長途旅行','take their family on a long trip on a train they drive themselves']]]){
  const [n,ne]=CHN[ch];Object.assign(CASTS.home[id],{ch,n,ne,full:n,fe:ne,nick:0,kz:0,zh,en,age,lk,why,dream})}
+{const [n,ne]=CHN[12];Object.assign(CASTS.home[17],{ch:12,u:'v',n,ne,full:n,fe:ne,nick:0,kz:0,zh:'報館記者',en:'Newspaper reporter',age:27,lk:['f'],why:['訪問那天嘗過以後，一直忘不了這裏的味道','they have not forgotten the taste since the day of the interview'],dream:['寫一本關於街頭美食的書','write a book about street food']})}
 const artReg=ch=>CASTS.home.find(r=>r.ch===ch);
 const noArt=o=>!o.mary&&!o.kind&&!o.staff&&o.body!=='#5f7588'&&(o.ch==null||o.ch<0);
 function blankIc(g,w,h){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,h);const u=Math.min(w,h),x=w/2,y=(h-u)/2;g.fillStyle='#bdb5a4';g.beginPath();g.arc(x,y+u*.38,u*.22,0,7);g.fill();g.beginPath();g.ellipse(x,y+u,u*.38,u*.36,0,Math.PI,0);g.fill();g.fillStyle='#fff';g.font='900 '+Math.round(u*.28)+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('?',x,y+u*.39);g.restore()}
@@ -2548,9 +2552,11 @@ function regStar(g,x,y,c){const R=c.star?6.5:5;pxo(g,x,y-68+Math.sin(clock*3)*2,
  for(let i=0;i<3;i++){const a=clock*2+i*2.1,px=x+Math.cos(a)*15,py=y-24+Math.sin(a)*8,s=1.5+Math.sin(clock*6+i)*1;if(s>.6){g.fillStyle='#fff6c8';g.fillRect(px-s,py-.5,2*s,1);g.fillRect(px-.5,py-s,1,2*s)}}}
 // who walks in: unlocked regulars (fewer of them after a move), plus a few not-yet-regular guests who keep coming back
 function pickReg(){const busy=new Set(cust.filter(x=>!x.gone&&x.reg!=null).map(x=>x.reg)),uch=chUsed();for(const r of REG)if(r.ch!=null&&uch.has(r.ch))busy.add(r.id);
+ for(const r of REG)if(r.ch===12&&!S.laraHappy)busy.add(r.id);
  const un=REG.filter(r=>r.ch>=0&&regSt(r).u&&r.st<=S.shop&&!busy.has(r.id));// nobody without their own pixel art walks in
  const pool=REG.filter(r=>r.ch>=0&&(r.u==='v'||r.u==='c')&&r.st<=S.shop&&!regSt(r).u).sort((a,b)=>((b.ch!=null)-(a.ch!=null))||((b.st===S.shop)-(a.st===S.shop))||((regSt(b).v||0)-(regSt(a).v||0))||a.id-b.id).slice(0,3).filter(r=>!busy.has(r.id));
- const w=[...un.map(r=>[r,r.st===S.shop?2:.8]),...pool.map(r=>[r,r.st===S.shop?2.5:1.5])];if(!w.length)return null;
+ const w=[...un.map(r=>[r,r.st===S.shop?2:.8]),...pool.map(r=>[r,r.st===S.shop?2.5:1.5])];
+ const la=S.laraHappy&&REG.find(r=>r.ch===12);if(la&&!regSt(la).u&&!busy.has(la.id)&&!pool.includes(la))w.push([la,3]);if(!w.length)return null;
  let x=Math.random()*w.reduce((a,b)=>a+b[1],0);for(const [r,v] of w)if((x-=v)<=0)return r;return w[w.length-1][0]}
 function lockedReg(type){const l=REG.filter(r=>r.ch>=0&&r.u===type&&r.st<=S.shop&&!regSt(r).u);return l.length?pick(l):null}
 // visits are counted quietly; no pop-up until the story
@@ -2774,7 +2780,7 @@ const shopN=()=>S.sname||NM(SH());
 const MAGS=[['食在街坊','Local Eats'],['味覺週刊','Taste Weekly'],['城市食譜','City Plates'],['美食探索','Food Explorer']];
 const ccost=b=>Math.round(b*(1+S.shop*2.5)/10)*10;
 const CHOICES=[
- {ok:()=>true,ic:'📰',t:['雜誌採訪邀請','Magazine interview request'],
+ {ok:()=>false,ic:'📰',t:['雜誌採訪邀請','Magazine interview request'],
   who:()=>{curMag=pick(MAGS);return who('reporter',{n:T(`《${curMag[0]}》記者蘿拉`,`Lara, ${curMag[1]} reporter`)})},
   b:()=>{const m=curMag;return T(`你好！我是《${m[0]}》的記者。聽聞「${shopN()}」的壽司很出名，我們希望為貴店製作一個專題報道。請問老闆方便接受訪問嗎？`,`Hello! I'm a reporter from "${m[1]}". We hear the sushi at ${shopN()} is famous, and we'd love to run a feature on your shop. Would you be free for an interview?`)},
   hint:()=>T('接受：可能提升人氣，記者或會成為熟客｜拒絕：沒有變化','Accept: may raise fame, and the reporter may become a regular · Decline: nothing changes'),
@@ -2845,7 +2851,7 @@ const IVQ={
  eTeam:['您很看重夥伴。生意好的時候，您會怎樣回報他們？','You value your team. When business is good, how will you repay them?',[['加薪，也給他們休息的日子。','Better pay, and proper days off.',12,'people','team'],['請大家好好吃一頓。','A good dinner for everyone.',5,'heart'],['有工作做，已經是回報。','Having a job is reward enough.',-8,'money','staffLow']]],
  eTeach:['有年輕人聽說您在受訪，跑來想跟您學師。您收嗎？','A youngster heard about the interview and wants to train under you. Will you take them?',[['收。由洗米學起。','Yes. We start with washing rice.',12,'heart','teach'],['先試一個月看看。','Let us try for a month.',5,'people'],['我沒有時間教人。','I have no time to teach.',-8,'pride']]],
  end:['最後，您將來有甚麼計劃？','Finally, what are your plans for the future?',[['繼續把店做好，讓更多人認識壽司的好。','Keep improving the shop so more people can enjoy good sushi.',12,'heart'],['想把店面再擴大一點。','I would like to make the shop a little bigger.',5,'money','grow'],['賺夠了就收工退休。','Earn enough, then retire.',-8,'money','sell']]]};
-const IV_N=8,IVECHO={eLove:'love',eMoney:'money',eBoast:'boast',eCold:'cold',eLow:'staffLow',eTeam:'team',eTeach:'teach'};
+const IV_HAPPY=70,IV_N=8,IVECHO={eLove:'love',eMoney:'money',eBoast:'boast',eCold:'cold',eLow:'staffLow',eTeam:'team',eTeach:'teach'};
 // what each remembered flag does once the article is out: [fame share, heat, zh, en]
 const BFLY={love:[.04,4,'讀者說您是真心喜歡壽司的人，有人特地從遠處來吃。','Readers say you truly love sushi. Some travel far to eat here.'],
  team:[.03,4,'員工看到報道很高興，招呼客人特別熱情。','Your team loved the article and greets guests warmly.'],
@@ -2867,7 +2873,7 @@ function ivAsk(){S.ivNext=gDay()+MDAYS;
   [{t:T('同意採訪','Accept'),fn:()=>{S.iv={at:gDay()+10};log(T('已答應記者採訪，10 日後到店。','You agreed to an interview in 10 days.'));save()}},{t:T('遲些再說','Some other time'),ghost:1}])}
 function ivDay(){if(quiet())return;const free=!ivRun&&!S.buyout&&!S.tour&&!$('#modal').classList.contains('on');
  if(S.bfly&&free&&gDay()>=S.bfly.at){ivRipple();return}
- if(S.ivEver){if(free)laraTalk();return}
+ if(S.ivEver){if(free&&S.laraHappy)laraTalk();return}
  if(S.iv){if(free&&gDay()>=S.iv.at&&!cust.some(c=>c.critic&&!c.gone))ivStart();return}
  if(free&&gDay()>6*MDAYS&&gDay()>=(S.ivNext||0)&&S.tut===99&&S.life.served>=60)ivAsk()}
 // some days after the article: what the player said comes back
@@ -2998,17 +3004,20 @@ function ivQ(n,bar,d){const R=ivRun;if(!R)return;if(n>=IV_N){ivDone(bar);return}
  const id=R.qs[n]||(R.qs[n]=ivPick(R,n)),q=IVQ[id],ord=R.ord[n]||(R.ord[n]=[0,1,2].sort(()=>Math.random()-.5)),prev=R.shown==null?bar:R.shown;R.shown=bar;
  const back=IVECHO[id]?`<div style="margin:3px 0 0;font-size:12.5px;color:#a8431f">${BUTTERFLY}${T('你剛才說過的話，有回響了！','Something you said has come back!')}</div>`:'';
  ivFull(`<div style="display:flex;justify-content:space-between"><b>${T(`第 ${n+1}／${IV_N} 題`,`Question ${n+1} of ${IV_N}`)}</b><span>${T('熱度','Heat')} ${Math.round(bar)}%${d?` （${d>0?'+':'−'}${Math.abs(d)}）`:''}</span></div>${back}<div class="ivbar" style="margin:4px 0 0"><i style="width:${Math.round(prev)}%"></i></div>`,ivScene(R.lay[n],T(q[0],q[1])),
-  ord.map(i=>({t:T(q[2][i][0],q[2][i][1]),ghost:1,fn:()=>{const a=q[2][i];R.tags[a[3]]=(R.tags[a[3]]||0)+1;if(a[4]&&!R.flags.includes(a[4]))R.flags.push(a[4]);ivReact(n,bar,i,T(a[0],a[1]))}})),3);
+  ord.map(i=>({t:T(q[2][i][0],q[2][i][1]),ghost:1,fn:()=>{const a=q[2][i];if(i===0)R.top=(R.top||0)+1;R.tags[a[3]]=(R.tags[a[3]]||0)+1;if(a[4]&&!R.flags.includes(a[4]))R.flags.push(a[4]);ivReact(n,bar,i,T(a[0],a[1]))}})),3);
  setTimeout(()=>{const e=document.querySelector('#cs .ivbar i');if(e)e.style.width=Math.round(bar)+'%'},60)}
 // the end of the interview: a headline, then Lara becomes a friend, and Ads and the heat bar open
 function ivDone(bar){const R=ivRun;if(!R)return;
  const top=Object.keys(R.tags||{}).sort((a,b)=>R.tags[b]-R.tags[a])[0]||'heart',hd=IVHEAD[top],f=Math.max(5,Math.round(S.fame*bar/100*.08));
- S.ivEver=1;S.tabs.ad=1;applyTabs();fitView();S.trend=bar>=100?100:Math.round(45+bar*.45);if(bar>=100)S.ivHold=gDay()+20;boost(f,0);
+ S.ivEver=1;S.laraHappy=bar>=IV_HAPPY?1:0;S.tabs.ad=1;applyTabs();fitView();S.trend=bar>=100?100:Math.round(45+bar*.45);if(bar>=100)S.ivHold=gDay()+20;boost(f,0);
+ const perfect=(R.top||0)>=IV_N&&!(S.uq||[]).includes('magstand');if(perfect){(S.uq=S.uq||[]).push('magstand');(S.store=S.store||[]).push({k:'magstand',l:1,r:1})}
+ const got=[T('「廣告」頁：雜誌廣告、報紙廣告','"Ads" tab: magazine and newspaper ads'),S.laraHappy&&T('蘿拉很開心：廣告多了「蘿拉的網誌」','Lara is happy: "Lara\'s blog" joins your ads'),perfect&&T('報館很欣賞你的店：送你一個「雜誌架」（在「建設」的「倉庫」）','The media company loves your shop: a "Magazine Stand" is yours (in Storage under "Shop")')].filter(Boolean);
  const list=(R.flags||[]).slice().sort((a,b)=>Math.abs(BFLY[b][1])-Math.abs(BFLY[a][1])).slice(0,3);if(list.length)S.bfly={at:gDay()+12,list};
  R.ph='end';ivOwnerBack(R);leave(R.rep);leave(R.cam);R.shown=null;save();
  const tx=bar>=80?T('太精彩了！這一篇一定很受歡迎。','Wonderful! This one will be popular.'):bar>=45?T('訪問很順利，謝謝你。','That went well. Thank you.'):T('有些回答很直接……我會如實寫。','Some answers were blunt… I will write them as they were.');
- modal(`<div class="ds" style="margin:0 0 6px"><b>${T('熱度','Heat')} ${Math.round(bar)}%</b></div><div class="ivbar"><i style="width:${Math.round(bar)}%"></i></div>${ivPanel(tx)}<p style="border:3px solid #111;background:#fff;color:#111;padding:8px;margin:8px 0;text-align:center"><b>${T(hd[0],hd[1])}</b></p><p class="ds" style="display:flex;gap:12px;justify-content:center"><span>${IC.star}+${f}</span><span>${IC.flame}${Math.round(S.trend)}%</span></p>`,[{t:T('好的','OK'),fn:laraFriend}]);heatAt=0;heatSeen=-1;heatBar()}
-function laraFriend(){modal(`${spkBlock(who('reporter'))}<p class="bub">${T('老闆，我訪問過很多人，很少見到這樣認真做店的。我很欣賞你，也很尊重你，以後我們就是朋友了！需要宣傳的時候，到「廣告」找我，我在專欄幫你寫，讓人氣和熱度都升起來。','Boss, I have interviewed many people and rarely meet one who runs a shop this seriously. I respect that. We are friends now! When you need publicity, find me in "Ads". My column will lift your fame and heat.')}</p>`,[{t:T('多謝你，蘿拉','Thank you, Lara')}])}
+ modal(`<div class="ds" style="margin:0 0 6px"><b>${T('熱度','Heat')} ${Math.round(bar)}%</b></div><div class="ivbar"><i style="width:${Math.round(bar)}%"></i></div>${ivPanel(tx)}<p style="border:3px solid #111;background:#fff;color:#111;padding:8px;margin:8px 0;text-align:center"><b>${T(hd[0],hd[1])}</b></p><div style="margin:0 0 8px;font-size:13.5px;line-height:1.7">${got.map(x=>'・'+x).join('<br>')}</div><p class="ds" style="display:flex;gap:12px;justify-content:center"><span>${IC.star}+${f}</span><span>${IC.flame}${Math.round(S.trend)}%</span></p>`,[{t:T('好的','OK'),fn:laraFriend}]);heatAt=0;heatSeen=-1;heatBar()}
+function laraFriend(){const tx=S.laraHappy?T('老闆，我訪問過很多人，很少見到這樣認真做店的。我很欣賞你，以後我們就是朋友了！想宣傳的話，到「廣告」頁，雜誌、報紙之外，我的網誌也可以幫你寫。有空我會過來吃壽司！','Boss, I rarely meet someone who runs a shop this seriously. We are friends now! In "Ads" you have magazines and newspapers, and my blog too. I will drop by for sushi!'):T('老闆，稿件我交了。之後想宣傳的話，到「廣告」頁，可以登雜誌或報紙廣告。','Boss, I have filed the story. When you want publicity, the "Ads" tab has magazine and newspaper ads.');
+ modal(`${spkBlock(who('reporter'))}<p class="bub">${tx}</p>`,[{t:S.laraHappy?T('多謝你，蘿拉','Thank you, Lara'):T('知道了','Got it')}])}
 function camPic(g,x,y){pxo(g,x,y-30,'cam',20,20,t=>{t.fillStyle='#3a3a42';t.fillRect(-7,-4,14,10);t.fillRect(-3,-7,6,3);ell(t,0,1,3.4,3.4,'#9fdcf5')})}
 function ivSeat(free,opt){const p=opt.iv==='cam'?opt.near:(chefs.find(a=>a.s&&a.s.owner)||chefs[0]||{x:0,y:0});return free.slice().sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0]}
 function looPerson(g,c){const t=c.looIt;if(!t)return;const q=P(t.x+.5,t.y+.5),lg=looC.getContext('2d'),sg=looS.getContext('2d');lg.setTransform(1,0,0,1,0,0);lg.clearRect(0,0,100,110);
@@ -4034,6 +4043,8 @@ function itemParts(g,it,tm){
    if(X&&!Y){if(A[3])draw(0,0,.5);draw(1,0,1);if(A[1])draw(0,.5,1)}
    else if(Y&&!X){if(A[2])draw(1,0,.5);draw(0,0,1);if(A[0])draw(1,.5,1)}
    else{if(A[2])draw(1,0,.5);if(A[3])draw(0,0,.5);if(A[0])draw(1,.5,1);if(A[1])draw(0,.5,1)}})}
+ else if(k==='magstand')add(b,()=>{shadow(14,7);const x=c.x,y=c.y;rr(g,x-14,y-42,3,42,1,'#5a3a22',1);rr(g,x+11,y-42,3,42,1,'#5a3a22',1);rr(g,x-13,y-44,26,5,2,'#8a5a2b',1);
+  for(const [yy,cs] of [[-38,['#e0457b','#3fa3d8','#ffd65a']],[-25,['#54c04a','#f26b2a','#8e5ad0']],[-12,['#3fa3d8','#e0457b','#f2f2f2']]]){cs.forEach((col,i)=>{rr(g,x-11+i*7.6,y+yy,6.6,9,1,col,.8);g.fillStyle='#fff';g.fillRect(x-9.6+i*7.6,y+yy+2,3.8,1.6)});rr(g,x-13,y+yy+8,26,3.4,1,'#a0703c',.9)}})
  else if(k==='lantern')add(b,()=>{shadow(12,6);const gl=g.createRadialGradient(c.x,c.y-40,3,c.x,c.y-40,40);gl.addColorStop(0,'rgba(255,180,90,.45)');gl.addColorStop(1,'rgba(255,180,90,0)');g.fillStyle=gl;g.fillRect(c.x-40,c.y-80,80,80);
   cyl(g,c.x,c.y,7,0,3,'#4a3424','#2e1c10');rr(g,c.x-1.5,c.y-28,3,26,1,'#4a3424',1);rr(g,c.x-8,c.y-28,16,3,1,'#4a3424',1);
   ell(g,c.x,c.y-42,11,14,V.c1||'#d62828',1.2);g.strokeStyle='rgba(90,0,0,.35)';g.lineWidth=1;for(let i=-2;i<=2;i++){const yy=c.y-42+i*4.5,w=11*Math.sqrt(1-(i*4.5/14)**2);g.beginPath();g.moveTo(c.x-w,yy);g.quadraticCurveTo(c.x,yy+2,c.x+w,yy);g.stroke()}
@@ -5984,7 +5995,7 @@ function testAct(k){const closeP=()=>$('#modal').classList.remove('on');let msg=
  if(k==='buyNow'){const r=lockedReg('s')||REG.find(r=>r.u==='s'&&r.ch>=0);if(!r)return;S.buyout={reg:r.id,wait:0,on:1};msg=T('今日由'+r.n+'包場','Buy-out by '+r.ne)}
  if(k==='critic'){critic=true;spawn()}
  if(k==='news')newsEvent();
- if(k==='tabsAll'){for(const t of ['ad','build','deco','menu','mkt','staff','res','goal','fr','reg','ach','rv'])S.tabs[t]=1;applyTabs()}
+ if(k==='tabsAll'){S.ivEver=1;for(const t of ['ad','build','deco','menu','mkt','staff','res','goal','fr','reg','ach','rv'])S.tabs[t]=1;applyTabs()}
  if(k==='gdReset'){S.fg={s125:1};S.gOn=0;msg=T('新功能教學會在條件達成時再次出現','Guides will appear again when their conditions are met')}
  if(k==='ivAsk'){S.ivEver=0;S.iv=null;closeP();ivAsk();return}
  if(k==='ivGo'){S.ivEver=0;S.tabs.ad=0;applyTabs();if(S.fg)delete S.fg.heat;closeP();ivRun=null;S.iv={at:gDay()};ivStart();return}
@@ -5993,7 +6004,7 @@ function testAct(k){const closeP=()=>$('#modal').classList.remove('on');let msg=
  if(k==='extReady'&&extTot()<EXTMAX){const x=extInfo();S.noCap=0;S.fame=Math.max(S.fame,x.fame);S._fp=S.fame;S.extAt=mIdx()-9;S.extSv=S.life.served-50*x.n;S.money+=x.cost;msg=T('已滿足條件，座位不足請自行擺放','Requirements met; place more seats yourself if the seat rule is not met')}
  if(k==='skills'){const ks=Object.keys(SKL);S.staff.filter(s=>!s.owner).forEach((s,i)=>{const f=ks.filter(k=>skFit(s,k));s.sk=f[i%f.length]});msg=S.staff.some(s=>!s.owner)?T('已分配技能','Skills given'):T('請先聘請員工','Hire someone first')}
  if(k==='achAll'){S.achR=S.achR||{};ACH.forEach(a=>{if(!S.ach[a[0]])S.achR[a[0]]=1});S.tabs.ach=1;applyTabs()}
- if(k==='heatLow'){S.tabs.ad=1;applyTabs();S.trend=30;S.heatTalk=0;S.heatWarn=0}
+ if(k==='heatLow'){S.ivEver=1;S.tabs.ad=1;applyTabs();S.trend=30;S.heatTalk=0;S.heatWarn=0}
  if(k==='day10'){closeP();for(let i=0;i<10;i++)newDay();save();render();return}
  if(k==='reg'){regPend=true;spawn()}
  if(k==='regU'){const l=REG.filter(r=>r.st<=S.shop&&!regSt(r).u);if(l.length){closeP();unlockReg(pick(l),pick(['v','m','c']),sName(S.staff[0]));return}}
