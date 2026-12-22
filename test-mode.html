@@ -1865,7 +1865,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/23 00:03';
+const GAMEV='v238',BUILD='12/23 00:06';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3666,7 +3666,7 @@ const NEWC={7:{p:'char8_',w:{1:[51.5,87],7:[52.5,87],5:[52,88.5],3:[52,88.5]},e:
  8:{p:'char9_',w:{1:[50,79],7:[50,79],5:[49,80],3:[51,80]},e:{1:[52,80],7:[48,80],5:[46.5,78],3:[53.5,78]},h:{1:[52.5,80],7:[47.5,80],5:[46,80],3:[54,80]}},
  9:{p:'char10_',w:{1:[50.5,81.5],7:[49.5,81.5],5:[49,80.5],3:[51,80.5]},e:{1:[53,84],7:[47,84],5:[46,81],3:[54,81]},h:{1:[52,83],7:[48,83],5:[44,82],3:[56,82]}},
  10:{p:'char11_',w:{1:[49.5,79.5],7:[50.5,79.5],5:[49,80],3:[51,80]},e:{1:[46,81],7:[48,81],5:[44,79],3:[56,79]},h:{1:[51.5,80],7:[48.5,80],5:[45,80],3:[55,80]}},
- 11:{p:'char12_',w:{1:[51.5,83],7:[49.5,83],5:[49.5,85.5],3:[51.5,85.5]},e:{1:[53,80],7:[48,80],5:[44,78],3:[52,78]},h:{1:[52,83.5],7:[49,83.5],5:[47,83.5],3:[54,83.5]}},
+ 11:{p:'char12_',w:{1:[51.5,83],7:[49.5,83],5:[49.5,85.5],3:[51.5,85.5]},e:{1:[53,75],7:[48,75],5:[44,74],3:[52,74]},h:{1:[52,83.5],7:[49,83.5],5:[47,83.5],3:[54,83.5]}},
  12:{p:'char13_',w:{1:[56,85.5],7:[56,85.5],5:[56,86.5],3:[56,86]},e:{1:[58,86],7:[54,86],5:[50,86],3:[62,86]}},
  15:{p:'char16_',w:{1:[50.5,81.5],7:[50,80],5:[50,81],3:[50.5,81]}}};
 // Stephen the photographer: walking, and filming from a tripod (one picture per direction) while the boss is interviewed
@@ -4200,11 +4200,14 @@ function buildBg(){
  {const im=g.getImageData(0,0,c.width,c.height),a=im.data;for(let i=0;i<a.length;i+=4){a[i+3]=a[i+3]>110?255:0;a[i]=Math.min(255,Math.round(a[i]/14)*14);a[i+1]=Math.min(255,Math.round(a[i+1]/14)*14);a[i+2]=Math.min(255,Math.round(a[i+2]/14)*14)}g.putImageData(im,0,0)}
  c.box=b;c.sc=sc;c.key=bgKey();return c;
 }
-// the way in is marked by a carpet laid across the threshold: no door, no posts
-function doorMat(g){const D=DOOR(),at=(u,v)=>{const q=D.s?P(D.x+v,D.y+u):P(D.x+u,D.y+v);return[q.x,q.y]},end=(D.s?COLS()-D.x:ROWS()-D.y)+.3,
-  box=(i,c)=>poly(g,[at(.08+i,.12+i),at(.92-i,.12+i),at(.92-i,end-i),at(.08+i,end-i)],c,1);
- box(0,'#3a1c14');box(.04,'#e7c46a');box(.09,'#a63a2e');box(.17,'#8c2f27');
- for(let k=0;k<3;k++){const v=.12+(end-.12)*(k+1)/4;poly(g,[at(.3,v),at(.5,v-.1),at(.7,v),at(.5,v+.1)],'#e7c46a',1)}}
+// the way in is marked by a pixel-art carpet laid across the threshold (no door, no posts), painted in 2px blocks so its slanted edges step like the sprites
+function doorMat(g){const D=DOOR(),end=(D.s?COLS()-D.x:ROWS()-D.y)+.3,v0=.1,v1=end,um=.5,vm=(v0+v1)/2,uh=.42,vh=(v1-v0)/2,
+  at=(u,v)=>D.s?P(D.x+v,D.y+u):P(D.x+u,D.y+v),C=[at(um-uh,v0),at(um+uh,v0),at(um+uh,v1),at(um-uh,v1)],X=C.map(p=>p.x),Y=C.map(p=>p.y);
+ for(let py=Math.floor(Math.min(...Y)/2)*2;py<Math.max(...Y);py+=2)for(let px=Math.floor(Math.min(...X)/2)*2;px<Math.max(...X);px+=2){
+  const a=(px+1-OX)/HW,b=(py+1-OY)/HH,x=(a+b)/2,y=(b-a)/2,u=D.s?y-D.y:x-D.x,v=D.s?x-D.x:y-D.y,du=uh-Math.abs(u-um),dv=vh-Math.abs(v-vm),e=Math.min(du,dv);if(e<0)continue;
+  let c=e<.05?'#3a1c14':e<.1?'#e7c46a':e<.15?'#8c2f27':'#a63a2e';
+  if(e>=.15)for(let k=1;k<=3;k++)if(Math.abs(u-um)/.2+Math.abs(v-v0-(v1-v0)*k/4)/.12<1)c='#e7c46a';
+  g.fillStyle=c;g.fillRect(px,py,2,2)}}
 const bgKey=()=>S.floor+S.wall+S.shop+'/'+(S.ext||0)+'/'+DOOR().x+','+DOOR().y;
 // ---- the street around the shop (cached like the room background) ----
 let streetC=null,LG=null;
