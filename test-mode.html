@@ -230,8 +230,8 @@ h3{margin:16px 0 4px;font-size:17px}
 .coach .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.coach .acts button{border:0;border-radius:10px;padding:7px 12px;font:inherit;font-weight:900;background:var(--salmon);color:#fff;cursor:pointer}.coach .acts button.gh{background:#e8dcc4;color:#2a1d14}
 .coach .cnav{display:flex;align-items:center;gap:8px;margin-top:4px}.coach .cnav .cst{margin:0}.coach .cnav button,.lnav button{min-width:40px;min-height:34px;padding:2px 10px;background:#fff;color:#111;border:3px solid #111;font:inherit;font-weight:900;cursor:pointer}.coach .cnav button:disabled,.lnav button:disabled{opacity:.3}.lnav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px;font-weight:800}.lnav button{min-width:64px;min-height:44px;font-size:18px}.lnav button.go{background:#ffd37a;font-size:15px}
 .coach .x{position:absolute;right:6px;top:4px;border:0;background:none;font:inherit;font-size:12px;color:#8a7a6a;cursor:pointer;text-decoration:underline}
-body.tuton .toast{top:calc(env(safe-area-inset-top) + 260px)}
-.coach{transition:top .18s ease}#app:has(.sheet.on) .coach{top:calc(env(safe-area-inset-top) + 80px);padding:7px 10px}#app:has(.sheet.on) .coach p{font-size:14px;line-height:1.38;margin-top:1px}#app:has(.sheet.on) .coach canvas{width:50px;height:50px}#app:has(.sheet.on) .coach .acts{margin-top:5px}#app:has(.sheet.on) .coach .acts button{padding:6px 12px}#app:has(.sheet.on) .coach .cst{margin-top:2px}#app:has(.sheet.on) .coach .x{top:5px;right:8px;padding:0;min-width:0;min-height:0;line-height:1.3}#app:has(.sheet.on) .coach .acts:not(:has(.gh))+.cst{margin-top:-24px;margin-bottom:6px;pointer-events:none}
+body.tuton .toast{top:var(--cb,calc(env(safe-area-inset-top) + 260px))}
+#app:has(.sheet.on) .coach{top:calc(env(safe-area-inset-top) + 80px);padding:7px 10px}#app:has(.sheet.on) .coach p{font-size:14px;line-height:1.38;margin-top:1px}#app:has(.sheet.on) .coach canvas{width:50px;height:50px}#app:has(.sheet.on) .coach .acts{margin-top:5px}#app:has(.sheet.on) .coach .acts button{padding:6px 12px}#app:has(.sheet.on) .coach .cst{margin-top:2px}#app:has(.sheet.on) .coach .x{top:5px;right:8px;padding:0;min-width:0;min-height:0;line-height:1.3}#app:has(.sheet.on) .coach .acts:not(:has(.gh))+.cst{margin-top:-24px;margin-bottom:6px;pointer-events:none}
 body.tuton #app{--sh:min(58%,560px,calc(100% - var(--bot) - env(safe-area-inset-top) - 85px - var(--ch,0px)))}
 .tutgl{position:relative;animation:tutgl 1s ease-in-out infinite;outline:4px solid #f2a33a;outline-offset:2px;z-index:7}
 @keyframes tutgl{50%{outline-color:rgba(242,163,58,.25);box-shadow:0 0 0 8px rgba(242,163,58,.35)}}
@@ -1102,8 +1102,8 @@ const ADS=[
  {k:'post',n:'社交媒體貼文',e:'Social media post',c:90,dy:16,g:40,ms:1,ic:'sns',d:'請人拍照寫貼文，年輕人會一傳十、十傳百。',de:'Photos and a post online. Young people share it with their friends.'},
  {k:'press',n:'蘿拉的網誌',e:'Lara\'s blog',c:40,dy:20,g:25,f:.5,d:'好朋友蘿拉在網誌介紹你的店。熱度上升，每位客人帶來的人氣亦更多。',de:'Your friend Lara writes about the shop on her blog. Heat rises and each guest brings more fame.'},
  {k:'board',n:'大型廣告牌',e:'Big billboard',c:300,dy:40,g:60,ms:3,d:'在大街租一塊大型廣告牌，整整四個月都有人看到。',de:'A huge billboard on the main road. People see it for four whole months.'}];
-// after a campaign ends, the same one needs three months to work again
-const AD_REST=3*MDAYS;
+// after a campaign ends, the same one needs two months to work again
+const AD_REST=2*MDAYS;
 const adCost=a=>Math.round(a.c*[1,1.5,2,3,4][Math.min(4,S.shop)]),// money for ads with yen:1, research points (bulbs) for Lara's blog
 
  adOn=k=>!!(S.ads&&S.ads[k]>gDay()),adOk=a=>!!S.ivEver&&(a.k==='mag'||a.k==='paper'||a.k==='press'&&!!S.laraBlog),
@@ -1862,7 +1862,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/22 23:46';
+const GAMEV='v238',BUILD='12/22 23:50';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4810,7 +4810,7 @@ function render(){
    h+=`<div class="row ${(ok&&ing)||done?'':'lock'}">${rcat==='biz'?`<div class="supic rico">${RICO[r.k.startsWith('slot')?'slot':r.k]||''}</div>`:`<canvas width="96" height="96" data-${dish?'dish':rcat==='drink'?'drink':'item'}="${r.k.slice(2)}"></canvas>`}<div><div class="nm">${NM(r)}</div><div class="ds">${DS(r)}</div>${!ok&&!done?resWhy(r):''}${dish&&!done?`<div class="ds">${dishIng(r.k.slice(2)).map(i=>ingChip(i,1)).join('')}${ing?'':`<span class="unl">🔒 ${T('缺少食材：','Missing: ')}${dishIng(r.k.slice(2)).filter(i=>!haveIng(i)).map(i=>{const s=SUP.find(s=>s.ings.includes(i));return ingName(i)+T(`（${s.n}）`,` (${s.e})`)}).join(T('、',', '))}${T('，到「市場」與供應商合作後解鎖',' — sign them at "Market" to unlock')}</span>`}</div>`:''}</div>${done?`<span class="done">${T('完成','Done')}</span>`:ok&&ing?`<button class="btn alt" data-act="res" data-k="${r.k}" data-rp="${resC(r)}">${IC.bulb}${resC(r)}</button>`:`<span class="ds">${!ing?T('缺少食材','Need items'):''}</span>`}</div>`}
  }
  if(tab==='ad'){
-  h+=`<div class="ds">${T('每個宣傳活動都會維持一段日子，期間熱度上升。雜誌和報紙廣告用資金支付。不同的活動可以同時進行，效果會疊加；同一個活動結束後，要等三個月才可以再做。店舖越大，費用亦越高。','Each campaign runs for a number of days and raises the heat. Magazine and newspaper ads are paid with money. Different campaigns can run at once and add up; once one ends, it can be run again after three months. Bigger shops pay more.')}</div>`;
+  h+=`<div class="ds">${T('每個宣傳活動都會維持一段日子，期間熱度上升。雜誌和報紙廣告用資金支付。不同的活動可以同時進行，效果會疊加；同一個活動結束後，要等兩個月才可以再做。店舖越大，費用亦越高。','Each campaign runs for a number of days and raises the heat. Magazine and newspaper ads are paid with money. Different campaigns can run at once and add up; once one ends, it can be run again after two months. Bigger shops pay more.')}</div>`;
   for(const a of ADS){if(!adOk(a))continue;const on=adOn(a.k),wt=adWait(a.k),c=adCost(a),fx=[a.g?T(`熱度慢慢上升 ${a.g}%，期間不下跌`,`heat slowly rises by ${a.g}%, and it holds meanwhile`):'',a.s?T('客人更滿意','happier guests'):'',a.f?T('人氣增加更多','more fame'):''].filter(Boolean).join(T('｜',' · '));
    h+=`<div class="row ${on?'adon':''}"><div class="supic rico">${RICO['ad_'+a.k]||RICO[a.ic]||''}</div><div><div class="nm">${NM(a)}</div><div class="ds">${DS(a)}</div><div class="ds"><b>${fx}</b>${T(`｜維持 ${a.dy} 日`,` · lasts ${a.dy} days`)}</div>${on?`<div class="ds adst">${T(`宣傳中，到 ${adEnd(a.k)} 結束`,`Running until ${adEnd(a.k)}`)}</div>`:wt?`<div class="ds">${T(`效果已過，${adEnd(a.k,AD_REST)}之後可以再做`,`Over. Can run again after ${adEnd(a.k,AD_REST)}`)}</div>`:''}</div>${on?`<span class="done">${T('進行中','Running')}</span>`:wt?`<span class="done">${T('休息中','Resting')}</span>`:btn('ad',a.yen?`¥${fmt(c)}`:`${IC.bulb}${fmt(c)}`,a.yen?c:null,a.yen?`data-k="${a.k}"`:`data-k="${a.k}" data-rp="${c}"`)}</div>`}
   if(pmOpen())h+=pmHtml()}
@@ -4940,6 +4940,8 @@ function tutEnd(){tutRv=null;if(S.gOn)S.gOn=0;else if(S.htut===1)S.htut=2;else S
 // ---- new feature guides: whenever something new opens up, the old master comes back and points at it ----
 const HIRE_END=TUT.length,TG=(zh,en)=>()=>[zh,en],GOT=['明白了','Got it'],TEACH=['好，請教我','Show me'];
 const hasToilet=()=>facs('toilet').length>0,nxShop=()=>SHOP[S.shop+1];
+// three sample flame bars for the old master's lesson: how green, yellow and red look
+const heatSamples=()=>[['',90,'綠色','Green'],['mid',60,'黃色','Yellow'],['low',25,'紅色','Red']].map(([c,v,zh,en])=>`<span class="heat ${c}" style="margin:7px 0 0">${IC.flame}<i><b style="width:${v}%"></b><u></u><em>${v}%</em></i><small style="width:3.4em;font-size:12px;font-weight:800">${T(zh,en)}</small></span>`).join('');
 const GUIDES=[
  {k:'call',ok:()=>!!S.tabs.mkt&&SUP.some(s=>negS(s)&&!S.sup[s.k]&&supOpen(s)),s:[
   {t:TG('老闆，有賣貴價食材的供應商出現了！這些食材不只一間公司供應，可以讓他們互相競價。','Boss, suppliers of finer ingredients have shown up! More than one company sells each, so you can make them compete.'),btn:TEACH},
@@ -5016,9 +5018,9 @@ const GUIDES=[
  {k:'heat',ok:()=>!!S.tabs.ad,s:[
   {t:TG('老闆，看來你和傳媒建立了很好的關係，做得好！','Boss, it looks like you have just built a good relationship with the media. Well done!'),btn:GOT},
   {t:TG('老闆，錢旁邊多了一條火焰條，那是「熱度」。熱度決定座位坐得多滿：100% 時座無虛席。','Boss, a flame bar has appeared next to the money. That is the heat. It decides how full your seats are: at 100% the shop is packed.'),lb:['熱度','Heat'],sel:['#hHeat'],ar:1,btn:GOT},
-  {t:TG('熱度會慢慢下跌。綠色（80% 以上）最理想；變成黃色，客人就開始少了；低於 40% 變紅色，店裏會很冷清。','The heat slowly falls. Green (80% and up) is ideal. At yellow guests start to thin out, and below 40% it turns red and the shop goes quiet.'),lb:['熱度','Heat'],sel:['#hHeat'],ar:1,btn:GOT},
+  {t:()=>{const s=TG('熱度會慢慢下跌。綠色（80% 以上）最理想；變成黃色，客人就開始少了；低於 40% 變紅色，店裏會很冷清。','The heat slowly falls. Green (80% and up) is ideal. At yellow guests start to thin out, and below 40% it turns red and the shop goes quiet.')();return[s[0]+heatSamples(),s[1]+heatSamples()]},lb:['熱度','Heat'],sel:['#hHeat'],ar:1,btn:GOT},
   {t:TG('想把熱度提升，就到「廣告」宣傳，宣傳期間熱度亦不會下跌。另外，客人的好評、熟客的聊天和特別活動也會增加熱度。','To lift the heat, advertise in "Ads": it does not fall while a campaign runs. Good reviews, chats with regulars and special events add heat too.'),lb:['點擊「廣告」','Tap "Ads"'],sel:[TT('ad')],ok:()=>shOpen('ad')},
-  {t:TG('這裏可以刊登雜誌廣告和報紙廣告，用資金支付。每個廣告維持一段日子，期間火焰條會慢慢上升，而且不會下跌。同一款廣告完結後，要等三個月才可以再做。','Here you can place magazine and newspaper ads, paid with money. Each runs for a number of days; meanwhile the flame bar slowly climbs and does not fall. The same ad can run again three months after it ends.'),sel:['[data-act="ad"]'],btn:GOT,end:1}]}];
+  {t:TG('這裏可以刊登雜誌廣告和報紙廣告，用資金支付。每個廣告維持一段日子，期間火焰條會慢慢上升，而且不會下跌。同一款廣告完結後，要等兩個月才可以再做。','Here you can place magazine and newspaper ads, paid with money. Each runs for a number of days; meanwhile the flame bar slowly climbs and does not fall. The same ad can run again two months after it ends.'),sel:['[data-act="ad"]'],btn:GOT,end:1}]}];
 const G_AT={};for(const g of GUIDES){g.a=TUT.length;TUT.push(...g.s);g.b=TUT.length;G_AT[g.k]=g}
 function guideCheck(){if(!S||S.tut!==99||!S.sname||$('#modal').classList.contains('on')||$('#aucFx'))return;S.fg=S.fg||{};
  if(S.fgInit){for(const g of GUIDES)if(g.ok())S.fg[g.k]=1;delete S.fgInit;save();return}
@@ -5041,6 +5043,12 @@ function tutTick(){if(S&&!S.m205){S.m205=1;if(S.gOn){S.gOn=0;S.tut=99}else if(ty
   if(e){e.classList.add('tutgl');tutEl=(st.ar||e.matches('button,[data-act]'))&&!e.disabled?e:null;tutLb=e.matches(qs[0])&&st.lb?T(...st.lb):e.closest('#tabs')||e.matches('.cat,.rcatb')?T(`點擊「${e.textContent}」`,`Tap "${e.textContent}"`):T('點擊這裏','Tap here');
    if(tutScr!==S.tut&&so&&e.closest('#pane')){tutScr=S.tut;setTimeout(()=>e.isConnected&&e.scrollIntoView({block:'center',behavior:'smooth'}),300)}}}}
 $('#coach').onclick=e=>{const ib=e.target.closest('[data-intro]');if(ib&&introFn){const f=introFn;introFn=null;$('#coach').classList.remove('on');f();return}const b=e.target.closest('[data-tut]');if(!b)return;const d=b.dataset.tut;if(d==='back'||d==='fwd'){const at=(tutRv??S.tut)+(d==='back'?-1:1);tutRv=at>=S.tut?null:Math.max(tutFrom(),at);tutTick();return}if(d==='skip')tutEnd();else{const st=TUT[S.tut];S.tut++;save();if(st.end||S.tut>=TUT.length||(S.gOn&&G_AT[S.gOn]&&S.tut>=G_AT[S.gOn].b))tutEnd();else tutTick()}};
+// the tutorial box never sits on the arrow, its label or the thing it points at: it moves below them (or above, near the bottom of the screen)
+function coachDodge(arw){const box=$('#coach');if(box.style.top)box.style.top='';if(!box.classList.contains('on')||box.style.visibility==='hidden'){document.body.style.removeProperty('--cb');return}
+ let b=box.getBoundingClientRect();const R=[];if(arw.style.display==='flex')R.push(arw.getBoundingClientRect());const t=document.querySelector('.tutgl');if(t){const r=t.getBoundingClientRect();if(r.height&&r.height<innerHeight*.4)R.push(r)}
+ const hit=R.filter(r=>r.right>b.left&&r.left<b.right);if(hit.some(r=>r.bottom+8>b.top&&r.top-8<b.bottom)){const top=Math.min(...hit.map(r=>r.top)),bot=Math.max(...hit.map(r=>r.bottom)),above=top-12-b.height,
+  y=Math.max(4,Math.min(innerHeight-b.height-4,(top+bot)/2<innerHeight*.5||above<4?bot+12:above));box.style.top=(y-box.offsetParent.getBoundingClientRect().top)+'px';b=box.getBoundingClientRect()}
+ document.body.style.setProperty('--cb',Math.round(b.bottom)+'px')}
 // the arrow follows its button every frame, so it stays put while the list scrolls
 {const arw=document.createElement('div');arw.id='tutArw';arw.innerHTML='<span></span><svg viewBox="0 0 40 48" width="40" height="48"><path d="M20 46 4 26h10V2h12v24h10z" fill="#f2a33a" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>';document.body.appendChild(arw);
  const lbl=arw.firstChild;
@@ -5048,6 +5056,7 @@ $('#coach').onclick=e=>{const ib=e.target.closest('[data-intro]');if(ib&&introFn
    if(lbl.textContent!==tutLb)lbl.textContent=tutLb;arw.classList.toggle('up',!up);arw.style.display='flex';
    const w=arw.offsetWidth,h=arw.offsetHeight,x=Math.max(4,Math.min(innerWidth-w-4,r.left+r.width/2-w/2));
    arw.style.left=x+'px';arw.style.top=(up?r.top-h-4:r.bottom+4)+'px';arw.querySelector('svg').style.marginLeft=(r.left+r.width/2-x-w/2)*2+'px'}else arw.style.display='none'}else arw.style.display='none';
+  coachDodge(arw);
   requestAnimationFrame(loop)})()}
 // a list that is already open redraws as soon as drinks or business open up
 let opSig='';
