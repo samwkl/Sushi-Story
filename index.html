@@ -1765,7 +1765,8 @@ function chairFront(s,K,nw,kind){if(s.fr)return s.fr;
  if(kind==='mchair'){const cv=document.createElement('canvas');cv.width=s.im.width;cv.height=s.im.height;const cx=cv.getContext('2d');// the back, plus the near edge of the seat and its leg
   cx.beginPath();for(const P of K===5?[[29,0,64,0,64,64,29,64],[14,32,29,37,29,43,14,38],[14,32,21,32,21,46,14,46]]:[[0,0,34.5,0,34.5,64,0,64],[34.5,37,49,32,49,38,34.5,43],[43,32,50,32,50,46,43,46]]){for(let i=0;i<P.length;i+=2)cx[i?'lineTo':'moveTo'](P[i],P[i+1]);cx.closePath()}cx.clip();cx.drawImage(s.im,0,0);return s.fr=cv}
  if(nw){const w=s.im.width,h=s.im.height,cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d');cx.drawImage(s.im,0,0);const d=cx.getImageData(0,0,w,h),a=d.data;for(let j=0;j<h;j++)for(let i=0;i<w;i++){const ii=K===3?i:55-i,rung=ii>=31&&ii<=39&&Math.abs(j-(47-(ii-31)*.73))<=3.5;const seat=(ii>=31&&ii<=34&&j>=8&&j<19)||(ii>=31&&ii<=40&&j>=22&&j<=26);if(!rung&&!seat&&!(ii>=FN_POST[0]&&ii<FN_POST[1])&&!(ii<FN_POST[0]&&j>=FN_PY))a[(j*w+i)*4+3]=0};cx.putImageData(d,0,0);return s.fr=cv}const w=s.im.width,h=s.im.height,cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d');cx.drawImage(s.im,0,0);const d=cx.getImageData(0,0,w,h),a=d.data,R=CH_X[K],Q=CH_POST[K];
- for(let j=0;j<h;j++)for(let i=0;i<w;i++){const o=(j*w+i)*4,inB=i>=R[0]&&i<R[0]+R[1]&&j<CH_BACK,inP=(i>=Q[0]&&i<Q[0]+Q[1]&&j<CH_POST_Y)||(i>=CH_SIDE[K][0]&&i<CH_SIDE[K][0]+CH_SIDE[K][1]&&j>=34&&j<47),sh=Math.abs(a[o]-63)<5&&Math.abs(a[o+1]-55)<5&&Math.abs(a[o+2]-49)<5;if(!(inB||inP)||sh)a[o+3]=0}
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){const o=(j*w+i)*4,inB=i>=R[0]&&i<R[0]+R[1]&&j<CH_BACK,inP=(i>=Q[0]&&i<Q[0]+Q[1]&&j<CH_POST_Y)||(i>=CH_SIDE[K][0]&&i<CH_SIDE[K][0]+CH_SIDE[K][1]&&j>=34&&j<47),sh=Math.abs(a[o]-63)<5&&Math.abs(a[o+1]-55)<5&&Math.abs(a[o+2]-49)<5,ii=K===3?i:64-i,under=kind==='wchair'&&ii>=35&&j>=35-(ii-35)*.4;// under the seat the chair's near legs and rails are in front of the guest's legs
+  if(!(inB||inP||under)||sh)a[o+3]=0}
  cx.putImageData(d,0,0);return s.fr=cv}
 // height of the table in front of each kind of seat
 const tblH=k=>{const K=BK(k);return isCh(K)?FT_H:K==='chair'?(ITEM[k].hi?29:22):K==='booth'?15:K==='table'?14:13};
@@ -1864,7 +1865,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/23 00:00';
+const GAMEV='v238',BUILD='12/23 00:03';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
