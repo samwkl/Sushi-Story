@@ -1862,7 +1862,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/22 23:50';
+const GAMEV='v238',BUILD='12/22 23:55';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4197,18 +4197,11 @@ function buildBg(){
  {const im=g.getImageData(0,0,c.width,c.height),a=im.data;for(let i=0;i<a.length;i+=4){a[i+3]=a[i+3]>110?255:0;a[i]=Math.min(255,Math.round(a[i]/14)*14);a[i+1]=Math.min(255,Math.round(a[i+1]/14)*14);a[i+2]=Math.min(255,Math.round(a[i+2]/14)*14)}g.putImageData(im,0,0)}
  c.box=b;c.sc=sc;c.key=bgKey();return c;
 }
-// pixel-art shop door: a noren curtain hung on two posts, drawn in 2px blocks so the slanted edge steps like the other sprites
-function pixDoor(g,a,b,lv,sw){const dir=b.x>a.x?1:-1,n=Math.round(Math.abs(b.x-a.x)/2),hh=76,yAt=i=>a.y+(b.y-a.y)*Math.min(1,(i*2+1)/(n*2)),lx=i=>dir>0?a.x+i*2:a.x-i*2-2,R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)};
- const post=lv?['#3a2416','#5b3a1e','#7d5430']:['#4a4136','#7a6a55','#948466'],cl=lv?['#14253f','#1d3557','#2f5a92']:['#46536a','#6b7a90','#8896ab'],m=n-4,sg=Math.round(sw);
- for(let i=0;i<n;i++){const y=Math.round(yAt(i)),x=lx(i),pe=i<2||i>=n-2;
-  if(pe){R(x,y-hh,2,hh,(dir>0?i===0:i===n-1)?post[0]:(i===1||i===n-2)?post[1]:post[2]);continue}
-  R(x,y-hh,2,4,post[0]);R(x,y-hh+4,2,0,post[1]);
-  const k=i-2,gr=Math.floor(k*3/m);if(k>0&&Math.floor((k-1)*3/m)!==gr)continue;
-  const len=lv?34:gr===1?18:26,L=len+(gr===1?sg:0),top=y-hh+4,first=k===0||Math.floor((k-1)*3/m)!==gr||Math.floor((k-2)*3/m)!==gr&&k>1&&false;
-  R(x,top,2,L,cl[1]);if(k===0||Math.floor((k-2)*3/m)!==gr)R(x,top,2,L,cl[2]);R(x,top+L-2,2,2,cl[0])}
- const c=Math.round(n/2),cx=lx(c)-(dir>0?5:-5)*0,y0=Math.round(yAt(c))-hh+4+8,ex=lx(c)-(dir>0?5:-5)-(dir>0?0:0);
- if(lv){const E=[[0,1,1,1,1,0],[1,1,1,1,1,1],[2,2,2,2,2,2],[0,2,2,2,2,0]],X=Math.round(lx(c)-6);E.forEach((r,j)=>r.forEach((v,i)=>{if(v)R(X+i*2,y0+j*2,2,2,v===1?'#ef6a4c':'#fff')}))}
-}
+// the way in is marked by a carpet laid across the threshold: no door, no posts
+function doorMat(g){const D=DOOR(),at=(u,v)=>{const q=D.s?P(D.x+v,D.y+u):P(D.x+u,D.y+v);return[q.x,q.y]},end=(D.s?COLS()-D.x:ROWS()-D.y)+.3,
+  box=(i,c)=>poly(g,[at(.08+i,.12+i),at(.92-i,.12+i),at(.92-i,end-i),at(.08+i,end-i)],c,1);
+ box(0,'#3a1c14');box(.04,'#e7c46a');box(.09,'#a63a2e');box(.17,'#8c2f27');
+ for(let k=0;k<3;k++){const v=.12+(end-.12)*(k+1)/4;poly(g,[at(.3,v),at(.5,v-.1),at(.7,v),at(.5,v+.1)],'#e7c46a',1)}}
 const bgKey=()=>S.floor+S.wall+S.shop+'/'+(S.ext||0)+'/'+DOOR().x+','+DOOR().y;
 // ---- the street around the shop (cached like the room background) ----
 let streetC=null,LG=null;
@@ -4435,8 +4428,7 @@ function draw(){
   if(tags)nameTag(g,q.x,q.y-64,sName(w.s))}});
  if(layM)parts.splice(pp0);
  const D=DOOR();
- parts.push({d:D.s?COLS()+D.y+1.2:D.x+ROWS()+1.2,f:()=>{const a=D.s?P(COLS(),D.y+.04):P(D.x+.04,ROWS()),b=D.s?P(COLS(),D.y+.96):P(D.x+.96,ROWS()),hh=62,sw=Math.sin(clock*1.5)*1.5,lv=S.shop;
-  pixDoor(g,a,b,lv,sw)}});
+ parts.push({d:-9,f:()=>doorMat(g)});// lies on the floor, under everyone
  hapDraw(g,parts);messDraw(g,parts);
  parts.sort((a,b)=>a.d-b.d).forEach(p=>p.f());
  if(!layM)for(const c of cust){const q=P(c.x,c.y),zz=c.seat.z;
