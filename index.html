@@ -1867,7 +1867,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/23 01:12';
+const GAMEV='v238',BUILD='12/23 01:14';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4292,29 +4292,33 @@ function bldg(g,x0,y0,x1,y1,h,wall,side,roof,win){
 }
 function car(g,g0,x,y,col,rv){const L=(a,b,z)=>{const p=P(x+a,y+b);return[p.x,p.y-z]},lt=shade(col,.28),dk=shade(col,-.3),dp=shade(col,-.48);
  ell(g,...L(.95,.45,0),44,14,'rgba(0,0,0,.3)');
+ const U=(()=>{const a=P(0,0),b=P(1,0);return Math.hypot(b.x-a.x,b.y-a.y)})();
  inked(g0,[L(-.1,-.1,0),L(2,-.1,56),L(2,1,0),L(-.1,1,0),L(-.1,1,56),L(-.1,-.1,56)],t=>{const q=(c,...pts)=>poly(t,pts.map(p=>L(...p)),c,0),ln=(c,w,...pts)=>line(t,pts.map(p=>L(...p)),c,w);
-  const wheel=(a,b)=>{const p=L(a,b,8);ell(t,p[0],p[1],11,11,INK);ell(t,p[0],p[1],8,8,'#3a3a44');ell(t,p[0],p[1],4.5,4.5,'#d9dee4');ell(t,p[0],p[1],1.5,1.5,'#6f7a83')};
-  wheel(.4,.02);wheel(1.5,.02);
+  // a wheel stands along the length of the car, so it leans with the road like everything else in the picture
+  const disc=(c,a,b,z,r,from=0,to=Math.PI*2)=>{const pts=[];for(let i=0;i<=20;i++){const v=from+(to-from)*i/20;pts.push(L(a+Math.cos(v)*r/U,b,z+Math.sin(v)*r))}poly(t,pts,c,0)};
+  const wheel=(a,b)=>{disc(INK,a,b-.07,10,11);disc(INK,a,b,10,11);disc('#3a3a44',a,b,10,8.5);disc('#d9dee4',a,b,10,4.5);disc('#6f7a83',a,b,10,1.8)};
+  wheel(.4,.03);wheel(1.45,.03);
   // body: side, front end and a lit top with a rounded nose
-  q(col,[0,.85,8],[1.85,.85,8],[1.85,.85,23],[1.72,.85,27],[.08,.85,27],[0,.85,22]);
-  q(dk,[1.85,.85,8],[1.85,0,8],[1.85,0,23],[1.85,.85,23]);
+  q(col,[0,.85,9],[1.85,.85,9],[1.85,.85,23],[1.72,.85,27],[.08,.85,27],[0,.85,22]);
+  q(dk,[1.85,.85,9],[1.85,0,9],[1.85,0,23],[1.85,.85,23]);
   q(dk,[1.85,.85,23],[1.85,0,23],[1.72,0,27],[1.72,.85,27]);
   q(lt,[.08,0,27],[1.72,0,27],[1.72,.85,27],[.08,.85,27]);
-  q(dp,[0,.85,8],[1.85,.85,8],[1.85,.85,13],[0,.85,13]);ln(lt,2,[.06,.85,25],[1.74,.85,25]);
-  // cabin: rounded roof, two side windows, a windscreen with a glint
-  q(col,[.28,.8,27],[1.36,.8,27],[1.22,.8,46],[1.1,.8,50],[.56,.8,50],[.42,.8,46]);
-  q(dk,[1.36,.8,27],[1.36,.05,27],[1.22,.05,46],[1.22,.8,46]);
-  q(lt,[.5,.05,49],[1.16,.05,49],[1.16,.8,49],[.5,.8,49]);
-  q(INK,[.39,.8,29],[.83,.8,29],[.83,.8,45],[.5,.8,45]);q(INK,[.89,.8,29],[1.28,.8,29],[1.17,.8,45],[.89,.8,45]);
-  q('#8fd0ee',[.44,.8,31],[.8,.8,31],[.8,.8,43],[.53,.8,43]);q('#8fd0ee',[.92,.8,31],[1.23,.8,31],[1.15,.8,43],[.92,.8,43]);
-  q(INK,[1.36,.75,29],[1.36,.1,29],[1.24,.1,45],[1.24,.75,45]);q('#5d9cc4',[1.35,.69,31],[1.35,.16,31],[1.26,.16,43],[1.26,.69,43]);
-  ln('#eefaff',2,[.55,.8,41],[.66,.8,33]);ln('#eefaff',2,[.99,.8,41],[1.07,.8,35]);ln('#eefaff',2,[1.31,.55,41],[1.33,.4,34]);
-  // door seam, handle, mirror, lamps, bumper and plate
-  ln(dp,2,[.86,.85,13],[.86,.85,27]);ln('#eef1f4',3,[.96,.85,22],[1.08,.85,22]);q(col,[1.4,.92,27],[1.52,.92,27],[1.52,.92,33],[1.4,.92,33]);
+  q(dp,[0,.85,9],[1.85,.85,9],[1.85,.85,13],[0,.85,13]);ln(lt,2,[.06,.85,25],[1.74,.85,25]);
+  // cabin: one solid shape, so roof, windscreen and side share their corners
+  const PR=[[.3,27],[.46,45],[.6,49],[1.06,49],[1.2,45],[1.36,27]],face=(i,c)=>q(c,[PR[i][0],.8,PR[i][1]],[PR[i+1][0],.8,PR[i+1][1]],[PR[i+1][0],.05,PR[i+1][1]],[PR[i][0],.05,PR[i][1]]);
+  face(1,lt);face(2,lt);face(3,lt);face(4,dk);q(col,...PR.map(p=>[p[0],.8,p[1]]));
+  q(INK,[.41,.8,29],[.83,.8,29],[.83,.8,45],[.54,.8,45]);q(INK,[.89,.8,29],[1.28,.8,29],[1.16,.8,45],[.89,.8,45]);
+  q('#8fd0ee',[.46,.8,31],[.8,.8,31],[.8,.8,43],[.56,.8,43]);q('#8fd0ee',[.92,.8,31],[1.23,.8,31],[1.14,.8,43],[.92,.8,43]);
+  q(INK,[1.355,.74,30],[1.355,.11,30],[1.22,.11,43],[1.22,.74,43]);q('#5d9cc4',[1.345,.68,31],[1.345,.17,31],[1.232,.17,42],[1.232,.68,42]);
+  ln('#eefaff',2,[.57,.8,41],[.68,.8,33]);ln('#eefaff',2,[.99,.8,41],[1.07,.8,35]);ln('#eefaff',2,[1.25,.55,40],[1.32,.4,33]);
+  // mirror on its arm, door seam, handle, lamps, bumper and plate
+  q(dp,[1.3,.8,27],[1.4,.8,27],[1.4,.96,30],[1.3,.96,30]);q(col,[1.3,.96,28],[1.42,.96,28],[1.42,.96,35],[1.3,.96,35]);
+  ln(dp,2,[.86,.85,13],[.86,.85,27]);ln('#eef1f4',3,[.96,.85,22],[1.08,.85,22]);
   q(rv?'#e0483a':'#fff2a8',[1.86,.8,16],[1.86,.6,16],[1.86,.6,22],[1.86,.8,22]);q(rv?'#e0483a':'#fff2a8',[1.86,.26,16],[1.86,.06,16],[1.86,.06,22],[1.86,.26,22]);
-  q('#c9cfd6',[1.87,.86,8],[1.87,-.01,8],[1.87,-.01,13],[1.87,.86,13]);q('#f3ead2',[1.87,.55,14],[1.87,.31,14],[1.87,.31,19],[1.87,.55,19]);
+  q('#c9cfd6',[1.87,.86,9],[1.87,-.01,9],[1.87,-.01,13],[1.87,.86,13]);q('#f3ead2',[1.87,.55,14],[1.87,.31,14],[1.87,.31,19],[1.87,.55,19]);
   q(rv?'#fff2a8':'#e0483a',[0,.86,17],[.07,.86,17],[.07,.86,23],[0,.86,23]);
-  wheel(.4,.87);wheel(1.5,.87)})}
+  disc(dp,.4,.85,10,13.5,0,Math.PI);disc(dp,1.45,.85,10,13.5,0,Math.PI);
+  wheel(.4,.89);wheel(1.45,.89)})}
 // hard-edged drawing for the street: the same calls as a canvas, but every edge lands on whole pixels (no smoothing), so buildings match the characters
 function hardCtx(g){
  let paths=[],cur=null,k=1,tx=0,ty=0;const stack=[],X=x=>x*k+tx,Y=y=>y*k+ty,add=(x,y)=>{if(!cur){cur=[];paths.push(cur)}cur.push([X(x),Y(y)])};
@@ -4332,20 +4336,24 @@ function hardCtx(g){
    for(const p of paths)for(let i=0;i+1<p.length;i++){let x=Math.floor(p[i][0]),y=Math.floor(p[i][1]);const x1=Math.floor(p[i+1][0]),y1=Math.floor(p[i+1][1]),dx=Math.abs(x1-x),dy=-Math.abs(y1-y),ix=x<x1?1:-1,iy=y<y1?1:-1;let e=dx+dy;
     for(let n=0;n<6000;n++){const id=(y+20000)*100000+x+20000;if(!seen.has(id)){seen.add(id);g.fillRect(x-h,y-h,w,w)}if(x===x1&&y===y1)break;const e2=2*e;if(e2>=dy){e+=dy;x+=ix}if(e2<=dx){e+=dx;y+=iy}}}}};
  return o}
-// traffic: each car is painted once, then slid along its lane every frame (the far lane drives one way, the near lane the other)
+// traffic and street trees are painted once, then placed among the people every frame so that whatever is nearer covers what is behind
 let carT=0;const carC={},CARS=[['#c0392b',0,0],['#3f8a5a',0,14],['#3b6fb6',1,5],['#e0b03a',1,19]];// colour, lane (1 = near), start
-function carSpr(col,rv){const k=col+rv;if(carC[k])return carC[k];const o=P(0,0),xs=[],ys=[];for(const [a,b] of [[-.4,-.4],[2.4,-.4],[2.4,1.3],[-.4,1.3]]){const p=P(a,b);xs.push(p.x-o.x);ys.push(p.y-o.y)}
- const x0=Math.floor(Math.min(...xs))-4,y0=Math.floor(Math.min(...ys))-64,cv=document.createElement('canvas');cv.width=Math.ceil(Math.max(...xs))+4-x0;cv.height=Math.ceil(Math.max(...ys))+8-y0;
- const q=cv.getContext('2d');q.setTransform(1,0,0,1,-(o.x+x0),-(o.y+y0));car(hardCtx(q),q,0,0,col,rv);return carC[k]={cv,x0,y0}}
+function sprOf(x,y,up,paint){const o=P(x,y),xs=[],ys=[];for(const [a,b] of [[-.4,-.4],[2.4,-.4],[2.4,1.3],[-.4,1.3]]){const p=P(x+a,y+b);xs.push(p.x-o.x);ys.push(p.y-o.y)}
+ const x0=Math.floor(Math.min(...xs))-44,y0=Math.floor(Math.min(...ys))-up,cv=document.createElement('canvas');cv.width=Math.ceil(Math.max(...xs))+44-x0;cv.height=Math.ceil(Math.max(...ys))+14-y0;
+ const q=cv.getContext('2d');q.setTransform(1,0,0,1,-(Math.round(o.x)+x0),-(Math.round(o.y)+y0));paint(hardCtx(q),q);
+ const dk=document.createElement('canvas');dk.width=cv.width;dk.height=cv.height;const d=dk.getContext('2d');d.drawImage(cv,0,0);d.globalCompositeOperation='source-atop';d.fillStyle='rgba(10,16,46,.62)';d.fillRect(0,0,dk.width,dk.height);return{cv,dk,x0,y0}}
+function putSpr(g,s,x,y){const p=P(x,y),X=Math.round(p.x+s.x0),Y=Math.round(p.y+s.y0),n=nightF(),a=g.globalAlpha;g.save();g.imageSmoothingEnabled=false;g.drawImage(s.cv,X,Y);if(n>0){g.globalAlpha=a*n;g.drawImage(s.dk,X,Y)}g.restore()}
+const carSpr=(col,rv)=>carC[col+rv]||(carC[col+rv]=sprOf(0,0,70,(h,q)=>car(h,q,0,0,col,rv)));
 function carPos(){const span=COLS()+24;return CARS.map(([col,near,s])=>{const d=(s+carT*2.2)%span;return{col,near,x:near?-12+d:-12+span-d-2,y:near?ROWS()+4:ROWS()+2.15}})}
-function drawCars(g){g.save();g.imageSmoothingEnabled=false;for(const c of carPos()){const s=carSpr(c.col,c.near?0:1),p=P(c.x,c.y);g.drawImage(s.cv,Math.round(p.x+s.x0),Math.round(p.y+s.y0))}g.restore()}
-function carGlow(g,n){g.save();g.globalAlpha=n;for(const c of carPos()){const p=P(c.x+(c.near?1.9:-.1),c.y+.4),gx=p.x+(c.near?14:-14),gy=p.y+(c.near?0:-14),gl=g.createRadialGradient(gx,gy,2,gx,gy,30);gl.addColorStop(0,'rgba(255,245,200,.6)');gl.addColorStop(1,'rgba(255,245,200,0)');g.fillStyle=gl;g.fillRect(gx-32,gy-32,64,64)}g.restore()}
+function streetParts(g,parts){for(const t of streetC.trees)parts.push({d:t.x+t.y,f:()=>putSpr(g,t.s,t.x,t.y)});
+ for(const c of carPos())parts.push({d:c.x+c.y+1.9,f:()=>putSpr(g,carSpr(c.col,c.near?0:1),c.x,c.y)})}
+function carGlow(g,n){if(n<=0)return;g.save();g.globalAlpha=n;for(const c of carPos()){const p=P(c.x+(c.near?1.9:-.1),c.y+.4),gx=p.x+(c.near?14:-14),gy=p.y+(c.near?0:-14),gl=g.createRadialGradient(gx,gy,2,gx,gy,30);gl.addColorStop(0,'rgba(255,245,200,.6)');gl.addColorStop(1,'rgba(255,245,200,0)');g.fillStyle=gl;g.fillRect(gx-32,gy-32,64,64)}g.restore()}
 function buildStreet(){
  const cols=COLS(),rows=ROWS(),X0=-12,X1=cols+12,Y0=-10,Y1=rows+13,road=[rows+2,rows+5],side=[cols+2,cols+5];
  const a=P(X0,Y1),b=P(X1,Y0),c0=P(X0,Y0),d=P(X1,Y1),box={x0:Math.floor(a.x),x1:Math.ceil(b.x),y0:Math.floor(c0.y-360),y1:Math.ceil(d.y)};
  const bw=box.x1-box.x0,bh=box.y1-box.y0,sc=1;
  const c=document.createElement('canvas');c.width=Math.ceil(bw*sc);c.height=Math.ceil(bh*sc);const g0=c.getContext('2d');g0.setTransform(sc,0,0,sc,-box.x0*sc,-box.y0*sc);const g=hardCtx(g0);
- const lc=document.createElement('canvas');lc.width=c.width;lc.height=c.height;{const q=lc.getContext('2d');q.setTransform(sc,0,0,sc,-box.x0*sc,-box.y0*sc);LG=hardCtx(q)}c.lights=lc;
+ const lc=document.createElement('canvas');lc.width=c.width;lc.height=c.height;{const q=lc.getContext('2d');q.setTransform(sc,0,0,sc,-box.x0*sc,-box.y0*sc);LG=hardCtx(q)}c.lights=lc;const hide=pts=>{const q=lc.getContext('2d');q.globalCompositeOperation='destination-out';poly(LG,pts,'#000',0);q.globalCompositeOperation='source-over'};
  g.fillStyle='#3a414c';g.fillRect(box.x0,box.y0,bw,bh);
  for(let y=Y0;y<Y1;y++)for(let x=X0;x<X1;x++){const onR=y>=road[0]&&y<road[1],onS=x>=side[0]&&x<side[1]&&y<road[0],n=hash(x,y);tilePath(g,x,y);
   if(onR||onS){g.fillStyle=`hsl(220,6%,${27+n*3}%)`;g.fill()}else{g.fillStyle=`hsl(35,8%,${66+Math.floor(n*3)*2}%)`;g.fill();g.strokeStyle='rgba(0,0,0,.14)';g.lineWidth=1;g.stroke()}}
@@ -4359,13 +4367,13 @@ function buildStreet(){
   [side[1]+.3,-8,X1,1,170,'#7d8aa0','#647086','#4f5868','#cfe6ff'],[side[1]+.3,2,X1,road[0]-.3,90,'#d4b48c','#b39470','#8a735c','#ffd98a'],[cols,-8,side[0]-.2,-1,110,'#a9b59a','#8b977c','#6b745f','#ffe3a0']];
  const HM={150:224,120:224,70:112,170:336,90:112,110:224};
  // split long blocks into narrow houses about the size of the restaurant, some a storey lower
- B.sort((p,q)=>(p[0]+p[1])-(q[0]+q[1])).forEach(o=>{const h0=HM[o[4]]||o[4],w=o[2]-o[0],n=Math.max(1,Math.round(w/4.5));for(let i=0;i<n;i++){const a=o[0]+w*i/n,hh=n===1||i%2===0?h0:Math.max(112,Math.round(h0*(.5+hash(a,o[1])*.5)/112)*112),p=[...o];p[0]=a;p[2]=o[0]+w*(i+1)/n;p[4]=hh;{const [bx0,by0,bx1,by1]=p,at=(u,v,z)=>{const q=P(u,v);return[q.x,q.y-z]};inked(g0,[at(bx0,by1,0),at(bx1,by0,0),at(bx1,by1,-4),at(bx0,by0,hh+50),at(bx0,by1,hh+50),at(bx1,by0,hh+50)],t=>bldg(t,...p))}}});
+ B.sort((p,q)=>(p[0]+p[1])-(q[0]+q[1])).forEach(o=>{const h0=HM[o[4]]||o[4],w=o[2]-o[0],n=Math.max(1,Math.round(w/4.5));for(let i=0;i<n;i++){const a=o[0]+w*i/n,hh=n===1||i%2===0?h0:Math.max(112,Math.round(h0*(.5+hash(a,o[1])*.5)/112)*112),p=[...o];p[0]=a;p[2]=o[0]+w*(i+1)/n;p[4]=hh;{const [bx0,by0,bx1,by1]=p,at=(u,v,z)=>{const q=P(u,v);return[q.x,q.y-z]};hide([at(bx0,by1,0),at(bx1,by1,0),at(bx1,by0,0),at(bx1,by0,hh+8),at(bx0,by0,hh+8),at(bx0,by1,hh+8)]);inked(g0,[at(bx0,by1,0),at(bx1,by0,0),at(bx1,by1,-4),at(bx0,by0,hh+50),at(bx0,by1,hh+50),at(bx1,by0,hh+50)],t=>bldg(t,...p))}}});
  // awnings on the shop fronts next door
  for(const [x0,x1,yy,col] of [[-10,-2,rows-.2,'#c84b3c'],[side[1]+.5,X1-1,road[0]-.3,'#2f7a6b']]){for(let u=x0;u<x1;u+=1){const p=P(u,yy),q=P(u+1,yy);poly(g,[[p.x,p.y-92],[q.x,q.y-92],[q.x,q.y-82],[p.x,p.y-82]],(Math.floor(u)%2?col:'#f3ead2'),.6)}}
  // street furniture
  for(let x=X0+3;x<X1;x+=6)if(x<side[0]-1||x>side[1]+1)lamp(g,x,road[0]-.4);
- const fc=document.createElement('canvas');fc.width=c.width;fc.height=c.height;{const q=fc.getContext('2d');q.setTransform(sc,0,0,sc,-box.x0*sc,-box.y0*sc);const h=hardCtx(q);for(let x=X0+1;x<X1;x+=4)if(x<side[0]-1||x>side[1]+1)tree(h,q,x,road[1]+.6)}c.front=fc;
- LG=null;{const pz=(cv,q)=>{const cx=cv.getContext('2d'),im=cx.getImageData(0,0,cv.width,cv.height),a=im.data;for(let i=0;i<a.length;i+=4){a[i+3]=q?Math.round(a[i+3]/64)*64>255?255:Math.round(a[i+3]/64)*64:(a[i+3]>110?255:0);a[i]=Math.min(255,Math.round(a[i]/8)*8);a[i+1]=Math.min(255,Math.round(a[i+1]/8)*8);a[i+2]=Math.min(255,Math.round(a[i+2]/8)*8)}if(!q){const W0=cv.width;for(let i=0;i<a.length;i+=4){const x=(i/4)%W0,y=(i/4/W0)|0,n=hash((x+(y>>1&2))>>2,y>>1),f=n>.86?.93:n<.1?1.07:1;if(f!==1){a[i]=Math.min(255,a[i]*f);a[i+1]=Math.min(255,a[i+1]*f);a[i+2]=Math.min(255,a[i+2]*f)}}}cx.putImageData(im,0,0)};pz(c,0);pz(lc,1);pz(fc,1)}// the street is drawn at one pixel per unit and posterised, so it reads as pixel art like the shop
+ c.trees=[];for(let x=X0+1;x<X1;x+=4)if(x<side[0]-1||x>side[1]+1){const y=road[1]+.6;c.trees.push({x,y,s:sprOf(x,y,140,(h,q)=>tree(h,q,x,y))})}
+ LG=null;{const pz=(cv,q)=>{const cx=cv.getContext('2d'),im=cx.getImageData(0,0,cv.width,cv.height),a=im.data;for(let i=0;i<a.length;i+=4){a[i+3]=q?Math.round(a[i+3]/64)*64>255?255:Math.round(a[i+3]/64)*64:(a[i+3]>110?255:0);a[i]=Math.min(255,Math.round(a[i]/8)*8);a[i+1]=Math.min(255,Math.round(a[i+1]/8)*8);a[i+2]=Math.min(255,Math.round(a[i+2]/8)*8)}if(!q){const W0=cv.width;for(let i=0;i<a.length;i+=4){const x=(i/4)%W0,y=(i/4/W0)|0,n=hash((x+(y>>1&2))>>2,y>>1),f=n>.86?.93:n<.1?1.07:1;if(f!==1){a[i]=Math.min(255,a[i]*f);a[i+1]=Math.min(255,a[i+1]*f);a[i+2]=Math.min(255,a[i+2]*f)}}}cx.putImageData(im,0,0)};pz(c,0);pz(lc,1)}// the street is drawn at one pixel per unit and posterised, so it reads as pixel art like the shop
  c.box=box;c.key=cols+'x'+rows;return c}
 function buildVig(){const c=document.createElement('canvas');c.width=W*DPR;c.height=H*DPR;const g=c.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);const v=g.createRadialGradient(W/2,H*.55,H*.35,W/2,H*.55,W*.62);v.addColorStop(0,'rgba(10,15,5,0)');v.addColorStop(1,'rgba(10,15,5,.12)');g.fillStyle=v;g.fillRect(0,0,W,H);return c}
 function kitchenParts(g){
@@ -4386,8 +4394,8 @@ function draw(){
  if(!streetC||streetC.key!==COLS()+'x'+ROWS())streetC=buildStreet();
  {const sb=streetC.box,n=nightF();
   g.save();g.setTransform(DPR,0,0,DPR,0,0);g.fillStyle=n>.5?'#0e1424':'#3a414c';g.fillRect(0,0,W,H);g.restore();
-  g.save();g.imageSmoothingEnabled=false;g.drawImage(streetC,sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0);drawCars(g);g.drawImage(streetC.front,sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0);g.restore();
-  if(n>0){g.fillStyle=`rgba(10,16,46,${.62*n})`;g.fillRect(sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0);g.globalAlpha=n;g.save();g.imageSmoothingEnabled=false;g.drawImage(streetC.lights,sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0);g.restore();carGlow(g,n);g.globalAlpha=1}
+  g.save();g.imageSmoothingEnabled=false;g.drawImage(streetC,sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0);g.restore();
+  if(n>0){g.fillStyle=`rgba(10,16,46,${.62*n})`;g.fillRect(sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0);g.globalAlpha=n;g.save();g.imageSmoothingEnabled=false;g.drawImage(streetC.lights,sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0);g.restore();g.globalAlpha=1}
   else{const m=Math.sin(Math.PI*S.t/DAY/.55);g.fillStyle=`rgba(255,236,190,${.08*m})`;g.fillRect(sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0)}}
  const bx=bgC.box;g.save();g.imageSmoothingEnabled=false;g.drawImage(bgC,Math.round(bx.x0),Math.round(bx.y0),bgC.width,bgC.height);g.restore();
 
@@ -4476,7 +4484,7 @@ function draw(){
  const D=DOOR();
  parts.push({d:-9,f:()=>doorMat(g)});// lies on the floor, under everyone
  hapDraw(g,parts);messDraw(g,parts);
- parts.sort((a,b)=>a.d-b.d).forEach(p=>p.f());
+ streetParts(g,parts);parts.sort((a,b)=>a.d-b.d).forEach(p=>p.f());carGlow(g,nightF());
  if(!layM)for(const c of cust){const q=P(c.x,c.y),zz=c.seat.z;
   if(c.st==='dWait'){const x=q.x,y=q.y-c.seat.z-59;pxBubble(g,x,y-1,26,22,'#fff');pxDrink(g,x,y+6,c.dk,.95)}
   if(c.st==='wait'){const hot=c.wait>25,x=q.x+(hot?Math.sin(clock*30)*1.2:0),y=q.y-zz-59,col=hot?'#ffd2cc':primeD(c.dish)?'#ffd75a':'#fff';pxBubble(g,x,y-1,28,20,col);sushi(g,x,y,c.dish,.6)}}
