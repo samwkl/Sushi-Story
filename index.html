@@ -1867,7 +1867,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/23 01:14';
+const GAMEV='v238',BUILD='12/23 01:15';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3438,17 +3438,40 @@ function endMonth(){
 }
 // market analysis: this shop's takings against the other sushi shops, what it takes to move up, and the year-end prizes
 const YREW=[[.08,80],[.05,40],[.03,20]];
+// each shop keeps one colour through every chart; ours is always red
+const RCOL=['#2f6fc4','#2f9e5a','#e0a020','#8455b8'],MEDAL=['#f2c14e','#c9d1d9','#d18a52'];
 function anaHtml(){
  const y=S.year,gone=((S.month-1)*MDAYS+S.day)/(12*MDAYS),full=i=>RIVALS[i][1]*MDAYS/10*2.2**(y-1),mine=S.yearRev;
- const rows=RIVALS.map((r,i)=>({n:rivalN(i),v:full(i)*gone,end:full(i)})).concat({n:shopN(),v:mine,me:1}).sort((a,b)=>b.v-a.v);
- const k=rows.findIndex(r=>r.me),up=rows[k-1],down=rows[k+1],total=rows.reduce((a,r)=>a+r.v,0)||1,pc=v=>(v/total*100).toFixed(1)+'%',yen=v=>`¥${fmt(Math.round(v))}`;
- const daysLeft=Math.max(1,Math.round(12*MDAYS*(1-gone))),card=(a,b)=>`<div class="card gsv"><span>${a}</span>${b}</div>`;
+ const est=gone>0?mine/gone:0;// where this shop ends the year at the present pace
+ const rows=RIVALS.map((r,i)=>({n:rivalN(i),v:full(i)*gone,end:full(i),c:RCOL[i%4]})).concat({n:shopN(),v:mine,end:est,me:1,c:'#d6402c'}).sort((a,b)=>b.v-a.v);
+ const k=rows.findIndex(r=>r.me),up=rows[k-1],down=rows[k+1],total=rows.reduce((a,r)=>a+r.v,0),share=v=>total?v/total*100:0,pc=v=>share(v).toFixed(1)+'%',yen=v=>`¥${fmt(Math.round(v))}`;
+ const daysLeft=Math.max(1,Math.round(12*MDAYS*(1-gone)));
+ const chip=c=>`<i style="display:inline-block;width:11px;height:11px;background:${c};border:2px solid #2a1d14;margin-right:5px;flex:none"></i>`;
+ const badge=i=>`<span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;flex:none;border:2px solid #2a1d14;background:${MEDAL[i]||'#fff'};color:#2a1d14;font-size:13px;font-weight:700">${i+1}</span>`;
+ const bar=(w,c,h=14)=>`<div style="height:${h}px;border:2px solid #2a1d14;background:#fff;margin:3px 0"><div style="height:100%;width:${Math.min(100,Math.max(0,w))}%;background:${c}"></div></div>`;
+ const box=(body,extra='')=>`<div class="card" style="display:block;padding:10px 12px;margin:0 0 4px;${extra}">${body}</div>`;
  let h=`<h3>${T(`第${y}年 市場概況`,`Year ${y} market`)}</h3>`;
- h+=card(T('目前名次','Your place'),`<b class="gbig">${T(`第 ${k+1} 名`,`#${k+1}`)}</b><small>${T(`共 ${rows.length} 間壽司店｜市場佔有率 ${pc(mine)}`,`of ${rows.length} sushi shops · market share ${pc(mine)}`)}</small>`);
- h+=up?card(T(`追過「${up.n}」尚欠`,`Behind ${up.n} by`),`<b class="cost gbig">${yen(up.v-mine)}</b><small>${T(`要在年底前超越對方，餘下 ${daysLeft} 日平均每日要賺 ${yen(Math.max(0,up.end-mine)/daysLeft)}`,`To pass them by year end, earn ${yen(Math.max(0,up.end-mine)/daysLeft)} a day over the ${daysLeft} days left`)}</small>`)
-  :card(T(`領先「${down.n}」`,`Ahead of ${down.n} by`),`<b class="inc gbig">${yen(mine-down.v)}</b><small>${T('目前是全城第一。','You are the best in town.')}</small>`);
- h+=`<h3>${T('營業額排名（即時）','Sales ranking (live)')}</h3><table>${rows.map((r,i)=>{const d=r.v-mine;return`<tr class="${r.me?'me':''}"><td>${i+1}. ${r.n}<div class="abar"><i style="width:${Math.max(2,r.v/(rows[0].v||1)*100)}%;background:${r.me?'#c8432f':'#8a7a66'}"></i></div><small>${T('佔有率','share')} ${pc(r.v)}${r.me?'':T(`｜比你${d>=0?'多':'少'} ${yen(Math.abs(d))}`,` · ${yen(Math.abs(d))} ${d>=0?'more':'less'} than you`)}</small></td><td class="n">${yen(r.v)}</td></tr>`}).join('')}</table>`;
- h+=`<h3>${T('年終獎勵','Year-end prizes')}</h3><table>${YREW.map((w,i)=>`<tr class="${k===i?'me':''}"><td>${T(`第 ${i+1} 名`,`#${i+1}`)}</td><td class="n">${T(`營業額 ${Math.round(w[0]*100)}%＋研究點 ${w[1]*y}`,`${Math.round(w[0]*100)}% of sales + ${w[1]*y} RP`)}</td></tr>`).join('')}<tr class="${k>2?'me':''}"><td>${T('其他名次','Other places')}</td><td class="n">${T(`研究點 ${5*y}`,`${5*y} RP`)}</td></tr></table>`;
+ // your place, as a row of steps, and how far you are from the next one
+ const goal=up?up.v:mine,prog=up?(goal?mine/goal*100:0):100;
+ h+=box(`<div style="display:flex;gap:4px;align-items:flex-end;margin-bottom:6px">${rows.map((r,i)=>`<div style="flex:1;text-align:center"><div style="height:${18+(rows.length-i)*9}px;background:${r.c};border:2px solid #2a1d14;color:#fff;font-size:13px;line-height:20px">${r.me?'★':''}</div><small>${i+1}</small></div>`).join('')}</div>
+  <div style="text-align:center">${T('目前名次','Your place')} <b class="gbig">${T(`第 ${k+1} 名`,`#${k+1}`)}</b></div>
+  <div style="margin-top:6px">${up?T(`追趕「${up.n}」：尚欠`,`Catching ${up.n}: short by`)+` <b class="cost">${yen(up.v-mine)}</b>`:T(`領先「${down.n}」`,`Ahead of ${down.n} by`)+` <b class="inc">${yen(mine-down.v)}</b>`}</div>${bar(prog,up?up.c:'#2f9e5a',18)}
+  <small>${up?T(`要在年底前超越對方，餘下 ${daysLeft} 日平均每日要賺 ${yen(Math.max(0,up.end-mine)/daysLeft)}`,`To pass them by year end, earn ${yen(Math.max(0,up.end-mine)/daysLeft)} a day over the ${daysLeft} days left`):T('目前是全城第一。','You are the best in town.')}</small>`);
+ // market share as a ring
+ let at=0;const ring=total?rows.map(r=>{const p=share(r.v),s=`<circle r="15.9155" cx="21" cy="21" fill="none" stroke="${r.c}" stroke-width="9" stroke-dasharray="${p} ${100-p}" stroke-dashoffset="${25-at}"/>`;at+=p;return s}).join(''):'<circle r="15.9155" cx="21" cy="21" fill="none" stroke="#d8d2c4" stroke-width="9"/>';
+ h+=`<h3>${T('市場佔有率','Market share')}</h3>`+box(`<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center">
+  <svg viewBox="0 0 42 42" style="width:150px;height:150px;flex:none"><circle r="20.6" cx="21" cy="21" fill="#2a1d14"/><circle r="11.2" cx="21" cy="21" fill="#2a1d14"/><circle r="15.9155" cx="21" cy="21" fill="none" stroke="#fff" stroke-width="9"/>${ring}<circle r="11" cx="21" cy="21" fill="#fff8e8"/><text x="21" y="20" text-anchor="middle" font-size="6.5" font-weight="700" fill="#2a1d14">${pc(mine)}</text><text x="21" y="26.5" text-anchor="middle" font-size="4" fill="#6b5d4c">${T('本店','You')}</text></svg>
+  <div style="flex:1;min-width:150px">${rows.map(r=>`<div style="display:flex;align-items:center;margin:3px 0">${chip(r.c)}<span style="flex:1">${r.n}</span><span>${pc(r.v)}</span></div>`).join('')}</div></div>`);
+ // live sales, one coloured bar for each shop
+ const top=rows[0].v||1;
+ h+=`<h3>${T('營業額排名（即時）','Sales ranking (live)')}</h3>`+box(rows.map((r,i)=>`<div style="display:flex;gap:8px;align-items:center;margin:6px 0${r.me?';background:#ffe9b8;padding:3px':''}">${badge(i)}<div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:6px"><span>${r.n}</span><b>${yen(r.v)}</b></div>${bar(r.v/top*100,r.c)}</div></div>`).join(''));
+ // year-end forecast: rivals at their usual takings, this shop at its present pace
+ const max=Math.max(...rows.map(r=>r.end))||1,fc=[...rows].sort((a,b)=>b.end-a.end);
+ h+=`<h3>${T('年底預測','Year-end forecast')}</h3>`+box(`<div style="display:flex;gap:6px;align-items:flex-end;height:150px">${fc.map(r=>`<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center"><small>${r.end>=10000?(EN()?Math.round(r.end/1000)+'k':(r.end/10000).toFixed(1)+'萬'):fmt(Math.round(r.end))}</small><div style="height:${Math.max(2,r.end/max*100)}px;background:${r.c};border:2px solid #2a1d14"></div></div>`).join('')}</div>
+  <div style="display:flex;gap:6px;margin-top:3px">${fc.map(r=>`<small style="flex:1;text-align:center;line-height:1.25;overflow-wrap:anywhere">${r.me?'★ ':''}${r.n}</small>`).join('')}</div><small>${T('本店按目前速度推算。','Your shop is estimated at its present pace.')}</small>`);
+ // prizes on a podium
+ const step=i=>`<div style="flex:1;text-align:center;${k===i?'filter:none':''}">${k===i?'<div>★</div>':''}<div style="height:${[86,66,50][i]}px;background:${MEDAL[i]};border:${k===i?'3px solid #d6402c':'2px solid #2a1d14'};color:#2a1d14;display:flex;flex-direction:column;justify-content:center"><b class="gbig">${i+1}</b></div><small>${T(`營業額 ${Math.round(YREW[i][0]*100)}%<br>研究點 ${YREW[i][1]*y}`,`${Math.round(YREW[i][0]*100)}% of sales<br>${YREW[i][1]*y} RP`)}</small></div>`;
+ h+=`<h3>${T('年終獎勵','Year-end prizes')}</h3>`+box(`<div style="display:flex;gap:6px;align-items:flex-end">${step(1)}${step(0)}${step(2)}</div><div style="text-align:center;margin-top:4px"><small>${T(`其他名次：研究點 ${5*y}`,`Other places: ${5*y} RP`)}</small></div>`);
  return h}
 function endYear(){
  const y=S.year,rows=RIVALS.map((r,i)=>({n:rivalN(i),v:r[1]*MDAYS/10*2.2**(y-1)})).concat({n:shopN(),v:S.yearRev,me:1}).sort((a,b)=>b.v-a.v);
