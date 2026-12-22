@@ -1858,7 +1858,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/22 23:36';
+const GAMEV='v238',BUILD='12/22 23:38';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2880,7 +2880,7 @@ function ivDay(){if(quiet())return;const free=!ivRun&&!S.buyout&&!S.tour&&!$('#m
  if(free&&gDay()>6*MDAYS&&gDay()>=(S.ivNext||0)&&S.tut===99&&S.life.served>=60)ivAsk()}
 // some days after the article: what the player said comes back
 function ivRipple(){const L=S.bfly.list;delete S.bfly;let f=0,h=0;const tx=L.map(k=>{const b=BFLY[k],d=Math.round(Math.max(40,S.fame)*b[0]);f+=d;h+=b[1];return T(b[2],b[3])});boost(f,h);save();
- modal(`${spkBlock(who('reporter'))}<p class="bub">${T('老闆，訪問刊出後有回響了！','Boss, the article has stirred things up!')}<br><br>${tx.map(x=>'・'+x).join('<br>')}</p><p class="ds" style="display:flex;gap:12px;justify-content:center">${fxTxt(f,h)}</p>`,[{t:T('原來如此','I see')}])}
+ modal(`${spkBlock(who('reporter'))}<p class="bub">${T('老闆，訪問播出後有回響了！','Boss, people are talking since the interview aired!')}<br><br>${tx.map(x=>'・'+x).join('<br>')}</p><p class="ds" style="display:flex;gap:12px;justify-content:center">${fxTxt(f,h)}</p>`,[{t:T('原來如此','I see')}])}
 // her visit the day after the interview, then the chat once she has eaten
 function laraStep(){if(ivRun||S.buyout||S.tour)return;
  if(S.laraAsk){if(S.tut===99&&!$('#modal').classList.contains('on')&&!placing&&!moving&&!$('#aucFx'))laraBlogChat();return}
@@ -3023,9 +3023,9 @@ function ivDone(bar){const R=ivRun;if(!R)return;
  S.laraBlog=0;S.laraAsk=0;S.laraVisit=S.laraHappy?gDay()+1:0;// a happy Lara comes to eat the next day, and offers her blog after the meal
  const list=(R.flags||[]).slice().sort((a,b)=>Math.abs(BFLY[b][1])-Math.abs(BFLY[a][1])).slice(0,3);if(list.length)S.bfly={at:gDay()+12,list};
  R.ph='end';ivOwnerBack(R);leave(R.rep);leave(R.cam);R.shown=null;save();
- const tx=bar>=80?T('太精彩了！這一篇一定很受歡迎。','Wonderful! This one will be popular.'):bar>=45?T('訪問很順利，謝謝你。','That went well. Thank you.'):T('有些回答很直接……我會如實寫。','Some answers were blunt… I will write them as they were.');
+ const tx=T('老闆，謝謝你抽時間接受訪問！這次訪問很快就會在電視上播出。','Thank you for taking the time for this interview, Boss! It will be on TV soon.');
  modal(`<div class="ds" style="margin:0 0 6px"><b>${T('熱度','Heat')} ${Math.round(bar)}%</b></div><div class="ivbar"><i style="width:${Math.round(bar)}%"></i></div>${ivPanel(tx)}<p style="border:3px solid #111;background:#fff;color:#111;padding:8px;margin:8px 0;text-align:center"><b>${T(hd[0],hd[1])}</b></p><p class="ds" style="display:flex;gap:12px;justify-content:center"><span>${IC.star}+${f}</span><span>${IC.flame}${Math.round(S.trend)}%</span></p>`,[{t:T('好的','OK'),fn:()=>laraFriend(perfect)}]);heatAt=0;heatSeen=-1;heatBar()}
-function laraFriend(gift){const tx=T('謝謝你抽時間接受訪問！我相信會有更多人想來光顧這間店。如果你想登廣告讓更多人認識你，儘管告訴我，我們或許可以幫你提升人氣。','Thank you for making time for this interview! I am sure more people will want to come and visit this shop. If you would like some ads so that more people know you, just tell me. We may be able to help you grow your popularity.')+(gift?'<br><br>'+T('另外，報館很欣賞你的店，送你一個「雜誌架」，已放進「建設」的「倉庫」。','Our company also loves your shop, so here is a "Magazine Stand". It is in Storage under "Shop".'):'');
+function laraFriend(gift){const tx=T('我相信會有更多人想來光顧這間店。如果你想登廣告讓更多人認識你，儘管告訴我，我們或許可以幫你提升人氣。','I am sure more people will want to come and visit this shop. If you would like some ads so that more people know you, just tell me. We may be able to help you grow your popularity.')+(gift?'<br><br>'+T('另外，報館很欣賞你的店，送你一個「雜誌架」，已放進「建設」的「倉庫」。','Our company also loves your shop, so here is a "Magazine Stand". It is in Storage under "Shop".'):'');
  modal(`${spkBlock(who('reporter'))}<p class="bub">${tx}</p>`,[{t:T('謝謝你，蘿拉','Thank you, Lara')}])}
 // after her first meal as a guest she offers to write about the shop
 function laraBlogChat(){S.laraAsk=0;
