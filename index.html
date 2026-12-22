@@ -1862,7 +1862,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/22 23:43';
+const GAMEV='v238',BUILD='12/22 23:46';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2935,7 +2935,7 @@ function ivStep(dt){const R=ivRun;if(R.ph==='ask'||R.ph==='asknone'||R.ph==='q')
    if(c){occ[R.seats[0].id]=keep;const mx=(R.seats[0].x+R.seats[1].x)/2,my=(R.seats[0].y+R.seats[1].y)/2,tt=t||[R.seats[0].x,R.seats[0].y];{const D=doorOut();c.path=[{x:D.x,y:D.y},...route(D.x,D.y,tt[0],tt[1])]}c.fd=ivDirTo(tt[0],tt[1],mx,my);R.cam=c}else R.cd=.5;return}
   R.ph='arrive'}
  else if(R.ph==='arrive'){if(R.rep.st==='ivSit'&&R.cam.st==='ivCam'&&(!R.ownC||R.ownC.st==='ivSit')){R.ph='pose';R.cd=2.5}}
- else if(R.ph==='pose'){R.cd-=dt;if(R.cd<=0){R.ph='q';ivQ(0,20)}}
+ else if(R.ph==='pose'){R.cd-=dt;if(R.cd<=0){R.ph='q';ivIntro()}}
  else if(R.ph==='end'){if(!cust.includes(R.rep)&&!cust.includes(R.cam)){ivRun=null;S.iv=null;S.lull=DAY/4;S.ivN=(S.ivN||0)+1}}
  if(R.t>120&&R.ph!=='end')ivStop()}
 // the interview is told as one comic panel: rays behind the reporter, who speaks in a bubble
@@ -2958,12 +2958,12 @@ const IVS=[[0,['wide','lara*','boss']],[1,['mic*','boss','wide']],[2,['lara*','c
 const IVCAP={wide:['店裏，採訪正在進行。','The interview is under way in the shop.'],cam:['史提芬把鏡頭對準你。','Stephen frames you in the lens.'],boss:['你想了想……','You think it over…'],mic:['蘿拉把咪遞到你面前。','Lara holds the mic out to you.'],lara:['','']};
 const IVBG=[['#f6d98a','#efc468'],['#bcd7ea','#a9c8df'],['#d9e6cf','#c9dcbc'],['#f0c9c0','#e6b5aa'],['#d8cfe8','#c8bcdc']];
 let ivRaf=0;
-let ivWv=-1;// the room picture takes turns: as it is, mirrored, close up, mirrored close up
+let ivWv=-1;// the room picture takes turns: whole room, close up (never mirrored: Lara stays on the left, the boss on the right)
 function ivScene(n,txt,opt){csStyle();const [li,P]=opt&&opt.P?[3,opt.P]:IVS[n%IVS.length],ans=opt&&opt.ans,span=(li===0&&1)?0:li===0?0:0;
  const big=li===2?0:null,sp=li===0?0:li===1?2:null;// first layout: the first panel is wide; second: the last is wide; third: the first is tall
  const css=(i)=>li===0&&i===0?'grid-column:1/3':li===1&&i===2?'grid-column:1/3':li===2&&i===0?'grid-row:1/3':'';
  const nm=T('記者蘿拉','Reporter Lara');
- const html=P.map((p,i)=>{const q=p.endsWith('*'),a=p==='bossa',k=a?'boss':p.replace('*',''),cap=!a&&IVCAP[k]?T(...IVCAP[k]):'';return `<div class="cs-pn" data-t="${k}" data-v="${k==='wide'?(ivWv=(ivWv+1)%4):0}" data-a="${a?1:''}" data-b="${(n+i)%IVBG.length}" style="${css(i)}"><canvas></canvas>${q||a?`<div class="cs-bub" style="font-size:15px;padding:7px 11px;max-width:54%;left:8px;right:auto">${q?txt:ans}</div><div class="cs-nm">${q?nm:T('你','You')}</div>`:cap?`<div class="cs-cap" style="font-size:11.5px;padding:3px 8px">${cap}</div>`:''}</div>`}).join('');
+ const html=P.map((p,i)=>{const q=p.endsWith('*'),a=p==='bossa',k=a?'boss':p.replace('*',''),cap=!a&&IVCAP[k]?T(...IVCAP[k]):'';return `<div class="cs-pn" data-t="${k}" data-v="${k==='wide'?(ivWv=(ivWv+1)%2):0}" data-a="${a?1:''}" data-b="${(n+i)%IVBG.length}" style="${css(i)}"><canvas></canvas>${q||a?`<div class="cs-bub" style="font-size:15px;padding:7px 11px;max-width:54%;left:8px;right:auto">${q?txt:ans}</div><div class="cs-nm">${q?nm:T('你','You')}</div>`:cap?`<div class="cs-cap" style="font-size:11.5px;padding:3px 8px">${cap}</div>`:''}</div>`}).join('');
  setTimeout(ivScenePaint,40);
  return `<div class="ivpg" style="display:grid;${IVL[li]};gap:8px;height:100%">${html}</div>`}
 function ivScenePaint(){cancelAnimationFrame(ivRaf);const pg=document.querySelector('.ivpg');if(!pg)return;const ps=[...pg.querySelectorAll('.cs-pn')];
@@ -2976,8 +2976,8 @@ function ivScenePaint(){cancelAnimationFrame(ivRaf);const pg=document.querySelec
  const boss=(t,K)=>'char_chew_'+K+'_'+pp(Math.floor(t*9),9);
  const room=(g,w,h,fy)=>{g.fillStyle='#ead9b6';g.fillRect(0,0,w,fy);g.fillStyle='#d6bf94';for(let x=0;x<w;x+=18)g.fillRect(x,0,2,fy);g.fillStyle='#9c6b3f';g.fillRect(0,fy,w,h-fy);g.fillStyle='#8a5b33';for(let y=fy+10;y<h;y+=12)g.fillRect(0,y,w,2);g.fillStyle='#5b3a1f';g.fillRect(0,fy-2,w,3)};
  const draw={
-  wide:(g,w,h,t,c,a,p)=>{const fy=Math.round(h*.4),q=Math.min(h/92,w/300),cx=w/2,by=Math.round(h*.66),v=+p.dataset.v,z=v>1||w<260?1.65:1;
-   if(v%2){g.translate(w,0);g.scale(-1,1)}if(z>1){g.translate(cx,h*.58);g.scale(z,z);g.translate(-cx,-(by-22*q))}room(g,w,h,fy);
+  wide:(g,w,h,t,c,a,p)=>{const fy=Math.round(h*.4),q=Math.min(h/92,w/300),cx=w/2,by=Math.round(h*.66),v=+p.dataset.v,z=v||w<260?1.65:1;
+   if(z>1){g.translate(cx,h*.58);g.scale(z,z);g.translate(-cx,-(by-22*q))}room(g,w,h,fy);
    
    const lk='char13_eat_3_'+Math.min(8,Math.floor(t*8));// the game's diagonal seating: the reporter faces up-right (we see her back), the boss faces down-left, the cameraman stands behind the reporter
    put(g,'char16_film_1',NEWC[15].w[1],cx-w*.14,by-6,q);
@@ -3007,6 +3007,11 @@ function ivReact(n,bar,i,ans){const R=ivRun;if(!R)return;const a=IVQ[R.qs[n]][2]
  const mark=a[4]?`<div class="bfm" style="visibility:hidden;margin:3px 0 0;font-size:12.5px;color:#a8431f">${BUTTERFLY}${T('蘿拉把這句話記了下來……','Lara makes a note of that…')}</div>`:'';
  ivFull(`<b>${T(`第 ${n+1}／${IV_N} 題`,`Question ${n+1} of ${IV_N}`)}</b>${mark}`,ivScene(n,T(L[0],L[1]),{P:['bossa','lara*'],ans}),[{t:T('繼續','Next'),fn:()=>ivQ(n+1,clamp(bar+v,0,100),v)}],2);setTimeout(()=>{const e=document.querySelector('#cs .bfm');if(e)e.style.visibility='visible'},900)}
 const BUTTERFLY='<svg width="18" height="14" viewBox="0 0 18 14" style="vertical-align:-2px;margin-right:5px" aria-hidden="true"><g fill="#e8842c" stroke="#111" stroke-width="1"><path d="M9 7C5-1 0 1 2 6c-2 5 3 9 7 1z"><animateTransform attributeName="transform" type="translate" values="0 0;3 0;0 0" dur=".5s" repeatCount="indefinite"/></path><path d="M9 7c4-8 9-6 7-1 2 5-3 9-7 1z"><animateTransform attributeName="transform" type="translate" values="0 0;-3 0;0 0" dur=".5s" repeatCount="indefinite"/></path></g></svg>';
+// the show opens: Lara welcomes the viewers, then greets the boss, then the first question
+function ivIntro(step){const R=ivRun;if(!R)return;const o=S.staff.find(s=>s.owner),nm=o&&o.cn||T('老闆','Boss'),sh=shopN();
+ const head=`<b>${T("《Let's Go Sushi》第二集","Let's Go Sushi · Episode 2")}</b>`;
+ if(!step){ivFull(head,ivScene(0,T(`歡迎收看《Let's Go Sushi》第二集！我是主持人蘿拉。今天我們要採訪一間城中隱世小店：「${sh}」。很高興邀請到${nm}接受訪問，讓大家了解一間壽司店背後的故事。`,`Welcome to Let's Go Sushi, episode 2! I am your MC, Lara. Today we visit a hidden gem in the city: ${sh}. We are so happy to have ${nm} with us, to show us what goes on inside a sushi restaurant.`),{P:['cam','lara*']}),[{t:T('下一步','Next'),fn:()=>ivIntro(1)}],2);return}
+ ivFull(head,ivScene(1,T(`${nm}你好，謝謝你抽出時間。那麼我們開始吧！第一條問題……`,`Hi ${nm}, thank you for your time. So, let us start! The first question…`),{P:['lara*','wide']}),[{t:T('開始訪問','Start the interview'),fn:()=>ivQ(0,20)}],2)}
 // the next question: often one that something said earlier brings back, otherwise any of the others, in no set order
 function ivPick(R,n){if(n===0)return'start';if(n===IV_N-1)return'end';
  const used=new Set(R.qs),rnd=a=>a[Math.floor(Math.random()*a.length)],echo=Object.keys(IVECHO).filter(k=>!used.has(k)&&R.flags.includes(IVECHO[k]));
