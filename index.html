@@ -1865,7 +1865,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/23 00:06';
+const GAMEV='v238',BUILD='12/23 00:13';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3722,7 +3722,8 @@ function personW(g,sx,sy,o){
  if(o.sit){const fr=9;// no sitting-down animation: a guest simply appears seated (the last walk-to-sit frame is the seated pose)
   const EK=SPR_DIR[dir],PX=NEWC[o.ch]?NEWC[o.ch].p:o.ch===6?'char7_':o.ch===5?'char6_':o.ch===4?'char5_':o.ch===3?'char4_':o.ch===2?'char3_':o.ch?'char2_':'char_',EA=NEWC[o.ch]?NEWC[o.ch].e:o.ch===6?JS_EAT:o.ch===5?JN_EAT:o.ch===3?EM_EAT:o.ch>=2?HG_EAT:o.ch?CH_EAT:EAT_ANC;let en=null;if(fr>=9&&o.eat){const ne=!o.ch&&(EK===1||EK===7)?11:9,pe=2*ne-2,pc=16,u=Math.floor(clock*10)%(pe+pc),pp=(i,n)=>i<n?i:2*n-2-i;en=u<pe?PX+'eat_'+EK+'_'+pp(u,ne):PX+'chew_'+EK+'_'+pp(u-pe,9)}// while eating: raise the food to the mouth (eating), then chew; repeats
   if(o.ch===12&&o.key&&o.key.st==='ivSit'){const k=o.key;if(k._mic==null)k._mic=clock;en=PX+'eat_'+EK+'_'+Math.min(8,Math.max(0,Math.floor((clock-k._mic)*8)))}// interviewing: raises the microphone once and keeps it there
-  const t=en?spr(en,EA[EK]):spr(PX+'ws_'+EK+'_'+Math.min(8,fr),EA[EK]);if(!t.ok)return;g.save();g.translate(Math.round(sx),Math.round(sy+2+(fr<9?(o.z||0)*(1-(fr+1)/9):0)));g.imageSmoothingEnabled=false;g.drawImage(t.im,-Math.round(t.cx),-t.by);g.restore();return}
+  const t=en?spr(en,EA[EK]):spr(PX+'ws_'+EK+'_'+Math.min(8,fr),EA[EK]);if(!t.ok)return;g.save();g.translate(Math.round(sx),Math.round(sy+2+((EK===7||EK===1)&&o.ch!==11?7:0)+(fr<9?(o.z||0)*(1-(fr+1)/9):0)));// seen from the front the seated art floats, so it sits 7px lower (Scott's anchor already allows for it)
+ g.imageSmoothingEnabled=false;g.drawImage(t.im,-Math.round(t.cx),-t.by);g.restore();return}
  if(o.moving&&!o.sit){let wd=0;if(o.key){const k=o.key,d=k._lx==null?0:Math.hypot(sx-k._lx,sy-k._ly);if(d<80)k._wd=(k._wd||0)+d;k._lx=sx;k._ly=sy;wd=k._wd}// frame follows the distance walked, so the feet match the speed
   const f=Math.floor(wd/(WALK_PX/8))%8,t=NEWC[o.ch]?spr(NEWC[o.ch].p+'walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),NEWC[o.ch].w[SPR_DIR[dir]]):o.ch===6?spr('char7_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),JS_WALK[SPR_DIR[dir]]):o.ch===5?spr('char6_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),JN_WALK[SPR_DIR[dir]]):o.ch===4?spr('char5_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),RG_WALK[SPR_DIR[dir]]):o.ch===3?spr('char4_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),EM_WALK[SPR_DIR[dir]]):o.ch===2?spr('char3_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),HG_WALK[SPR_DIR[dir]]):o.ch?spr('char2_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),CH_WALK[SPR_DIR[dir]]):spr('char_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),WALK_ANC[SPR_DIR[dir]]);ell(g,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(g,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');if(!t.ok)return;g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(t.im,-t.cx,-t.by);g.restore();return}
  if(!o.sit&&!o.moving&&o.key&&o.key.st==='wash'&&(!NEWC[o.ch]||NEWC[o.ch].h)){const WP=NEWC[o.ch]?NEWC[o.ch].p:o.ch===6?'char7_':o.ch===5?'char6_':o.ch===4?'char5_':o.ch===3?'char4_':o.ch===2?'char3_':o.ch?'char2_':'char_',K=SPR_DIR[dir],w=spr(WP+'wash_'+K+'_'+Math.floor(clock*8)%9,(NEWC[o.ch]?NEWC[o.ch].h:WASH_ANC[WP])[K]);ell(g,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(g,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');if(w.ok){g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(w.im,-Math.round(w.cx),-w.by);g.restore();return}}
@@ -4205,8 +4206,8 @@ function doorMat(g){const D=DOOR(),end=(D.s?COLS()-D.x:ROWS()-D.y)+.3,v0=.1,v1=e
   at=(u,v)=>D.s?P(D.x+v,D.y+u):P(D.x+u,D.y+v),C=[at(um-uh,v0),at(um+uh,v0),at(um+uh,v1),at(um-uh,v1)],X=C.map(p=>p.x),Y=C.map(p=>p.y);
  for(let py=Math.floor(Math.min(...Y)/2)*2;py<Math.max(...Y);py+=2)for(let px=Math.floor(Math.min(...X)/2)*2;px<Math.max(...X);px+=2){
   const a=(px+1-OX)/HW,b=(py+1-OY)/HH,x=(a+b)/2,y=(b-a)/2,u=D.s?y-D.y:x-D.x,v=D.s?x-D.x:y-D.y,du=uh-Math.abs(u-um),dv=vh-Math.abs(v-vm),e=Math.min(du,dv);if(e<0)continue;
-  let c=e<.05?'#3a1c14':e<.1?'#e7c46a':e<.15?'#8c2f27':'#a63a2e';
-  if(e>=.15)for(let k=1;k<=3;k++)if(Math.abs(u-um)/.2+Math.abs(v-v0-(v1-v0)*k/4)/.12<1)c='#e7c46a';
+  let c=e<.07?'#33201a':e<.13?'#8f7a56':e<.18?'#55291f':'#6b332a';
+  if(e>=.18)for(let k=1;k<=3;k++)if(Math.abs(u-um)/.17+Math.abs(v-v0-(v1-v0)*k/4)/.1<1)c='#8f7a56';
   g.fillStyle=c;g.fillRect(px,py,2,2)}}
 const bgKey=()=>S.floor+S.wall+S.shop+'/'+(S.ext||0)+'/'+DOOR().x+','+DOOR().y;
 // ---- the street around the shop (cached like the room background) ----
