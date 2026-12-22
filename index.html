@@ -1858,7 +1858,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/22 23:33';
+const GAMEV='v238',BUILD='12/22 23:36';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2979,7 +2979,7 @@ function ivScenePaint(){cancelAnimationFrame(ivRaf);const pg=document.querySelec
    put(g,'char16_film_1',NEWC[15].w[1],cx-w*.14,by-6,q);
    put(g,'furn_pchair_7',FQ_ANC[7],cx+w*.1,by-12,q*.9);put(g,'leo_sit_7',LEO_SIT[7],cx+w*.1,by-12+4*q,q);
    put(g,'furn_ptable_1',FP_ANC[1],cx,by+2,q*FPS);
-   {const x=cx-w*.2,y=by+18,ch=()=>put(g,'furn_pchair_3',FQ_ANC[3],x,y,q*.9);ch();put(g,lk,NEWC[12].e[3],x+8*q,y+3*q,q);g.save();g.beginPath();g.rect(x-30*q,y-45*q,22*q,60*q);g.clip();ch();g.restore()}},// she sits on the seat, the chair back in front of her
+   {const x=cx-w*.2,y=by+18,ch=()=>put(g,'furn_pchair_3',FQ_ANC[3],x,y,q*.9);ch();put(g,lk,NEWC[12].e[3],x+8*q,y+3*q,q);g.save();g.beginPath();for(const P of[[15,12,23,12,23,54,15,54],[22,15,31,19,31,26,22,21],[22,23,31,27,31,36,22,29],[29.5,19,37,19,37,55,29.5,55],[22,32,31,37,31,44,22,39]]){for(let i=0;i<P.length;i+=2)g[i?'lineTo':'moveTo'](x+(P[i]-32)*.9*q,y+(P[i+1]-45)*.9*q);g.closePath()}g.clip();ch();g.restore()}},// she sits on the seat; the chair's back and near edge are drawn again in front of her
   lara:(g,w,h,t,c,a,p)=>{rays(g,w,h,w*.6,...IVBG[c],t*.15);fit(g,FRONT_ART[12],null,[43,68,24,h<w*1.4?60:86],w,h,.5,wide(p)+12,w*.94)},
   mic:(g,w,h,t,c,a,p)=>{rays(g,w,h,w*.6,...IVBG[c],-t*.12);fit(g,lara(t),NEWC[12].e[1],[41,71,25,h<w*1.4?64:85],w,h,.55,wide(p)+12,w*.94)},
   boss:(g,w,h,t,c,a,p)=>{rays(g,w,h,w*.4,...IVBG[c],t*.1);{const q=h/80,x=a?w*.76:w*.5,y=h-4;put(g,'furn_pchair_7',FQ_ANC[7],x,y-6*q,q*.9);put(g,a?'leo_talk_7_'+Math.min(8,Math.floor(t*7)):'leo_sit_7',LEO_SIT[7],x,y,q);// the talking motion plays once and holds; the bubble sits beside his head
