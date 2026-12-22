@@ -1867,7 +1867,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/23 01:31';
+const GAMEV='v238',BUILD='12/23 01:39';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3072,7 +3072,7 @@ function messDraw(g,parts){for(const i of S.items){if(!i.dirty&&!i.leak||i===mov
   if(i.leak){poly(t,[[0,-7],[4.5,1],[-4.5,1]],'#2f8fd8');ell(t,0,1.5,4.5,4,'#2f8fd8')}else{t.fillStyle='#4a2e14';t.fillRect(-7,-5,14,10);t.fillStyle='#f3d34a';t.fillRect(-6,-4,12,8);t.fillStyle='#e0b830';t.fillRect(-6,-4,12,2);t.fillStyle='#4a2e14';t.fillRect(-6,-2,12,1);t.fillStyle='#b8941c';t.fillRect(-3,0,2,2);t.fillRect(2,1,2,2);t.fillStyle='#bfe6f6';t.fillRect(5,-9,3,3);t.fillRect(-9,-7,2,2)}})}})}}
 function mealEnd(c){
  if(!c.star&&c.seat.it&&!quiet()&&Math.random()<.05){c.seat.it.dirty=1;messSay()}
- pay(c);// guests pay at their seat; the toilet trip earns nothing
+ if(c.seat.it)satRec(gstSat(c));pay(c);// guests pay at their seat; the toilet trip earns nothing
  if(S.shop>=1&&c.needLoo){const ts=facsR('toilet');
   if(!ts.length){c.lpen=15;complain(c,T('這裏竟然沒有洗手間！','There is no toilet here!'),.3,'noloo');leave(c);return}
   const free=ts.filter(t=>!cust.some(o=>o!==c&&!o.gone&&o.looIt===t&&(o.st==='toLoo'||o.st==='inLoo')));
@@ -3099,7 +3099,7 @@ function leave(c,angry){
  const di=doorIn();c.st='out';c.gone=true;if(occ[c.seat.id]===c)delete occ[c.seat.id];if(Math.random()<.05)addTrash(c.x,c.y);c.path=route(c.x,c.y,di.x,di.y).concat(doorOut(),roadEnd(4+Math.random()*3));
  if(c.lpen)S.fame=Math.max(0,S.fame-c.lpen*.1);
  orders=orders.filter(o=>o.c!==c);dord=dord.filter(o=>o.c!==c);dup=dup.filter(o=>o.c!==c);
- if(angry){S.fame=Math.max(0,S.fame-1.3);if(Math.random()<.35)review(false,null,'slow');floats.push({x:c.x,y:c.y,z:c.seat.z,txt:T('等太久了！','Too slow!'),col:'#ff8f80',t:1.4});if(c.critic){S.fame=Math.max(0,S.fame-25);log(T('食評家等得不耐煩而離開，人氣 -25','The critic got fed up and left. Fame -25'));crRecord(c,0)}}
+ if(angry){satRec(10);S.fame=Math.max(0,S.fame-1.3);if(Math.random()<.35)review(false,null,'slow');floats.push({x:c.x,y:c.y,z:c.seat.z,txt:T('等太久了！','Too slow!'),col:'#ff8f80',t:1.4});if(c.critic){S.fame=Math.max(0,S.fame-25);log(T('食評家等得不耐煩而離開，人氣 -25','The critic got fed up and left. Fame -25'));crRecord(c,0)}}
 }
 function serve(c,o,lvl){if(!c.gone&&c.st==='wait'){c.st='eat';c.ck=o.cs;c.eatT=c.eatMax=c.star?DAY*.06:8;c.waitDone=c.wait;c.cl=o.cl;c.wl=lvl}}
 function pay(c){
@@ -3330,7 +3330,7 @@ function hapShade(g){const f=hapFx();if(!f||(f.v!=='dark'&&f.v!=='storm')){const
  else{g.strokeStyle='rgba(200,225,255,.5)';g.lineWidth=1.4;g.beginPath();for(let i=0;i<70;i++){const x=(i*97+clock*-520)%(W+80),y=(i*61+clock*900)%(H+60);const X=x<0?x+W+80:x;g.moveTo(X,y-30);g.lineTo(X-12,y-4)}g.stroke()}}
 function newDay(){
  S.day++;S.dayRev=0;S.wx=wxRoll();rankCheck();{const nk=chefs.find(a=>a.noK);if(nk&&kCounters().length>=roleCount('chef'))toast('',T('廚師枱沒有位置站','No room at the counter'),T('老闆，我的廚師枱後面被堵住了，我站不進去。請點擊那張廚師枱按「轉向」，或者移開旁邊的傢俬。','Boss, the space behind my counter is blocked, so I cannot get in. Please tap the counter and turn it, or move the furniture next to it.'),'',{n:sName(nk.s),l:staffLook(nk.s)});else if(nk)toast('',T('沒有廚師枱','No counter'),T('老闆，我還沒有廚師枱，沒法做壽司。可以為我添置一張嗎？','Boss, I still have no counter, so I cannot make sushi. Could you get me one?'),'',{n:sName(nk.s),l:staffLook(nk.s)})}{const nb=bars.find(a=>a.H&&!a.H.it);if(nb&&S.day%5===1)toast('',T('沒有飲品櫃檯','No drinks counter'),T('老闆，我還沒有飲品櫃檯，沒法調製飲品。可以在「建設」的「廚房」為我添置一張嗎？','Boss, I have no drinks counter to work at. Could you get me one in "Shop", under "Kitchen"?'),'',{n:sName(nb.s),l:staffLook(nb.s)})}S.regDay=0;checkTabs();moodDay();hireTutCheck();recArrive();satTalk();hapDay();pmDay();
- ivDay();
+ ivDay();compDayCheck();
  // news: random, but never more than 8 days without some coverage
  if(!quiet())S.newsCd=(S.newsCd||0)+1;
  if(!quiet()&&(S.newsCd>=8||Math.random()<.1+(S.trend>40?.05:0))){newsEvent();S.newsCd=0}
@@ -3456,38 +3456,107 @@ function anaHtml(){
  const bars=H.map((r,i)=>{const x=i*gw+gw*.2,bh=r.p/mx*(Hh-30);return`<rect x="${x}" y="${Hh-16-bh}" width="${bw}" height="${bh}" rx="2" fill="#d6402c"/><text x="${x+bw/2}" y="${Hh-19-bh}" font-size="8" text-anchor="middle" fill="currentColor">${r.p.toFixed(r.p<10?1:0)}</text><text x="${x+bw/2}" y="${Hh-3}" font-size="10" text-anchor="middle" fill="currentColor" opacity=".7">${r.m}${T('月','')}</text>`}).join('');
  const a=H[H.length-1],b=H[H.length-2],d=b?a.p-b.p:0;
  return h+`<div class="chart"><div class="ds"><b>${T('本店佔有率走勢（%）','Your share by month (%)')}</b></div><svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="${T('本店每月市場佔有率','Your monthly market share')}"><line x1="0" y1="${Hh-16}" x2="${W}" y2="${Hh-16}" stroke="currentColor" opacity=".25"/>${bars}</svg>${b?`<div class="ds">${T('比上月：','Against last month: ')}<b class="${d>=0?'inc':'cost'}">${d>=0?'▲ +':'▼ −'}${Math.abs(d).toFixed(1)}%</b></div>`:''}</div>`}
-// the sushi star contest: ten stars in order. Each year one assessor may be invited to judge five things; a referral lets the shop enter the contest among shops of the same star
-const STARQ={dish:[3,4,6,8,10,13,16,20,25,30],lv:[2,3,4,6,8,10,12,14,17,20],staff:[1,2,2,3,3,4,4,5,5,6],seat:[4,6,8,10,13,16,20,24,28,32],fame:[30,80,150,250,380,520,700,900,1150,1400]};
-const compS=()=>S.comp=S.comp||{star:0,invY:0,ref:0,log:[]};
-function compQ(n){const L=Object.values(S.dl||{}).filter(v=>v>0).sort((a,b)=>b-a),top=L.slice(0,3),lv=top.length?Math.floor(top.reduce((a,v)=>a+v,0)/top.length):0,dirty=(S.trash||[]).length;
- return[{n:T('菜式種類','Dishes'),v:L.length,q:STARQ.dish[n]},{n:T('手藝（最高三款平均等級）','Craft (average of top 3 levels)'),v:lv,q:STARQ.lv[n]},{n:T('服務團隊（人）','Team (people)'),v:S.staff.length,q:STARQ.staff[n]},{n:T('店面座位','Seats'),v:seats().length,q:STARQ.seat[n]},{n:T('衛生（地上垃圾）','Hygiene (litter on the floor)'),v:dirty,q:0,clean:1}]}
+// the sushi star contest: ten stars in order. Meet the entry requirements, invite the assessor (once a year), and with a referral register; contest day comes a few days later and is told as a comic
+const STARQ={dish:[3,4,6,8,10,13,16,20,25,30],staff:[1,2,2,3,3,4,4,5,5,6],sat:[60,64,68,71,74,77,80,83,86,90],seat:[4,6,8,10,13,16,20,24,28,32],
+ lv:[2,3,4,6,8,10,12,14,17,20],train:[11,14,18,23,29,36,44,52,62,74]};
+const compS=()=>S.comp=S.comp||{star:0,invY:0,ref:0,day:0,log:[]};
+// how happy the last 40 guests were; the average needs ten of them before it counts
+const satRec=v=>{S.sat=(S.sat||[]).concat(Math.round(v)).slice(-40)},satAvg=()=>(S.sat||[]).length>=10?Math.round(S.sat.reduce((a,v)=>a+v,0)/S.sat.length):0;
+const compDirty=()=>(S.trash||[]).length;
+// training: each person's average over the skills their job uses
+const trainAvg=()=>{const L=S.staff.map(s=>{const K=(ROLES[s.r]||[])[3]||['cook','serve'];return K.reduce((a,k)=>a+((s.ab||{})[k]||0),0)/K.length});return L.length?Math.round(L.reduce((a,v)=>a+v,0)/L.length):0};
+const dishLv=()=>{const L=Object.values(S.dl||{}).filter(v=>v>0).sort((a,b)=>b-a).slice(0,3);return L.length?Math.floor(L.reduce((a,v)=>a+v,0)/L.length):0};
+// what the shop needs before the assessor will come
+const compQ=n=>[{ic:bkCat('ing'),n:T('餐牌上的菜式','Dishes on the menu'),v:Object.values(S.dl||{}).filter(v=>v>0).length,q:STARQ.dish[n]},
+ {ic:bkCat('sal'),n:T('員工人數','Staff'),v:S.staff.length,q:STARQ.staff[n]},
+ {ic:BK_I.use,n:T('顧客滿意度','Guest satisfaction'),v:satAvg(),q:STARQ.sat[n],u:'%',note:(S.sat||[]).length<10?T(`再招待 ${10-(S.sat||[]).length} 位客人後才有數字`,`Shows after ${10-(S.sat||[]).length} more guests`):T('最近 40 位客人的平均','Average of the last 40 guests')},
+ {ic:BK_I.base,n:T('店面座位','Seats'),v:seats().length,q:STARQ.seat[n]},
+ {ic:bkCat('wat'),n:T('衛生（地上垃圾）','Hygiene (litter)'),v:compDirty(),q:0,clean:1}].map(compTest);
+// what the assessor tries for himself on the visit
+const compV=n=>[{ic:bkCat('ing'),n:T('食物品質','Food quality'),v:dishLv(),q:STARQ.lv[n],note:T('最高三款壽司的平均等級','Average level of your top three dishes')},
+ {ic:bkCat('wat'),n:T('店內環境','Environment'),v:compDirty()+looDirty()?0:1,q:1,yn:1,note:T('地上和洗手間都要清潔','Clean floor and toilets')},
+ {ic:bkCat('sal'),n:T('員工訓練','Staff training'),v:trainAvg(),q:STARQ.train[n],note:T('員工主要能力的平均值','Average of the skills each job uses')}].map(compTest);
+const compTest=q=>S.comp&&S.comp.test?{...q,v:q.clean?0:q.q}:q;
 const qOk=q=>q.clean?q.v===0:q.v>=q.q;
-function compHtml(){const c=compS(),n=c.star,max=n>=10;
- const stars=k=>Array.from({length:10},(_,i)=>`<span style="flex:1;text-align:center;font-size:22px;line-height:1;color:${i<k?'#e0a020':'#c9bfa8'};-webkit-text-stroke:1px #2a1d14">★</span>`).join('');
- const box=b=>`<div class="card" style="display:block;padding:10px 12px;margin:0 0 4px">${b}</div>`,btn=(a,t,on)=>`<button class="btn" data-comp="${a}" ${on?'':'disabled'} style="width:100%;margin-top:6px${on?'':';opacity:.45'}">${t}</button>`;
- let h=`<h3>${T('鮨星大賽','Sushi Star contest')}</h3>`+box(`<div style="display:flex">${stars(n)}</div><div style="text-align:center;margin-top:4px">${T('目前星級','Your stars')} <b class="gbig">${n} / 10</b></div>`);
- if(max)return h+box(`<b>${T('你已取得全部十顆鮨星。','You hold all ten stars.')}</b>`);
- const Q=compQ(n),done=Q.filter(qOk).length,used=c.invY===S.year,ref=c.ref===n+1;
- h+=`<h3>${T(`第 ${n+1} 顆星的要求（${done}/5）`,`Star ${n+1} requirements (${done}/5)`)}</h3>`+box(Q.map(q=>{const ok=qOk(q),w=q.clean?(ok?100:0):Math.min(100,q.v/q.q*100);return`<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span>${ok?'✔ ':''}${q.n}</span><span>${q.clean?(q.v?T(`${q.v} 件`,q.v):T('清潔','Clean')):`${q.v} / ${q.q}`}</span></div><div style="height:14px;border:2px solid #2a1d14;background:#fff"><div style="height:100%;width:${w}%;background:${ok?'#2f9e5a':'#e0a020'}"></div></div></div>`}).join(''));
- const step=(i,t,on)=>`<div style="display:flex;gap:8px;align-items:center;margin:2px 0"><span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;flex:none;border:2px solid #2a1d14;background:${on?'#2f9e5a':'#fff'};color:${on?'#fff':'#2a1d14'};font-size:13px">${on?'✔':i}</span><span>${t}</span></div>`;
- h+=`<h3>${T('參賽步驟','How to enter')}</h3>`+box(step(1,T('邀請評審員到店評核（每年一次）','Invite the assessor (once a year)'),ref)+step(2,T('五項全部達標，取得推薦信','Pass all five and receive a referral'),ref)+step(3,T(`報名${compDiv(n)}比賽，取得第一名升星`,`Enter ${compDiv(n)} and take first place`),false)
-  +(ref?btn('enter',T('報名參賽','Enter the contest'),true):btn('invite',used?T('今年已評核，明年再邀請','Assessed this year. Invite again next year'):T('邀請評審員','Invite the assessor'),!used)));
- if(c.log&&c.log.length)h+=`<h3>${T('往績','Record')}</h3>`+box(c.log.slice(-5).reverse().map(r=>`<div>${T(`第 ${r.y} 年｜${compDiv(r.s)}：第 ${r.r} 名`,`Year ${r.y} · ${compDiv(r.s)}: #${r.r}`)}</div>`).join(''));
- return h}
+const qRow=q=>{const ok=qOk(q),val=q.clean?(ok?T('清潔','Clean'):T(`${q.v} 件`,`${q.v} pcs`)):q.yn?(ok?T('清潔','Clean'):T('未清潔','Not clean')):`${q.v}${q.u||''} / ${q.q}${q.u||''}`;
+ return`<div class="bk">${q.ic}<span>${q.n}${q.note?`<small>${q.note}</small>`:''}</span><span class="${ok?'inc':'cost'}">${ok?'✔ ':''}${val}</span></div>`};
+const redStar=(s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 20 20" style="vertical-align:-3px" aria-hidden="true"><path d="M10 1.2l2.6 5.6 6.1.7-4.5 4.2 1.2 6.1L10 14.7l-5.4 3.1 1.2-6.1L1.3 7.5l6.1-.7z" fill="#e02b20" stroke="#111" stroke-width="1.6"/></svg>`;
 const compDiv=n=>n?T(n+' 星組','the '+n+'-star division'):T('業餘組','the amateur division');
-function compInvite(){const c=compS();if(c.invY===S.year||c.star>=10)return;c.invY=S.year;const Q=compQ(c.star),miss=Q.filter(q=>!qOk(q));
- const list=Q.map(q=>`<div style="display:flex;justify-content:space-between"><span>${q.n}</span><b class="${qOk(q)?'inc':'cost'}">${qOk(q)?T('合格','Pass'):T('未達標','Not yet')}</b></div>`).join('');
- if(!miss.length)c.ref=c.star+1;
- modal(`<h2>${T('評審員評核','The assessment')}</h2>${list}<p>${miss.length?T('「今年仍未達到水準。期待明年再來拜訪。」','“Not up to the standard this year. I look forward to visiting again next year.”'):T(`「五項全部合格。這是推薦信，你可以報名${compDiv(c.star)}比賽了。」`,`“All five pass. Here is your referral: you may enter ${compDiv(c.star)}.”`)}</p>`);
- save();render()}
-function compEnter(){const c=compS(),n=c.star;if(c.ref!==n+1||n>=10)return;
- const Q=compQ(n),mine=Math.round((Q.reduce((a,q)=>a+(q.clean?(q.v?0.6:1.1):Math.min(1.5,q.v/q.q)),0)/5*.7+Math.min(1.5,S.fame/STARQ.fame[n])*.3)*100);
- const names=EN()?['Blue Wave','Pine House','River Gate','Moon Sushi','Old Harbour']:['青波鮨','松之屋','川口壽司','月見鮨','舊港亭'];
- const rows=names.map(x=>({n:x,v:Math.round(85+Math.random()*30)})).concat({n:shopN(),v:mine,me:1}).sort((a,b)=>b.v-a.v||(a.me?-1:1)),rank=rows.findIndex(r=>r.me)+1,top=rows[0].v||1;
- c.ref=0;c.log=(c.log||[]).concat({y:S.year,s:n,r:rank});if(rank===1)c.star=n+1;
- modal(`<h2>${T(compDiv(n)+'比賽結果','Contest results')}</h2>${rows.map((r,i)=>`<div style="margin:6px 0"><div style="display:flex;justify-content:space-between"><span>${i+1}. ${r.n}</span><span>${r.v}</span></div><div style="height:14px;border:2px solid #2a1d14;background:#fff"><div style="height:100%;width:${r.v/top*100}%;background:${r.me?'#d6402c':'#8a7a66'}"></div></div></div>`).join('')}
-  <p><b>${rank===1?T(`冠軍！你的店升為 ${n+1} 星。`,`You won! The shop now holds ${n+1} stars.`):T(`今年得第 ${rank} 名。明年可再邀請評審員。`,`You placed #${rank}. Invite the assessor again next year.`)}</b></p>`);
- save();render()}
+function compHtml(){const c=compS(),n=c.star,max=n>=10;
+ let h=`<div class="card gsv"><span>${T('本店的鮨星','Sushi Stars held')}</span><b class="gbig">${redStar(22)} ${n} / 10</b><small>${max?T('你已取得全部十顆鮨星。','You hold all ten stars.'):T(`下一個目標：第 ${n+1} 顆星`,`Next: star ${n+1}`)}</small></div>`;
+ if(max)return h;
+ const Q=compQ(n),done=Q.filter(qOk).length,used=c.invY===S.year,ref=c.ref===n+1,btn=(a,t,on)=>`<button class="btn" data-comp="${a}" ${on?'':'disabled'} style="width:100%;margin:8px 0;min-height:46px${on?'':';opacity:.45'}">${t}</button>`;
+ const sec=(t,body)=>`<div class="chart"><div class="ds"><b>${t}</b></div><div class="bkt">${body}</div></div>`;
+ h+=sec(T(`參賽要求（${done}/5）`,`Entry requirements (${done}/5)`),Q.map(qRow).join(''));
+ h+=sec(T('評審員到店檢查','What the assessor checks'),compV(n).map(qRow).join(''));
+ if(c.day)h+=`<div class="card gsv"><span>${T('已報名','Registered for')}<br>${compDiv(n)}</span><b class="gbig">${T(`${Math.max(0,c.day-gDay())} 日後`,`in ${Math.max(0,c.day-gDay())} days`)}</b><small>${T('比賽日瑪麗會提醒你。','Mary will tell you on the day.')}</small></div>`;
+ else if(ref)h+=`<div class="card gsv"><span>${T('評審員推薦信','Referral letter')}</span><b class="inc gbig">✔</b></div>`+btn('enter',T('報名參賽','Register for the contest'),true);
+ else h+=btn('invite',used?T('今年已評核，明年再邀請','Assessed this year. Invite again next year'):done<5?T(`達成全部要求後可邀請評審員（${done}/5）`,`Meet all requirements to invite (${done}/5)`):T('邀請評審員到店','Invite the assessor'),!used&&done===5);
+ if(c.log&&c.log.length)h+=sec(T('往績','Record'),c.log.slice(-5).reverse().map(r=>`<div class="bk"><span>${T(`第 ${r.y} 年｜${compDiv(r.s)}`,`Year ${r.y} · ${compDiv(r.s)}`)}</span><span class="${r.r===1?'inc':''}">${T(`第 ${r.r} 名`,`#${r.r}`)}</span></div>`).join(''));
+ return h}
+const judgeW=()=>({n:T('鮨星評審員','Sushi Star assessor'),l:{body:'#22222a',pants:'#151820',hair:'#888888',hs:0}});
+function compSay(w,txt,btns){modal(`${spkBlock(w)}<p class="bub">${txt}</p>`,btns||[{t:T('好的','OK')}])}
+function compInvite(){const c=compS(),n=c.star;if(c.invY===S.year||n>=10||c.ref===n+1||compQ(n).some(q=>!qOk(q)))return;
+ compSay(judgeW(),T('你好，我是鮨星評審員。今天我會檢查食物品質、店內環境和員工訓練。請如常營業就可以了。','Good day. I am the Sushi Star assessor. Today I will check the food, the environment and how your staff are trained. Please carry on as usual.'),[{t:T('請多指教','Please go ahead'),fn:()=>{
+  const V=compV(n),pass=V.every(qOk);c.invY=S.year;if(pass)c.ref=n+1;save();render();
+  modal(`<h2>${T('評核結果','The assessment')}</h2><div class="bkt">${V.map(qRow).join('')}</div>${spkBlock(judgeW())}<p class="bub">${pass?T(`「水準很好。這是我的推薦信，你可以報名${compDiv(n)}比賽了。」`,`“Very good. Here is my referral letter: you may register for ${compDiv(n)}.”`):T('「今年仍未達到水準。期待明年再來拜訪。」','“Not up to the standard this year. I look forward to visiting again.”')}</p>`)}}])}
+function compEnter(){const c=compS(),n=c.star;if(c.ref!==n+1||n>=10||c.day)return;c.day=gDay()+3;save();render();
+ compSay(judgeW(),T('「報名已收到。比賽在三日後舉行，期待你的表現。」','“Your registration is in. The contest is in three days. I look forward to it.”'))}
+// on the day, Mary calls the boss to set off
+function compDayCheck(){const c=S.comp;if(!c||!c.day||gDay()<c.day||quiet()||$('#cs')||$('#modal').classList.contains('on')||(typeof ivRun!=='undefined'&&ivRun))return;const m=maryStaff();
+ compSay(m?{n:sName(m),l:staffLook(m)}:who('accountant'),T('老闆，今天是比賽日！我們出發到會場吧，希望今年能拿下這顆星！','Boss, today is the contest! Let us head to the venue. I hope we can win the star this year!'),[{t:T('出發','Let us go'),fn:compGo}])}
+function compResult(){const c=compS(),n=c.star,R=[...compQ(n),...compV(n)].map(q=>q.clean?(q.v?.7:1.05):q.yn?(q.v?1.05:.7):Math.min(1.3,q.v/q.q));
+ const mine=Math.round(R.reduce((a,v)=>a+v,0)/R.length*100+Math.random()*10-3);
+ const pool=EN()?['Blue Wave','Pine House','River Gate','Moon Sushi','Old Harbour']:['青波鮨','松之屋','川口壽司','月見鮨','舊港亭'],names=pool.sort(()=>Math.random()-.5).slice(0,3);
+ const rows=names.map(x=>({n:x,v:Math.round(88+Math.random()*24)})).concat({n:shopN(),v:mine,me:1}).sort((a,b)=>b.v-a.v||(a.me?-1:1));
+ return{n,names,rows,rank:rows.findIndex(r=>r.me)+1}}
+function compGo(){const c=compS();if(!c.day)return;const R=compResult();c.day=0;c.ref=0;c.test=0;c.log=(c.log||[]).concat({y:S.year,s:R.n,r:R.rank});if(R.rank===1)c.star=R.n+1;save();compComic(R,0)}
+// ---- the contest as comic pages ----
+function compComic(R,i){const M=T('瑪麗','Mary'),L=T('主持人蘿拉','MC Lara'),O=T('老闆','Boss'),J=T('評審長','Head judge'),K=T('對手','Rival'),Y=T('老師傅','Old master'),shop=shopN(),star=R.n+1,win=R.rank===1;
+ const P=[
+  [{k:'hall',cap:T('比賽當日，全城的壽司名店聚集在中央會館。','Contest day. The city\'s best sushi shops gather at the Central Hall.')},{k:'mary',nm:M,x:T('老闆，我們到了！好多人啊……','We are here, Boss! So many people…')}],
+  [{k:'mc',nm:L,x:T('各位觀眾，歡迎來到鮨星大賽！每一屆，都有幾間餐廳同場爭奪一顆星。','Welcome to the Sushi Star contest! Every time, a few restaurants fight for one star.')},{k:'mc2',nm:L,x:T(`勝出的店，將取得第 ${star} 顆「鮨星」。那是一間壽司店最高的榮譽！`,`The winner takes home Sushi Star number ${star}, the highest honour a sushi shop can hold!`)}],
+  [{k:'line',nm:L,x:T(`今天參賽的是：「${R.names[0]}」、「${R.names[1]}」、「${R.names[2]}」，以及「${shop}」！`,`Today: ${R.names.join(', ')}, and ${shop}!`)},{k:'rival',nm:K,x:T('新面孔？這顆星，我們是不會讓出來的。','A new face? We are not giving up this star.')}],
+  [{k:'boss',nm:O,x:T('……就像平日一樣，專心做好每一貫。','…Just like any other day. One piece at a time, done well.')},{k:'mary',nm:M,x:T('加油，老闆！大家都在店裏等我們的好消息！','You can do it, Boss! Everyone at the shop is waiting for good news!')}],
+  [{k:'judge',nm:J,x:T('時間到。讓我逐一品嚐各位的作品。','Time. Let me taste each of your dishes.')},{k:'eat',nm:J,x:win?T('……這飯的溫度、魚的熟成，很用心。','…The warmth of the rice, the ageing of the fish. Great care went into this.'):T('……很不錯，不過還差那麼一點。','…Very good, but still a touch short.')}],
+  [{k:'score',nm:L,x:T(`結果揭曉！冠軍是——「${R.rows[0].n}」！`,`The result! First place goes to ${R.rows[0].n}!`)}],
+  win?[{k:'win',nm:O,x:T('我們做到了！','We did it!')},{k:'old',nm:Y,x:T('好！這顆星，是你用每一貫壽司換來的。不過，路還很長。','Well done. You earned that star one piece of sushi at a time. But the road is still long.')}]
+     :[{k:'sad',nm:M,x:T(`第 ${R.rank} 名……老闆，只差一點。`,`Number ${R.rank}… so close, Boss.`)},{k:'old',nm:Y,x:T('輸贏都是修行。看清楚自己欠缺甚麼，明年再來。','Winning or losing, it is all training. See what you lack, and come back next year.')}]];
+ const last=i===P.length-1,pg=P[i];
+ const html=pg.map(p=>`<div class="cs-pn" data-t="${p.k}"><canvas></canvas>${p.x?`<div class="cs-bub" style="font-size:14px">${p.x}</div><div class="cs-nm">${p.nm}</div>`:`<div class="cs-cap">${p.cap}</div>`}</div>`).join('');
+ ivFull(`<b>${T(`鮨星大賽 · ${compDiv(R.n)}`,`Sushi Star contest · ${compDiv(R.n)}`)}</b>`,`<div class="cpg" style="display:grid;grid-template-rows:${pg.length>1?'1fr 1fr':'1fr'};gap:8px;height:100%">${html}</div>`,
+  [{t:last?T('回到店裏','Back to the shop'):T('下一步','Next'),fn:()=>{if(!last){compComic(R,i+1);return}render();compSay(maryStaff()?{n:sName(maryStaff()),l:staffLook(maryStaff())}:who('accountant'),win?T(`我們取得第 ${star} 顆鮨星了！店名旁邊多了一顆紅星。`,`We won Sushi Star number ${star}! There is a red star by our name now.`):T('沒關係，我們回去準備，明年再挑戰！','Never mind. Let us get ready and try again next year!'))}}],pg.length);
+ setTimeout(()=>compPaint(R),40)}
+function compPaint(R){const pg=document.querySelector('.cpg');if(!pg)return;const ps=[...pg.querySelectorAll('.cs-pn')],t0=performance.now();
+ ps.forEach((p,i)=>{const cv=p.querySelector('canvas');cv.width=Math.max(60,p.clientWidth);cv.height=Math.max(60,p.clientHeight);setTimeout(()=>{p.classList.add('on');p.querySelectorAll('.cs-bub,.cs-cap').forEach(b=>b.style.display='block')},180+i*520)});
+ const put=(g,nm,x,y,q)=>{const s=spr(nm);if(!s.ok)return;g.save();g.imageSmoothingEnabled=false;g.translate(Math.round(x),Math.round(y));g.scale(q,q);g.drawImage(s.im,-Math.round(s.cx),-s.by);g.restore()};
+ const rays=(g,w,h,c1,c2,rot)=>{g.fillStyle=c1;g.fillRect(0,0,w,h);g.fillStyle=c2;const r=Math.hypot(w,h);for(let i=0;i<20;i++){const a=i/20*Math.PI*2+rot,b=a+Math.PI/20;g.beginPath();g.moveTo(w/2,h*.6);g.lineTo(w/2+Math.cos(a)*r,h*.6+Math.sin(a)*r);g.lineTo(w/2+Math.cos(b)*r,h*.6+Math.sin(b)*r);g.closePath();g.fill()}};
+ const box=(g,x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);g.strokeStyle='#111';g.lineWidth=2;g.strokeRect(x,y,w,h)};
+ // people without artwork are a plain figure with a question mark
+ const anon=(g,x,y,k,c)=>{g.fillStyle=c;g.strokeStyle='#111';g.lineWidth=2;g.beginPath();g.arc(x,y-k*.72,k*.22,0,7);g.fill();g.stroke();g.beginPath();g.ellipse(x,y,k*.34,k*.48,0,Math.PI,0);g.closePath();g.fill();g.stroke();g.fillStyle='#fff';g.font='900 '+Math.round(k*.24)+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('?',x,y-k*.71)};
+ const crowd=(g,w,h,t)=>{for(let i=0;i*22<w+22;i++){g.fillStyle=i%2?'#3a2a22':'#4a3428';g.beginPath();g.arc(i*22,h-6+Math.sin(t*5+i)*2,12,0,7);g.fill()}};
+ const banner=(g,w,h)=>{const bw=Math.min(w*.8,260),x=(w-bw)/2,y=h*.4;box(g,x,y,bw,30,'#c0392b');g.fillStyle='#ffe27a';g.font='900 16px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(T('鮨星大賽','SUSHI STAR'),w/2,y+16)};
+ const star=(g,x,y,r,a)=>{g.beginPath();for(let i=0;i<10;i++){const q=a+i*Math.PI/5-Math.PI/2,d=i%2?r*.45:r;g[i?'lineTo':'moveTo'](x+Math.cos(q)*d,y+Math.sin(q)*d)}g.closePath();g.fillStyle='#e02b20';g.fill();g.strokeStyle='#111';g.lineWidth=3;g.stroke()};
+ // a front-facing figure from the knees up, standing on the bottom edge
+ const face=(g,nm,w,h,x)=>put(g,nm,x==null?w/2:x,h+4,Math.max(1,h*.62/58));
+ const lara=(g,w,h,x)=>face(g,FRONT_ART[12],w,h,x);
+ const draw={
+  hall:(g,w,h,t)=>{rays(g,w,h,'#bcd7ea','#a9c8df',t*.08);box(g,w*.08,h*.55,w*.84,h*.5,'#e8d3a8');for(let i=0;i<6;i++)box(g,w*.12+i*w*.135,h*.68,w*.07,h*.4,'#8a5b33');banner(g,w,h);crowd(g,w,h,t)},
+  mary:(g,w,h,t)=>{rays(g,w,h,'#f0c9c0','#e6b5aa',t*.1);face(g,'mary_cfront',w,h)},
+  mc:(g,w,h,t)=>{rays(g,w,h,'#f6d98a','#efc468',t*.15);lara(g,w,h,w*.62);crowd(g,w,h,t)},
+  mc2:(g,w,h,t)=>{rays(g,w,h,'#d8cfe8','#c8bcdc',-t*.15);lara(g,w,h,w*.3);star(g,w*.72,h*.68,Math.min(w,h)*.2,Math.sin(t*2)*.15)},
+  line:(g,w,h,t)=>{rays(g,w,h,'#d9e6cf','#c9dcbc',t*.06);const k=Math.min(70,h*.42,w/5);['#5a6478','#6d5a70','#5a705f'].forEach((c,i)=>anon(g,w*(.11+i*.19),h-14,k,c));put(g,'leo_front',w*.66,h-4,k*.95/58);box(g,0,h-14,w,14,'#8a5b33')},
+  rival:(g,w,h,t)=>{rays(g,w,h,'#4a4258','#5a5070',-t*.1);anon(g,w*.6,h+6,Math.min(h*.7,w*.5),'#2c2836')},
+  boss:(g,w,h,t)=>{rays(g,w,h,'#bcd7ea','#a9c8df',t*.2);face(g,'leo_front',w,h);box(g,0,h-18,w,18,'#c9975c')},
+  judge:(g,w,h,t)=>{rays(g,w,h,'#d8cfe8','#c8bcdc',t*.05);anon(g,w*.5,h-14,Math.min(h*.6,w*.4),'#33333d');box(g,0,h-22,w,22,'#8a2f28')},
+  eat:(g,w,h,t)=>{rays(g,w,h,'#f6d98a','#efc468',t*.25);const x=w/2,y=h*.72,k=Math.min(2.2,h/80);box(g,x-44*k,y+8*k,88*k,9*k,'#8a5b33');for(let i=-1;i<=1;i++){box(g,x+i*26*k-11*k,y-2*k,22*k,10*k,'#fff8e8');box(g,x+i*26*k-12*k,y-8*k,24*k,8*k,['#ee7b5a','#c4302b','#f4c542'][i+1])}},
+  score:(g,w,h,t)=>{rays(g,w,h,'#f6d98a','#efc468',t*.12);const top=R.rows[0].v||1,gap=w/4,base=h-50,max=Math.max(40,base-h*.36),up=Math.min(1,Math.max(0,t-.4));
+   R.rows.forEach((r,i)=>{const bh=max*Math.pow(r.v/top,4)*up,x=i*gap+gap*.18;box(g,x,base-bh,gap*.64,bh,r.me?'#d6402c':'#8a7a66');g.fillStyle='#111';g.textAlign='center';g.textBaseline='middle';g.font='900 14px sans-serif';g.fillText(Math.round(r.v*up),x+gap*.32,base-bh-10);g.font='bold 11px sans-serif';g.fillText(r.n,i*gap+gap/2,base+12,gap-4);if(!i&&up===1)star(g,x+gap*.32,base-bh-34,13,0)})},
+  win:(g,w,h,t)=>{rays(g,w,h,'#ffe27a','#ffd23f',t*.3);face(g,'leo_front',w,h,w*.36);face(g,'mary_cfront',w,h,w*.66);star(g,w*.86,h*.62,Math.min(w,h)*.13,Math.sin(t*3)*.2);for(let i=0;i<30;i++){g.fillStyle=['#e02b20','#2f6fc4','#2f9e5a','#fff'][i%4];g.fillRect((i*67+t*18)%w,(i*41+t*60)%h,5,8)}},
+  sad:(g,w,h,t)=>{rays(g,w,h,'#aab4c0','#9ba6b4',t*.02);face(g,'mary_cfront',w,h,w*.62);face(g,'leo_front',w,h,w*.3)},
+  old:(g,w,h,t)=>{rays(g,w,h,'#d9e6cf','#c9dcbc',t*.08);face(g,'oldm_front_0',w,h)}};
+ const loop=()=>{if(!pg.isConnected)return;const t=(performance.now()-t0)/1000;ps.forEach(p=>{if(!p.classList.contains('on'))return;const cv=p.querySelector('canvas'),g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);draw[p.dataset.t](g,cv.width,cv.height,t)});requestAnimationFrame(loop)};
+ requestAnimationFrame(loop)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-comp]');if(!b||b.disabled)return;b.dataset.comp==='invite'?compInvite():compEnter()});
 function endYear(){
  const y=S.year,rows=RIVALS.map((r,i)=>({n:rivalN(i),v:r[1]*MDAYS/10*2.2**(y-1)})).concat({n:shopN(),v:S.yearRev,me:1}).sort((a,b)=>b.v-a.v);
@@ -4807,7 +4876,7 @@ function render(){
  dirty=0;let h='';checkTabs();
  const open=$('#sheet').classList.contains('on');document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',open&&b.dataset.t===tab));
  $('#sheetTitle').textContent=(document.querySelector('#tabs [data-t="'+tab+'"]')||{}).textContent||'';
- $('#shopname').textContent=shopN()+' ✎';
+ $('#shopname').textContent=shopN()+' ✎';{const n=S.comp&&S.comp.star;if(n)$('#shopname').insertAdjacentHTML('beforeend',' '+(n<4?redStar(18).repeat(n):redStar(18)+'×'+n))}
  const R=T('轉向','Turn'),X=T('取消','Cancel'),need=s=>`<span class="unl">🔒 ${stgLock(SHOP.indexOf(s))}</span>`;
  let card='';
  if(doorMove)card+=`<div class="card"><div class="nm">${T('移動門口','Move the door')}</div><div class="ds">${T('點擊淺綠色的格子，客人會由新門口出入。紅色格子有傢俬，或者會封住通道。','Tap a light green square and guests will use the new door. Red squares have furniture on them or would cut off the way.')}</div>${doorMsg?`<div class="ds" style="color:#e0322a;font-weight:900">${doorMsg}</div>`:''}<div class="acts"><button class="x xcl" data-act="doorX" aria-label="${T('關閉','Close')}">${XSVG}</button></div></div>`;
@@ -6077,7 +6146,7 @@ log(DISH.some(d=>S.dl[d.k])?T('今天開業，加油！','Open for business. Goo
 function testPanel(){const B=(k,zh,en)=>`<button class="btn alt" data-tst="${k}">${T(zh,en)}</button>`,G=a=>`<div class="tgrid">${a.join('')}</div>`;
  modal(`<h2>${T('測試面板','Test panel')}</h2><p class="ds">${T('只在網址加上 ?test=1 時出現。使用獨立存檔，不會影響正式進度。','Only appears with ?test=1 in the address. Uses a separate save, so real progress is untouched.')}</p>
  <h3>${T('市場分析','Analysis')}</h3>${G([B('ana','打開市場分析頁','Open the Analysis page')])}
- <h3>${T('鮨星大賽','Sushi Star contest')}</h3>${G([B('comp','打開大賽頁','Open the Contest page'),B('compYear','可再邀請評審','Allow another assessment')])}
+ <h3>${T('鮨星大賽','Sushi Star contest')}</h3>${G([B('comp','打開大賽頁','Open the Contest page'),B('compYear','可再邀請評審','Allow another assessment'),B('compFill','要求全部達標','Meet every requirement'),B('compDay','今天就是比賽日','Make today the contest day')])}
  <h3>${T('新功能','New features')}</h3>${G([B('tabsAll','開放全部分頁（含廣告／熱度）','Open every tab (incl. Ads and heat)'),B('gdReset','重播新功能教學','Replay the new-feature guides'),B('ivAsk','記者來電：邀請採訪','Reporter calls: interview invitation'),B('ivGo','立即開始採訪（沒有雙人凳會要求準備）','Start the interview now (asks for a double stool if missing)'),B('ivHold0','取消 20 日滿熱度','Cancel the 20-day full heat'),B('capOff','人氣上限：開／關','Fame cap on / off'),B('extReady','擴建條件全部達成','Meet every extension requirement'),B('skills','員工全部獲得技能','Give every staff a skill'),B('achAll','成就全部可領取','Make every achievement claimable'),B('heatLow','熱度跌到 30（冷清提示）','Heat down to 30 (quiet-shop tip)'),B('day10','快進 10 日','Skip 10 days')])}
  <h3>${T('資源','Resources')}</h3>${G([B('money','資金 +¥1,000,000','Money +¥1,000,000'),B('fm','人氣 +500','Fame +500'),B('rp','研究點 +500','Research +500'),B('td','熱度 100','Trend 100')])}
  <h3>${T('店舖','Shop')}</h3>${G([0,1,2,3,4].map(i=>B('shop'+i,`擴建 ${i*2} 次`,`${i*2} extensions`)).concat(B('ext','擴建 +1','Extend +1'),B('all','解鎖全部研究及供應商','Unlock all research and suppliers'),B('staff','員工能力全滿','Max staff abilities'),B('items','解鎖全部傢俬','Unlock all furniture')))}
@@ -6104,6 +6173,8 @@ function testAct(k){const closeP=()=>$('#modal').classList.remove('on');let msg=
    const g=G_AT[k==='st_mary'?'mary':k.slice(3)];S.fg[k==='st_mary'?'mary':k.slice(3)]=1;S.gOn=k==='st_mary'?'mary':k.slice(3);S.tut=g.a}
   save();render();tutTick();return}
  if(k==='compYear'){compS().invY=0;save();render();return}
+ if(k==='compFill'){const c=compS();closeP();c.test=1;c.invY=0;S.tabs.comp=1;applyTabs();fitView();tab='comp';sel=null;save();render();sheet(true);return}
+ if(k==='compDay'){const c=compS();closeP();c.day=gDay();save();compDayCheck();return}
  if(k==='comp'){closeP();S.tabs.comp=1;S.unAdm=1;applyTabs();fitView();tab='comp';sel=null;save();render();sheet(true);$('#pane').scrollTop=0;return}
  if(k==='ana'){closeP();S.tabs.ana=1;applyTabs();fitView();tab='ana';sel=null;save();render();sheet(true);$('#pane').scrollTop=0;return}
  if(k==='openStory'){closeP();storyScene([{t:T('完成','Done'),fn:()=>{}}]);return}
@@ -6155,7 +6226,7 @@ function testAct(k){const closeP=()=>$('#modal').classList.remove('on');let msg=
 if(TEST){const b=document.createElement('button');b.className='ib';b.id='ztest';b.textContent=T('測試','Test');$('#zset').after(b);b.onclick=testPanel;
  document.addEventListener('click',e=>{const t=e.target.closest('[data-tst]');if(t)testAct(t.dataset.tst)});log(T('測試模式・更新 '+BUILD,'Test mode, updated '+BUILD))}
 function frame(now){
- requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;clock+=dt;if(S.speed)carT+=dt;S.saved=Date.now();
+ requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;clock+=dt;if(S.speed)carT+=dt;S.saved=Date.now();if(document.querySelector('.cpg'))return;// the shop waits while the contest is told
  let rem=S.sname&&!layM&&!window.csHold&&!(ivRun&&['q','ask','asknone'].includes(ivRun.ph))?dt*S.speed:0;while(rem>0){const s=Math.min(rem,.05);step(s);rem-=s}
  fameClamp();draw();hud();if(dirty)render();
 }
