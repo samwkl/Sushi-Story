@@ -1096,20 +1096,20 @@ const itemOk=k=>{const d=ITEM[k];if(d.seats&&d.xt!=null)return extTot()*2>=d.xt|
 const ADS=[
  {k:'flyer',n:'派傳單',e:'Hand out flyers',c:15,dy:8,g:20,ic:'flyer',d:'請人在街口派傳單，附近的人會多來一點。',de:'Someone hands out flyers at the corner. A few more locals drop by.'},
  {k:'sample',n:'派試食',e:'Free tastings',c:30,dy:12,g:15,s:5,d:'在門口請路人試食。客人會多一點，亦會更喜歡你的壽司。',de:'Passers-by get a free bite at the door. More guests come, and they like your sushi more.'},
- {k:'mag',n:'雜誌廣告',e:'Magazine ad',c:45,dy:16,g:25,f:.3,d:'在飲食雜誌登一頁廣告。熱度上升，愛吃的讀者會記住你的店。',de:'A page in a food magazine. Heat rises and food lovers remember your shop.'},
- {k:'paper',n:'報紙廣告',e:'Newspaper ad',c:60,dy:20,g:30,d:'在本地報紙刊登廣告，全區的人都會看到。',de:'An ad in the local paper. The whole district sees it.'},
+ {k:'mag',n:'雜誌廣告',e:'Magazine ad',yen:1,c:3000,dy:16,g:25,f:.3,d:'在飲食雜誌登一頁廣告。熱度上升，愛吃的讀者會記住你的店。',de:'A page in a food magazine. Heat rises and food lovers remember your shop.'},
+ {k:'paper',n:'報紙廣告',e:'Newspaper ad',yen:1,c:5000,dy:20,g:30,d:'在本地報紙刊登廣告，全區的人都會看到。',de:'An ad in the local paper. The whole district sees it.'},
  {k:'post',n:'社交媒體貼文',e:'Social media post',c:90,dy:16,g:40,ms:1,ic:'sns',d:'請人拍照寫貼文，年輕人會一傳十、十傳百。',de:'Photos and a post online. Young people share it with their friends.'},
  {k:'press',n:'蘿拉的網誌',e:'Lara\'s blog',c:40,dy:20,g:25,f:.5,d:'好朋友蘿拉在網誌介紹你的店。熱度上升，每位客人帶來的人氣亦更多。',de:'Your friend Lara writes about the shop on her blog. Heat rises and each guest brings more fame.'},
  {k:'board',n:'大型廣告牌',e:'Big billboard',c:300,dy:40,g:60,ms:3,d:'在大街租一塊大型廣告牌，整整四個月都有人看到。',de:'A huge billboard on the main road. People see it for four whole months.'}];
 // after a campaign ends, the same one needs three months to work again
 const AD_REST=3*MDAYS;
-const adCost=a=>Math.round(a.c*[1,1.5,2,3,4][Math.min(4,S.shop)]),// paid in research points (bulbs), not money
+const adCost=a=>Math.round(a.c*[1,1.5,2,3,4][Math.min(4,S.shop)]),// money for ads with yen:1, research points (bulbs) for Lara's blog
 
- adOn=k=>!!(S.ads&&S.ads[k]>gDay()),adOk=a=>!!S.ivEver&&(a.k==='mag'||a.k==='paper'||a.k==='press'&&!!S.laraHappy),
+ adOn=k=>!!(S.ads&&S.ads[k]>gDay()),adOk=a=>!!S.ivEver&&(a.k==='mag'||a.k==='paper'||a.k==='press'&&!!S.laraBlog),
  adFx=f=>ADS.reduce((s,a)=>s+(adOn(a.k)?(a[f]||0):0),0),
  adWait=k=>!!(S.ads&&S.ads[k]&&!adOn(k)&&S.ads[k]+AD_REST>gDay()),
  adEnd=(k,x=0)=>{const e=S.ads[k]+x-1;return T(`${Math.floor((e-1)/MDAYS)%12+1}月${(e-1)%MDAYS+1}日`,`${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Math.floor((e-1)/MDAYS)%12]} ${(e-1)%MDAYS+1}`)};
-function adBuy(k){const a=ADS.find(x=>x.k===k);if(!a||!adOk(a)||adOn(k)||adWait(k))return;const c=adCost(a);if(S.rp<c)return;S.rp-=c;S.ads=S.ads||{};S.ads[k]=gDay()+a.dy;
+function adBuy(k){const a=ADS.find(x=>x.k===k);if(!a||!adOk(a)||adOn(k)||adWait(k))return;const c=adCost(a);if((a.yen?S.money:S.rp)<c)return;if(a.yen)S.money-=c;else S.rp-=c;S.ads=S.ads||{};S.ads[k]=gDay()+a.dy;
  popEl('[data-act="ad"][data-k="'+k+'"]');log(T(`開始宣傳：${a.n}`,`Campaign started: ${a.e}`));save();render()}
 // kitchen furniture adds a little sushi quality; each upgrade level adds a quarter more (up to +20 in all)
 const kitQ=()=>Math.min(20,S.items.reduce((t,i)=>t+(ITEM[i.k].kq||0)*(1+.25*((i.l||1)-1)),0));
@@ -1638,6 +1638,7 @@ const SPK={
 const ICOSPK={'📰':'reporter','🗞️':'reporter','📺':'tv','📱':'influencer','🎆':'community','💡':'teacher','🍣':'charity','🚚':'tour','⭐':'agent','🧐':'critic','💬':'guest','😠':'guest','⚠️':'helper','🏪':'supplier','👤':'guest'};
 function who(k,o){o=o||{};const d=SPK[k]||SPK.neighbour;let l=o.l||d.l,n=o.n||T(...d.n);
  const m=maryStaff();if(m&&!o.l&&['helper','accountant','consultant','builder'].includes(k))return{n:sName(m),l:staffLook(m)};
+ if(!o.l&&(k==='accountant'||k==='builder'))return{n:o.n||T('瑪麗','Mary'),l:{kind:'chef',mary:1,body:'#f8f9fa',pants:'#dde2e6',cap:'#ffffff',hair:'#3a2a1a',hs:4}};
  if(k==='helper'&&!o.l){const s=S.staff.find(s=>!s.owner);if(s){l=staffLook(s);n=o.n||sName(s)}else{l=SPK.neighbour.l;n=o.n||T('隔壁攤主','Stall neighbour')}}
  if(k==='guest'&&!o.l)l={body:pick(BODY),pants:pick(PANTS),hair:pick(HAIR),hs:Math.floor(Math.random()*5),skin:pick(SKIN)};
  return{n,l}}
@@ -1857,7 +1858,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/22 23:14';
+const GAMEV='v238',BUILD='12/22 23:26';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2007,11 +2008,12 @@ function spawn(opt={}){
  const usedCh=chUsed(),freeCh=(S.mary?GUEST_CH:[0,...GUEST_CH]).filter(k=>!usedCh.has(k));if(!freeCh.length&&!opt.seat&&opt.star==null&&!opt.iv&&!critic)return;
  const D=doorOut(),s=opt.seat||(opt.iv?ivSeat(free,opt):pick(free)),R0=roadEnd(4+Math.random()*3),c={x:R0.x,y:R0.y,path:[{x:D.x,y:D.y},...route(D.x,D.y,s.x,s.y)],st:'in',seat:s,dir:3,seed:Math.random(),
   pen:0,needLoo:Math.random()<.3,wash:Math.random()<.7,look:{body:pick(BODY),pants:pick(PANTS),hair:pick(HAIR),hs:Math.floor(Math.random()*5),skin:pick(SKIN),skirt:Math.random()<.35,eye:pick(EYES),ch:freeCh.length?freeCh[Math.floor(Math.random()*freeCh.length)]:pick(GUEST_CH)},wait:0,critic};
- if(critic&&!opt.star&&!S.tour&&!opt.iv){critic=false;c.critic=true;c.look={body:'#222',pants:'#222',hair:'#9a9a9a',hs:0,skin:SKIN[0],glasses:1,ch:4};log(T('食評家來了！要好好招待。','A food critic walked in! Treat them well.'))}
+ if(critic&&!opt.star&&!S.tour&&!opt.iv&&!opt.lara){critic=false;c.critic=true;c.look={body:'#222',pants:'#222',hair:'#9a9a9a',hs:0,skin:SKIN[0],glasses:1,ch:4};log(T('食評家來了！要好好招待。','A food critic walked in! Treat them well.'))}
  if(opt.star!=null){const r=REG[opt.star];c.reg=r.id;c.star=1;c.look=regLook(r);regSt(r).seen=1;
   toast('⭐',T('包場貴賓到店','The VIP has arrived'),T(`老闆你好，${r.n}已經到了。今天全店只招待${r.n}一位，就拜託各位了！`,`Hello! ${r.ne} has arrived. The whole shop is theirs today, so please look after them!`),'',who('agent',{n:T(`${r.n}的經理人`,`${r.ne}'s manager`)}))}
+ else if(opt.lara){const r=REG.find(r=>r.ch===12);regArrive(c,r);c.laraChat=1;c.nm=['蘿拉','Lara'];c.job=[r.zh,r.en]}
  else if(regPend&&!c.critic&&!opt.iv){const r=pickReg();if(r){regPend=false;regArrive(c,r)}}
- if(opt.iv){c.iv=opt.iv;c.look={...c.look,ch:-1,...(opt.iv==='rep'?SPK.reporter.l:{ch:15,body:'#3a6a4a',pants:'#2a2a30',hair:'#1e1610',hs:1,hat:{t:'C',c:'#2a2a30'}}),skirt:false};c.nm=opt.iv==='rep'?['蘿拉','Lara']:['史提芬','Stephen'];c.job=opt.iv==='rep'?['報館記者','Newspaper reporter']:['報館攝影師','Newspaper photographer']}else if(c.reg==null&&!c.critic)gstName(c);
+ if(opt.iv){c.iv=opt.iv;c.look={...c.look,ch:-1,...(opt.iv==='rep'?SPK.reporter.l:{ch:15,body:'#3a6a4a',pants:'#2a2a30',hair:'#1e1610',hs:1,hat:{t:'C',c:'#2a2a30'}}),skirt:false};c.nm=opt.iv==='rep'?['蘿拉','Lara']:['史提芬','Stephen'];c.job=opt.iv==='rep'?['報館記者','Newspaper reporter']:['報館攝影師','Newspaper photographer']}else if(c.reg==null&&!c.critic&&!opt.lara)gstName(c);
  occ[s.id]=c;cust.push(c);if(!opt.iv)S.monthVis=(S.monthVis||0)+1;return c;
 }
 // ---- every guest can be tapped: who they are, how they feel, and what they think of the shop ----
@@ -2552,7 +2554,7 @@ function regStar(g,x,y,c){const R=c.star?6.5:5;pxo(g,x,y-68+Math.sin(clock*3)*2,
  for(let i=0;i<3;i++){const a=clock*2+i*2.1,px=x+Math.cos(a)*15,py=y-24+Math.sin(a)*8,s=1.5+Math.sin(clock*6+i)*1;if(s>.6){g.fillStyle='#fff6c8';g.fillRect(px-s,py-.5,2*s,1);g.fillRect(px-.5,py-s,1,2*s)}}}
 // who walks in: unlocked regulars (fewer of them after a move), plus a few not-yet-regular guests who keep coming back
 function pickReg(){const busy=new Set(cust.filter(x=>!x.gone&&x.reg!=null).map(x=>x.reg)),uch=chUsed();for(const r of REG)if(r.ch!=null&&uch.has(r.ch))busy.add(r.id);
- for(const r of REG)if(r.ch===12&&!S.laraHappy)busy.add(r.id);
+ for(const r of REG)if(r.ch===12&&(!S.laraHappy||S.laraVisit))busy.add(r.id);
  const un=REG.filter(r=>r.ch>=0&&regSt(r).u&&r.st<=S.shop&&!busy.has(r.id));// nobody without their own pixel art walks in
  const pool=REG.filter(r=>r.ch>=0&&(r.u==='v'||r.u==='c')&&r.st<=S.shop&&!regSt(r).u).sort((a,b)=>((b.ch!=null)-(a.ch!=null))||((b.st===S.shop)-(a.st===S.shop))||((regSt(b).v||0)-(regSt(a).v||0))||a.id-b.id).slice(0,3).filter(r=>!busy.has(r.id));
  const w=[...un.map(r=>[r,r.st===S.shop?2:.8]),...pool.map(r=>[r,r.st===S.shop?2.5:1.5])];
@@ -2873,12 +2875,16 @@ function ivAsk(){S.ivNext=gDay()+MDAYS;
   [{t:T('同意採訪','Accept'),fn:()=>{S.iv={at:gDay()+10};log(T('已答應記者採訪，10 日後到店。','You agreed to an interview in 10 days.'));save()}},{t:T('遲些再說','Some other time'),ghost:1}])}
 function ivDay(){if(quiet())return;const free=!ivRun&&!S.buyout&&!S.tour&&!$('#modal').classList.contains('on');
  if(S.bfly&&free&&gDay()>=S.bfly.at){ivRipple();return}
- if(S.ivEver){if(free&&S.laraHappy)laraTalk();return}
+ if(S.ivEver){if(free&&S.laraBlog)laraTalk();return}
  if(S.iv){if(free&&gDay()>=S.iv.at&&!cust.some(c=>c.critic&&!c.gone))ivStart();return}
  if(free&&gDay()>6*MDAYS&&gDay()>=(S.ivNext||0)&&S.tut===99&&S.life.served>=60)ivAsk()}
 // some days after the article: what the player said comes back
 function ivRipple(){const L=S.bfly.list;delete S.bfly;let f=0,h=0;const tx=L.map(k=>{const b=BFLY[k],d=Math.round(Math.max(40,S.fame)*b[0]);f+=d;h+=b[1];return T(b[2],b[3])});boost(f,h);save();
  modal(`${spkBlock(who('reporter'))}<p class="bub">${T('老闆，訪問刊出後有回響了！','Boss, the article has stirred things up!')}<br><br>${tx.map(x=>'・'+x).join('<br>')}</p><p class="ds" style="display:flex;gap:12px;justify-content:center">${fxTxt(f,h)}</p>`,[{t:T('原來如此','I see')}])}
+// her visit the day after the interview, then the chat once she has eaten
+function laraStep(){if(ivRun||S.buyout||S.tour)return;
+ if(S.laraAsk){if(S.tut===99&&!$('#modal').classList.contains('on')&&!placing&&!moving&&!$('#aucFx'))laraBlogChat();return}
+ if(S.laraVisit&&gDay()>=S.laraVisit&&!(S.lull>0)&&!chUsed().has(12)){const c=spawn({lara:1});if(c)S.laraVisit=gDay()+1}}
 // Lara, now a friend, offers her column when the shop has gone quiet
 function laraTalk(){const a=ADS.find(x=>x.k==='press');if(S.tut!==99||!heatOn()||(S.trend||0)>=60||adOn('press')||adWait('press')||gDay()<(S.laraAt||0)||S.rp<adCost(a)||placing||moving||$('#aucFx'))return;S.laraAt=gDay()+MDAYS;save();
  modal(`${spkBlock(who('reporter'))}<p class="bub">${T('老闆，最近店裏好像靜了一點。要不要我在專欄寫寫你的店？人氣和熱度都會回來的。','Boss, it seems quieter lately. Shall I put your shop in my column? It will bring back both fame and heat.')}</p>`,
@@ -2974,7 +2980,7 @@ function ivScenePaint(){cancelAnimationFrame(ivRaf);const pg=document.querySelec
    put(g,'furn_pchair_3',FQ_ANC[3],cx-w*.2,by+18,q*.9);put(g,lk,NEWC[12].e[3],cx-w*.2,by+18,q)},
   lara:(g,w,h,t,c,a,p)=>{rays(g,w,h,w*.6,...IVBG[c],t*.15);fit(g,FRONT_ART[12],null,[43,68,24,h<w*1.4?60:86],w,h,.5,wide(p)+12,w*.94)},
   mic:(g,w,h,t,c,a,p)=>{rays(g,w,h,w*.6,...IVBG[c],-t*.12);fit(g,lara(t),NEWC[12].e[1],[41,71,25,h<w*1.4?64:85],w,h,.55,wide(p)+12,w*.94)},
-  boss:(g,w,h,t,c,a)=>{rays(g,w,h,w*.4,...IVBG[c],t*.1);put(g,'leo_front',null,a?w*.8:w*.5,h-2,h/90);g.fillStyle='#fff';g.strokeStyle='#111';g.lineWidth=2;if(!a)for(let i=0;i<3;i++){g.beginPath();g.arc(w*.2+i*14,h*.4,3+i*1.2,0,7);g.fill();g.stroke()}},
+  boss:(g,w,h,t,c,a)=>{rays(g,w,h,w*.4,...IVBG[c],t*.1);{const q=h/80,x=a?w*.76:w*.5,y=h-4;put(g,'furn_pchair_7',FQ_ANC[7],x,y,q*.9);put(g,a?'leo_talk_7_'+(Math.floor(t*7)%9):'leo_sit_7',LEO_SIT[7],x,y,q)}g.fillStyle='#fff';g.strokeStyle='#111';g.lineWidth=2;if(!a)for(let i=0;i<3;i++){g.beginPath();g.arc(w*.2+i*14,h*.4,3+i*1.2,0,7);g.fill();g.stroke()}},
   cam:(g,w,h,t,c,a,p)=>{rays(g,w,h,w*.35,...IVBG[c],-t*.1);fit(g,'char16_film_7',NEWC[15].w[7],[22,68,17,85],w,h,.5,under(p)+4,w*.9);g.fillStyle='#e0402a';g.beginPath();g.arc(w-12,h-12,5,0,7);g.fill();g.fillStyle='#111';g.font='bold 11px sans-serif';g.fillText('REC',w-42,h-8)}};
  // fit a figure (bb = its drawn pixels inside the sprite) under the caption or bubble without cutting it off; at = where its middle goes (0 to 1), pushed in from the edges
  function wide(p){const b=p.querySelector('.cs-bub');if(b){b.style.maxWidth='calc(100% - 16px)';b.style.fontSize=p.clientWidth<200?'13.5px':'15px'}return under(p)}
@@ -3011,13 +3017,18 @@ function ivDone(bar){const R=ivRun;if(!R)return;
  const top=Object.keys(R.tags||{}).sort((a,b)=>R.tags[b]-R.tags[a])[0]||'heart',hd=IVHEAD[top],f=Math.max(5,Math.round(S.fame*bar/100*.08));
  S.ivEver=1;S.laraHappy=bar>=IV_HAPPY?1:0;S.tabs.ad=1;applyTabs();fitView();S.trend=bar>=100?100:Math.round(45+bar*.45);if(bar>=100)S.ivHold=gDay()+20;boost(f,0);
  const perfect=(R.top||0)>=IV_N&&!(S.uq||[]).includes('magstand');if(perfect){(S.uq=S.uq||[]).push('magstand');(S.store=S.store||[]).push({k:'magstand',l:1,r:1})}
- const got=[T('「廣告」頁：雜誌廣告、報紙廣告','"Ads" tab: magazine and newspaper ads'),S.laraHappy&&T('蘿拉很開心：廣告多了「蘿拉的網誌」','Lara is happy: "Lara\'s blog" joins your ads'),perfect&&T('報館很欣賞你的店：送你一個「雜誌架」（在「建設」的「倉庫」）','The media company loves your shop: a "Magazine Stand" is yours (in Storage under "Shop")')].filter(Boolean);
+ S.laraBlog=0;S.laraAsk=0;S.laraVisit=S.laraHappy?gDay()+1:0;// a happy Lara comes to eat the next day, and offers her blog after the meal
  const list=(R.flags||[]).slice().sort((a,b)=>Math.abs(BFLY[b][1])-Math.abs(BFLY[a][1])).slice(0,3);if(list.length)S.bfly={at:gDay()+12,list};
  R.ph='end';ivOwnerBack(R);leave(R.rep);leave(R.cam);R.shown=null;save();
  const tx=bar>=80?T('太精彩了！這一篇一定很受歡迎。','Wonderful! This one will be popular.'):bar>=45?T('訪問很順利，謝謝你。','That went well. Thank you.'):T('有些回答很直接……我會如實寫。','Some answers were blunt… I will write them as they were.');
- modal(`<div class="ds" style="margin:0 0 6px"><b>${T('熱度','Heat')} ${Math.round(bar)}%</b></div><div class="ivbar"><i style="width:${Math.round(bar)}%"></i></div>${ivPanel(tx)}<p style="border:3px solid #111;background:#fff;color:#111;padding:8px;margin:8px 0;text-align:center"><b>${T(hd[0],hd[1])}</b></p><div style="margin:0 0 8px;font-size:13.5px;line-height:1.7">${got.map(x=>'・'+x).join('<br>')}</div><p class="ds" style="display:flex;gap:12px;justify-content:center"><span>${IC.star}+${f}</span><span>${IC.flame}${Math.round(S.trend)}%</span></p>`,[{t:T('好的','OK'),fn:laraFriend}]);heatAt=0;heatSeen=-1;heatBar()}
-function laraFriend(){const tx=S.laraHappy?T('老闆，我訪問過很多人，很少見到這樣認真做店的。我很欣賞你，以後我們就是朋友了！想宣傳的話，到「廣告」頁，雜誌、報紙之外，我的網誌也可以幫你寫。有空我會過來吃壽司！','Boss, I rarely meet someone who runs a shop this seriously. We are friends now! In "Ads" you have magazines and newspapers, and my blog too. I will drop by for sushi!'):T('老闆，稿件我交了。之後想宣傳的話，到「廣告」頁，可以登雜誌或報紙廣告。','Boss, I have filed the story. When you want publicity, the "Ads" tab has magazine and newspaper ads.');
- modal(`${spkBlock(who('reporter'))}<p class="bub">${tx}</p>`,[{t:S.laraHappy?T('多謝你，蘿拉','Thank you, Lara'):T('知道了','Got it')}])}
+ modal(`<div class="ds" style="margin:0 0 6px"><b>${T('熱度','Heat')} ${Math.round(bar)}%</b></div><div class="ivbar"><i style="width:${Math.round(bar)}%"></i></div>${ivPanel(tx)}<p style="border:3px solid #111;background:#fff;color:#111;padding:8px;margin:8px 0;text-align:center"><b>${T(hd[0],hd[1])}</b></p><p class="ds" style="display:flex;gap:12px;justify-content:center"><span>${IC.star}+${f}</span><span>${IC.flame}${Math.round(S.trend)}%</span></p>`,[{t:T('好的','OK'),fn:()=>laraFriend(perfect)}]);heatAt=0;heatSeen=-1;heatBar()}
+function laraFriend(gift){const tx=T('謝謝你抽時間接受訪問！我相信會有更多人想來光顧這間店。如果你想登廣告讓更多人認識你，儘管告訴我，我們或許可以幫你提升人氣。','Thank you for making time for this interview! I am sure more people will want to come and visit this shop. If you would like some ads so that more people know you, just tell me. We may be able to help you grow your popularity.')+(gift?'<br><br>'+T('另外，報館很欣賞你的店，送你一個「雜誌架」，已放進「建設」的「倉庫」。','Our company also loves your shop, so here is a "Magazine Stand". It is in Storage under "Shop".'):'');
+ modal(`${spkBlock(who('reporter'))}<p class="bub">${tx}</p>`,[{t:T('謝謝你，蘿拉','Thank you, Lara')}])}
+// after her first meal as a guest she offers to write about the shop
+function laraBlogChat(){S.laraAsk=0;
+ S.laraBlog=1;save();
+ modal(`${spkBlock(who('reporter'))}<p class="bub">${T('那次訪問之後，你的抱負一直讓我很受啟發。我很尊重、也很欣賞你的壽司世界。日後有需要的話，我很樂意幫忙。我在網上有自己的網誌，也有一些讀者。如果你需要，我可以為你寫一篇。','Since the interview I have been so inspired by your ambition. I respect and appreciate your world, and I would be happy to help whenever you need me. I have my own blog online, with a few followers. If you ever need it, I can write about you.')}</p><p class="ds" style="text-align:center">${T('「廣告」頁新增「蘿拉的網誌」，以研究點支付。','"Lara\'s blog" is now in "Ads". It is paid with research points.')}</p>`,
+  [{t:T('太好了，謝謝你','Wonderful, thank you'),fn:()=>render()}])}
 function camPic(g,x,y){pxo(g,x,y-30,'cam',20,20,t=>{t.fillStyle='#3a3a42';t.fillRect(-7,-4,14,10);t.fillRect(-3,-7,6,3);ell(t,0,1,3.4,3.4,'#9fdcf5')})}
 function ivSeat(free,opt){const p=opt.iv==='cam'?opt.near:(chefs.find(a=>a.s&&a.s.owner)||chefs[0]||{x:0,y:0});return free.slice().sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0]}
 function looPerson(g,c){const t=c.looIt;if(!t)return;const q=P(t.x+.5,t.y+.5),lg=looC.getContext('2d'),sg=looS.getContext('2d');lg.setTransform(1,0,0,1,0,0);lg.clearRect(0,0,100,110);
@@ -3076,6 +3087,7 @@ function leave(c,angry){
 }
 function serve(c,o,lvl){if(!c.gone&&c.st==='wait'){c.st='eat';c.ck=o.cs;c.eatT=c.eatMax=c.star?DAY*.06:8;c.waitDone=c.wait;c.cl=o.cl;c.wl=lvl}}
 function pay(c){
+ if(c.laraChat){c.laraChat=0;S.laraVisit=0;S.laraAsk=1}
  if(c.look&&c.look.ch===0)setTimeout(maryStory,900);
  const d=c.dish,l=S.dl[d.k],it=c.seat.it;
  // the cook who made this plate and the person who carried it both count: poor service (under 40) takes points off
@@ -3463,6 +3475,7 @@ function heatTalk(){if(!S.tabs.ad)return;if(S.trend>=50){S.heatTalk=0;return}
 function step(dt){
  S.t+=dt;if(S.t>=DAY){S.t-=DAY;newDay();dirty=1}
  heatStep(dt);heatTalk();if(ivRun&&ivRun.ph==='prep')ivPrep(dt);
+ laraStep();
  regT+=dt;if(regT>=DAY/12){regT-=DAY/12;if((S.regDay||0)<7&&Math.random()<.3)regPend=true}// each game hour: 30% chance a regular walks in, at most 7 a day
  // a buy-out clears the shop first: guests mid-meal pay and go, the rest leave, and the star walks in once it is empty
  if(S.buyout&&S.buyout.on){if(!S.buyout.done){for(const c of cust)if(!c.gone){if(dining(c))pay(c);leave(c)}if(!cust.length){S.buyout.done=1;spawn({star:S.buyout.reg})}}}
@@ -3679,7 +3692,7 @@ for(let i=0;i<8;i++)spr('char_idle_dir'+i);for(const k of SPR_DIR){for(let i=0;i
 const MARY_ANC={make:{1:[48.4,80],7:[51.6,80],5:[51.4,80],3:[48.6,80]},hold:{1:[49.8,80],7:[50.2,80],5:[51,81],3:[46.9,80]},slice:{1:[49.4,80],7:[50.6,80],5:[51.9,80],3:[48.1,80]},walk:{1:[48.9,81],7:[51.1,81],5:[51.8,80],3:[48.2,80]},mop:{1:[57.6,90.5],7:[54.4,90.5],5:[51.4,85.5],3:[60.5,85.5]}};
 for(const k of SPR_DIR){for(let i=0;i<9;i++){spr('mary_make_'+k+'_'+i,MARY_ANC.make[k]);spr('mary_hold_'+k+'_'+i,MARY_ANC.hold[k]);spr('mary_slice_'+k+'_'+i,MARY_ANC.slice[k])}for(let i=0;i<8;i++){spr('mary_chefwalk_'+k+'_'+i,MARY_ANC.walk[k]);spr('mary_mopwalk_'+k+'_'+i,MARY_ANC.walk[k]);spr('mary_mop_'+k+'_'+i,MARY_ANC.mop[k])}}
 const WASH_ANC={char7_:{1:[50.2,83],7:[49.8,83],5:[49.4,82],3:[50.6,82]},char6_:{1:[51.2,82],7:[48.8,82],5:[45.5,82],3:[54.5,82]},char_:{1:[50.2,80],3:[48.8,80],5:[51.2,80],7:[49.8,80]},char2_:{1:[49.7,81],3:[51.3,81],5:[48.7,81],7:[50.3,81]},char3_:{1:[51.4,80],7:[48.6,80],5:[47.1,80],3:[52.9,80]},char4_:{1:[51.1,80],3:[53.5,80],5:[46.5,80],7:[48.9,80]},char5_:{1:[51.4,81],3:[53.3,81],5:[46.7,81],7:[48.6,81]}};
-for(const n in FRONT_ART)spr(FRONT_ART[n]);spr('leo_front');for(const k of [1,7,5,3])spr('leo_sit_'+k,LEO_SIT[k]);spr('mary_front');spr('dish_tamago');spr('dish_tamago_1',[19,25]);for(let i=0;i<15;i++)spr('oldm_pledge_'+i);spr('par_dad',[55.5,86]);spr('par_mom',[50,81]);for(let i=0;i<8;i++)spr('oldm_front_'+i);for(let i=0;i<9;i++){spr('mem_truck_'+i,[50,87]);spr('mem_dad_'+i,[56,84]);if(i<8)spr('mem_bed_'+i,[50,90])}for(let i=0;i<17;i++)spr('mem_bed2_'+i,[50,88]);for(let i=0;i<8;i++){spr('oldm_walk_3_'+i,[51.5,80.5]);spr('oldm_wave_3_'+i,[57,86]);spr('oldm_wave_5_'+i,[55,86])}for(const k of SPR_DIR){for(let i=0;i<13;i++)spr('mary_idle_'+k+'_'+i,MIDL[k]);for(let i=0;i<LIDN[k];i++)spr('leo_idle_'+k+'_'+i,LIDL[k])}for(const n of [7,8,9,10,11]){const C=NEWC[n];for(const k of SPR_DIR){for(let i=0;i<8;i++)spr(C.p+'walk_'+k+'_'+i,C.w[k]);for(let i=0;i<9;i++){spr(C.p+'eat_'+k+'_'+i,C.e[k]);spr(C.p+'chew_'+k+'_'+i,C.e[k]);if(C.h)spr(C.p+'wash_'+k+'_'+i,C.h[k])}spr(C.p+'ws_'+k+'_8',C.e[k])}}for(let i=0;i<6;i++)spr('mary_bow_'+i,[55,87]);for(let i=0;i<8;i++)spr('mary_sw_'+i,[49,80]);spr('leo_idle_7_'+(Math.floor(Date.now()/140)%8),LIDL[7]);for(const k of SPR_DIR)for(let i=0;i<8;i++)spr('leo_walk_'+k+'_'+i,LEO_ANC[k]);for(const k of SPR_DIR){for(let i=0;i<8;i++)spr('char6_walk_'+k+'_'+i,JN_WALK[k]);for(let i=0;i<9;i++){spr('char6_eat_'+k+'_'+i,JN_EAT[k]);spr('char6_chew_'+k+'_'+i,JN_EAT[k])}spr('char6_ws_'+k+'_8',JN_EAT[k]);for(let i=0;i<8;i++)spr('char7_walk_'+k+'_'+i,JS_WALK[k]);for(let i=0;i<9;i++){spr('char7_eat_'+k+'_'+i,JS_EAT[k]);spr('char7_chew_'+k+'_'+i,JS_EAT[k])}spr('char7_ws_'+k+'_8',JS_EAT[k])}for(const p in WASH_ANC)for(const k of SPR_DIR)for(let i=0;i<9;i++)spr(p+'wash_'+k+'_'+i,WASH_ANC[p][k]);
+for(const n in FRONT_ART)spr(FRONT_ART[n]);spr('leo_front');for(const k of [1,7,5,3]){spr('leo_sit_'+k,LEO_SIT[k]);for(let i=0;i<9;i++)spr('leo_talk_'+k+'_'+i,LEO_SIT[k])}spr('mary_front');spr('dish_tamago');spr('dish_tamago_1',[19,25]);for(let i=0;i<15;i++)spr('oldm_pledge_'+i);spr('par_dad',[55.5,86]);spr('par_mom',[50,81]);for(let i=0;i<8;i++)spr('oldm_front_'+i);for(let i=0;i<9;i++){spr('mem_truck_'+i,[50,87]);spr('mem_dad_'+i,[56,84]);if(i<8)spr('mem_bed_'+i,[50,90])}for(let i=0;i<17;i++)spr('mem_bed2_'+i,[50,88]);for(let i=0;i<8;i++){spr('oldm_walk_3_'+i,[51.5,80.5]);spr('oldm_wave_3_'+i,[57,86]);spr('oldm_wave_5_'+i,[55,86])}for(const k of SPR_DIR){for(let i=0;i<13;i++)spr('mary_idle_'+k+'_'+i,MIDL[k]);for(let i=0;i<LIDN[k];i++)spr('leo_idle_'+k+'_'+i,LIDL[k])}for(const n of [7,8,9,10,11]){const C=NEWC[n];for(const k of SPR_DIR){for(let i=0;i<8;i++)spr(C.p+'walk_'+k+'_'+i,C.w[k]);for(let i=0;i<9;i++){spr(C.p+'eat_'+k+'_'+i,C.e[k]);spr(C.p+'chew_'+k+'_'+i,C.e[k]);if(C.h)spr(C.p+'wash_'+k+'_'+i,C.h[k])}spr(C.p+'ws_'+k+'_8',C.e[k])}}for(let i=0;i<6;i++)spr('mary_bow_'+i,[55,87]);for(let i=0;i<8;i++)spr('mary_sw_'+i,[49,80]);spr('leo_idle_7_'+(Math.floor(Date.now()/140)%8),LIDL[7]);for(const k of SPR_DIR)for(let i=0;i<8;i++)spr('leo_walk_'+k+'_'+i,LEO_ANC[k]);for(const k of SPR_DIR){for(let i=0;i<8;i++)spr('char6_walk_'+k+'_'+i,JN_WALK[k]);for(let i=0;i<9;i++){spr('char6_eat_'+k+'_'+i,JN_EAT[k]);spr('char6_chew_'+k+'_'+i,JN_EAT[k])}spr('char6_ws_'+k+'_8',JN_EAT[k]);for(let i=0;i<8;i++)spr('char7_walk_'+k+'_'+i,JS_WALK[k]);for(let i=0;i<9;i++){spr('char7_eat_'+k+'_'+i,JS_EAT[k]);spr('char7_chew_'+k+'_'+i,JS_EAT[k])}spr('char7_ws_'+k+'_8',JS_EAT[k])}for(const p in WASH_ANC)for(const k of SPR_DIR)for(let i=0;i<9;i++)spr(p+'wash_'+k+'_'+i,WASH_ANC[p][k]);
 function personW(g,sx,sy,o){
  if(!USE_SPRITES)return person(g,sx,sy,o);
  // nobody borrows another person's art: without their own, they are a plain grey figure
@@ -3690,7 +3703,7 @@ function personW(g,sx,sy,o){
  if((o.body==='#5f7588'||(o.mary&&(o.kind==='chef'||o.kind==='waiter')))&&!o.sit){gx=g;return chefSpr(o,o.key,sx,sy,!!o.carry)}
  const dir=o.dir??1;
  if(o.key){if(!o.sit)o.key._sp=null;if(!(o.moving&&!o.sit)){o.key._lx=sx;o.key._ly=sy}}
- if(o.sit&&o.ch==='leo'){const K=SPR_DIR[dir],t=spr('leo_sit_'+K,LEO_SIT[K]);if(!t.ok)return;g.save();g.translate(Math.round(sx),Math.round(sy+2));g.imageSmoothingEnabled=false;g.drawImage(t.im,-Math.round(t.cx),-t.by);g.restore();return}
+ if(o.sit&&o.ch==='leo'){const K=SPR_DIR[dir],t=spr(ivRun&&ivRun.ph==='q'?'leo_talk_'+K+'_'+(Math.floor(clock*7)%9):'leo_sit_'+K,LEO_SIT[K]);if(!t.ok)return;g.save();g.translate(Math.round(sx),Math.round(sy+2));g.imageSmoothingEnabled=false;g.drawImage(t.im,-Math.round(t.cx),-t.by);g.restore();return}
  if(o.sit){const fr=9;// no sitting-down animation: a guest simply appears seated (the last walk-to-sit frame is the seated pose)
   const EK=SPR_DIR[dir],PX=NEWC[o.ch]?NEWC[o.ch].p:o.ch===6?'char7_':o.ch===5?'char6_':o.ch===4?'char5_':o.ch===3?'char4_':o.ch===2?'char3_':o.ch?'char2_':'char_',EA=NEWC[o.ch]?NEWC[o.ch].e:o.ch===6?JS_EAT:o.ch===5?JN_EAT:o.ch===3?EM_EAT:o.ch>=2?HG_EAT:o.ch?CH_EAT:EAT_ANC;let en=null;if(fr>=9&&o.eat){const ne=!o.ch&&(EK===1||EK===7)?11:9,pe=2*ne-2,pc=16,u=Math.floor(clock*10)%(pe+pc),pp=(i,n)=>i<n?i:2*n-2-i;en=u<pe?PX+'eat_'+EK+'_'+pp(u,ne):PX+'chew_'+EK+'_'+pp(u-pe,9)}// while eating: raise the food to the mouth (eating), then chew; repeats
   if(o.ch===12&&o.key&&o.key.st==='ivSit'){const u=Math.floor(clock*8)%40;if(u<17)en=PX+'eat_'+EK+'_'+(u<9?u:16-u)}// interviewing: holds the microphone out now and then
@@ -4785,9 +4798,9 @@ function render(){
    h+=`<div class="row ${(ok&&ing)||done?'':'lock'}">${rcat==='biz'?`<div class="supic rico">${RICO[r.k.startsWith('slot')?'slot':r.k]||''}</div>`:`<canvas width="96" height="96" data-${dish?'dish':rcat==='drink'?'drink':'item'}="${r.k.slice(2)}"></canvas>`}<div><div class="nm">${NM(r)}</div><div class="ds">${DS(r)}</div>${!ok&&!done?resWhy(r):''}${dish&&!done?`<div class="ds">${dishIng(r.k.slice(2)).map(i=>ingChip(i,1)).join('')}${ing?'':`<span class="unl">🔒 ${T('缺少食材：','Missing: ')}${dishIng(r.k.slice(2)).filter(i=>!haveIng(i)).map(i=>{const s=SUP.find(s=>s.ings.includes(i));return ingName(i)+T(`（${s.n}）`,` (${s.e})`)}).join(T('、',', '))}${T('，到「市場」與供應商合作後解鎖',' — sign them at "Market" to unlock')}</span>`}</div>`:''}</div>${done?`<span class="done">${T('完成','Done')}</span>`:ok&&ing?`<button class="btn alt" data-act="res" data-k="${r.k}" data-rp="${resC(r)}">${IC.bulb}${resC(r)}</button>`:`<span class="ds">${!ing?T('缺少食材','Need items'):''}</span>`}</div>`}
  }
  if(tab==='ad'){
-  h+=`<div class="ds">${T('每個宣傳活動都會維持一段日子，期間熱度上升。宣傳要用研究點支付。不同的活動可以同時進行，效果會疊加；同一個活動結束後，要等三個月才可以再做。店舖越大，需要的研究點亦越多。','Each campaign runs for a number of days and raises the heat. Campaigns are paid with research points. Different campaigns can run at once and add up; once one ends, it can be run again after three months. Bigger shops need more points.')}</div>`;
+  h+=`<div class="ds">${T('每個宣傳活動都會維持一段日子，期間熱度上升。雜誌和報紙廣告用資金支付。不同的活動可以同時進行，效果會疊加；同一個活動結束後，要等三個月才可以再做。店舖越大，費用亦越高。','Each campaign runs for a number of days and raises the heat. Magazine and newspaper ads are paid with money. Different campaigns can run at once and add up; once one ends, it can be run again after three months. Bigger shops pay more.')}</div>`;
   for(const a of ADS){if(!adOk(a))continue;const on=adOn(a.k),wt=adWait(a.k),c=adCost(a),fx=[a.g?T(`熱度慢慢上升 ${a.g}%，期間不下跌`,`heat slowly rises by ${a.g}%, and it holds meanwhile`):'',a.s?T('客人更滿意','happier guests'):'',a.f?T('人氣增加更多','more fame'):''].filter(Boolean).join(T('｜',' · '));
-   h+=`<div class="row ${on?'adon':''}"><div class="supic rico">${RICO['ad_'+a.k]||RICO[a.ic]||''}</div><div><div class="nm">${NM(a)}</div><div class="ds">${DS(a)}</div><div class="ds"><b>${fx}</b>${T(`｜維持 ${a.dy} 日`,` · lasts ${a.dy} days`)}</div>${on?`<div class="ds adst">${T(`宣傳中，到 ${adEnd(a.k)} 結束`,`Running until ${adEnd(a.k)}`)}</div>`:wt?`<div class="ds">${T(`效果已過，${adEnd(a.k,AD_REST)}之後可以再做`,`Over. Can run again after ${adEnd(a.k,AD_REST)}`)}</div>`:''}</div>${on?`<span class="done">${T('進行中','Running')}</span>`:wt?`<span class="done">${T('休息中','Resting')}</span>`:btn('ad',`${IC.bulb}${fmt(c)}`,null,`data-k="${a.k}" data-rp="${c}"`)}</div>`}
+   h+=`<div class="row ${on?'adon':''}"><div class="supic rico">${RICO['ad_'+a.k]||RICO[a.ic]||''}</div><div><div class="nm">${NM(a)}</div><div class="ds">${DS(a)}</div><div class="ds"><b>${fx}</b>${T(`｜維持 ${a.dy} 日`,` · lasts ${a.dy} days`)}</div>${on?`<div class="ds adst">${T(`宣傳中，到 ${adEnd(a.k)} 結束`,`Running until ${adEnd(a.k)}`)}</div>`:wt?`<div class="ds">${T(`效果已過，${adEnd(a.k,AD_REST)}之後可以再做`,`Over. Can run again after ${adEnd(a.k,AD_REST)}`)}</div>`:''}</div>${on?`<span class="done">${T('進行中','Running')}</span>`:wt?`<span class="done">${T('休息中','Resting')}</span>`:btn('ad',a.yen?`¥${fmt(c)}`:`${IC.bulb}${fmt(c)}`,a.yen?c:null,a.yen?`data-k="${a.k}"`:`data-k="${a.k}" data-rp="${c}"`)}</div>`}
   if(pmOpen())h+=pmHtml()}
  else if(tab==='reg')h+=codexHtml();
  else if(tab==='goal'){
@@ -4989,9 +5002,11 @@ const GUIDES=[
   {t:TG('先到「廣告」。','First, go to "Ads".'),lb:['點擊「廣告」','Tap "Ads"'],sel:[TT('ad')],ok:()=>shOpen('ad')},
   {t:TG('在這裏選擇活動，再選一款招牌壽司。壽司做得越好，反應自然越熱烈；當造的食材也很受歡迎。','Choose an event here, then a star sushi. The better you make it, the warmer the response, and people love what is in season.'),sel:['[data-act="pmo"]'],btn:GOT,end:1}]},
  {k:'heat',ok:()=>!!S.tabs.ad,s:[
+  {t:TG('老闆，看來你和傳媒建立了很好的關係，做得好！','Boss, it looks like you have just built a good relationship with the media. Well done!'),btn:GOT},
   {t:TG('老闆，錢旁邊多了一條火焰條，那是「熱度」。熱度決定座位坐得多滿：100% 時座無虛席。','Boss, a flame bar has appeared next to the money. That is the heat. It decides how full your seats are: at 100% the shop is packed.'),lb:['熱度','Heat'],sel:['#hHeat'],ar:1,btn:GOT},
   {t:TG('熱度會慢慢下跌。綠色（80% 以上）最理想；變成黃色，客人就開始少了；低於 40% 變紅色，店裏會很冷清。','The heat slowly falls. Green (80% and up) is ideal. At yellow guests start to thin out, and below 40% it turns red and the shop goes quiet.'),lb:['熱度','Heat'],sel:['#hHeat'],ar:1,btn:GOT},
-  {t:TG('想把熱度提升，就到「廣告」宣傳，宣傳期間熱度亦不會下跌。另外，客人的好評、熟客的聊天和特別活動也會增加熱度。','To lift the heat, advertise in "Ads": it does not fall while a campaign runs. Good reviews, chats with regulars and special events add heat too.'),lb:['點擊「廣告」','Tap "Ads"'],sel:[TT('ad')],btn:GOT,end:1}]}];
+  {t:TG('想把熱度提升，就到「廣告」宣傳，宣傳期間熱度亦不會下跌。另外，客人的好評、熟客的聊天和特別活動也會增加熱度。','To lift the heat, advertise in "Ads": it does not fall while a campaign runs. Good reviews, chats with regulars and special events add heat too.'),lb:['點擊「廣告」','Tap "Ads"'],sel:[TT('ad')],ok:()=>shOpen('ad')},
+  {t:TG('這裏可以刊登雜誌廣告和報紙廣告，用資金支付。每個廣告維持一段日子，期間火焰條會慢慢上升，而且不會下跌。同一款廣告完結後，要等三個月才可以再做。','Here you can place magazine and newspaper ads, paid with money. Each runs for a number of days; meanwhile the flame bar slowly climbs and does not fall. The same ad can run again three months after it ends.'),sel:['[data-act="ad"]'],btn:GOT,end:1}]}];
 const G_AT={};for(const g of GUIDES){g.a=TUT.length;TUT.push(...g.s);g.b=TUT.length;G_AT[g.k]=g}
 function guideCheck(){if(!S||S.tut!==99||!S.sname||$('#modal').classList.contains('on')||$('#aucFx'))return;S.fg=S.fg||{};
  if(S.fgInit){for(const g of GUIDES)if(g.ok())S.fg[g.k]=1;delete S.fgInit;save();return}
@@ -5995,10 +6010,10 @@ function testAct(k){const closeP=()=>$('#modal').classList.remove('on');let msg=
  if(k==='buyNow'){const r=lockedReg('s')||REG.find(r=>r.u==='s'&&r.ch>=0);if(!r)return;S.buyout={reg:r.id,wait:0,on:1};msg=T('今日由'+r.n+'包場','Buy-out by '+r.ne)}
  if(k==='critic'){critic=true;spawn()}
  if(k==='news')newsEvent();
- if(k==='tabsAll'){S.ivEver=1;for(const t of ['ad','build','deco','menu','mkt','staff','res','goal','fr','reg','ach','rv'])S.tabs[t]=1;applyTabs()}
+ if(k==='tabsAll'){S.ivEver=S.laraBlog=1;for(const t of ['ad','build','deco','menu','mkt','staff','res','goal','fr','reg','ach','rv'])S.tabs[t]=1;applyTabs()}
  if(k==='gdReset'){S.fg={s125:1};S.gOn=0;msg=T('新功能教學會在條件達成時再次出現','Guides will appear again when their conditions are met')}
- if(k==='ivAsk'){S.ivEver=0;S.iv=null;closeP();ivAsk();return}
- if(k==='ivGo'){S.ivEver=0;S.tabs.ad=0;applyTabs();if(S.fg)delete S.fg.heat;closeP();ivRun=null;S.iv={at:gDay()};ivStart();return}
+ if(k==='ivAsk'){S.ivEver=0;S.laraBlog=S.laraVisit=S.laraAsk=0;S.iv=null;closeP();ivAsk();return}
+ if(k==='ivGo'){S.ivEver=0;S.laraBlog=S.laraVisit=S.laraAsk=0;S.tabs.ad=0;applyTabs();if(S.fg)delete S.fg.heat;closeP();ivRun=null;S.iv={at:gDay()};ivStart();return}
  if(k==='ivHold0'){S.ivHold=0;msg=T('已取消','Cancelled')}
  if(k==='capOff'){S.noCap=!S.noCap;msg=S.noCap?T('人氣上限：已關閉','Fame cap: OFF'):T('人氣上限：已開啟','Fame cap: ON')}
  if(k==='extReady'&&extTot()<EXTMAX){const x=extInfo();S.noCap=0;S.fame=Math.max(S.fame,x.fame);S._fp=S.fame;S.extAt=mIdx()-9;S.extSv=S.life.served-50*x.n;S.money+=x.cost;msg=T('已滿足條件，座位不足請自行擺放','Requirements met; place more seats yourself if the seat rule is not met')}
