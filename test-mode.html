@@ -1865,7 +1865,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/23 00:17';
+const GAMEV='v238',BUILD='12/23 00:20';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4746,7 +4746,7 @@ function render(){
   h+=`<div class="ds">${T(`座位 ${seats().length}｜總氣氛 ${totalAp().toFixed(0)}｜點擊店內傢俬可轉向、移位`,`Seats ${seats().length} · total mood ${totalAp().toFixed(0)} · tap furniture in the shop to rotate or move it`)}</div>`;
   if(S.shop>=1&&!facs('toilet').length)h+=`<div class="card"><span class="unl">⚠️ ${T('客人開始需要洗手間！請放置「洗手間」，最好再加「洗手盆」，並用「假牆」分類的間隔圍起來。','Guests now need a toilet! Place a "Toilet", ideally a "Hand Sink" too, and wall it off with a partition from the "Partitions" tab.')}</span></div>`;
   // each group appears only when it can be used: hygiene and partitions with the toilet, floors and walls with renovation, decor after the first extension
-  const shut=k=>k==='hyg'||k==='part'?S.shop<ITEM.toilet.ms:k==='floor'||k==='wallp'?!S.tabs.deco:k==='deco'||k==='wall'?!extTot():false;if(bcat==='store'||shut(bcat))bcat='seat';
+  const shut=k=>k==='hyg'||k==='part'?S.shop<ITEM.toilet.ms:k==='floor'||k==='wallp'?!(S.tabs.deco||TABOK.deco()||S.gOn==='deco'):k==='deco'||k==='wall'?!extTot():false;if(bcat==='store'||shut(bcat))bcat='seat';
   h+=`<div class="catw"><div class="cats"><button class="cat ext ${bcat==='ext'?'on':''}" data-act="bcat" data-k="ext">${T('擴建','Extend')}</button>${BCAT.filter(c=>c[0]!=='store').concat(BCAT2).filter(c=>!shut(c[0])).map(c=>`<button class="cat ${bcat===c[0]?'on':''}" data-act="bcat" data-k="${c[0]}">${T(c[1],c[2])}</button>`).join('')}</div></div>`;
   if(bcat==='ext')h+=shopH;
   if(bcat==='floor'||bcat==='wallp')h+=`<div class="ds">${T('更換地板和牆身可提升整間店的氣氛。大型擴建後會解鎖更高級的款式。買過的款式可以隨時換回。','New floors and walls add mood to the whole shop. Big extensions unlock fancier styles. You can switch back to styles you own at any time.')}</div>`+(bcat==='floor'?styleList(FLOORS,S.ownF,S.floor,'F'):styleList(WALLS,S.ownW,S.wall,'W'));
