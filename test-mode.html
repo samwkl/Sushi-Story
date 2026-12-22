@@ -1867,7 +1867,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/23 00:56';
+const GAMEV='v238',BUILD='12/23 01:00';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4290,7 +4290,7 @@ function bldg(g,x0,y0,x1,y1,h,wall,side,roof,win){
  // a drainpipe down the corner
  line(g,[L(x1-.07,y1,0),L(x1-.07,y1,h)],INK,5);line(g,[L(x1-.07,y1,0),L(x1-.07,y1,h)],'#8d949c',2);
 }
-function car(g,g0,x,y,col){const L=(a,b,z)=>{const p=P(x+a,y+b);return[p.x,p.y-z]},lt=shade(col,.28),dk=shade(col,-.3),dp=shade(col,-.48);
+function car(g,g0,x,y,col,rv){const L=(a,b,z)=>{const p=P(x+a,y+b);return[p.x,p.y-z]},lt=shade(col,.28),dk=shade(col,-.3),dp=shade(col,-.48);
  ell(g,...L(.95,.45,0),44,14,'rgba(0,0,0,.3)');
  inked(g0,[L(-.1,-.1,0),L(2,-.1,56),L(2,1,0),L(-.1,1,0),L(-.1,1,56),L(-.1,-.1,56)],t=>{const q=(c,...pts)=>poly(t,pts.map(p=>L(...p)),c,0),ln=(c,w,...pts)=>line(t,pts.map(p=>L(...p)),c,w);
   const wheel=(a,b)=>{const p=L(a,b,8);ell(t,p[0],p[1],11,11,INK);ell(t,p[0],p[1],8,8,'#3a3a44');ell(t,p[0],p[1],4.5,4.5,'#d9dee4');ell(t,p[0],p[1],1.5,1.5,'#6f7a83')};
@@ -4311,9 +4311,9 @@ function car(g,g0,x,y,col){const L=(a,b,z)=>{const p=P(x+a,y+b);return[p.x,p.y-z
   ln('#eefaff',2,[.55,.8,41],[.66,.8,33]);ln('#eefaff',2,[.99,.8,41],[1.07,.8,35]);ln('#eefaff',2,[1.31,.55,41],[1.33,.4,34]);
   // door seam, handle, mirror, lamps, bumper and plate
   ln(dp,2,[.86,.85,13],[.86,.85,27]);ln('#eef1f4',3,[.96,.85,22],[1.08,.85,22]);q(col,[1.4,.92,27],[1.52,.92,27],[1.52,.92,33],[1.4,.92,33]);
-  q('#fff2a8',[1.86,.8,16],[1.86,.6,16],[1.86,.6,22],[1.86,.8,22]);q('#fff2a8',[1.86,.26,16],[1.86,.06,16],[1.86,.06,22],[1.86,.26,22]);
+  q(rv?'#e0483a':'#fff2a8',[1.86,.8,16],[1.86,.6,16],[1.86,.6,22],[1.86,.8,22]);q(rv?'#e0483a':'#fff2a8',[1.86,.26,16],[1.86,.06,16],[1.86,.06,22],[1.86,.26,22]);
   q('#c9cfd6',[1.87,.86,8],[1.87,-.01,8],[1.87,-.01,13],[1.87,.86,13]);q('#f3ead2',[1.87,.55,14],[1.87,.31,14],[1.87,.31,19],[1.87,.55,19]);
-  q('#e0483a',[0,.86,17],[.07,.86,17],[.07,.86,23],[0,.86,23]);
+  q(rv?'#fff2a8':'#e0483a',[0,.86,17],[.07,.86,17],[.07,.86,23],[0,.86,23]);
   wheel(.4,.87);wheel(1.5,.87)})}
 // hard-edged drawing for the street: the same calls as a canvas, but every edge lands on whole pixels (no smoothing), so buildings match the characters
 function hardCtx(g){
@@ -4332,6 +4332,14 @@ function hardCtx(g){
    for(const p of paths)for(let i=0;i+1<p.length;i++){let x=Math.floor(p[i][0]),y=Math.floor(p[i][1]);const x1=Math.floor(p[i+1][0]),y1=Math.floor(p[i+1][1]),dx=Math.abs(x1-x),dy=-Math.abs(y1-y),ix=x<x1?1:-1,iy=y<y1?1:-1;let e=dx+dy;
     for(let n=0;n<6000;n++){const id=(y+20000)*100000+x+20000;if(!seen.has(id)){seen.add(id);g.fillRect(x-h,y-h,w,w)}if(x===x1&&y===y1)break;const e2=2*e;if(e2>=dy){e+=dy;x+=ix}if(e2<=dx){e+=dx;y+=iy}}}}};
  return o}
+// traffic: each car is painted once, then slid along its lane every frame (the far lane drives one way, the near lane the other)
+let carT=0;const carC={},CARS=[['#c0392b',0,0],['#3f8a5a',0,14],['#3b6fb6',1,5],['#e0b03a',1,19]];// colour, lane (1 = near), start
+function carSpr(col,rv){const k=col+rv;if(carC[k])return carC[k];const o=P(0,0),xs=[],ys=[];for(const [a,b] of [[-.4,-.4],[2.4,-.4],[2.4,1.3],[-.4,1.3]]){const p=P(a,b);xs.push(p.x-o.x);ys.push(p.y-o.y)}
+ const x0=Math.floor(Math.min(...xs))-4,y0=Math.floor(Math.min(...ys))-64,cv=document.createElement('canvas');cv.width=Math.ceil(Math.max(...xs))+4-x0;cv.height=Math.ceil(Math.max(...ys))+8-y0;
+ const q=cv.getContext('2d');q.setTransform(1,0,0,1,-(o.x+x0),-(o.y+y0));car(hardCtx(q),q,0,0,col,rv);return carC[k]={cv,x0,y0}}
+function carPos(){const span=COLS()+24;return CARS.map(([col,near,s])=>{const d=(s+carT*2.2)%span;return{col,near,x:near?-12+d:-12+span-d-2,y:near?ROWS()+4:ROWS()+2.15}})}
+function drawCars(g){g.save();g.imageSmoothingEnabled=false;for(const c of carPos()){const s=carSpr(c.col,c.near?0:1),p=P(c.x,c.y);g.drawImage(s.cv,Math.round(p.x+s.x0),Math.round(p.y+s.y0))}g.restore()}
+function carGlow(g,n){g.save();g.globalAlpha=n;for(const c of carPos()){const p=P(c.x+(c.near?1.9:-.1),c.y+.4),gx=p.x+(c.near?14:-14),gy=p.y+(c.near?0:-14),gl=g.createRadialGradient(gx,gy,2,gx,gy,30);gl.addColorStop(0,'rgba(255,245,200,.6)');gl.addColorStop(1,'rgba(255,245,200,0)');g.fillStyle=gl;g.fillRect(gx-32,gy-32,64,64)}g.restore()}
 function buildStreet(){
  const cols=COLS(),rows=ROWS(),X0=-12,X1=cols+12,Y0=-10,Y1=rows+13,road=[rows+2,rows+5],side=[cols+2,cols+5];
  const a=P(X0,Y1),b=P(X1,Y0),c0=P(X0,Y0),d=P(X1,Y1),box={x0:Math.floor(a.x),x1:Math.ceil(b.x),y0:Math.floor(c0.y-360),y1:Math.ceil(d.y)};
@@ -4356,10 +4364,8 @@ function buildStreet(){
  for(const [x0,x1,yy,col] of [[-10,-2,rows-.2,'#c84b3c'],[side[1]+.5,X1-1,road[0]-.3,'#2f7a6b']]){for(let u=x0;u<x1;u+=1){const p=P(u,yy),q=P(u+1,yy);poly(g,[[p.x,p.y-92],[q.x,q.y-92],[q.x,q.y-82],[p.x,p.y-82]],(Math.floor(u)%2?col:'#f3ead2'),.6)}}
  // street furniture
  for(let x=X0+3;x<X1;x+=6)if(x<side[0]-1||x>side[1]+1)lamp(g,x,road[0]-.4);
- car(g,g0,X0+3,road[0]+.15,'#c0392b');car(g,g0,cols+8,road[1]-1,'#3b6fb6');car(g,g0,-6,road[1]-1,'#e0b03a');
- for(const [x0,y0] of [[X0+3,road[0]+.15],[cols+8,road[1]-1],[-6,road[1]-1]]){const p=P(x0+1.7,y0+.4);const gl=LG.createRadialGradient(p.x+16,p.y+6,2,p.x+16,p.y+6,30);gl.addColorStop(0,'rgba(255,245,200,.6)');gl.addColorStop(1,'rgba(255,245,200,0)');LG.fillStyle=gl;LG.fillRect(p.x-20,p.y-30,70,70)}
- for(let x=X0+1;x<X1;x+=4)if(x<side[0]-1||x>side[1]+1)tree(g,g0,x,road[1]+.6);
- LG=null;{const pz=(cv,q)=>{const cx=cv.getContext('2d'),im=cx.getImageData(0,0,cv.width,cv.height),a=im.data;for(let i=0;i<a.length;i+=4){a[i+3]=q?Math.round(a[i+3]/64)*64>255?255:Math.round(a[i+3]/64)*64:(a[i+3]>110?255:0);a[i]=Math.min(255,Math.round(a[i]/8)*8);a[i+1]=Math.min(255,Math.round(a[i+1]/8)*8);a[i+2]=Math.min(255,Math.round(a[i+2]/8)*8)}if(!q){const W0=cv.width;for(let i=0;i<a.length;i+=4){const x=(i/4)%W0,y=(i/4/W0)|0,n=hash((x+(y>>1&2))>>2,y>>1),f=n>.86?.93:n<.1?1.07:1;if(f!==1){a[i]=Math.min(255,a[i]*f);a[i+1]=Math.min(255,a[i+1]*f);a[i+2]=Math.min(255,a[i+2]*f)}}}cx.putImageData(im,0,0)};pz(c,0);pz(lc,1)}// the street is drawn at one pixel per unit and posterised, so it reads as pixel art like the shop
+ const fc=document.createElement('canvas');fc.width=c.width;fc.height=c.height;{const q=fc.getContext('2d');q.setTransform(sc,0,0,sc,-box.x0*sc,-box.y0*sc);const h=hardCtx(q);for(let x=X0+1;x<X1;x+=4)if(x<side[0]-1||x>side[1]+1)tree(h,q,x,road[1]+.6)}c.front=fc;
+ LG=null;{const pz=(cv,q)=>{const cx=cv.getContext('2d'),im=cx.getImageData(0,0,cv.width,cv.height),a=im.data;for(let i=0;i<a.length;i+=4){a[i+3]=q?Math.round(a[i+3]/64)*64>255?255:Math.round(a[i+3]/64)*64:(a[i+3]>110?255:0);a[i]=Math.min(255,Math.round(a[i]/8)*8);a[i+1]=Math.min(255,Math.round(a[i+1]/8)*8);a[i+2]=Math.min(255,Math.round(a[i+2]/8)*8)}if(!q){const W0=cv.width;for(let i=0;i<a.length;i+=4){const x=(i/4)%W0,y=(i/4/W0)|0,n=hash((x+(y>>1&2))>>2,y>>1),f=n>.86?.93:n<.1?1.07:1;if(f!==1){a[i]=Math.min(255,a[i]*f);a[i+1]=Math.min(255,a[i+1]*f);a[i+2]=Math.min(255,a[i+2]*f)}}}cx.putImageData(im,0,0)};pz(c,0);pz(lc,1);pz(fc,1)}// the street is drawn at one pixel per unit and posterised, so it reads as pixel art like the shop
  c.box=box;c.key=cols+'x'+rows;return c}
 function buildVig(){const c=document.createElement('canvas');c.width=W*DPR;c.height=H*DPR;const g=c.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);const v=g.createRadialGradient(W/2,H*.55,H*.35,W/2,H*.55,W*.62);v.addColorStop(0,'rgba(10,15,5,0)');v.addColorStop(1,'rgba(10,15,5,.12)');g.fillStyle=v;g.fillRect(0,0,W,H);return c}
 function kitchenParts(g){
@@ -4380,8 +4386,8 @@ function draw(){
  if(!streetC||streetC.key!==COLS()+'x'+ROWS())streetC=buildStreet();
  {const sb=streetC.box,n=nightF();
   g.save();g.setTransform(DPR,0,0,DPR,0,0);g.fillStyle=n>.5?'#0e1424':'#3a414c';g.fillRect(0,0,W,H);g.restore();
-  g.save();g.imageSmoothingEnabled=false;g.drawImage(streetC,sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0);g.restore();
-  if(n>0){g.fillStyle=`rgba(10,16,46,${.62*n})`;g.fillRect(sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0);g.globalAlpha=n;g.save();g.imageSmoothingEnabled=false;g.drawImage(streetC.lights,sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0);g.restore();g.globalAlpha=1}
+  g.save();g.imageSmoothingEnabled=false;g.drawImage(streetC,sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0);drawCars(g);g.drawImage(streetC.front,sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0);g.restore();
+  if(n>0){g.fillStyle=`rgba(10,16,46,${.62*n})`;g.fillRect(sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0);g.globalAlpha=n;g.save();g.imageSmoothingEnabled=false;g.drawImage(streetC.lights,sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0);g.restore();carGlow(g,n);g.globalAlpha=1}
   else{const m=Math.sin(Math.PI*S.t/DAY/.55);g.fillStyle=`rgba(255,236,190,${.08*m})`;g.fillRect(sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0)}}
  const bx=bgC.box;g.save();g.imageSmoothingEnabled=false;g.drawImage(bgC,Math.round(bx.x0),Math.round(bx.y0),bgC.width,bgC.height);g.restore();
 
@@ -6098,7 +6104,7 @@ function testAct(k){const closeP=()=>$('#modal').classList.remove('on');let msg=
 if(TEST){const b=document.createElement('button');b.className='ib';b.id='ztest';b.textContent=T('測試','Test');$('#zset').after(b);b.onclick=testPanel;
  document.addEventListener('click',e=>{const t=e.target.closest('[data-tst]');if(t)testAct(t.dataset.tst)});log(T('測試模式・更新 '+BUILD,'Test mode, updated '+BUILD))}
 function frame(now){
- requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;clock+=dt;S.saved=Date.now();
+ requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;clock+=dt;if(S.speed)carT+=dt;S.saved=Date.now();
  let rem=S.sname&&!layM&&!window.csHold&&!(ivRun&&['q','ask','asknone'].includes(ivRun.ph))?dt*S.speed:0;while(rem>0){const s=Math.min(rem,.05);step(s);rem-=s}
  fameClamp();draw();hud();if(dirty)render();
 }
