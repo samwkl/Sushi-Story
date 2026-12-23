@@ -1933,7 +1933,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/24 09:32';
+const GAMEV='v238',BUILD='12/24 09:42';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3934,7 +3934,7 @@ function seatedFront(c){return !!c.seat}
 // hand position (from the feet anchor) in each of the 9 plate-carrying frames, per direction
 const CHEF_HAND={1:[[12.8,-26.1],[13.9,-26.1],[13.9,-24.1],[13.9,-24.1],[13.9,-25.1],[13.9,-26.1],[13.9,-26.1],[12.9,-26.1],[12.9,-24.1]],3:[[14.9,-27.7],[15.2,-29.2],[13.8,-34.7],[11.7,-35.9],[11.5,-34.6],[12.5,-35.8],[13.5,-34],[13.8,-31.5],[13.7,-28.5]],5:[[-15.9,-27.7],[-16.2,-29.2],[-14.8,-34.7],[-12.7,-35.9],[-12.5,-34.6],[-13.5,-35.8],[-14.5,-34],[-14.8,-31.5],[-14.7,-28.5]],7:[[-13.8,-26.1],[-14.9,-26.1],[-14.9,-24.1],[-14.9,-24.1],[-14.9,-25.1],[-14.9,-26.1],[-14.9,-26.1],[-13.9,-26.1],[-13.9,-24.1]]};
 const LEO_SIT={1:[52,81],7:[48,81],5:[48,80],3:[52,80]},LEO_ANC={1:[51.5,79],7:[48.5,79],5:[41.4,71],3:[42.8,71]},LEO_STAND={1:0,7:0,5:7,3:7};const CHEF_ANC={1:[44,74],7:[43,74],5:[41,74],3:[42,74]},CHEF_STAND={1:6,7:6,3:7,5:7},CHEF_ANC2={1:[50,80],7:[50,80],5:[49,80],3:[50,80]};// feet anchor, and the walking frame with the legs together used for standing
-// hireable staff with their own art: one sheet each (108px cells). Rows 0-15: for SE, SW, NW, NE -> walk, make rice, carry, slice (the slice rows are the boss's drawn slicing body with each person's own head and legs). Row 16: front, front with hat
+// hireable staff with their own art: one sheet each (108px cells). Rows 0-15: for SE, SW, NW, NE -> walk, make rice, carry, slice (the slice rows are each person's own standing picture with the drawn GIF's working arm and the boss's knife). Row 16: front, front with hat
 const STAFF_ART=['bonnie','megan','molly','alice','olivia','sophie','sarah','coco','chloe','mia','tiana','rachel','lee'],SF={},ART_ROW={1:0,7:1,5:2,3:3};
 function staffFrame(a,col,row){const key=a+':'+col+':'+row;if(SF[key])return SF[key];const sh=spr('staff_'+a);if(!sh.ok)return{ok:0};const c=document.createElement('canvas');c.width=c.height=108;const x=c.getContext('2d');x.drawImage(sh.im,col*108,row*108,108,108,0,0,108,108);const d=x.getImageData(0,0,108,108).data;let n=3;while(n<d.length&&d[n]<60)n+=4;return SF[key]={ok:1,im:c,cx:54,by:86,top:(n/4|0)/108|0}}
 // where the carried plate rests, found in each person's own carrying picture: on the hands seen from the front, on the one visible hand seen from behind
@@ -3944,7 +3944,7 @@ function artPlate(a,K){const key=a+K;if(ART_PL[key])return ART_PL[key];const f=s
  let p;if(K===1||K===7){const h=find(...(K===1?[50,65]:[50,63]),56,76)||[K===1?60:56,66],s=find(...(K===1?[66,82]:[34,49]),50,74);p=[s?(h[0]+s[0])/2:h[0]+(K===1?4:-4),h[1]-3]}
  else{const h=find(...(K===5?[30,47]:[64,82]),54,74)||[K===5?42:72,66];p=[h[0],h[1]-3]}
  return ART_PL[key]=[Math.round(p[0])-54,Math.round(p[1])-86]}
-function artSpr(o,k,sx,sy,hold,K,wd){const f=o.moving?Math.floor(wd/(WALK_PX/8))%8:0,busy=!o.moving&&o.cook!=null,set=busy?(o.cook>=.5?1:3):o.moving?(hold?2:0):1,col=busy?Math.floor(clock*10)%9:f,t=staffFrame(o.art,col,ART_ROW[K]*4+set);
+function artSpr(o,k,sx,sy,hold,K,wd){const f=o.moving?Math.floor(wd/(WALK_PX/8))%8:0,busy=!o.moving&&o.cook!=null,set=busy?(o.cook>=.5?1:3):o.moving?(hold?2:0):1,col=busy?Math.floor(clock*10)%(set===1?9:8):f,t=staffFrame(o.art,col,ART_ROW[K]*4+set);
  ell(gx,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(gx,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');
  if(k){if(o.moving&&hold){const h=artPlate(o.art,K);if(h){k._hx=sx+h[0];k._hy=sy+h[1]-2}}if(busy&&o.cook<.5){const h=CHEF_SH[K][0];k._kx=sx+h[0];k._ky=sy+h[1]}k._sl=busy?{t,K,x:Math.round(sx),y:Math.round(sy)}:null}
  if(!t.ok)return;gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(t.im,-54,-86);gx.restore()}
