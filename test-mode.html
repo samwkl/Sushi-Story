@@ -1867,7 +1867,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/23 10:01';
+const GAMEV='v238',BUILD='12/23 10:04';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4869,7 +4869,15 @@ function pixSvg(el){
 {const scan=r=>{if(r.nodeType!==1)return;if(r.tagName.toLowerCase()==='svg')pixSvg(r);else r.querySelectorAll('svg').forEach(pixSvg)};
  new MutationObserver(L=>{for(const x of L)x.addedNodes.forEach(scan)}).observe(document.documentElement,{childList:true,subtree:true});
  addEventListener('load',()=>scan(document.body));setTimeout(()=>scan(document.body),0)}
-const btn=(act,label,cost,extra='',cls='')=>`<button class="btn ${cls}" data-act="${act}" ${extra} ${cost!=null?`data-cost="${cost}"`:''}>${label}</button>`;
+// a picture for each button that acts on a piece of furniture or the door
+const actI=b=>`<svg width="20" height="20" viewBox="0 0 24 24" style="vertical-align:-4px;margin-right:5px" aria-hidden="true">${b}</svg>`;
+const ACT_I={rot:actI('<path d="M19 12a7 7 0 1 1-2.6-5.4" fill="none" stroke="#2f6fc4" stroke-width="3.4"/><path d="M14 2l8 4-6 6z" fill="#2f6fc4" stroke="#111" stroke-width="1.2"/>'),
+ mv:actI('<path d="M12 1l4 5h-2.5v4.5H18V8l5 4-5 4v-2.5h-4.5V18H16l-4 5-4-5h2.5v-4.5H6V16l-5-4 5-4v2.5h4.5V6H8z" fill="#2f9e5a" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/>'),
+ stoIn:actI('<path d="M3 9h18v12H3z" fill="#c9975c" stroke="#111" stroke-width="1.6"/><path d="M2 5h20v4H2z" fill="#a8743f" stroke="#111" stroke-width="1.6"/><path d="M9 12h6v3H9z" fill="#fff8e8" stroke="#111" stroke-width="1.4"/>'),
+ sell:actI('<path d="M3 3h9l9 9-9 9-9-9z" fill="#e0554a" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8" cy="8" r="2" fill="#fff" stroke="#111" stroke-width="1"/>'),
+ desel:actI('<path d="M3 13l6 6L21 6" fill="none" stroke="#111" stroke-width="6"/><path d="M3 13l6 6L21 6" fill="none" stroke="#43c463" stroke-width="3"/>')};
+Object.assign(ACT_I,{rotM:ACT_I.rot,doorM:ACT_I.mv,doorR:ACT_I.rot,doorX:ACT_I.desel});
+const btn=(act,label,cost,extra='',cls='')=>`<button class="btn ${cls}" data-act="${act}" ${extra} ${cost!=null?`data-cost="${cost}"`:''}>${ACT_I[act]||''}${label}</button>`;
 let paneH='',barH='';
 const KCTIP=()=>T('點擊格子預覽。半透明的廚師就是他站的位置，按「轉向」可以換另一邊。黃色格子要先轉向才可以放。','Tap a square to preview. The see-through chef shows where the chef will stand; "Turn" moves the chef to another side. Yellow squares need a turn first.');
 function render(){
