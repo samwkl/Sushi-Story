@@ -118,6 +118,7 @@ body.lay #tabs,body.lay #sheet{display:none!important}.layc .lays{display:flex;o
 /* ledger contents */
 .row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:0}
+.row.srow>div{display:contents}.row.srow>canvas{grid-column:1;grid-row:1/span 2}.row.srow .nm{grid-column:2;grid-row:1}.row.srow>.done,.row.srow>button{grid-column:3;grid-row:1}.row.srow .ingl{display:flex;gap:6px;grid-column:2/-1;grid-row:2}.row.srow .ingl .ing{margin:0;white-space:nowrap;flex-wrap:nowrap}.row.srow .ds,.row.srow .unl,.row.srow .dlx{grid-column:2/-1}
 #pane canvas:not(.spk),#mbox canvas:not(.spk),#placeBar canvas{image-rendering:pixelated}
 .row canvas{width:48px;height:48px;border-radius:10px;background:#f3e4c9}
 .nm{font-weight:700}.ds{color:var(--muted);font-size:14px}
@@ -270,6 +271,7 @@ tr.me td{font-weight:900;color:var(--salmon)}
 .shead{border-radius:0!important}
 .gbar,.gbar i{border-radius:0!important}
 /* POSTER STYLE: cream paper with halftone dots, thick black outlines, hard shadows, red banners, yellow buttons */
+.ing.ingb{font:inherit;font-size:14px;color:#111;cursor:pointer;background:#fff;border:2px solid #111;box-shadow:2px 2px 0 #111}.ing.ingb:active{transform:translate(2px,2px);box-shadow:none}
 :root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#f3e8d0;--panel:#f3e8d0;--ink:#111;--muted:#6b5a3e;--line:#111;--wood:#f3e8d0;--ink2:#111;--indigo:#c4452f;--salmon:#c4452f;--gold:#ffd37a}
 .hcard,.mbox,.sheet,.card,.ticker,.toast,.setg,.gcard,.coach,.hagt,.chart,.why,.aucbox,.sl,.cx,.lfs>div,.dlb>div{background:#f3e8d0 radial-gradient(rgba(0,0,0,.09) 1px,transparent 1.3px) 0 0/6px 6px!important;color:#111!important;border:3px solid #111!important;border-radius:0!important;box-shadow:4px 4px 0 #111!important}
 .mbox{border-top:3px solid #111!important;border-width:4px!important;box-shadow:0 6px 0 rgba(0,0,0,.45)!important}
@@ -769,6 +771,13 @@ function bookDish(d){const B=price(d,S.dl[d.k]||1)*.35,I=dishIng(d.k);if(!I.leng
 const boxP=(s,q,i=s.ings[0])=>Math.max(1,Math.round(q*ingBox(i)));
 // "salmon and sea bream"
 const supIngs=s=>{const L=s.ings.map(ingName);return L.length<2?L[0]:T(L.slice(0,-1).join('、')+'和'+L[L.length-1],L.slice(0,-1).join(', ')+' and '+L[L.length-1])};
+// in the market each ingredient is its own button: press it for that one's price
+const ingBtn=(s,i,pr)=>ingChip(i,0,pr).replace('<span class="ing','<button type="button" data-act="ingCard" data-k="'+s.k+':'+i+'" class="ing ingb').replace(/<\/span>$/,'</button>');
+function ingCard(k){const [sk,i]=k.split(':'),s=SUP.find(s=>s.k===sk);if(!s||!ING[i])return;
+ const D=negS(s)&&S.sup[sk]?dealers(s)[S.supD[sk]]:null,sure=D||(!negS(s)&&S.sup[sk]),used=DISH.filter(d=>S.dl[d.k]&&dishIng(d.k).includes(i));
+ modal(`<h2><span class="ing"><i style="background:${ING[i][2]}"></i>${ingName(i)}</span></h2>
+ <p>${sure?T('每箱入貨價','Price per box'):T('每箱參考價','Guide price per box')}（${T('10 份','10 servings')}）<br><b style="font-size:26px">¥${fmt(boxP(s,D?D.q:1,i))}</b></p>
+ <p class="ds">${T('供應商','Supplier')}：${D?dealN(s,D):NM(s)}${S.sup[sk]?'':T('（未合作）',' (not signed)')}${inSeason(i)?'<br>'+T('現在當造','In season now'):''}${used.length?'<br>'+T('用於：','Used in: ')+used.map(d=>NM(d)).join(T('、',', ')):''}</p>`,[{t:T('知道了','Got it')}])}
 const dealFee=(s,d)=>Math.round(supCost(s)*d.fe);
 const supCost=s=>Math.round(s.cost*(S.mktIdx||1)*locF().fm*(S.ev&&S.ev.k==='market'?.7:1));
 const ingName=i=>EN()?ING[i][1]:ING[i][0];
@@ -1873,7 +1882,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/23 11:52';
+const GAMEV='v238',BUILD='12/23 11:59';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4985,8 +4994,8 @@ function render(){
    const conds=[[monthsNow()>=s.at,T(`經營至第${y}年${m}月`,`Reach Year ${y} · ${EN_TXT.mon[m-1]}`)]];if(s.fame)conds.push([S.fame>=s.fame,T(`人氣達到 ${s.fame}（現在 ${Math.floor(S.fame)}）`,`Reach ${s.fame} fame (now ${Math.floor(S.fame)})`)]);
    const why=`<span class="unl">🔒 ${T('解鎖條件：','To unlock:')}</span>`+conds.map(c=>`<div class="ds">${c[0]?'✅':'⬜'} ${c[1]}</div>`).join('');
    if(negS(s)&&(own||open)){const L=dealers(s),D=own&&L[S.supD[s.k]],c=L.filter(d=>d.called).length;
-    h+=`<div class="row">${icon('sup',s.k)}<div><div class="nm">${D?dealN(s,D):T(`${supIngs(s)}供應商`,`${supIngs(s)} suppliers`)}</div><div class="ds">${s.ings.map(i=>ingChip(i,0,D&&boxP(s,D.q,i))).join('')}</div><div class="ds">${D&&orgD(s,D)?T(`${ingName(orgI(s))}產地：${orgD(s,D).p[0]}｜${orgD(s,D).x[0]}`,`${ingName(orgI(s))} from ${orgD(s,D).p[1]} · ${orgD(s,D).x[1]}`)+'<br>':!D&&orgL(s)?T(`${ingName(orgI(s))}產地：${orgL(s).map(o=>o.p[0]).join('、')}`,`${ingName(orgI(s))} from ${orgL(s).map(o=>o.p[1]).join(', ')}`)+'<br>':''}${D?T('以上是每箱入貨價','Prices are per box'):L.every(d=>d.gone)?T('所有公司都離開了，下個月再打電話','They all walked out. Call again next month'):T(`${L.length} 間公司供應｜已問價 ${c} 間`,`${L.length} companies · ${c} called`)}</div>${D&&D.tr>0?`<div class="ds inc">${T('今年可以重新講價','Open to a new price this year')}</div>`:''}</div>${btn('supc',D?D.tr>0?T('重新講價','Renegotiate'):T('比較報價','Compare'):T('打電話','Call'),0,`data-k="${s.k}"`)}</div>`;continue}
-   h+=`<div class="row ${own||open?'':'lock'}">${icon('sup',s.k)}<div><div class="nm">${NM(s)}</div><div class="ds">${s.ings.map(i=>ingChip(i)).join('')}</div>${!own&&!open?why:''}</div>${own?`<span class="done">${T('已合作','Signed')}</span>`:open?btn('sup',T('合作 ¥','Sign ¥')+fmt(cost),cost,`data-k="${s.k}"`):''}</div>`}
+    h+=`<div class="row srow">${icon('sup',s.k)}<div><div class="nm">${D?dealN(s,D):T(`${supIngs(s)}供應商`,`${supIngs(s)} suppliers`)}</div><div class="ingl">${s.ings.map(i=>ingBtn(s,i,D&&boxP(s,D.q,i))).join('')}</div><div class="ds">${D&&orgD(s,D)?T(`${ingName(orgI(s))}產地：${orgD(s,D).p[0]}｜${orgD(s,D).x[0]}`,`${ingName(orgI(s))} from ${orgD(s,D).p[1]} · ${orgD(s,D).x[1]}`)+'<br>':!D&&orgL(s)?T(`${ingName(orgI(s))}產地：${orgL(s).map(o=>o.p[0]).join('、')}`,`${ingName(orgI(s))} from ${orgL(s).map(o=>o.p[1]).join(', ')}`)+'<br>':''}${D?T('以上是每箱入貨價','Prices are per box'):L.every(d=>d.gone)?T('所有公司都離開了，下個月再打電話','They all walked out. Call again next month'):T(`${L.length} 間公司供應｜已問價 ${c} 間`,`${L.length} companies · ${c} called`)}</div>${D&&D.tr>0?`<div class="ds inc">${T('今年可以重新講價','Open to a new price this year')}</div>`:''}</div>${btn('supc',D?D.tr>0?T('重新講價','Renegotiate'):T('比較報價','Compare'):T('打電話','Call'),0,`data-k="${s.k}"`)}</div>`;continue}
+   h+=`<div class="row srow ${own||open?'':'lock'}">${icon('sup',s.k)}<div><div class="nm">${NM(s)}</div><div class="ingl">${s.ings.map(i=>ingBtn(s,i)).join('')}</div>${!own&&!open?why:''}</div>${own?`<span class="done">${T('已合作','Signed')}</span>`:open?btn('sup',T('合作 ¥','Sign ¥')+fmt(cost),cost,`data-k="${s.k}"`):''}</div>`}
  }
  if(tab==='staff'){
   const cl=Math.round(cleanPct());
@@ -5976,7 +5985,8 @@ const onAct=e=>{
   celebrate('⭐',T(`${sName(s)} 升為店長！`,`${sName(s)} is now manager!`),T('店長令全店收入增加 5% 至 15%（管理能力越高越多），月薪增加 50%。','A manager adds 5% to 15% income to the shop (more with higher management), and their wage rises 50%.')+(S.tabs.fr?T('有店長才可以開設連鎖分店，屆時由店長接手這間店，每月為你帶來分紅。',' You need a manager to open a branch: they take over this shop and send you monthly dividends.'):''),[T('能力總和達到 400，管理達到 60','Total ability reached 400 and management 60'),T('在職滿一年','A full year in the job'),T(`支付 ¥${fmt(c)} 晉升費`,`Paid ¥${fmt(c)} promotion fee`)])}}
  if(a==='fire'){fireAsk(S.staff.find(s=>s.id==b.dataset.id));return}
  if(a==='hire'){const r=b.dataset.r,c=hireCost(r),capN=r==='chef'?chefCap():genCap();if(S.money>=c&&S.staff.filter(s=>s.r===r).length<capN){S.money-=c;const used=S.staff.map(s=>s.n);const s={id:S.nid++,r,n:pick(NAMES.filter(n=>!used.includes(n)))||'新人',l:1,c:Math.floor(Math.random()*6)};S.staff.push(s);syncStaff();upFx(T('新員工！','New hire!'),sName(s),0,b);log(T(`${s.n} 加入成為${r==='chef'?'廚師':'侍應'}！`,`${sName(s)} joined as a ${r==='chef'?'chef':'waiter'}!`));renameStaff(s,1)}}
- if(a==='supc'){const s=SUP.find(s=>s.k===k);if(s&&(S.sup[k]||supOpen(s)))dealRoom(s);return}
+ if(a==='ingCard'){ingCard(k);return}
+ else if(a==='supc'){const s=SUP.find(s=>s.k===k);if(s&&(S.sup[k]||supOpen(s)))dealRoom(s);return}
  if(a==='sup'){const s=SUP.find(s=>s.k===k),c=supCost(s);if(s&&!negS(s)&&!S.sup[k]&&supOpen(s)&&S.money>=c){S.money-=c;S.sup[k]=1;log(T(`與「${s.n}」達成合作！`,`Signed with ${s.e}!`));const can=DISH.filter(d=>!S.dl[d.k]&&resIngOk('d_'+d.k)).map(NM);toast('🏪',T('新供應商','New supplier'),T(`合作愉快！以後由我們供應${s.ings.map(ingName).join('、')}。`,`A pleasure doing business! From now on we supply ${s.ings.map(ingName).join(', ')}.`)+(can.length?T(`現在可以到「研究」學習：${can.join('、')}。`,` You can now learn in "Lab": ${can.join(', ')}.`):''),'',who('supplier',{n:T(s.n,s.e)}))}}
  if(a==='res'){const r=RES.find(r=>r.k===k),rc=resC(r);if(S.rp>=rc&&!resDone(r)&&resIngOk(k)&&resOk(r)){S.rp-=rc;S.res[k]=1;if(k.startsWith('d_'))S.dl[k.slice(2)]=S.dl[k.slice(2)]||1;log(T(`研究完成：${r.n}`,`Research done: ${r.e}`));if(k.startsWith('kit'))syncStaff();
   if(k.startsWith('d_')){const dk=k.slice(2),d=DISH.find(x=>x.k===dk),sups=[...new Set(dishIng(dk).map(i=>SUP.find(s=>s.ings.includes(i))).filter(s=>s&&s.cost))];
