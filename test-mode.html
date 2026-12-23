@@ -76,6 +76,7 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 body.lay #tabs,body.lay #sheet{display:none!important}.layc .lays{display:flex;overflow-x:auto;gap:6px;margin:8px 0 2px;grid-template-columns:none}.layc .lays .stoi{flex:0 0 68px;padding:4px 2px;min-height:0}.layc .lays canvas{width:38px!important;height:38px!important}.layc .lays small{display:none}
 .ing{display:inline-flex;align-items:center;gap:4px;margin:3px 6px 0 0;padding:1px 8px;border-radius:10px;background:#f3e4c9;color:var(--ink);font-size:13px;white-space:nowrap;max-width:100%;box-sizing:border-box;flex-wrap:wrap;row-gap:0}
 .ing i{width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,0,0,.35);flex:none}
+.ing .ingi{width:26px;height:26px;image-rendering:pixelated;flex:none;margin:-4px -2px -4px -4px}.ing .ingi.big{width:48px;height:48px}
 .ing.no{opacity:.55;outline:1px dashed var(--salmon)}
 .supic{width:48px;height:48px;border-radius:10px;background:#f3e4c9;display:grid;place-items:center;font-size:26px}
 .toast{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 134px);margin:auto;width:min(92%,380px);display:flex;gap:10px;align-items:center;background:#fffaf0;color:#2a1d14;border-radius:14px;padding:10px 12px;border-left:6px solid var(--salmon);box-shadow:0 8px 22px rgba(0,0,0,.35);transform:translateY(-14px);opacity:0;pointer-events:none;transition:transform .25s ease,opacity .25s ease;z-index:5}
@@ -804,13 +805,18 @@ const supIngs=s=>{const L=s.ings.map(ingName);return L.length<2?L[0]:T(L.slice(0
 const ingBtn=(s,i,pr)=>ingChip(i,0,pr).replace('<span class="ing','<button type="button" data-act="ingCard" data-k="'+s.k+':'+i+'" class="ing ingb').replace(/<\/span>$/,'</button>');
 function ingCard(k){const [sk,i]=k.split(':'),s=SUP.find(s=>s.k===sk);if(!s||!ING[i])return;
  const D=negS(s)&&S.sup[sk]?dealers(s)[S.supD[sk]]:null,sure=D||(!negS(s)&&S.sup[sk]),used=DISH.filter(d=>S.dl[d.k]&&dishIng(d.k).includes(i));
- modal(`<h2><span class="ing"><i style="background:${ING[i][2]}"></i>${ingName(i)}</span></h2>
+ modal(`<h2><span class="ing">${ingPic(i,1)}${ingName(i)}</span></h2>
  <p>${sure?T('每箱入貨價','Price per box'):T('每箱參考價','Guide price per box')}（${T('10 份','10 servings')}）<br><b style="font-size:26px">¥${fmt(boxP(s,D?D.q:1,i))}</b></p>
  <p class="ds">${T('供應商','Supplier')}：${D?dealN(s,D):NM(s)}${S.sup[sk]?'':T('（未合作）',' (not signed)')}${inSeason(i)?'<br>'+T('現在當造','In season now'):''}${used.length?'<br>'+T('用於：','Used in: ')+used.map(d=>NM(d)).join(T('、',', ')):''}</p>`,[{t:T('知道了','Got it')}])}
 const dealFee=(s,d)=>Math.round(supCost(s)*d.fe);
 const supCost=s=>Math.round(s.cost*(S.mktIdx||1)*locF().fm*(S.ev&&S.ev.k==='market'?.7:1));
 const ingName=i=>EN()?ING[i][1]:ING[i][0];
-const ingChip=(i,chk,pr)=>`<span class="ing${chk&&!haveIng(i)?' no':''}"><i style="background:${ING[i][2]}"></i>${pr&&orgOf(i)?T(...orgOf(i).v):ingName(i)}${pr?` ¥${fmt(pr)}`:''}${inSeason(i)?`<b class="szn">${T('當造','in season')}</b>`:''}</span>`;
+// ingredients with their own drawn picture (the rest keep the coloured dot and the older drawings)
+const ING_ART={rice:1,egg:1,nori:1,cucumber:1,salmon:1,kingfish:1,bream:1};
+const ingSrc=n=>typeof SPRDATA!=='undefined'&&SPRDATA[n]||'assets/sprites/'+n+'.png';
+const ingPic=(i,big)=>ING_ART[i]?`<img class="ingi${big?' big':''}" src="${ingSrc('ing_'+i)}" alt="">`:`<i style="background:${ING[i][2]}"></i>`;
+function ingArt(g,i,x,y,s){const t=spr('ing_'+i);if(!t.ok)return false;g.save();g.imageSmoothingEnabled=false;g.drawImage(t.im,x-s/2,y-s/2,s,s);g.restore();return true}
+const ingChip=(i,chk,pr)=>`<span class="ing${chk&&!haveIng(i)?' no':''}">${ingPic(i)}${pr&&orgOf(i)?T(...orgOf(i).v):ingName(i)}${pr?` ¥${fmt(pr)}`:''}${inSeason(i)?`<b class="szn">${T('當造','in season')}</b>`:''}</span>`;
 // old saves: give them the suppliers behind the dishes they already serve
 function migrateSup(){dropFz();S.sup=S.sup||{grocer:1};for(const k in S.dl)for(const i of dishIng(k)){if(!haveIng(i)){const s=SUP.find(s=>s.ings.includes(i));if(s)S.sup[s.k]=1}}
  S.supSeen=S.supSeen||{};SUP.forEach(s=>{if(S.sup[s.k]||supOpen(s))S.supSeen[s.k]=1})}
@@ -1911,7 +1917,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/23 16:41';
+const GAMEV='v238',BUILD='12/23 16:42';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3874,7 +3880,7 @@ function spr(n,fix){let s=SPR[n];if(s)return s;const im=new Image();s=SPR[n]={im
   for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(d[(j*w+i)*4+3]>8){if(i<x0)x0=i;if(i>x1)x1=i;if(j>y1)y1=j}
   s.cx=fix?fix[0]:(x0+x1+1)/2;s.by=fix?fix[1]:y1+1;s.foot=y1+1;
   if(/^(char|mary|leo)/.test(n)){const id=x.getImageData(0,0,w,h),a=id.data;for(let i=0;i<a.length;i+=4){if(!a[i+3])continue;const r=a[i],g=a[i+1],b=a[i+2],gr=.3*r+.59*g+.11*b;a[i]=Math.round((gr+(r-gr)*.9)*.86);a[i+1]=Math.round((gr+(g-gr)*.9)*.86);a[i+2]=Math.round((gr+(b-gr)*.9)*.86)}x.putImageData(id,0,0);s.im=c}
-  s.ok=1;if(/^furn_/.test(n)){clearTimeout(sprT);sprT=setTimeout(paintIcons,60)}};/* shop pictures drawn before their art arrived are painted again */
+  s.ok=1;if(/^(furn|ing)_/.test(n)){clearTimeout(sprT);sprT=setTimeout(paintIcons,60)}};/* shop pictures drawn before their art arrived are painted again */
  im.src='assets/sprites/'+n+'.png';return s}
 // game direction 0..3 = +x, +y, -x, -y on the grid = south-east, south-west, north-west, north-east on screen
 const SPR_DIR=[1,7,5,3],EAT_ANC={1:[50,80],7:[51,80],5:[53,78],3:[48,78]},WALK_ANC={1:[49,81],7:[51,81],5:[52,80],3:[48,80]},CH_WALK={1:[48,81],7:[50,81],5:[49,81],3:[49,81]},RG_WALK={1:[50,81],7:[49,81],5:[48,79],3:[51,79]},RG_STAND={1:[48,81],7:[52,81],5:[49,81],3:[50,81]},EM_WALK={1:[42,73],7:[45,73],5:[43,73],3:[44,73]},EM_EAT={1:[51,80],7:[48,80],5:[46,77],3:[52,77]},HG_WALK={1:[44,72],7:[43,72],5:[41,72],3:[41,72]},HG_EAT={1:[51,79],7:[48,79],5:[47,77],3:[51,77]},CH_EAT={1:[49,80],7:[50,80],5:[50,77],3:[49,77]},JN_WALK={1:[49,81],7:[51,81],5:[49,82],3:[51,82]},JN_EAT={1:[52,81],7:[48,81],5:[46,79],3:[54,79]},JS_WALK={1:[48,81],7:[52,81],5:[51,82],3:[49,82]},JS_EAT={1:[48,82],7:[52,82],5:[50,79],3:[50,79]};
@@ -4861,7 +4867,10 @@ function supIcon(g,k,bare){if(bare)g.setTransform(1.35,0,0,1.35,48-48*1.35,48-54
  // a stall with two or three goods shows them side by side, each a little smaller
  const y=56,X=bare||k==='grocer'?[]:(SUP.find(s=>s.k===k)||{ings:[]}).ings.slice(1);
  g.save();if(X.length){const [a,b,c]=X.length>1?[29,44,.54]:[31,57,.64];g.translate(a,b);g.scale(c,c);g.translate(-48,-52)}
- if(k==='grocer'){Rr(16,40,30,32,8,'#efe6cc');F('#b8a77a');g.font='bold 11px sans-serif';g.textAlign='center';g.fillText('米',31,61);E(62,62,9,11,'#fbf6ea');E(76,64,8,10,'#f6d04d')}
+ const M=(SUP.find(s=>s.k===k)||{ings:[]}).ings[0];
+ if(k==='grocer'&&spr('ing_rice').ok&&spr('ing_egg').ok&&spr('ing_nori').ok){ingArt(g,'rice',31,54,48);ingArt(g,'nori',67,42,38);ingArt(g,'egg',64,62,40)}
+ else if(k!=='grocer'&&ING_ART[M]&&ingArt(g,M,48,54,68)){}
+ else if(k==='grocer'){Rr(16,40,30,32,8,'#efe6cc');F('#b8a77a');g.font='bold 11px sans-serif';g.textAlign='center';g.fillText('米',31,61);E(62,62,9,11,'#fbf6ea');E(76,64,8,10,'#f6d04d')}
  else if(k==='veg'){for(let i=0;i<3;i++){g.save();g.translate(30+i*18,y+4);g.rotate(-.5);Rr(-5,-18,10,36,5,'#5fae4c');g.restore()}}
  else if(k==='tofu'){Rr(18,46,26,22,3,'#fbf8ee');Rr(50,46,26,22,3,'#fbf8ee');Rr(34,30,26,18,3,'#f4f0e2')}
  else if(k==='frozen'){E(48,y+4,18,12,'#d8402e');for(const s of [-1,1]){g.beginPath();g.moveTo(48+s*16,y);g.lineTo(48+s*28,y-14);g.lineTo(48+s*24,y-2);F('#d8402e');g.fill();O();for(let j=0;j<3;j++){g.beginPath();g.moveTo(48+s*(8+j*5),y+12);g.lineTo(48+s*(12+j*6),y+20);g.strokeStyle='#a52a1e';g.lineWidth=2.5;g.stroke()}}E(42,y-4,2,2,'#111');E(54,y-4,2,2,'#111')}
@@ -4908,6 +4917,7 @@ const ART=(()=>{const LN='rgba(40,25,15,.75)';
   snowcrab:g=>{for(const s of [-1,1])for(const [a,b,c,d] of [[9,-5,24,-18],[11,-1,29,-6],[11,3,29,9],[8,7,21,19]])L(g,`M${s*a} ${b}L${s*c} ${b-5}L${s*(c+1)} ${d}`,LN,5.4),L(g,`M${s*a} ${b}L${s*c} ${b-5}L${s*(c+1)} ${d}`,'#e8784a',3.2);E(g,0,1,14,11,'#d8502e');E(g,-4,-7,2,2.4,'#1a1414',0);E(g,4,-7,2,2.4,'#1a1414',0);L(g,'M-6 4Q0 8 6 4','#f6b89a',2)},
   herring:g=>{for(const [x,y] of [[-9,-8],[9,-1],[-7,9]]){P(g,`M${x-18} ${y}Q${x-12} ${y-8} ${x+6} ${y-7}Q${x+19} ${y-4} ${x+17} ${y+2}Q${x+6} ${y+8} ${x-18} ${y}Z`,'#f5d04a');for(let i=0;i<7;i++)E(g,x-9+i*3.7,y-1.5+(i%2)*2,1,1,'#c9921f',0)}},
   abalone:g=>{E(g,0,0,27,18,'#6f6048',2.4,-.12);E(g,1,1,21,13,'#cfe0d6',1.2,-.12);E(g,2,2,15,9.5,'#e8d2a4',1.6,-.12);L(g,'M-7 2Q2-4 11 0','rgba(140,105,60,.6)',1.8);for(const x of [-18,-11,-4])E(g,x,-12.5+(x+18)*-.16,1.5,1.5,'#2f281c',0)}}})();
+for(const i in ING_ART){spr('ing_'+i);const o=ART[i];ART[i]=g=>{if(!ingArt(g,i,0,0,64)&&o)o(g)}}
 // one ingredient on its own: what its supplier's stall shows, or a small drawing for the grocer's goods and anything else
 function ingIcon(g,i){if(ART[i]){g.setTransform(1.45,0,0,1.45,48,50);ART[i](g);return}const s=SUP.find(s=>s.ings.includes(i));if(s&&s.k!=='grocer'){supIcon(g,s.k,1);return}
  g.setTransform(1,0,0,1,0,0);g.lineWidth=2.4;g.strokeStyle='rgba(0,0,0,.5)';const R=(x,y,w,h,r,c)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=c;g.fill();g.stroke()},E=(x,y,a,b,c)=>{g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fillStyle=c;g.fill();g.stroke()};
@@ -4925,11 +4935,11 @@ function dishIcon(g,d){g.setTransform(1,0,0,1,0,0);
 }
 // menu icons drawn as vectors are redrawn as 48px pixel art: shrunk, colours reduced, then scaled up with hard edges
 function pixelIcon(c){const t=document.createElement('canvas');t.width=48;t.height=48;const x=t.getContext('2d');x.imageSmoothingEnabled=true;x.drawImage(c,0,0,48,48);const im=x.getImageData(0,0,48,48),a=im.data;for(let i=0;i<a.length;i+=4){a[i+3]=a[i+3]>110?255:0;a[i]=Math.min(255,Math.round(a[i]/16)*16);a[i+1]=Math.min(255,Math.round(a[i+1]/16)*16);a[i+2]=Math.min(255,Math.round(a[i+2]/16)*16)}x.putImageData(im,0,0);const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.imageSmoothingEnabled=false;g.drawImage(t,0,0,c.width,c.height)}
-function paintIcons(){paintIcons0();document.querySelectorAll('#pane canvas,#mbox canvas,#placeBar canvas').forEach(c=>{const d=c.dataset;if(d.own||d.spk||d.dish||d.item||d.staff||c.width!==96)return;pixelIcon(c)})}
+function paintIcons(){paintIcons0();document.querySelectorAll('#pane canvas,#mbox canvas,#placeBar canvas').forEach(c=>{const d=c.dataset;if(d.own||d.spk||d.dish||d.item||d.staff||d.sup||ING_ART[d.ing]||c.width!==96)return;pixelIcon(c)})}
 function paintIcons0(){
  document.querySelectorAll('#pane canvas,#mbox canvas,#placeBar canvas').forEach(c=>{if(c.dataset.own)return;if(c.dataset.spk){paintSpk(c);return}const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,96,96);
-  if(c.dataset.sup){supIcon(g,c.dataset.sup);pixCanvas(c);return}
-  if(c.dataset.ing){ingIcon(g,c.dataset.ing);pixCanvas(c);return}
+  if(c.dataset.sup){supIcon(g,c.dataset.sup);pixCanvas(c,48);return}
+  if(c.dataset.ing){ingIcon(g,c.dataset.ing);if(!ING_ART[c.dataset.ing])pixCanvas(c);return}
   if(c.dataset.bks){const [r,m,pi,cc,my]=c.dataset.bks.split('|');faceIc(g,c.width,staffLook({r,mgr:+m,pi:pi===''?null:+pi,c:+cc,mary:+my}),0,c);return}
   if(c.dataset.dish){const d=DISH.find(d=>d.k===c.dataset.dish);dishIcon(g,d);pixCanvas(c);return}
   if(c.dataset.drink){g.setTransform(2,0,0,2,0,0);drinkPic(g,24,40,DRINK.find(d=>d.k===c.dataset.drink),2.2);pixCanvas(c);return}
