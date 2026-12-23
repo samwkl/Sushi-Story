@@ -273,6 +273,8 @@ tr.me td{font-weight:900;color:var(--salmon)}
 .gbar,.gbar i{border-radius:0!important}
 /* POSTER STYLE: cream paper with halftone dots, thick black outlines, hard shadows, red banners, yellow buttons */
 .ing.ingb{font:inherit;font-size:14px;color:#111;cursor:pointer;background:#fff;border:2px solid #111;box-shadow:2px 2px 0 #111}.ing.ingb:active{transform:translate(2px,2px);box-shadow:none}
+/* market rows: a bigger stall picture, and each ingredient a tile with its picture above its name */
+.row.srow{grid-template-columns:76px minmax(0,1fr) auto}.row.srow>canvas{width:76px;height:76px}.row.srow .ingl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:2px}.row.srow .ingl .ing.ingb{flex-direction:column;justify-content:flex-start;gap:3px;padding:6px 2px;white-space:normal;text-align:center;line-height:1.25;font-size:15px}.row.srow .ingl .ingi{width:60px;height:60px;margin:0}.row.srow .ingl .ing i{width:36px;height:36px;margin:12px 0}.row.srow .ingl .szn{margin:0}
 :root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#f3e8d0;--panel:#f3e8d0;--ink:#111;--muted:#6b5a3e;--line:#111;--wood:#f3e8d0;--ink2:#111;--indigo:#c4452f;--salmon:#c4452f;--gold:#ffd37a}
 .hcard,.mbox,.sheet,.card,.ticker,.toast,.setg,.gcard,.coach,.hagt,.chart,.why,.aucbox,.sl,.cx,.lfs>div,.dlb>div{background:#f3e8d0 radial-gradient(rgba(0,0,0,.09) 1px,transparent 1.3px) 0 0/6px 6px!important;color:#111!important;border:3px solid #111!important;border-radius:0!important;box-shadow:4px 4px 0 #111!important}
 .mbox{border-top:3px solid #111!important;border-width:4px!important;box-shadow:0 6px 0 rgba(0,0,0,.45)!important}
@@ -1917,7 +1919,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/23 16:42';
+const GAMEV='v238',BUILD='12/23 16:51';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
