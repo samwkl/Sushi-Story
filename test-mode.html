@@ -1262,6 +1262,8 @@ function staffPool(){if(POOL)return POOL;POOL=[];let i=0;const en=[0,0];
  GRN.forEach((n,g)=>{for(let j=0;j<n;j++,i++){const h=a=>Math.floor(hash(i*7+a,g*13+3)*1e6),fem=h(1)%2===1,G=fem?GNF:GNM,sr=SUR[(i*17+5)%SUR.length];let gi=(i*7+g)%G.length;
   while(POOL.some(p=>p.n===sr[0]+G[gi][0]))gi=(gi+1)%G.length;
   POOL.push({i,g,fem,n:sr[0]+G[gi][0],oe:G[gi][1]+' '+sr[1],e:(fem?EGF:EGM)[en[+fem]++%40]+' '+ESUR[(i*11+3)%ESUR.length],age:18+h(2)%(g>=5?30:40),asp:h(3)%ASP.length,bio:h(4)%BIO.length,imp:h(5)%IMP.length,att:h(6)%ATT.length})}});
+ // characters with their own art join the end of the list, so older saves keep the people they know
+ POOL.push({i:POOL.length,g:1,fem:true,n:'邦妮',oe:'Bonnie',e:'Bonnie',age:24,asp:0,bio:2,imp:2,att:1,art:'bonnie'});
  return POOL}
 const grTag=s=>s.g==null?'':`<span class="pg" style="background:${GRC[s.g]}">${GRADES[s.g]}</span>`;
 const moodOf=s=>{const m=s.md??60;return MOODS[m<12?0:m<25?1:m<38?2:m<50?3:m<65?4:m<82?5:6]};
@@ -1269,8 +1271,9 @@ const moodOf=s=>{const m=s.md??60;return MOODS[m<12?0:m<25?1:m<38?2:m<50?3:m<65?
 const CHG={news:[[0,.7],[1,.3]],web:[[0,.2],[1,.5],[2,.3]],hunt:[[2,.4],[3,.4],[4,.2]],star:[[4,.5],[5,.4],[6,.1]]},CHMS={news:0,web:1,hunt:2,star:3};
 function makeCand(ch){const P0=staffPool(),used=new Set(S.staff.concat(S.cands).map(s=>s.pi).filter(v=>v!=null));
  let r=Math.random(),g=CHG[ch][0][0];for(const [gg,w] of CHG[ch]){if(r<w){g=gg;break}r-=w}
- const free=P0.filter(p=>!used.has(p.i));if(!free.length)return null;const dm=Math.min(...free.map(p=>Math.abs(p.g-g)));
- const p=pick(free.filter(q=>Math.abs(q.g-g)===dm)),[lo,hi,plo,phi]=GRS[p.g],a={},pt={};
+ const free=P0.filter(p=>!used.has(p.i)&&!p.art),B=P0.find(p=>p.art&&!used.has(p.i));// someone with their own art is in the next batch of applications until hired
+if(!free.length)return null;const dm=Math.min(...free.map(p=>Math.abs(p.g-g)));
+ const p=B||pick(free.filter(q=>Math.abs(q.g-g)===dm)),[lo,hi,plo,phi]=GRS[p.g],a={},pt={};
  ABK.forEach(k=>{a[k]=Math.round((lo+Math.random()*(hi-lo))*(k==='mgmt'?.8:1));pt[k]=Math.min(150,Math.max(a[k]+5,Math.round(plo+Math.random()*(phi-plo))))});
  const cd={id:S.nid++,pi:p.i,g:p.g,n:p.n,c:p.i%6,ab:a,pt,ch,l:1,md:62+Math.floor(Math.random()*25)};if(Math.random()<SKP[p.g])cd.sk=pick(Object.keys(SKL));return cd}
 // staff slots: you plus one to start; one more per "Staff Slot" research; a cleaner slot from shop 2 and a drinks slot from shop 3
@@ -1703,8 +1706,8 @@ function who(k,o){o=o||{};const d=SPK[k]||SPK.neighbour;let l=o.l||d.l,n=o.n||T(
  return{n,l}}
 function staffLook(st,cnd){const h=HAIR[(st.c||0)%6],P0=st.pi!=null&&staffPool()[st.pi],hs=P0?(P0.fem?[4,1][(st.c||0)%2]:0):st.c%5===1?4:0;
  // staff wear white, you wear blue-grey, each job has its own cut and hat; a manager's hat is always red. Candidates come in their own clothes
- if(cnd)return{body:['#8a7a5a','#6f8aa3','#a3706f','#6f9a7a','#8a78a3','#a38d5a'][(st.c||0)%6],pants:'#3a3a4a',hair:h,hs};
- const me=st.owner;return{kind:st.r==='clean'?'cleaner':st.r==='bar'?'bar':st.r==='waiter'?'waiter':'chef',body:me?'#5f7588':'#f8f9fa',pants:me?'#465868':'#dde2e6',cap:st.mgr?'#d8352f':me?'#4f6578':'#ffffff',hair:h,hs:me?0:hs,mary:st.mary?1:0}}
+ if(cnd)return{art:P0&&P0.art,body:['#8a7a5a','#6f8aa3','#a3706f','#6f9a7a','#8a78a3','#a38d5a'][(st.c||0)%6],pants:'#3a3a4a',hair:h,hs};
+ const me=st.owner;return{art:P0&&P0.art,kind:st.r==='clean'?'cleaner':st.r==='bar'?'bar':st.r==='waiter'?'waiter':'chef',body:me?'#5f7588':'#f8f9fa',pants:me?'#465868':'#dde2e6',cap:st.mgr?'#d8352f':me?'#4f6578':'#ffffff',hair:h,hs:me?0:hs,mary:st.mary?1:0}}
 const SPKL={};let spkN=0;
 function spkCv(l){const id=++spkN;SPKL[id]=l;delete SPKL[id-60];return`<canvas class="spk" width="168" height="168" data-spk="${id}"></canvas>`}
 const spkBlock=w=>`<div class="spkm">${spkCv(w.l)}<b>${w.n}</b></div>`;
@@ -1714,6 +1717,7 @@ const FACE_W=46,FACE_Y=14;
 function faceIc(g,cw,o,vec,cv){if(cv){const w=Math.round(cv.clientWidth*(window.devicePixelRatio||1));if(w>8){if(cv.width!==w){cv.width=cv.height=w;g=cv.getContext('2d')}cv.style.imageRendering='pixelated'}cw=cv.width}
  if(USE_SPRITES&&noArt(o)){blankIc(g,cw,cw);return}
  // every portrait shows the same FACE_W art pixels, so each head is whole and the same size
+ if(USE_SPRITES&&o.art){const t=spr(o.art+'_front');if(t.ok){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,cw);g.imageSmoothingEnabled=false;g.drawImage(t.im,54-FACE_W/2,18,FACE_W,FACE_W,0,0,cw,cw);g.restore()}return}
  // [art pixels shown, height of the middle above the feet]: closer for Scott's small head, wider for Caitlyn's sun hat
  const FV={7:[52,48],11:[42,52]}[o.ch]||[FACE_W,42],s=cw/FV[0];g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,cw);g.imageSmoothingEnabled=false;
  // the owner (Leo) and Mary have their own front-facing artwork
@@ -1921,7 +1925,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/23 17:02';
+const GAMEV='v238',BUILD='12/23 22:40';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2539,7 +2543,7 @@ for(const [id,ch,zh,en,age,lk,why,dream] of [
 {const [n,ne]=CHN[12];Object.assign(CASTS.home[17],{ch:12,u:'v',n,ne,full:n,fe:ne,nick:0,kz:0,zh:'報館記者',en:'Newspaper reporter',age:27,lk:['f'],why:['訪問那天嘗過以後，一直忘不了這裏的味道','they have not forgotten the taste since the day of the interview'],dream:['寫一本關於街頭美食的書','write a book about street food']})}
 {const [n,ne]=CHN[16];Object.assign(CASTS.home.find(r=>r.zh==='新晉偶像'),{ch:16,n,ne,full:n,fe:ne,nick:0,kz:0,age:20,lk:['f'],dream:['舉行第一場個人演唱會','hold their first solo concert']})}
 const artReg=ch=>CASTS.home.find(r=>r.ch===ch);
-const noArt=o=>!o.mary&&!o.kind&&!o.staff&&o.body!=='#5f7588'&&(o.ch==null||o.ch<0);
+const noArt=o=>!o.art&&!o.mary&&!o.kind&&!o.staff&&o.body!=='#5f7588'&&(o.ch==null||o.ch<0);
 function blankIc(g,w,h){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,h);const u=Math.min(w,h),x=w/2,y=(h-u)/2;g.fillStyle='#bdb5a4';g.beginPath();g.arc(x,y+u*.38,u*.22,0,7);g.fill();g.beginPath();g.ellipse(x,y+u,u*.38,u*.36,0,Math.PI,0);g.fill();g.fillStyle='#fff';g.font='900 '+Math.round(u*.28)+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('?',x,y+u*.39);g.restore()}
 // guests won (or being won) before v121 stay exactly who they were
 const regList=(l,reg)=>CASTS[l].map(r=>reg&&reg[r.id]&&reg[r.id].o&&REGS[l][r.id]?REGS[l][r.id]:r);
@@ -3883,7 +3887,7 @@ function spr(n,fix){let s=SPR[n];if(s)return s;const im=new Image();s=SPR[n]={im
  im.onload=()=>{const w=im.width,h=im.height,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,w,h).data;let x0=w,x1=-1,y1=-1;
   for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(d[(j*w+i)*4+3]>8){if(i<x0)x0=i;if(i>x1)x1=i;if(j>y1)y1=j}
   s.cx=fix?fix[0]:(x0+x1+1)/2;s.by=fix?fix[1]:y1+1;s.foot=y1+1;
-  if(/^(char|mary|leo)/.test(n)){const id=x.getImageData(0,0,w,h),a=id.data;for(let i=0;i<a.length;i+=4){if(!a[i+3])continue;const r=a[i],g=a[i+1],b=a[i+2],gr=.3*r+.59*g+.11*b;a[i]=Math.round((gr+(r-gr)*.9)*.86);a[i+1]=Math.round((gr+(g-gr)*.9)*.86);a[i+2]=Math.round((gr+(b-gr)*.9)*.86)}x.putImageData(id,0,0);s.im=c}
+  if(/^(char|mary|leo|bonnie)/.test(n)){const id=x.getImageData(0,0,w,h),a=id.data;for(let i=0;i<a.length;i+=4){if(!a[i+3])continue;const r=a[i],g=a[i+1],b=a[i+2],gr=.3*r+.59*g+.11*b;a[i]=Math.round((gr+(r-gr)*.9)*.86);a[i+1]=Math.round((gr+(g-gr)*.9)*.86);a[i+2]=Math.round((gr+(b-gr)*.9)*.86)}x.putImageData(id,0,0);s.im=c}
   s.ok=1;if(/^(furn|ing)_/.test(n)){clearTimeout(sprT);sprT=setTimeout(paintIcons,60)}};/* shop pictures drawn before their art arrived are painted again */
  im.src='assets/sprites/'+n+'.png';return s}
 // game direction 0..3 = +x, +y, -x, -y on the grid = south-east, south-west, north-west, north-east on screen
@@ -3895,9 +3899,17 @@ function seatedFront(c){return !!c.seat}
 // hand position (from the feet anchor) in each of the 9 plate-carrying frames, per direction
 const CHEF_HAND={1:[[12.8,-26.1],[13.9,-26.1],[13.9,-24.1],[13.9,-24.1],[13.9,-25.1],[13.9,-26.1],[13.9,-26.1],[12.9,-26.1],[12.9,-24.1]],3:[[14.9,-27.7],[15.2,-29.2],[13.8,-34.7],[11.7,-35.9],[11.5,-34.6],[12.5,-35.8],[13.5,-34],[13.8,-31.5],[13.7,-28.5]],5:[[-15.9,-27.7],[-16.2,-29.2],[-14.8,-34.7],[-12.7,-35.9],[-12.5,-34.6],[-13.5,-35.8],[-14.5,-34],[-14.8,-31.5],[-14.7,-28.5]],7:[[-13.8,-26.1],[-14.9,-26.1],[-14.9,-24.1],[-14.9,-24.1],[-14.9,-25.1],[-14.9,-26.1],[-14.9,-26.1],[-13.9,-26.1],[-13.9,-24.1]]};
 const LEO_SIT={1:[52,81],7:[48,81],5:[48,80],3:[52,80]},LEO_ANC={1:[51.5,79],7:[48.5,79],5:[41.4,71],3:[42.8,71]},LEO_STAND={1:0,7:0,5:7,3:7};const CHEF_ANC={1:[44,74],7:[43,74],5:[41,74],3:[42,74]},CHEF_STAND={1:6,7:6,3:7,5:7},CHEF_ANC2={1:[50,80],7:[50,80],5:[49,80],3:[50,80]};// feet anchor, and the walking frame with the legs together used for standing
+// Bonnie, a hireable chef with her own art (108px frames): walking, making rice, carrying with the upper body held still, and slicing
+const BON_ANC={1:[54,86],7:[54,86],5:[53,86],3:[55,86]},BON_HAND={1:[6,-24],7:[-6,-24],5:[-17,-26],3:[16,-26]};
+function artSpr(o,k,sx,sy,hold,K,wd){const n=hold?9:8,f=o.moving?Math.floor(wd/(WALK_PX/n))%n:0,i=Math.floor(clock*10)%9,nm=!o.moving&&o.cook!=null?(o.cook>=.5?'make_':'slice_')+K+'_'+i:o.moving&&hold?'hold_'+K+'_'+f:o.moving?'chefwalk_'+K+'_'+f:'make_'+K+'_0',t=spr(o.art+'_'+nm,BON_ANC[K]);
+ ell(gx,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(gx,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');
+ if(k){if(o.moving&&hold){k._hx=sx+BON_HAND[K][0];k._hy=sy+BON_HAND[K][1]}if(!o.moving&&o.cook!=null&&o.cook<.5){const h=CHEF_SH[K][0];k._kx=sx+h[0];k._ky=sy+h[1]}k._sl=!o.moving&&o.cook!=null?{t,K,x:Math.round(sx),y:Math.round(sy)}:null}
+ if(!t.ok)return;gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(t.im,-Math.round(t.cx),-t.by);gx.restore()}
+for(const k of [1,7,5,3]){for(let i=0;i<8;i++)spr('bonnie_chefwalk_'+k+'_'+i,BON_ANC[k]);for(let i=0;i<9;i++)for(const m of ['make_','hold_','slice_'])spr('bonnie_'+m+k+'_'+i,BON_ANC[k])}spr('bonnie_front');
 function chefSpr(o,k,sx,sy,hold){const K=SPR_DIR[o.dir??1];
  let wd=0;if(o.moving){const d=k&&k._lx!=null?Math.hypot(sx-k._lx,sy-k._ly):0;if(k){if(d<80)k._wd=(k._wd||0)+d;wd=k._wd||0}}
  if(k){k._lx=sx;k._ly=sy;k._hx=null}
+ if(o.art)return artSpr(o,k,sx,sy,hold,K,wd);
  const n=o.moving?(hold?9:8):1,f=o.moving?Math.floor(wd/(WALK_PX/n))%n:0,mk=!o.moving&&o.cook!=null&&o.cook>=.5,sf=Math.floor(clock*10)%9,PF=o.mary?'mary_':'char_',nm=mk?PF+'make_'+K+'_'+(Math.floor(clock*10)%9):o.moving&&hold?PF+'hold_'+K+'_'+f:!o.moving&&o.cook!=null?PF+'slice_'+K+'_'+sf:!o.moving&&o.mary&&o.kind!=='cleaner'?'mary_idle_'+K+'_'+(Math.abs(Math.floor(clock*7))%13):!o.moving&&o.mary?'mary_slice_'+K+'_0':!o.mary&&!o.moving?'leo_idle_'+K+'_'+(Math.abs(Math.floor(clock*7))%LIDN[K]):!o.mary?'leo_walk_'+K+'_'+(o.moving?f:LEO_STAND[K]):PF+(o.mary&&o.kind==='cleaner'?'mopwalk_':'chefwalk_')+K+'_'+(o.moving?f:CHEF_STAND[K]),MS=mk?'make':o.moving&&hold?'hold':!o.moving&&(o.cook!=null||o.mary)?'slice':'walk',t=spr(nm,o.mary?(nm[5]==='i'?MIDL[K]:MARY_ANC[MS][K]):nm[4]==='i'?LIDL[K]:MS==='walk'?LEO_ANC[K]:mk||(o.moving&&hold)||o.cook!=null?CHEF_ANC2[K]:CHEF_ANC[K]);// second half of cooking: forming the sushi, 9 frames
  ell(gx,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(gx,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');if(o.moving&&hold&&k){const h=CHEF_HAND[K][f];k._hx=sx+h[0];k._hy=sy+h[1]}if(!o.moving&&o.cook!=null&&o.cook<.5&&k){const h=CHEF_SH[K][0];k._kx=sx+h[0];k._ky=sy+h[1]}
  if(k)k._sl=!o.moving&&o.cook!=null?{t,K,x:Math.round(sx),y:Math.round(sy)}:null;// remembered so the overlay can draw the fish under the chef's arms and knife
@@ -3918,7 +3930,8 @@ function personW(g,sx,sy,o){
  if(o.mary&&o.kind==='cleaner'&&!o.sit){// Mary as a cleaner: mopping (112px frames, eight per direction) while she cleans, the chef walk between jobs
   if(o.key&&o.key.work>0){const K=SPR_DIR[o.dir??1],m=spr('mary_mop_'+K+'_'+Math.floor(clock*10)%8,MARY_ANC.mop[K]);ell(g,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(g,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');if(m.ok){g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(m.im,-Math.round(m.cx),-m.by);g.restore()}return}
   gx=g;return chefSpr(o,o.key,sx,sy,false)}
- if((o.body==='#5f7588'||(o.mary&&(o.kind==='chef'||o.kind==='waiter')))&&!o.sit){gx=g;return chefSpr(o,o.key,sx,sy,!!o.carry)}
+ if(o.art&&o.front){const t=spr(o.art+'_front');if(t.ok){g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(t.im,-54,-86);g.restore()}return}
+ if((o.art||o.body==='#5f7588'||(o.mary&&(o.kind==='chef'||o.kind==='waiter')))&&!o.sit){gx=g;return chefSpr(o,o.key,sx,sy,!!o.carry)}
  const dir=o.dir??1;
  if(o.key){if(!o.sit)o.key._sp=null;if(!(o.moving&&!o.sit)){o.key._lx=sx;o.key._ly=sy}}
  if(o.sit&&o.ch==='leo'){const K=SPR_DIR[dir],t=spr('leo_sit_'+K,LEO_SIT[K]);if(!t.ok)return;g.save();g.translate(Math.round(sx),Math.round(sy+2));g.imageSmoothingEnabled=false;g.drawImage(t.im,-Math.round(t.cx),-t.by);g.restore();return}

@@ -1,6 +1,6 @@
 // Offline support. The game page is fetched from the network first, so a new version
 // shows up on the next open; the cached copy is only used when there is no connection.
-const CACHE = 'sushi-game-v61-sprites';
+const CACHE = 'sushi-game-v62-sprites';
 const SPRITES = [].concat(
   [1,7,5,3].flatMap(k => [0,1,2,3,4,5,6,7,8].map(i => 'char_make_' + k + '_' + i).concat([0,1,2,3,4,5,6,7,8].map(i => 'char_slice_' + k + '_' + i)).concat([0,1,2,3,4,5,6,7,8].map(i => 'char_hold_' + k + '_' + i)).concat(['char_ws_' + k + '_8', 'char2_ws_' + k + '_8']).concat([0,1,2,3,4,5,6,7].map(i => 'char_chefwalk_' + k + '_' + i))),
   [1,7,5,3].flatMap(k => Array.from({length: (k === 1 || k === 7) ? 11 : 9}, (_, i) => 'char_eat_' + k + '_' + i).concat(Array.from({length: 9}, (_, i) => 'char_chew_' + k + '_' + i))),
@@ -14,6 +14,7 @@ const SPRITES = [].concat(
   ['char_', 'char2_', 'char3_', 'char4_', 'char5_', 'char6_', 'char7_'].flatMap(p => [1,7,5,3].flatMap(k => [0,1,2,3,4,5,6,7,8].map(i => p + 'wash_' + k + '_' + i))).concat([1,7,5,3].flatMap(k => [0,1,2,3,4,5,6,7].map(i => 'char7_walk_' + k + '_' + i).concat([0,1,2,3,4,5,6,7,8].flatMap(i => ['char7_eat_', 'char7_chew_'].map(p => p + k + '_' + i)), ['char7_ws_' + k + '_8']))).concat([1,7,5,3].flatMap(k => [0,1,2,3,4,5,6,7].map(i => 'char6_walk_' + k + '_' + i).concat([0,1,2,3,4,5,6,7,8].flatMap(i => ['char6_eat_', 'char6_chew_'].map(p => p + k + '_' + i)), ['char6_ws_' + k + '_8'])))
 ).map(n => 'assets/sprites/' + n + '.png');
 SPRITES.push(...['rice','egg','nori','cucumber','salmon','kingfish','bream'].map(n => 'assets/sprites/ing_' + n + '.png'));
+SPRITES.push(...[1,7,5,3].flatMap(k => [0,1,2,3,4,5,6,7].map(i => 'bonnie_chefwalk_' + k + '_' + i).concat([0,1,2,3,4,5,6,7,8].flatMap(i => ['bonnie_make_', 'bonnie_hold_', 'bonnie_slice_'].map(p => p + k + '_' + i)))).concat(['bonnie_front']).map(n => 'assets/sprites/' + n + '.png'));
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'].concat(SPRITES);
 
 self.addEventListener('install', e => {
