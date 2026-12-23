@@ -651,7 +651,7 @@ Object.assign(ITEM,{
  echair:{n:'黑色餐椅',e:'Black Dining Chair',v:'echair',cost:140,seats:1,cat:'seat',cm:1,ms:0,d:'黑色軟墊配木腳的靠背餐椅，坐起來舒服。要貼着餐枱（上下左右任何一邊）才有客人坐。',de:'A black cushioned chair with wooden legs. It seats a guest only when it touches a table on one of its four sides.'},
  etable:{n:'黑色餐枱',e:'Black Dining Table',v:'etable',cost:160,cat:'seat',ms:0,d:'一張方形黑色餐枱，可以招待兩位客人。把餐椅放在它的上下左右任何兩邊，兩位客人就能面對面或並排用餐。',de:'A square black dining table that serves two guests. Put dining chairs on any two of its four sides, and two guests can eat at once.'},
  ptable:{n:'餐枱',e:'Dining Table',v:'ptable',cost:160,cat:'seat',ms:0,d:'一張方形白色餐枱，可以招待兩位客人。把餐椅放在它的上下左右任何兩邊，兩位客人就能面對面或並排用餐。',de:'A square white dining table that serves two guests. Put dining chairs on any two of its four sides, and two guests can eat at once.'},
- pchair:{n:'餐椅',e:'Dining Chair',v:'pchair',cost:80,seats:1,cat:'seat',cm:0,ms:0,d:'有靠背的餐椅。要貼着餐枱（上下左右任何一邊）才有客人坐。配合餐枱使用，一張餐枱可以有兩張椅子同時使用。',de:'A dining chair with a back. It seats a guest only when it touches a table on one of its four sides. A dining table uses two chairs at once.'},
+ pchair:{n:'餐椅',e:'Dining Chair',v:'pchair',cost:80,old:1,seats:1,cat:'seat',cm:0,ms:0,d:'有靠背的餐椅。要貼着餐枱（上下左右任何一邊）才有客人坐。配合餐枱使用，一張餐枱可以有兩張椅子同時使用。',de:'A dining chair with a back. It seats a guest only when it touches a table on one of its four sides. A dining table uses two chairs at once.'},
  mchair:{n:'乳白餐椅',e:'Milky White Chair',v:'mchair',cost:140,seats:1,cat:'seat',cm:1,ms:0,d:'乳白色軟墊配木腳的靠背餐椅，坐起來舒服。要貼着餐枱（上下左右任何一邊）才有客人坐。',de:'A milky white cushioned chair with wooden legs. It seats a guest only when it touches a table on one of its four sides.'}});
 const isPT=k=>k==='ptable'||k==='etable',isMC=k=>k==='mchair'||k==='echair',isCh=k=>k==='wchair'||k==='nchair'||k==='pchair'||isMC(k),isTb=k=>k==='wtable'||k==='otable'||isPT(k);
 for(const k in ITEM)if(ITEM[k].seats&&!isCh(k))ITEM[k].old=1;// the former tables, stools, cushions and booths are retired
@@ -1715,7 +1715,7 @@ const spkBlock=w=>`<div class="spkm">${spkCv(w.l)}<b>${w.n}</b></div>`;
 // the picture is made exactly as big as it is shown, and every sprite pixel is a whole number of screen pixels, so the pixels stay square and crisp
 const FACE_W=46,FACE_Y=14;
 function faceIc(g,cw,o,vec,cv){if(cv){const w=Math.round(cv.clientWidth*(window.devicePixelRatio||1));if(w>8){if(cv.width!==w){cv.width=cv.height=w;g=cv.getContext('2d')}cv.style.imageRendering='pixelated'}cw=cv.width}
- if(USE_SPRITES&&noArt(o)){blankIc(g,cw,cw);return}
+ o=lend(o);if(USE_SPRITES&&noArt(o)){blankIc(g,cw,cw);return}
  // every portrait shows the same FACE_W art pixels, so each head is whole and the same size
  if(USE_SPRITES&&o.art){const t=spr(o.art+(o.kind?'_cfront':'_front'));/* hired: in uniform, with the hat */if(t.ok){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,cw);g.imageSmoothingEnabled=false;g.drawImage(t.im,54-FACE_W/2,o.kind?12:18,FACE_W,FACE_W,0,0,cw,cw);g.restore()}return}
  // [art pixels shown, height of the middle above the feet]: closer for Scott's small head, wider for Caitlyn's sun hat
@@ -1925,7 +1925,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/23 22:43';
+const GAMEV='v238',BUILD='12/23 22:51';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3901,7 +3901,7 @@ const CHEF_HAND={1:[[12.8,-26.1],[13.9,-26.1],[13.9,-24.1],[13.9,-24.1],[13.9,-2
 const LEO_SIT={1:[52,81],7:[48,81],5:[48,80],3:[52,80]},LEO_ANC={1:[51.5,79],7:[48.5,79],5:[41.4,71],3:[42.8,71]},LEO_STAND={1:0,7:0,5:7,3:7};const CHEF_ANC={1:[44,74],7:[43,74],5:[41,74],3:[42,74]},CHEF_STAND={1:6,7:6,3:7,5:7},CHEF_ANC2={1:[50,80],7:[50,80],5:[49,80],3:[50,80]};// feet anchor, and the walking frame with the legs together used for standing
 // Bonnie, a hireable chef with her own art (108px frames): walking, making rice, carrying with the upper body held still, and slicing
 const BON_ANC={1:[54,86],7:[54,86],5:[53,86],3:[55,86]},BON_HAND={1:[6,-24],7:[-6,-24],5:[-17,-26],3:[16,-26]};
-function artSpr(o,k,sx,sy,hold,K,wd){const n=hold?9:8,f=o.moving?Math.floor(wd/(WALK_PX/n))%n:0,i=Math.floor(clock*10)%9,nm=!o.moving&&o.cook!=null?(o.cook>=.5?'make_':'slice_')+K+'_'+i:o.moving&&hold?'hold_'+K+'_'+f:o.moving?'chefwalk_'+K+'_'+f:'make_'+K+'_0',t=spr(o.art+'_'+nm,BON_ANC[K]);
+function artSpr(o,k,sx,sy,hold,K,wd){const n=8,f=o.moving?Math.floor(wd/(WALK_PX/n))%n:0,i=Math.floor(clock*10)%9,nm=!o.moving&&o.cook!=null?(o.cook>=.5?'make_':'slice_')+K+'_'+i:o.moving&&hold?'hold_'+K+'_'+f:o.moving?'chefwalk_'+K+'_'+f:'make_'+K+'_0',t=spr(o.art+'_'+nm,BON_ANC[K]);
  ell(gx,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(gx,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');
  if(k){if(o.moving&&hold){k._hx=sx+BON_HAND[K][0];k._hy=sy+BON_HAND[K][1]}if(!o.moving&&o.cook!=null&&o.cook<.5){const h=CHEF_SH[K][0];k._kx=sx+h[0];k._ky=sy+h[1]}k._sl=!o.moving&&o.cook!=null?{t,K,x:Math.round(sx),y:Math.round(sy)}:null}
  if(!t.ok)return;gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(t.im,-Math.round(t.cx),-t.by);gx.restore()}
@@ -3923,7 +3923,10 @@ const WASH_ANC={char7_:{1:[50.2,83],7:[49.8,83],5:[49.4,82],3:[50.6,82]},char6_:
 for(const n in FRONT_ART)spr(FRONT_ART[n]);spr('leo_front');for(const k of [1,7,5,3]){spr('leo_sit_'+k,LEO_SIT[k]);for(let i=0;i<9;i++)spr('leo_talk_'+k+'_'+i,LEO_SIT[k])}spr('mary_front');spr('mary_cfront');spr('dish_tamago');spr('dish_tamago_1',[19,25]);for(let i=0;i<15;i++)spr('oldm_pledge_'+i);spr('par_dad',[55.5,86]);spr('par_mom',[50,81]);for(let i=0;i<8;i++)spr('oldm_front_'+i);for(let i=0;i<9;i++){spr('mem_truck_'+i,[50,87]);spr('mem_dad_'+i,[56,84]);if(i<8)spr('mem_bed_'+i,[50,90])}for(let i=0;i<17;i++)spr('mem_bed2_'+i,[50,88]);for(let i=0;i<8;i++){spr('oldm_walk_3_'+i,[51.5,80.5]);spr('oldm_wave_3_'+i,[57,86]);spr('oldm_wave_5_'+i,[55,86])}for(const k of SPR_DIR){for(let i=0;i<13;i++)spr('mary_idle_'+k+'_'+i,MIDL[k]);for(let i=0;i<LIDN[k];i++)spr('leo_idle_'+k+'_'+i,LIDL[k])}for(const n of [7,8,9,10,11]){const C=NEWC[n];for(const k of SPR_DIR){for(let i=0;i<8;i++)spr(C.p+'walk_'+k+'_'+i,C.w[k]);for(let i=0;i<9;i++){spr(C.p+'eat_'+k+'_'+i,C.e[k]);spr(C.p+'chew_'+k+'_'+i,C.e[k]);if(C.h)spr(C.p+'wash_'+k+'_'+i,C.h[k])}spr(C.p+'ws_'+k+'_8',C.e[k])}}for(let i=0;i<6;i++)spr('mary_bow_'+i,[55,87]);for(let i=0;i<8;i++)spr('mary_sw_'+i,[49,80]);spr('leo_idle_7_'+(Math.floor(Date.now()/140)%8),LIDL[7]);for(const k of SPR_DIR)for(let i=0;i<8;i++)spr('leo_walk_'+k+'_'+i,LEO_ANC[k]);for(const k of SPR_DIR){for(let i=0;i<8;i++)spr('char6_walk_'+k+'_'+i,JN_WALK[k]);for(let i=0;i<9;i++){spr('char6_eat_'+k+'_'+i,JN_EAT[k]);spr('char6_chew_'+k+'_'+i,JN_EAT[k])}spr('char6_ws_'+k+'_8',JN_EAT[k]);for(let i=0;i<8;i++)spr('char7_walk_'+k+'_'+i,JS_WALK[k]);for(let i=0;i<9;i++){spr('char7_eat_'+k+'_'+i,JS_EAT[k]);spr('char7_chew_'+k+'_'+i,JS_EAT[k])}spr('char7_ws_'+k+'_8',JS_EAT[k])}for(const p in WASH_ANC)for(const k of SPR_DIR)for(let i=0;i<9;i++)spr(p+'wash_'+k+'_'+i,WASH_ANC[p][k]);
 // on the wooden chair a guest seen from behind also sits a little further forward, toward the table
 const sitFwd=(K,kind)=>kind==='wchair'?(K===3?4:K===5?-4:0):0;
+// hired staff without art of their own borrow Mary's uniform frames, instead of her street clothes
+const lend=o=>o.kind&&!o.art&&!o.mary&&o.body!=='#5f7588'?{...o,mary:1}:o;
 function personW(g,sx,sy,o){
+ o=lend(o);
  if(!USE_SPRITES)return person(g,sx,sy,o);
  // nobody borrows another person's art: without their own, they are a plain grey figure
  if(noArt(o))return person(g,sx,sy,{...o,body:'#b9b4aa',pants:'#8d887e',hair:'#6f6a62',skin:'#d8d3c8',cap:null,hat:null,acc:null,glasses:0,shades:0,beard:0,skirt:false,hs:0});
@@ -3931,7 +3934,7 @@ function personW(g,sx,sy,o){
   if(o.key&&o.key.work>0){const K=SPR_DIR[o.dir??1],m=spr('mary_mop_'+K+'_'+Math.floor(clock*10)%8,MARY_ANC.mop[K]);ell(g,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(g,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');if(m.ok){g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(m.im,-Math.round(m.cx),-m.by);g.restore()}return}
   gx=g;return chefSpr(o,o.key,sx,sy,false)}
  if(o.art&&o.front){const t=spr(o.art+(o.kind?'_cfront':'_front'));if(t.ok){g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(t.im,-54,-86);g.restore()}return}
- if((o.art||o.body==='#5f7588'||(o.mary&&(o.kind==='chef'||o.kind==='waiter')))&&!o.sit){gx=g;return chefSpr(o,o.key,sx,sy,!!o.carry)}
+ if((o.art||o.body==='#5f7588'||(o.mary&&o.kind&&o.kind!=='cleaner'))&&!o.sit){gx=g;return chefSpr(o,o.key,sx,sy,!!o.carry)}
  const dir=o.dir??1;
  if(o.key){if(!o.sit)o.key._sp=null;if(!(o.moving&&!o.sit)){o.key._lx=sx;o.key._ly=sy}}
  if(o.sit&&o.ch==='leo'){const K=SPR_DIR[dir],t=spr('leo_sit_'+K,LEO_SIT[K]);if(!t.ok)return;g.save();g.translate(Math.round(sx),Math.round(sy+2));g.imageSmoothingEnabled=false;g.drawImage(t.im,-Math.round(t.cx),-t.by);g.restore();return}
@@ -3951,7 +3954,7 @@ function personW(g,sx,sy,o){
  g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(s.im,-Math.round(s.cx),-s.by);g.restore()}
 // portraits and previews: the owner shows as the pixel boss, everyone else keeps the drawn look
 // portraits: the boss and every guest, regular or visitor, show as the pixel character (staff keep their drawn uniform)
-function personP(g,sx,sy,o){if(USE_SPRITES&&(o.mary||!o.kind&&!o.staff)&&o.body!=='#5f7588'){const ch=o.mary?0:o.ch??-1;return personW(g,sx,sy,{...o,ch,moving:false,sit:false,key:null,dir:1,front:1})}
+function personP(g,sx,sy,o){o=lend(o);if(USE_SPRITES&&(o.mary||!o.kind&&!o.staff)&&o.body!=='#5f7588'){const ch=o.mary?0:o.ch??-1;return personW(g,sx,sy,{...o,ch,moving:false,sit:false,key:null,dir:1,front:1})}
  return o.body==='#5f7588'&&USE_SPRITES?personW(g,sx,sy,o):person(g,sx,sy,o)}
 function person(g,sx,sy,o){
  const dir=o.dir??1,front=dir<2,flip=dir===1||dir===2,p=o.moving?Math.sin(o.ph||0):0;
@@ -4770,9 +4773,11 @@ function maryKnife(g,s){const fi=Math.floor(clock*10)%9,h=MARY_HAND[s.K][fi],hx=
  for(let i=-3;i<=0;i++){g.fillStyle=i===-3?'#4a2a1a':'#7a4a2a';g.fillRect(hx+dx*i,hy+Math.round(up*i),1,2)}
  for(let i=1;i<=13;i++){const yy=hy+Math.round(up*i);g.fillStyle='#eef2f5';g.fillRect(hx+dx*i,yy,1,1);g.fillStyle='#8f9aa3';g.fillRect(hx+dx*i,yy+1,1,1)}
  g.fillStyle='#5b656d';g.fillRect(hx+dx*14,hy+Math.round(up*14),1,1);g.restore()}
+// staff with their own art hold their own knife: no drawn arms on top of them
+const hasArt=s=>!!(s.pi!=null&&staffPool()[s.pi]&&staffPool()[s.pi].art);
 function cookOverlay(g,a){
  const H=a.H||{fx:0,fy:1},bx=a.x+H.fx*.48,by=a.y+H.fy*.48;
- const h=S.shop?24:22,pr=1-a.t/a.T,d=a.o?a.o.d:DISH[0],q=P(a.x,a.y),SPB=USE_SPRITES&&(a.s.owner||(a.s.mary&&a.s.r==='chef')),body=SPB?'#f4f4f8':a.s.owner?'#5a6b7a':'#f7f7f7',skin=SPB?'#fcb884':'#f7d4ae';
+ const h=S.shop?24:22,pr=1-a.t/a.T,d=a.o?a.o.d:DISH[0],q=P(a.x,a.y),SPB=USE_SPRITES,body=SPB?'#f4f4f8':a.s.owner?'#5a6b7a':'#f7f7f7',skin=SPB?'#fcb884':'#f7d4ae';
  if(!(SPB&&pr<.5)){const BW=66,BH=50,oy=Math.round(h+2),bc=pixelArt('board2|'+h,BW,BH,x=>{x.translate(-P(0,0).x,-P(0,0).y);boxC(x,-.34,-.16,.6,.32,h,2,'#f0d6a8','#c9a46e','#a8854f',1)},0,oy,false),bp=P(bx,by);g.save();g.imageSmoothingEnabled=false;g.drawImage(bc,Math.round(bp.x-BW/2),Math.round(bp.y-BH/2-oy));g.restore()}
  const c=P(bx-.04,by),top=c.y-h-2.5;let hk,ho;
  if(pr<.5){const chop=Math.abs(Math.sin(clock*22))*4,f=P(bx-.22,by-.03);if(!SPB){rr(g,f.x-7,f.y-h-9,12,6,2,d.c,.8);g.fillStyle='rgba(255,255,255,.5)';g.fillRect(f.x-5,f.y-h-8,8,1.2);
@@ -4780,16 +4785,7 @@ function cookOverlay(g,a){
   const sl=(clock*2.4)%1,pull=sl<.65?sl/.65:1-(sl-.65)/.35,lift=sl<.65?0:Math.sin((sl-.65)/.35*Math.PI)*2.5;ho={x:f.x-4,y:f.y-h-8};hk={x:q.x+7+Math.sin(clock*4.2)*4.5,y:q.y-17}}// hand and knife slide left and right together in a straight line// the knife is held upright beside the fish and chops down onto it (reference animation)
  else{const k=(pr-.5)*2,b=Math.abs(Math.sin(clock*12))*1.5;{const rc=pixelArt('rice',14,9,t=>ell(t,0,0,4.2,2.7,'#fffaf0',1));g.save();g.imageSmoothingEnabled=false;g.drawImage(rc,Math.round(c.x-7),Math.round(top-2.5-4.5));g.restore()}if(k>.45){const tc=pixelArt('top|'+d.c,18,10,t=>{rr(t,-4.5,-2.5,9,3.2,1.2,d.c,1);rr(t,-3.5,-2.5,5,1,.5,'rgba(255,255,255,.45)')});g.save();g.imageSmoothingEnabled=false;g.drawImage(tc,Math.round(c.x-9),Math.round(top-6-1.5-5));g.restore()}
   if(k>.85){g.save();g.translate(c.x+10,top-2);sushi(g,0,0,d,.3);g.restore()}const turn=Math.sin(clock*7)*.8,press=Math.max(0,Math.sin(clock*8.5))*2.2;ho={x:c.x-3+turn,y:top-3.5};hk={x:c.x+2.6-turn,y:top-7.5+press}}
- // both arms are two-bone chains that follow the hands, so the elbows bend and the hands never come loose
- const LR=13,fit=(sh,hd)=>{const dx=hd.x-sh.x,dy=hd.y-sh.y,m=Math.hypot(dx,dy);return m>LR?{x:sh.x+dx*LR/m,y:sh.y+dy*LR/m}:hd};
- const shL=SPB?{x:q.x-6,y:q.y-29}:{x:q.x-4.5,y:q.y-24},shR=SPB?{x:q.x+6,y:q.y-29}:{x:q.x+5.5,y:q.y-24};ho=fit(shL,ho);hk=fit(shR,hk);
- const MK=SPB;// the pixel boss uses the arms of his own sprite, so no drawn arms
- if(!MK){ikArm(g,shL.x,shL.y,ho.x,ho.y,body,skin,6.4,6.6,1);ikArm(g,shR.x,shR.y,hk.x,hk.y,body,skin,6.4,6.6,1)}
- if(pr<.5&&!SPB){// the knife lies level, blade pointing outward with the edge down; it slides left and right along its blade
-  const ph=0,ux=Math.cos(ph),uy=Math.sin(ph),nx=-uy,ny=ux,BL=14;
-  seg(g,[[hk.x-ux*3.5,hk.y-uy*3.5],[hk.x+ux*2,hk.y+uy*2]],'#a8322a',2.6);
-  poly(g,[[hk.x+ux*2-nx*1.8,hk.y+uy*2-ny*1.8],[hk.x+ux*BL-nx*.3,hk.y+uy*BL-ny*.3],[hk.x+ux*(BL-.8)+nx*1.2,hk.y+uy*(BL-.8)+ny*1.2],[hk.x+ux*2+nx*1.4,hk.y+uy*2+ny*1.4]],'#e3e8ec',.8)}
- g.lineCap='butt';if(!MK){ell(g,ho.x,ho.y,2.6,2.4,skin,1);ell(g,hk.x,hk.y,2.6,2.4,skin,1)}if(SPB&&pr<.5&&a._sl&&a._sl.t.ok){const s=a._sl;{const sd=s.K===1||s.K===3?1:-1;pixIng(g,s.x+sd*15,s.y+((s.K===1||s.K===7)?10:-9.5)-h,sd,d)}g.save();g.beginPath();g.rect(s.x-50,s.y-100,100,86);g.clip();g.translate(s.x,s.y);g.imageSmoothingEnabled=false;g.drawImage(s.t.im,-s.t.cx,-s.t.by);g.restore();if(a.s.mary)maryKnife(g,s)}if(SPB&&pr>=.5&&a._sl&&a._sl.t.ok){const s=a._sl;g.save();g.beginPath();g.rect(s.x-50,s.y-100,100,86);g.clip();g.translate(s.x,s.y);g.imageSmoothingEnabled=false;g.drawImage(s.t.im,-s.t.cx,-s.t.by);g.restore()}// the board lies under the chef while he forms the sushi: draw his sprite again over it
+ g.lineCap='butt';if(SPB&&pr<.5&&a._sl&&a._sl.t.ok){const s=a._sl;{const sd=s.K===1||s.K===3?1:-1;pixIng(g,s.x+sd*15,s.y+((s.K===1||s.K===7)?10:-9.5)-h,sd,d)}g.save();g.beginPath();g.rect(s.x-50,s.y-100,100,86);g.clip();g.translate(s.x,s.y);g.imageSmoothingEnabled=false;g.drawImage(s.t.im,-s.t.cx,-s.t.by);g.restore();if(!a.s.owner&&!hasArt(a.s))maryKnife(g,s)}if(SPB&&pr>=.5&&a._sl&&a._sl.t.ok){const s=a._sl;g.save();g.beginPath();g.rect(s.x-50,s.y-100,100,86);g.clip();g.translate(s.x,s.y);g.imageSmoothingEnabled=false;g.drawImage(s.t.im,-s.t.cx,-s.t.by);g.restore()}// the board lies under the chef while he forms the sushi: draw his sprite again over it
 // the whole fish lies on the counter, then the slicing sprite (arms and knife) is drawn again over it
 }
 for(const k in ITEM){const v=ITEM[k].v;if(v&&ROTATES[v])ROTATES[k]=ROTATES[v]}
