@@ -501,7 +501,7 @@ Object.assign(ITEM,{
  cabinet:{n:'廚具櫃',e:'Utensil Cabinet',cost:450,kz:0,cat:'kit',ms:0,kq:1,d:'收納刀具和碗碟的木櫃，壽司質素 +1',de:'A wooden cabinet for knives and dishes. Sushi quality +1.'},
  ksink:{n:'廚房鋅盤',e:'Kitchen Sink',cost:600,kz:0,cat:'kit',ms:0,kq:1,d:'洗菜洗碗用的不銹鋼鋅盤，壽司質素 +1',de:'A steel sink for washing food and dishes. Sushi quality +1.'},
  stove:{n:'爐灶',e:'Stove',cost:2500,kz:0,cat:'kit',ms:2,d:'煮湯和蒸煮用的爐灶',de:'A stove for soups and steaming.'},
- fridge:{n:'雪櫃',e:'Fridge',cost:1200,kz:0,cat:'kit',ms:0,d:'玻璃窗飲品雪櫃',de:'A glass-window beverage fridge.'},
+ fridge:{n:'雪櫃',e:'Fridge',cost:1200,kz:0,cat:'kit',ms:0,d:'高身雙門雪櫃',de:'A tall double-door fridge.'},
  bcush:{n:'麻布座墊',e:'Hemp Cushion',v:'pstool',cost:130,seats:1,cm:-1,ms:0,pad:'#a8946a',d:'粗麻布座墊，可以轉向',de:'A rough hemp cushion. Can be turned.'},
  pchair:{n:'膠櫈',e:'Plastic Stool',v:'chair',cost:150,seats:1,cm:-1,ms:0,tb:'#d64545',pad:'#e85a5a',d:'街邊小食攤的紅色膠櫈',de:'The red plastic stool of every street stall.'},
  pcush:{n:'珍珠座墊',e:'Pearl Cushion',v:'pstool',cost:12000,seats:1,cm:7,ms:4,pad:'#f2ece0',d:'綴滿珍珠的座墊，可以轉向',de:'A cushion sewn with pearls. Can be turned.'},
@@ -1873,7 +1873,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/23 11:22';
+const GAMEV='v238',BUILD='12/23 11:24';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4044,14 +4044,8 @@ function kitDraw(g,it){const {x,y}=it,k=BK(it.k),V=ITEM[it.k],r=rot(it),fr=r<2;
   if(chefs.some(a=>a.H&&a.H.kc&&a.H.kc.x===x&&a.H.kc.y===y&&a.st!=='deliver'&&a.st!=='return'))return
   const un=DISH.filter(d=>S.dl[d.k]),d=un.length?un[Math.abs(x)%un.length]:null,q=it.k==='kcounter'?Q(.5,.5,h+2):Q(.5,.3,h+5);if(d)sushi(g,q[0],q[1],d,.45);
   if(V.glass)B(0,.14,1,.3,24,11,'rgba(225,245,255,.3)','rgba(205,235,255,.38)','rgba(185,220,245,.38)',.6)}
- else if(k==='dfridge'){// a slim glass-door cooler full of bottles, with a lit sign on top
-  const c1=V.c1,W=.72,D=.32,F=(u,z)=>Q(.14+u,.04+D,z);
-  B(.14,.04,W,D,0,3,'#3a3f45','#33373c','#2a2e32',1);B(.14,.04,W,D,3,49,c1,shade(c1,-.12),shade(c1,-.28),1);
-  if(!fr){const f=sides(.14,.04,W,D)[r===3?0:1];for(let i=0;i<5;i++)line(g,[f(.25,10+i*3),f(.75,10+i*3)],'rgba(0,0,0,.25)',1.2);return}
-  poly(g,[F(.06,7),F(W-.06,7),F(W-.06,42),F(.06,42)],'#e6f7fb',.9);
-  for(let s=0;s<3;s++){const z=8+s*11.5;line(g,[F(.06,z),F(W-.06,z)],'#8fa6ae',1.2);for(let i=0;i<4;i++){const p=F(.14+i*.145,z),c=['#9ccc65','#b5702c','#6ec6ee','#f6d04d'][(i+s)%4];rr(g,p[0]-1.9,p[1]-7.5,3.8,7,1,c,.5);rr(g,p[0]-.9,p[1]-9.2,1.8,2,.4,'#fff')}}
-  poly(g,[F(.06,7),F(W-.06,7),F(W-.06,42),F(.06,42)],'rgba(255,255,255,.14)',0);line(g,[F(.14,38),F(.28,24)],'rgba(255,255,255,.75)',2);line(g,[F(W-.1,18),F(W-.1,32)],'#f4f7f9',2.2);
-  poly(g,[F(.04,44),F(W-.04,44),F(W-.04,50),F(.04,50)],'#fff3c4',.7);{const p=F(W/2,47);ell(g,p[0]-5,p[1]+1,1.6,1.6,'#9ccc65');ell(g,p[0],p[1],1.6,1.6,'#6ec6ee');ell(g,p[0]+5,p[1]-1,1.6,1.6,'#f58b5e')}}
+ else if(k==='dfridge'){// the glass-door drinks fridge
+  const K=SPR_DIR[r%4],cc=P(x+.5,y+.5),s=spr('furn_fridge_'+K,FF1_ANC[K]);ell(g,cc.x,cc.y+3,17,7.5,'rgba(0,0,0,.16)');if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx),Math.round(cc.y-s.by));g.restore()}}
  else if(k==='dcounter'){// the sake station: shelves of bottles, lanterns and a wooden counter
   const K=SPR_DIR[r%4],md=midOf(it),cc=P(md.x,md.y),s=spr('furn_dcounter_'+K,DC_ANC[K]);ell(g,cc.x,cc.y+4,36,15,'rgba(0,0,0,.16)');if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx*DC_S),Math.round(cc.y-s.by*DC_S),Math.round(s.im.width*DC_S),Math.round(s.im.height*DC_S));g.restore()}}
  else if(k==='prep'){const c1=V.c1||'#c9a46e';B(0,.04,1,.26,0,22,c1,shade(c1,-.2),shade(c1,-.32),1);const q=Q(.5,.17),un=DISH.filter(d=>S.dl[d.k]);
@@ -4068,7 +4062,7 @@ function kitDraw(g,it){const {x,y}=it,k=BK(it.k),V=ITEM[it.k],r=rot(it),fr=r<2;
   for(let i=0;i<4;i++){const s=F(.08+i*(w-.16)/3.4-.02,.1,0);rr(g,s[0]-3.5,s[1]-23,7,3.5,1.2,['#f58b5e','#eef2f4','#c8323c','#f6d04d'][i])}
   poly(g,[F(.03,.03,21),F(w-.03,.03,21),F(w-.03,D-.03,21),F(.03,D-.03,21)],'rgba(235,248,255,.45)',0);line(g,[F(w/2,.03,21.3),F(w/2,D-.03,21.3)],'#7a8a96',1.4);
   if(fr){line(g,[F(w*.3,D,19),F(w*.45,D,19)],'#9aa3ab',2.2);const p=F(w*.85,D,8);ell(g,p[0],p[1],1.6,1.6,'#6fd36a')}}
- else if(k==='fridge'){if(it.k==='fridge'){const K=SPR_DIR[r%4],cc=P(x+.5,y+.5),s=spr('furn_fridge_'+K,FF1_ANC[K]);ell(g,cc.x,cc.y+3,17,7.5,'rgba(0,0,0,.16)');if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx),Math.round(cc.y-s.by));g.restore()}return}if(it.k==='fridge5'){const K=SPR_DIR[r%4],cc=P(x+.5,y+.5),s=spr('furn_fridge5_'+K,FF5_ANC[K]);ell(g,cc.x,cc.y+3,17,7.5,'rgba(0,0,0,.16)');if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx),Math.round(cc.y-s.by));g.restore()}return}if(it.k==='fridge4'){const K=SPR_DIR[r%4],cc=P(x+.5,y+.5),s=spr('furn_fridge4_'+K,FF4_ANC[K]);ell(g,cc.x,cc.y+4,22,9,'rgba(0,0,0,.16)');if(s.ok){g.save();g.imageSmoothingEnabled=false;{const q=K===7?.9:FF4_S;g.drawImage(s.im,Math.round(cc.x-s.cx*q),Math.round(cc.y-s.by*q),Math.round(s.im.width*q),Math.round(s.im.height*q))};g.restore()}return}// a tall double-door fridge: plinth, freezer drawer on top, two doors with long handles and a small display
+ else if(k==='fridge'){if(it.k==='fridge5'){const K=SPR_DIR[r%4],cc=P(x+.5,y+.5),s=spr('furn_fridge5_'+K,FF5_ANC[K]);ell(g,cc.x,cc.y+3,17,7.5,'rgba(0,0,0,.16)');if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx),Math.round(cc.y-s.by));g.restore()}return}if(it.k==='fridge4'){const K=SPR_DIR[r%4],cc=P(x+.5,y+.5),s=spr('furn_fridge4_'+K,FF4_ANC[K]);ell(g,cc.x,cc.y+4,22,9,'rgba(0,0,0,.16)');if(s.ok){g.save();g.imageSmoothingEnabled=false;{const q=K===7?.9:FF4_S;g.drawImage(s.im,Math.round(cc.x-s.cx*q),Math.round(cc.y-s.by*q),Math.round(s.im.width*q),Math.round(s.im.height*q))};g.restore()}return}// a tall double-door fridge: plinth, freezer drawer on top, two doors with long handles and a small display
   const c1=V.c1||'#f2f4f5',W=.9,D=.32,F=(u,z)=>Q(.05+u,.04+D,z);
   B(.05,.04,W,D,0,3,'#4a4f55','#3e4247','#33363a',1);B(.05,.04,W,D,3,55,c1,shade(c1,-.06),shade(c1,-.16),1);
   if(!fr){const f=sides(.05,.04,W,D)[r===3?0:1];for(let i=0;i<5;i++)line(g,[f(.25,10+i*3),f(.75,10+i*3)],'rgba(0,0,0,.25)',1.2);line(g,[f(.1,46),f(.9,46)],'rgba(0,0,0,.14)',1);return}
