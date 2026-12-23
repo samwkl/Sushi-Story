@@ -1719,13 +1719,13 @@ const FACE_W=46,FACE_Y=14;
 function faceIc(g,cw,o,vec,cv){if(cv){const w=Math.round(cv.clientWidth*(window.devicePixelRatio||1));if(w>8){if(cv.width!==w){cv.width=cv.height=w;g=cv.getContext('2d')}cv.style.imageRendering='pixelated'}cw=cv.width}
  o=lend(o);if(USE_SPRITES&&noArt(o)){blankIc(g,cw,cw);return}
  // every portrait shows the same FACE_W art pixels, so each head is whole and the same size
- if(USE_SPRITES&&o.art){const t=staffFrame(o.art,o.kind?1:0,16);/* hired: in uniform, with the hat */if(t.ok){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,cw);g.imageSmoothingEnabled=false;g.drawImage(t.im,54-FACE_W/2,o.kind?8:15,FACE_W,FACE_W,0,0,cw,cw);g.restore()}return}
+ if(USE_SPRITES&&o.art){const t=staffFrame(o.art,o.kind?1:0,16);/* hired: in uniform, with the hat */if(t.ok){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,cw);g.imageSmoothingEnabled=false;g.drawImage(t.im,54-FACE_W/2,Math.max(0,t.top-2),FACE_W,FACE_W,/* the top of the hat or hair sits just under the frame, whatever the height */0,0,cw,cw);g.restore()}return}
  // [art pixels shown, height of the middle above the feet]: closer for Scott's small head, wider for Caitlyn's sun hat
  const FV={7:[52,48],11:[42,52]}[o.ch]||[FACE_W,42],s=cw/FV[0];g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,cw);g.imageSmoothingEnabled=false;
  // the owner (Leo) and Mary have their own front-facing artwork
  if(USE_SPRITES){const own=o.body==='#5f7588'&&o.kind,mary=!own&&(o.mary||(!o.kind&&!o.staff&&o.ch===0));
-  if(own){const t=spr('leo_front');if(t.ok){g.drawImage(t.im,50-FACE_W/2,FACE_Y,FACE_W,FACE_W,0,0,cw,cw);g.restore();return}}
-  else if(mary){const u=o.mary,t=spr(u?'mary_cfront':'mary_front');if(t.ok){g.drawImage(t.im,u?32:50-FACE_W/2,u?17:FACE_Y,FACE_W,FACE_W,0,0,cw,cw);g.restore();return}}}/* staff Mary wears her uniform; as a guest she is in her own clothes */g.setTransform(s,0,0,s,Math.round(cw/2),Math.round(cw/2+FV[1]*s));personP(g,0,0,{...o,dir:1});g.restore()}
+  if(own){const t=spr('leo_front');if(t.ok){g.drawImage(t.im,50-FACE_W/2,18,FACE_W,FACE_W,0,0,cw,cw);g.restore();return}}
+  else if(mary){const u=o.mary,t=spr(u?'mary_cfront':'mary_front');if(t.ok){g.drawImage(t.im,u?32:50-FACE_W/2,u?21:18,FACE_W,FACE_W,0,0,cw,cw);g.restore();return}}}/* staff Mary wears her uniform; as a guest she is in her own clothes */g.setTransform(s,0,0,s,Math.round(cw/2),Math.round(cw/2+FV[1]*s));personP(g,0,0,{...o,dir:1});g.restore()}
 function paintSpk(c){const l=SPKL[c.dataset.spk];if(!l)return;const g=c.getContext('2d');
  if(l.oldm){const sp=spr('oldm_front_0');if(!sp.ok){setTimeout(()=>c.isConnected&&paintSpk(c),250);return}const w=Math.round(c.clientWidth*(window.devicePixelRatio||1));if(w>8&&c.width!==w)c.width=c.height=w;c.style.imageRendering='pixelated';g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.imageSmoothingEnabled=false;g.drawImage(sp.im,50-FACE_W/2,FACE_Y,FACE_W,FACE_W,0,0,c.width,c.width);return}
  if(c.dataset.full){if(USE_SPRITES&&noArt(l)){blankIc(g,c.width,c.height);return}const tall=l.ch===11?6:0,k=c.height/(74+tall);g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(k,0,0,k,0,0);personP(g,c.width/k/2+1,68+tall,{...l,dir:1});return}g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);faceIc(g,c.width,l,0,c)}
@@ -1933,7 +1933,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/23 23:46';
+const GAMEV='v238',BUILD='12/23 23:49';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3936,7 +3936,7 @@ const CHEF_HAND={1:[[12.8,-26.1],[13.9,-26.1],[13.9,-24.1],[13.9,-24.1],[13.9,-2
 const LEO_SIT={1:[52,81],7:[48,81],5:[48,80],3:[52,80]},LEO_ANC={1:[51.5,79],7:[48.5,79],5:[41.4,71],3:[42.8,71]},LEO_STAND={1:0,7:0,5:7,3:7};const CHEF_ANC={1:[44,74],7:[43,74],5:[41,74],3:[42,74]},CHEF_STAND={1:6,7:6,3:7,5:7},CHEF_ANC2={1:[50,80],7:[50,80],5:[49,80],3:[50,80]};// feet anchor, and the walking frame with the legs together used for standing
 // hireable staff with their own art: one sheet each (108px cells). Rows 0-15: for SE, SW, NW, NE -> walk, make rice, carry, slice (the slice rows are the boss's drawn slicing body with each person's own head and legs). Row 16: front, front with hat
 const STAFF_ART=['bonnie','megan','molly','alice','olivia','sophie','sarah','coco','chloe','mia','tiana','rachel','lee'],SF={},ART_ROW={1:0,7:1,5:2,3:3};
-function staffFrame(a,col,row){const key=a+':'+col+':'+row;if(SF[key])return SF[key];const sh=spr('staff_'+a);if(!sh.ok)return{ok:0};const c=document.createElement('canvas');c.width=c.height=108;c.getContext('2d').drawImage(sh.im,col*108,row*108,108,108,0,0,108,108);return SF[key]={ok:1,im:c,cx:54,by:86}}
+function staffFrame(a,col,row){const key=a+':'+col+':'+row;if(SF[key])return SF[key];const sh=spr('staff_'+a);if(!sh.ok)return{ok:0};const c=document.createElement('canvas');c.width=c.height=108;const x=c.getContext('2d');x.drawImage(sh.im,col*108,row*108,108,108,0,0,108,108);const d=x.getImageData(0,0,108,108).data;let n=3;while(n<d.length&&d[n]<60)n+=4;return SF[key]={ok:1,im:c,cx:54,by:86,top:(n/4|0)/108|0}}
 // where the carried plate rests, found in each person's own carrying picture: on the hands seen from the front, on the one visible hand seen from behind
 const ART_PL={};
 function artPlate(a,K){const key=a+K;if(ART_PL[key])return ART_PL[key];const f=staffFrame(a,0,ART_ROW[K]*4+2);if(!f.ok)return null;const d=f.im.getContext('2d').getImageData(0,0,108,108).data;
