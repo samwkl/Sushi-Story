@@ -1867,7 +1867,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/23 10:45';
+const GAMEV='v238',BUILD='12/23 10:53';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2467,7 +2467,7 @@ function mkCast(loc,o){const R=[];let si=0,mi=o+3,fi=o+3,km=o+2,kf=o+2,em=o+5,ef
  const fp=FAVS[loc][st];R.push({id:i,st,zh,en,u,g,n,ne,full,fe,nick,kz:!!kz,lk:L,why:[wz,we],loc,fav:fp[(i*7)%fp.length]})}));return R}
 const CASTS={home:mkCast('home',0),biz:mkCast('biz',7),sub:mkCast('sub',14),res:mkCast('res',21),sea:mkCast('sea',28)};
 // every piece of character art belongs to exactly one person (index = look.ch). Anyone without art shows a blank portrait
-const CHN=[['瑪麗','Mary'],['查莉','Charlie'],['雨果','Hugo'],['艾瑪','Emma'],['羅傑','Roger'],['約翰','John'],['潔西卡','Jessica'],['凱特琳','Caitlyn'],['班尼','Benny'],['洛奇','Rocky'],['馬丁','Martin'],['史葛','Scott'],['蘿拉','Lara'],['阿志','Chi'],['阿宏','Hiro'],['史提芬','Stephen'],['莉莉','Lily']];
+const CHN=[['瑪麗','Mary'],['查莉','Charlie'],['雨果','Hugo'],['艾瑪','Emma'],['羅傑','Roger'],['約翰','John'],['潔西卡','Jessica'],['凱特琳','Caitlyn'],['班尼','Benny'],['洛奇','Rocky'],['馬丁','Martin'],['史葛','Scott'],['蘿拉','Lara'],['阿志','Chi'],['阿宏','Hiro'],['史提芬','Stephen'],['莉莉','Lily'],['阿森','Sam'],['阿健','Ken'],['阿斌','Ben']];
 // slot in the home cast, art, then the person: job, age, looks-of-life tags, why they like the shop, dream
 for(const [id,ch,zh,en,age,lk,why,dream] of [
  [19,1,'中三學生、舞蹈學徒','Secondary 3 student and trainee dancer',15,['f','yg'],['喜歡一邊吃壽司，一邊談現場音樂和韓國流行曲','they love chatting about live music and K-pop over sushi'],['成為一名職業舞者','become a professional dancer']],
@@ -3780,7 +3780,12 @@ const NEWC={7:{p:'char8_',w:{1:[51.5,87],7:[52.5,87],5:[52,88.5],3:[52,88.5]},e:
  11:{p:'char12_',w:{1:[51.5,83],7:[49.5,83],5:[49.5,85.5],3:[51.5,85.5]},e:{1:[53,75],7:[48,75],5:[44,74],3:[52,74]},h:{1:[52,83.5],7:[49,83.5],5:[47,83.5],3:[54,83.5]}},
  12:{p:'char13_',w:{1:[56,85.5],7:[56,85.5],5:[56,86.5],3:[56,86]},e:{1:[58,86],7:[54,86],5:[50,86],3:[62,86]},h:{1:[56,85.5],7:[56,85.5],5:[56,86.5],3:[56,86]}},
  15:{p:'char16_',w:{1:[50.5,81.5],7:[50,80],5:[50,81],3:[50.5,81]}},
- 16:{p:'char17_',w:{1:[49.5,81.5],7:[50.5,81.5],5:[50,81.5],3:[50,81.5]},e:{1:[50,84],7:[50,84],5:[46.5,82],3:[53.5,82]},h:{1:[49.5,81.5],7:[50.5,81.5],5:[50,81],3:[50,81]}}};
+ 16:{p:'char17_',w:{1:[49.5,81.5],7:[50.5,81.5],5:[50,81.5],3:[50,81.5]},e:{1:[50,84],7:[50,84],5:[46.5,82],3:[53.5,82]},h:{1:[49.5,81.5],7:[50.5,81.5],5:[50,81],3:[50,81]}},
+ 17:{p:'char18_',w:{1:[50,77.5],7:[50,77.5],5:[50,78.5],3:[50,78.5]},e:{1:[52,82],7:[47,82],5:[42.5,79],3:[56.5,79]},h:{1:[50,79],7:[50,79],5:[50,79],3:[50,79]}},
+ 18:{p:'char19_',w:{1:[50,82.5],7:[50,82.5],5:[50,79.5],3:[50,79.5]},e:{1:[52.5,83],7:[46.5,83],5:[42,81],3:[57,81]},h:{1:[50,81],7:[50,81],5:[50,81],3:[50,81]}},
+ 19:{p:'char20_',w:{1:[50,77.5],7:[50,77.5],5:[50,79.5],3:[50,81.5]},e:{1:[53,83],7:[46,83],5:[42.5,83],3:[56.5,83]},h:{1:[50,81],7:[50,81],5:[50,81],3:[50,81]}}};
+// Sam, Ken and Ben: ordinary walk-in guests who never become regulars
+for(const c of [17,18,19])for(const k of [1,7,5,3]){const p=NEWC[c].p;for(let i=0;i<8;i++)spr(p+'walk_'+k+'_'+i,NEWC[c].w[k]);spr(p+'ws_'+k+'_8',NEWC[c].e[k]);for(let i=0;i<9;i++){spr(p+'eat_'+k+'_'+i,NEWC[c].e[k]);spr(p+'chew_'+k+'_'+i,NEWC[c].e[k]);spr(p+'wash_'+k+'_'+i,NEWC[c].h[k])}}
 // Lily the star: comes when she books the whole shop, and afterwards as a regular
 for(const k of [1,7,5,3]){for(let i=0;i<8;i++)spr('char17_walk_'+k+'_'+i,NEWC[16].w[k]);spr('char17_ws_'+k+'_8',NEWC[16].e[k]);for(let i=0;i<9;i++){spr('char17_eat_'+k+'_'+i,NEWC[16].e[k]);spr('char17_chew_'+k+'_'+i,NEWC[16].e[k]);spr('char17_wash_'+k+'_'+i,NEWC[16].h[k])}}
 // Stephen the photographer: walking, and filming from a tripod (one picture per direction) while the boss is interviewed
@@ -3789,9 +3794,9 @@ for(const k of [1,7,5,3]){for(let i=0;i<8;i++)spr('char16_walk_'+k+'_'+i,NEWC[15
 for(const k of [1,7,5,3]){for(let i=0;i<8;i++)spr('char13_walk_'+k+'_'+i,NEWC[12].w[k]);for(let i=0;i<9;i++)spr('char13_eat_'+k+'_'+i,NEWC[12].e[k]);spr('char13_ws_'+k+'_8',NEWC[12].e[k]);spr('char13g_ws_'+k+'_8',NEWC[12].e[k]);for(let i=0;i<9;i++){spr('char13g_eat_'+k+'_'+i,NEWC[12].e[k]);spr('char13g_chew_'+k+'_'+i,NEWC[12].e[k]);spr('char13_wash_'+k+'_'+i,NEWC[12].h[k])}}
 const LIDL={1:[55.5,86],3:[56,86],5:[56,86],7:[56.5,86]},LIDN={1:8,3:10,5:10,7:8};
 const MIDL={1:[54.5,86],3:[53,87],5:[59,87],7:[57.5,86]};
-const GUEST_CH=[1,2,3,5,6,7,8,9,10,11];
+const GUEST_CH=[1,2,3,5,6,7,8,9,10,11,17,18,19];
 // characters with their own front-facing picture, used for portraits (look number -> sprite)
-const FRONT_ART={leo:'leo_front',1:'char2_front',2:'char3_front',3:'char4_front',4:'char5_front',5:'char6_front',6:'char7_front',7:'char8_front',8:'char9_front',9:'char10_front',10:'char11_front',11:'char12_front',12:'char13_front',13:'char14_front',14:'char15_front',15:'char16_front',16:'char17_front'};
+const FRONT_ART={leo:'leo_front',1:'char2_front',2:'char3_front',3:'char4_front',4:'char5_front',5:'char6_front',6:'char7_front',7:'char8_front',8:'char9_front',9:'char10_front',10:'char11_front',11:'char12_front',12:'char13_front',13:'char14_front',14:'char15_front',15:'char16_front',16:'char17_front',17:'char18_front',18:'char19_front',19:'char20_front'};
 function spr(n,fix){let s=SPR[n];if(s)return s;const im=new Image();s=SPR[n]={im,ok:0,cx:0,by:0};
  im.onload=()=>{const w=im.width,h=im.height,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,w,h).data;let x0=w,x1=-1,y1=-1;
   for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(d[(j*w+i)*4+3]>8){if(i<x0)x0=i;if(i>x1)x1=i;if(j>y1)y1=j}
