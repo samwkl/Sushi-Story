@@ -1933,7 +1933,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/23 23:22';
+const GAMEV='v238',BUILD='12/23 23:25';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2086,7 +2086,7 @@ function spawn(opt={}){
  if(c.critic&&usedCh.has(4))c.critic=false;/* the critic has Roger's face: they wait until Roger is off the screen */
  if(critic&&!usedCh.has(4)&&!opt.star&&!S.tour&&!opt.iv&&!opt.lara){critic=false;c.critic=true;c.look={body:'#222',pants:'#222',hair:'#9a9a9a',hs:0,skin:SKIN[0],glasses:1,ch:4};log(T('食評家來了！要好好招待。','A food critic walked in! Treat them well.'))}
  if(opt.star!=null){const r=REG[opt.star];c.reg=r.id;c.star=1;c.look=regLook(r);regSt(r).seen=1;
-  toast('⭐',T('包場貴賓到店','The VIP has arrived'),T(`老闆你好，${r.n}已經到了。今天全店只招待${r.n}一位，就拜託各位了！`,`Hello! ${r.ne} has arrived. The whole shop is theirs today, so please look after them!`),'',who('agent',{n:T(`${r.n}的經理人`,`${r.ne}'s manager`)}))}
+  toast('⭐',T('包場貴賓到店','The VIP has arrived'),T(`老闆你好，${r.n}已經到了。今天全店只招待${r.n}一位，就拜託各位了！`,`Hello! ${r.ne} has arrived. The whole shop is theirs today, so please look after them!`)+(LILY_NEED(r)?T(' 悄悄告訴你：莉莉出道前就住在這條街，最近一直為第一場個人演唱會做準備。吃飯時最喜歡安安靜靜的。',' Between us: Lily lived on this street before her debut, is preparing for her first solo concert, and likes to eat in peace.'):''),'',who('agent',{n:T(`${r.n}的經理人`,`${r.ne}'s manager`)}))}
  else if(opt.lara){const r=REG.find(r=>r.ch===12);regArrive(c,r);c.laraChat=1;c.nm=['蘿拉','Lara'];c.job=[r.zh,r.en]}
  else if(regPend&&!c.critic&&!opt.iv){const r=pickReg();if(r){regPend=false;regArrive(c,r)}}
  if(opt.iv){c.iv=opt.iv;c.look={...c.look,ch:-1,...(opt.iv==='rep'?SPK.reporter.l:{ch:15,body:'#3a6a4a',pants:'#2a2a30',hair:'#1e1610',hs:1,hat:{t:'C',c:'#2a2a30'}}),skirt:false};c.nm=opt.iv==='rep'?['蘿拉','Lara']:['史提芬','Stephen'];c.job=opt.iv==='rep'?['報館記者','Newspaper reporter']:['報館攝影師','Newspaper photographer']}else if(c.reg==null&&!c.critic&&!opt.lara)gstName(c);
@@ -2648,8 +2648,8 @@ function regWhy(r,st){return T('原因：','Reason: ')+regReason(r,st)}
 function regProfile(r,st=regSt(r)){
  modal(`<div class="prof">${spkCv(regLook(r)).replace('class="spk" width="168" height="168"','class="spkf" width="400" height="440" data-full="1"')}<h2>${regName(r)}</h2>
  ${r.nick&&(!EN()||r.kz)?pfRow(T('本名','Real name'),T(r.full,r.fe)):''}${pfRow(T('職業','Job'),regJob(r))}${pfRow(T('年齡','Age'),regAge(r))}${pfRow(T('夢想','Dream'),regDream(r))}${pfRow(T('成為熟客的原因','Why they are a regular'),regReason(r,st))}${r.why&&st.why&&st.why!=='v'?pfRow(T('喜歡這裏的地方','What they like here'),T(...r.why)):''}${pfRow(T('最愛','Favourite'),favName(r))}</div>`,[{t:T('關閉','Close')}]);paintIcons()}
-function regPaid(c,amt){if(c.star){c.bill=(c.bill||0)+amt;if(!c.fin)return;amt=c.bill}const r=REG[c.reg],st=regSt(r);st.v=(st.v||0)+1;
- if(c.star){toast('⭐',T('包場結帳','Buy-out bill'),T(`今天吃了 ${c.ate.length} 道菜，非常滿意！帳單一共 ¥${fmt(amt)}，我一定會再來！`,`I had ${c.ate.length} courses today and loved them all! The bill comes to ¥${fmt(amt)}. I will be back!`),'',{n:regName(r),l:regLook(r)});unlockReg(r,'s');return}
+function regPaid(c,amt){if(c.star){if(LILY_NEED(REG[c.reg])&&c.dish.k===REG[c.reg].fav)floats.push({x:c.x+.2,y:c.y-.2,z:c.seat.z+16,txt:T('♥ 最愛！','♥ My favourite!'),col:'#ffd65a',t:1.8});c.bill=(c.bill||0)+amt;if(!c.fin)return;amt=c.bill}const r=REG[c.reg],st=regSt(r);st.v=(st.v||0)+1;
+ if(c.star){toast('⭐',T('包場結帳','Buy-out bill'),T(`今天吃了 ${c.ate.length} 道菜，非常滿意！帳單一共 ¥${fmt(amt)}，我一定會再來！`,`I had ${c.ate.length} courses today and loved them all! The bill comes to ¥${fmt(amt)}. I will be back!`),'',{n:regName(r),l:regLook(r)});if(LILY_NEED(r)&&!st.u){S.lilyQ={fav:c.ate.includes(r.fav)?1:0};save();lilyStart()}else unlockReg(r,'s');return}
  if(st.u){if(c.dish.k===r.fav)floats.push({x:c.x+.2,y:c.y-.2,z:c.seat.z+16,txt:'♥',col:'#ffd65a',t:1.2});return}
  if(regDue(r,st))regStory(r)}
 // what each answer leads to: [affection, money, fame, heat, research]. Only what the act would really touch changes, and some answers change nothing. Shown after choosing
@@ -2838,6 +2838,30 @@ async function rgReact(R,e){const st=R.st,r=R.r,n=T(r.n,r.ne),ok=e[0]>0,mood=ok?
  if(!win){$('#rgW .acts .btn').onclick=()=>{end();render();if(mq.length){const [h,bs]=mq.shift();modal(h,bs)}};return}
  await aucWait(1700);for(const l of [T(`${n}走向門口……`,`${n} walks to the door…`),T('然後回過頭來……','Then turns around…')]){if(!rgOn(R))return;rgDraw(R,`<p class="rgw">${l}</p>`);await aucWait(1300)}
  if(!rgOn(R))return;end();unlockReg(r,r.u==='c'?'c':'v',st.x);save();render()}
+// Lily's test: after her ten dishes she asks five questions, told as comic pages. Four right answers make her a regular; otherwise she can book the shop again
+let lilyRun=0;
+const LILY_PASS=4,LILY_NEED=r=>r&&r.ch===16;
+function lilyQs(r,fav){const others=DISH.filter(d=>d.k!==r.fav).slice(0,2).map(d=>NM(d));
+ return [// first option of each is the right one; they are shuffled on screen
+  [T('先考考你關於壽司的事：握壽司蘸醬油時，應該怎樣蘸？','First, about sushi: how should nigiri be dipped in soy sauce?'),[T('讓魚片那一面輕輕蘸一下','Touch just the fish side lightly'),T('把醋飯整塊浸進醬油','Soak the whole rice ball'),T('把醬油直接淋在上面','Pour the sauce over the top')]],
+  [T('你知道我為甚麼特別喜歡來你的店嗎？','Do you know why your shop is special to me?'),[T('因為你出道前就住在這條街','You lived on this street before your debut'),T('因為這裏的價錢最便宜','Because it is the cheapest here'),T('因為在這裏拍照最好看','Because photos look best here')]],
+  [T('猜猜看，我現在最想實現的夢想是甚麼？','Guess: which dream do I most want to come true?'),[T('舉行第一場個人演唱會','Holding your first solo concert'),T('拍攝第一部電影','Making your first film'),T('開一間自己的時裝店','Opening your own fashion shop')]],
+  fav?[T('今天吃了那麼多壽司，哪一款是我的最愛？','Of all that sushi today, which is my favourite?'),[favName(r),...others]]
+     :[T('我是公眾人物，你猜我用餐時最希望店裏怎樣做？','I am a public figure. What do I hope for when I eat?'),[T('讓你安安靜靜地吃飯，不四處張揚','Let you eat in peace and not spread the word'),T('請整條街的人進來合照','Invite the whole street in for photos'),T('立即把你在這裏的消息發到網上','Post online that you are here')]],
+  [T('最後一題：演出前我很緊張，沒有胃口。你會怎樣為我準備壽司？','Last one: before a show I am nervous and have no appetite. How would you make my sushi?'),[T('捏得小巧一點，一口一件，吃得輕鬆','Make them small, one bite each, easy to eat'),T('份量加倍，吃飽才有力氣','Double the size, you need the strength'),T('多放芥末，讓你提提神','Extra wasabi to wake you up')]]]}
+async function lilyStart(){if(lilyRun)return;const r=REG.find(LILY_NEED);if(!r){delete S.lilyQ;return}lilyRun=1;
+ while($('#modal').classList.contains('on')||$('#cs')||$('#aucFx'))await aucWait(400);
+ const Q=lilyQs(r,S.lilyQ&&S.lilyQ.fav),speed=S.speed,nm=r.n&&T(r.n,r.ne);let right=0;storyOn=true;S.speed=0;
+ const PG=[[1,['lilyeat','boss','lily*']],[0,['lily*','lilyeat','boss']],[3,['lily*','boss']],[0,['lilyeat*','lily','boss']],[1,['boss','lilyeat','lily*']]];
+ const head=x=>`<div style="display:flex;justify-content:space-between"><b>${x}</b><span>${T('答對','Right')} ${right}／${Q.length}</span></div>`;
+ const end=()=>{lilyRun=0;storyOn=false;delete S.lilyQ;S.speed=speed;save();render()};
+ const done=()=>{const ok=right>=LILY_PASS;
+  ivFull(head(ok?T('莉莉很高興！','Lily is delighted!'):T('莉莉笑了笑……','Lily smiles…')),ivScene(1,ok?T('你真的很了解我呢！以後我就是這裏的熟客了，請多多指教。','You really do understand me! From today I am one of your regulars.'):T('看來我們還不太熟呢。不過壽司很好吃，下次我再來包場，到時再考考你！','We do not know each other that well yet. But the sushi was lovely. I will book the shop again, and test you then!'),{P:['lilyeat','lily*'],nm}),
+   [{t:ok?T('太好了！','Wonderful!'):T('期待你再來','Come again'),fn:()=>{end();if(ok)unlockReg(r,'s')}}],2)};
+ const ask=n=>{if(n>=Q.length){done();return}const [q,a]=Q[n],order=[0,1,2].sort(()=>Math.random()-.5),[li,P]=PG[n];
+  ivFull(head(T(`第 ${n+1}／${Q.length} 題`,`Question ${n+1} of ${Q.length}`)),ivScene(n,q,{P,li,nm}),order.map(i=>({t:a[i],ghost:1,fn:()=>{const ok=i===0;if(ok)right++;
+   ivFull(head(ok?T('答對了！','Correct!'):T('答錯了……','Not quite…')),ivScene(n,ok?T('沒錯！你有用心留意我呢。','Yes! You have been paying attention.'):T(`嗯……不太對啊。應該是「${a[0]}」。`,`Hmm, not really. It is: ${a[0]}.`),{P:['bossa','lily*'],ans:a[i],nm}),[{t:T('繼續','Next'),fn:()=>ask(n+1)}],2)}})),3)};
+ ivFull(head(T('莉莉想考考你','Lily has a test for you')),ivScene(0,T('老闆，十款壽司我都嘗過了，真的很好吃。不過想讓我成為熟客，要先看看你有多了解我。我有五條問題！','Ten kinds of sushi, all delicious. But before I become a regular, let me see how well you understand me. I have five questions!'),{P:['lilyeat','boss','lily*'],li:1,nm}),[{t:T('好，請問吧','Go ahead'),fn:()=>ask(0)}],3)}
 // the book has one chapter per district; a district without a shop of yours only shows shadows
 const cxLoc=()=>cxL&&LOC[cxL]&&S.tabs.fr?cxL:curLoc(),cxShop=l=>l===curLoc()?S:chainOf().shops[l];
 function codexHtml(){const l=cxLoc(),L0=LOC[l],O=cxShop(l),REG=regList(l,O&&O.reg),regSt=r=>(O&&O.reg&&O.reg[r.id])||{},SH=O?O.shop||0:0,n=REG.filter(r=>regSt(r).u).length;
@@ -2867,7 +2891,7 @@ const CHOICES=[
  {ok:()=>S.shop>=1&&!!lockedReg('s'),pre:()=>lockedReg('s'),ic:'⭐',t:['明星包場請求','Celebrity buy-out request'],
   who:r=>who('agent',{n:T(`${r.n}的經理人`,`${r.ne}'s manager`)}),
   b:r=>T(`你好，我是${r.zh}「${r.n}」的經理人。${r.n}很喜歡貴店的壽司，希望明天包場用餐。包場當日只會招待這一位客人，不過費用絕對不會令你失望。請問可以安排嗎？`,`Hello, I manage ${r.ne} (${r.en}). ${r.ne} loves your sushi and would like to book the whole shop tomorrow. You would serve only this one guest all day, but the bill will not disappoint. Can you arrange it?`),
-  hint:()=>T('接受：明天只有一位客人，但帳單非常可觀，對方更會成為熟客｜拒絕：照常營業','Accept: one guest tomorrow, a very big bill, and they become a regular · Decline: business as usual'),
+  hint:r=>LILY_NEED(r)?T('接受：明天只招待莉莉一位，帳單非常可觀。用餐後她會考考你，通過才成為熟客｜拒絕：照常營業','Accept: Lily only tomorrow, a very big bill. After the meal she tests you; pass and she becomes a regular · Decline: business as usual'):T('接受：明天只有一位客人，但帳單非常可觀，對方更會成為熟客｜拒絕：照常營業','Accept: one guest tomorrow, a very big bill, and they become a regular · Decline: business as usual'),
   yes:r=>{S.buyout={reg:r.id,wait:1};toast('⭐',T('已接受包場','Buy-out accepted'),T(`太好了！明天${r.n}會準時到，麻煩你們了。`,`Wonderful! ${r.ne} will be there tomorrow. Thank you!`),'',who('agent',{n:T(`${r.n}的經理人`,`${r.ne}'s manager`)}))}},
  {ok:()=>S.fame>=20&&fameWorth(),cost:()=>ccost(150),ic:'📱',t:['網紅試食邀請','Influencer tasting'],
   w:'influencer',b:c=>T(`老闆你好！我是美食網紅，想來免費試食並拍片介紹你的店，招待費用大約 ¥${fmt(c)}。可以嗎？`,`Hi! I'm a food influencer. I'd love a free tasting to film a video about your shop. Hosting would cost about ¥${fmt(c)}. Is that OK?`),
@@ -3027,14 +3051,14 @@ function ivDuoPaint(){const pg=document.querySelector('.ivpg');if(!pg)return;con
 const IVL=['grid-template-columns:1fr 1fr;grid-template-rows:1.15fr 1fr','grid-template-columns:1fr 1fr;grid-template-rows:1fr 1.15fr','grid-template-columns:1fr 1.25fr;grid-template-rows:1.3fr 1fr','grid-template-columns:1fr;grid-template-rows:1fr 1fr'];
 // layout, then the panels: wide shot, close-up of the reporter, the mic reaching out, the boss, the cameraman; * marks the panel that carries the question
 const IVS=[[0,['wide','lara*','boss']],[1,['mic*','boss','wide']],[2,['lara*','cam','boss']],[0,['cam','lara*','mic']],[1,['lara*','wide','boss']],[2,['mic*','wide','boss']],[2,['lara*','boss','wide']],[1,['lara*','boss','wide']]];
-const IVCAP={wide:['店裏，採訪正在進行。','The interview is under way in the shop.'],cam:['史提芬把鏡頭對準你。','Stephen frames you in the lens.'],boss:['你想了想……','You think it over…'],mic:['蘿拉把咪遞到你面前。','Lara holds the mic out to you.'],lara:['','']};
+const IVCAP={wide:['店裏，採訪正在進行。','The interview is under way in the shop.'],cam:['史提芬把鏡頭對準你。','Stephen frames you in the lens.'],boss:['你想了想……','You think it over…'],mic:['蘿拉把咪遞到你面前。','Lara holds the mic out to you.'],lara:['',''],lily:['',''],lilyeat:['莉莉細細品嚐着壽司。','Lily savours her sushi.']};
 const IVBG=[['#f6d98a','#efc468'],['#bcd7ea','#a9c8df'],['#d9e6cf','#c9dcbc'],['#f0c9c0','#e6b5aa'],['#d8cfe8','#c8bcdc']];
 let ivRaf=0;
 let ivWv=-1;// the room picture takes turns: whole room, close up (never mirrored: Lara stays on the left, the boss on the right)
-function ivScene(n,txt,opt){csStyle();const [li,P]=opt&&opt.P?[3,opt.P]:IVS[n%IVS.length],ans=opt&&opt.ans,span=(li===0&&1)?0:li===0?0:0;
+function ivScene(n,txt,opt){csStyle();const [li,P]=opt&&opt.P?[opt.li??3,opt.P]:IVS[n%IVS.length],ans=opt&&opt.ans,span=(li===0&&1)?0:li===0?0:0;
  const big=li===2?0:null,sp=li===0?0:li===1?2:null;// first layout: the first panel is wide; second: the last is wide; third: the first is tall
  const css=(i)=>li===0&&i===0?'grid-column:1/3':li===1&&i===2?'grid-column:1/3':li===2&&i===0?'grid-row:1/3':'';
- const nm=T('記者蘿拉','Reporter Lara');
+ const nm=opt&&opt.nm||T('記者蘿拉','Reporter Lara');
  const html=P.map((p,i)=>{const q=p.endsWith('*'),a=p==='bossa',k=a?'boss':p.replace('*',''),cap=!a&&IVCAP[k]?T(...IVCAP[k]):'';return `<div class="cs-pn" data-t="${k}" data-v="${k==='wide'?(ivWv=(ivWv+1)%2):0}" data-a="${a?1:''}" data-b="${(n+i)%IVBG.length}" style="${css(i)}"><canvas></canvas>${q||a?`<div class="cs-bub" style="font-size:15px;padding:7px 11px;max-width:54%;left:8px;right:auto">${q?txt:ans}</div><div class="cs-nm">${q?nm:T('你','You')}</div>`:cap?`<div class="cs-cap" style="font-size:11.5px;padding:3px 8px">${cap}</div>`:''}</div>`}).join('');
  setTimeout(ivScenePaint,40);
  return `<div class="ivpg" style="display:grid;${IVL[li]};gap:8px;height:100%">${html}</div>`}
@@ -3057,6 +3081,8 @@ function ivScenePaint(){cancelAnimationFrame(ivRaf);const pg=document.querySelec
    put(g,'furn_ptable_1',FP_ANC[1],cx,by+2,q*FPS);
    {const x=cx-w*.2,y=by+18,ch=()=>put(g,'furn_pchair_3',FQ_ANC[3],x,y,q*.9);ch();put(g,lk,NEWC[12].e[3],x+8*q,y+3*q,q);g.save();g.beginPath();for(const P of[[15,12,23,12,23,54,15,54],[22,15,31,19,31,26,22,21],[22,23,31,27,31,36,22,29],[29.5,19,37,19,37,55,29.5,55],[22,32,31,37,31,44,22,39]]){for(let i=0;i<P.length;i+=2)g[i?'lineTo':'moveTo'](x+(P[i]-32)*.9*q,y+(P[i+1]-45)*.9*q);g.closePath()}g.clip();ch();g.restore()}},// she sits on the seat; the chair's back and near edge are drawn again in front of her
   lara:(g,w,h,t,c,a,p)=>{rays(g,w,h,w*.6,...IVBG[c],t*.15);fit(g,FRONT_ART[12],null,[43,68,24,h<w*1.4?60:86],w,h,.5,wide(p)+12,w*.94)},
+  lily:(g,w,h,t,c,a,p)=>{rays(g,w,h,w*.6,...IVBG[c],t*.15);fit(g,'char17_front',null,[34,65,17,81],w,h,.5,wide(p)+12,w*.94)},
+  lilyeat:(g,w,h,t,c,a,p)=>{rays(g,w,h,w*.4,...IVBG[c],-t*.12);fit(g,'char17_eat_1_'+pp(Math.floor(t*7),9),NEWC[16].e[1],[31,65,17,83],w,h,.5,wide(p)+12,w*.94)},
   mic:(g,w,h,t,c,a,p)=>{rays(g,w,h,w*.6,...IVBG[c],-t*.12);fit(g,lara(t),NEWC[12].e[1],[41,71,25,h<w*1.4?64:85],w,h,.55,wide(p)+12,w*.94)},
   boss:(g,w,h,t,c,a,p)=>{rays(g,w,h,w*.4,...IVBG[c],t*.1);{const q=h/80,x=a?w*.76:w*.5,y=h-4;put(g,'furn_pchair_7',FQ_ANC[7],x,y-6*q,q*.9);put(g,a?'leo_talk_7_'+Math.min(8,Math.floor(t*7)):'leo_sit_7',LEO_SIT[7],x,y,q);// the talking motion plays once and holds; the bubble sits beside his head
    const b=a&&p.querySelector('.cs-bub');if(b&&w>=220){const r=Math.round(w-(x-14*q));b.classList.add('tr');b.style.left='auto';b.style.right=r+'px';b.style.maxWidth=(w-r-8)+'px';b.style.top=Math.max(8,Math.round(y-50*q-b.offsetHeight))+'px'}}g.fillStyle='#fff';g.strokeStyle='#111';g.lineWidth=2;if(!a)for(let i=0;i<3;i++){g.beginPath();g.arc(w*.2+i*14,h*.4,3+i*1.2,0,7);g.fill();g.stroke()}},
@@ -3103,7 +3129,7 @@ function ivDone(bar){const R=ivRun;if(!R)return;
  const perfect=(R.top||0)>=IV_N&&!(S.uq||[]).includes('magstand');if(perfect){(S.uq=S.uq||[]).push('magstand');(S.store=S.store||[]).push({k:'magstand',l:1,r:1})}
  S.laraBlog=0;S.laraAsk=0;S.laraVisit=S.laraHappy?gDay()+1:0;// a happy Lara comes to eat the next day, and offers her blog after the meal
  const list=(R.flags||[]).slice().sort((a,b)=>Math.abs(BFLY[b][1])-Math.abs(BFLY[a][1])).slice(0,3);if(list.length)S.bfly={at:gDay()+12,list};
- R.ph='end';ivOwnerBack(R);leave(R.rep);leave(R.cam);R.shown=null;save();
+ R.ph='end';ivOwnerBack(R);if(R.rep)leave(R.rep);if(R.cam)leave(R.cam);R.shown=null;save();
  const tx=T('老闆，謝謝你抽時間接受訪問！這次訪問很快就會在電視上播出。','Thank you for taking the time for this interview, Boss! It will be on TV soon.');
  modal(`<div class="ds" style="margin:0 0 6px"><b>${T('熱度','Heat')} ${Math.round(bar)}%</b></div><div class="ivbar"><i style="width:${Math.round(bar)}%"></i></div>${ivPanel(tx)}`,[{t:T('好的','OK'),fn:()=>laraFriend(perfect)}]);heatAt=0;heatSeen=-1;heatBar()}
 function laraFriend(gift){const tx=T('我相信會有更多人想來光顧這間店。如果你想登廣告讓更多人認識你，儘管告訴我，我們或許可以幫你提升人氣。','I am sure more people will want to come and visit this shop. If you would like some ads so that more people know you, just tell me. We may be able to help you grow your popularity.')+(gift?'<br><br>'+T('另外，報館很欣賞你的店，送你一個「雜誌架」，已放進「建設」的「倉庫」。','Our company also loves your shop, so here is a "Magazine Stand". It is in Storage under "Shop".'):'');
@@ -3402,6 +3428,7 @@ function newDay(){
  // news: random, but never more than 8 days without some coverage
  if(!quiet())S.newsCd=(S.newsCd||0)+1;
  if(!quiet()&&(S.newsCd>=8||Math.random()<.1+(S.trend>40?.05:0))){newsEvent();S.newsCd=0}
+ if(S.lilyQ&&!lilyRun)lilyStart();
  if(S.buyout){if(S.buyout.on){if(S.buyout.done&&!cust.some(c=>c.star&&!c.gone))S.buyout=null}else if(--S.buyout.wait<=0){S.buyout.on=1;const r=REG[S.buyout.reg];toast('⭐',T('今日包場','Buy-out today'),T(`早晨！今天${r.n}包場。請先讓店內的客人結帳離開，等全店清空後${r.n}才會進場。${r.n}會逗留一整天，品嚐最少十款不同的壽司，請好好招待！`,`Good morning! ${r.ne} has the shop today. Let the guests inside finish and pay first; ${r.ne} comes in once the shop is empty, stays the whole day and tries at least ten different dishes. Please look after them!`),'',who('agent',{n:T(`${r.n}的經理人`,`${r.ne}'s manager`)}))}}
  for(const s of SUP)if(!quiet()&&!S.supSeen[s.k]&&supOpen(s)){S.supSeen[s.k]=1;dirty=1;
   celebrate('🏪',T('新供應商出現！','A new supplier appears!'),T(`你好，我們是「${s.n}」。我們可以供應${s.ings.map(ingName).join('、')}，想合作的話，請到「市場」${negS(s)?'打電話給我們談價錢':'找我們簽約'}！`,`Hello, we're ${s.e}. We can supply ${s.ings.map(ingName).join(', ')}. If you'd like to work together, ${negS(s)?'give us a call from the "Market" and let\'s talk prices':'come and sign with us at the "Market"'}!`),supWhy(s),who('supplier',BOSS[s.k]?{n:T(...BOSS[s.k].n),l:BOSS[s.k].l}:{n:T(s.n,s.e)}))}
@@ -6303,7 +6330,7 @@ function testPanel(){const B=(k,zh,en)=>`<button class="btn alt" data-tst="${k}"
  <h3>${T('事件','Events')}</h3>${G(CHOICES.map((c,i)=>B('ch'+i,c.t[0],c.t[1])).concat(B('buyNow','今日立即包場','Buy-out today'),B('critic','食評家到店','Critic visits'),B('news','新聞報道','News story')))}
  <h3>${T('意外好事','Lucky surprises')}</h3>${G(HAPS.filter(h=>h.g).map(h=>B('hap_'+h.k,h.t[0],h.t[1])))}
  <h3>${T('意外壞事','Unlucky surprises')}</h3>${G(HAPS.filter(h=>!h.g).map(h=>B('hap_'+h.k,h.t[0],h.t[1])).concat(B('hapX','清除意外的影響','Clear the effect')))}
- <h3>${T('劇情','Story')}</h3>${G([B('openStory','開局漫畫（重播）','Opening comic (replay)'),B('maryAsk','瑪麗求職（重播）','Mary asks for a job (replay)'),B('maryReset','瑪麗回復客人身分','Mary back to being a guest')])}
+ <h3>${T('劇情','Story')}</h3>${G([B('openStory','開局漫畫（重播）','Opening comic (replay)'),B('maryAsk','瑪麗求職（重播）','Mary asks for a job (replay)'),B('ivComic','蘿拉採訪漫畫','Lara interview comic'),B('compStory','鮨星大賽漫畫','Sushi Star contest comic'),B('lilyQuiz','莉莉漫畫問答','Lily quiz comic'),B('maryReset','瑪麗回復客人身分','Mary back to being a guest')])}
  <h3>${T('員工教學','Staff lessons')}</h3>${G([B('st_mary','1. 瑪麗加入','1. Mary joins'),B('st_radar','2. 五邊形能力圖','2. Ability pentagon'),B('st_hire','3. 招聘新員工及出價','3. Hiring and making an offer'),B('st_promo','4. 升為店長','4. Promote to manager'),B('st_drink','5. 飲品與飲品員','5. Drinks and drinks staff')])}
  <h3>${T('請員工上班','Put staff to work')}</h3>${G(staffPool().filter(p=>p.art).map(p=>B('hire_'+p.art,'請'+p.n+'上班','Hire '+p.e)).concat(B('hireClear','清走測試員工','Remove test staff')))}
  <h3>${T('熟客','Regulars')}</h3>${G([B('reg','熟客到店','A regular visits'),B('regU','解鎖一位熟客','Unlock one regular'),B('regAll','解鎖全部熟客','Unlock all regulars'),B('regReset','重設熟客圖鑑','Reset regulars book')])}
@@ -6323,6 +6350,9 @@ function testAct(k){const closeP=()=>$('#modal').classList.remove('on');let msg=
   else{if(k==='st_promo'){S.staff.forEach(s=>delete s.mgr);ABK.forEach(a=>{m.ab[a]=Math.max(m.ab[a],100)});m.jn=monthsNow()-13}
    const g=G_AT[k==='st_mary'?'mary':k.slice(3)];S.fg[k==='st_mary'?'mary':k.slice(3)]=1;S.gOn=k==='st_mary'?'mary':k.slice(3);S.tut=g.a}
   save();render();tutTick();return}
+ if(k==='lilyQuiz'){closeP();$('#coach').classList.remove('on');sheet(false);S.tut=99;S.gOn=0;const r=REG.find(LILY_NEED);if(!r)return;delete regSt(r).u;S.lilyQ={fav:1};lilyStart();return}
+ if(k==='compStory'){closeP();$('#coach').classList.remove('on');sheet(false);S.tut=99;S.gOn=0;S.sname=S.sname||T('測試小店','Test shop');compComic(compResult(),0);return}
+ if(k==='ivComic'){closeP();$('#coach').classList.remove('on');sheet(false);S.tut=99;S.gOn=0;S.sname=S.sname||T('測試小店','Test shop');S.ivEver=0;S.laraBlog=S.laraVisit=S.laraAsk=0;S.iv={at:gDay()};ivRun={ph:'q',t:0,ord:[]};ivIntro();return}
  if(k==='hireClear'){closeP();S.staff=S.staff.filter(s=>s.owner||s.mary);syncStaff();save();render();log(T('測試員工已清走。','Test staff removed.'));return}
  if(k.startsWith('hire_')){closeP();$('#coach').classList.remove('on');sheet(false);S.tut=99;S.gOn=0;S.sname=S.sname||T('測試小店','Test shop');S.money=Math.max(S.money,50000);S.tabs.staff=1;applyTabs();
   const P=staffPool().find(p=>p.art===k.slice(5));if(S.shop<2){testAct('shop2');$('#modal').classList.remove('on')}
