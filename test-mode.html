@@ -893,7 +893,7 @@ const ACH=[
  ['y2','開業一週年','經營滿 1 年',()=>S.year>=2,[40,3000]],
  ['y5','五年老店','經營滿 5 年',()=>S.year>=6,[300,40000]],
  ['st6','大家庭','同時擁有 6 名員工',()=>S.staff.length>=6,[60,5000]],
- ['deco','室內設計師','換上木以外的地板和牆身',()=>!['concrete','wood'].includes(S.floor)&&!['shabby','wood'].includes(S.wall),[30,3000]],
+ ['deco','室內設計師','換上木以外的地板和牆身',()=>(!['concrete','wood'].includes(S.floor)||Object.values(S.cells||{}).some(f=>!['concrete','wood'].includes(f)))&&!['shabby','wood'].includes(S.wall),[30,3000]],
  ['all','全餐牌','解鎖所有壽司',()=>DISH.every(d=>S.dl[d.k]),[400,30000]],
  ['fr1','第一間分店','首次開設連鎖分店',()=>S.fr>=1,[500,50000]],
 ];
@@ -1739,7 +1739,7 @@ const auraTxt=it=>{const d=ITEM[it.k],a=AURA[it.k];if(d.seats||isTb(it.k))return
  if(d.fac==='toilet'&&!d.ap)return T('變髒後，周圍八格的座位：氣氛 -3','When dirty, seats within 8 squares: mood -3');
  const m=decorAp({k:it.k,l:it.l||1})+nearMood(it),p=d.tip?Math.round(d.tip*(1+.2*((it.l||1)-1))*100):0;
  return T('周圍八格的座位：氣氛 ','Seats within 8 squares: mood ')+sg(m)+(p?T(`、客人多付 ${p}%`,`, guests pay +${p}%`):'')};
-const decoAp=()=>FLOORS[S.floor].ap+WALLS[S.wall].ap+SH().ap;
+const decoAp=()=>floorAp()+WALLS[S.wall].ap+SH().ap;
 const decorAp=i=>(ITEM[i.k].ap||0)*(1+.5*(i.l-1));
 // right-wall decor (y=0) counts as standing at the first dining row
 const effP=o=>ITEM[o.k].wall&&o.y===0?{x:o.x,y:2}:o;
@@ -1867,7 +1867,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/23 10:16';
+const GAMEV='v238',BUILD='12/23 10:19';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4268,6 +4268,12 @@ function wallPaint(g,st,len,dark){
  if(dark){g.fillStyle='rgba(0,0,0,.14)';g.fillRect(0,0,len,WALL)}
 }
 function tilePath(g,x,y,i=0){const a=P(x+i,y+i),b=P(x+1-i,y+i),c=P(x+1-i,y+1-i),d=P(x+i,y+1-i);g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.lineTo(c.x,c.y);g.lineTo(d.x,d.y);g.closePath()}
+// each square can have its own floor: S.cells holds the ones that differ from the base floor S.floor
+let paintF=null;
+const floorAt=(x,y)=>(S.cells&&S.cells[x+','+y])||S.floor;
+function floorAll(k){S.floor=k;S.cells={}}
+function floorAp(){const C=COLS(),R=ROWS();let a=0;for(let y=0;y<R;y++)for(let x=0;x<C;x++)a+=FLOORS[floorAt(x,y)].ap;return Math.round(a/(C*R)*10)/10}
+function paintCell(x,y){if(x<0||y<0||x>=COLS()||y>=ROWS())return;S.cells=S.cells||{};const k=x+','+y;if(floorAt(x,y)===paintF||paintF===S.floor)delete S.cells[k];else S.cells[k]=paintF;save();render()}
 function floorTile(g,x,y,st){
  const n=hash(x,y);
  if(st==='kitchen'){tilePath(g,x,y);g.fillStyle=S.shop?((x+y)%2?'#e9eef0':'#d8dfe3'):((x+y)%2?'#a8a39a':'#9c978d');g.fill();g.strokeStyle='rgba(0,0,0,.12)';g.lineWidth=1;g.stroke();return}
@@ -4305,7 +4311,7 @@ function buildBg(){
   poly(g,[L(-t,-t,WALL),L(0,0,WALL),L(0,rows,WALL),L(-t,rows,WALL)],cap,1);
   poly(g,[L(-t,rows,0),L(0,rows,0),L(0,rows,WALL),L(-t,rows,WALL)],shade(cap,-.15),1);
   poly(g,[L(cols,-t,0),L(cols,0,0),L(cols,0,WALL),L(cols,-t,WALL)],shade(cap,-.25),1)}
- for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)floorTile(g,x,y,S.floor);
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)floorTile(g,x,y,floorAt(x,y));
  const d=P(DOOR().x+.5,DOOR().y+.5);[[-8,4,9],[8,-2,8],[0,-8,7]].forEach(s=>ell(g,d.x+s[0],d.y+s[1],s[2],s[2]*.5,lv?'#b9b3a6':'#7d786f',1));
  if(lv>=1)for(let lx=1.5;lx<cols;lx+=3.5){const q=P(lx,2+DEP()/2),p=g.createRadialGradient(q.x,q.y,4,q.x,q.y,100);p.addColorStop(0,'rgba(255,230,170,.18)');p.addColorStop(1,'rgba(255,230,170,0)');g.fillStyle=p;g.fillRect(q.x-110,q.y-60,220,120)}
  {const im=g.getImageData(0,0,c.width,c.height),a=im.data;for(let i=0;i<a.length;i+=4){a[i+3]=a[i+3]>110?255:0;a[i]=Math.min(255,Math.round(a[i]/14)*14);a[i+1]=Math.min(255,Math.round(a[i+1]/14)*14);a[i+2]=Math.min(255,Math.round(a[i+2]/14)*14)}g.putImageData(im,0,0)}
@@ -4319,7 +4325,7 @@ function doorMat(g){const D=DOOR(),end=(D.s?COLS()-D.x:ROWS()-D.y)+.3,v0=.1,v1=e
   let c=e<.07?'#33201a':e<.13?'#8f7a56':e<.18?'#55291f':'#6b332a';
   if(e>=.18)for(let k=1;k<=3;k++)if(Math.abs(u-um)/.17+Math.abs(v-v0-(v1-v0)*k/4)/.1<1)c='#8f7a56';
   g.fillStyle=c;g.fillRect(px,py,2,2)}}
-const bgKey=()=>S.floor+S.wall+S.shop+'/'+(S.ext||0)+'/'+DOOR().x+','+DOOR().y;
+const bgKey=()=>S.floor+JSON.stringify(S.cells||{})+S.wall+S.shop+'/'+(S.ext||0)+'/'+DOOR().x+','+DOOR().y;
 // ---- the street around the shop (cached like the room background) ----
 let streetC=null,LG=null;
 // 0 = full day, 1 = full night; each game day: day, dusk, night, dawn
@@ -4706,7 +4712,7 @@ const stoPiles=()=>{const m=new Map();for(const e of S.store||[]){const id=e.k+'
 // the kitchen always keeps one counter, and one for every chef
 function kcNeeded(it,sell){if(BK(it.k)!=='kcounter'||(kCounters().length>1&&roleCount('chef')<=kCounters().length-1))return false;
  modal(`<h2>${sell?T('不能賣出','Cannot sell'):T('不能放入倉庫','Cannot store')}</h2><p>${kCounters().length<=1?T('廚房最少要有一張廚師枱，否則沒有人可以製作壽司。','The kitchen needs at least one chef counter, or nobody can make sushi.'):T('每位廚師都需要一張廚師枱。請先在「員工」把一位廚師轉職，才可以移走這張枱。','Every chef needs a counter. Move a chef to another role in "Staff" first, then remove it.')}</p>`);return true}
-function styleList(set,own,cur,a){let s='';for(const k in set){const f=set[k],ok=S.shop>=f.ms;s+=`<div class="row ${ok?'':'lock'}">${icon(a==='F'?'floor':'wall',k)}<div><div class="nm">${NM(f)}</div><div class="ds">${ok?T('氣氛 +','Mood +')+f.ap:`<span class="unl">🔒 ${stgLock(f.ms)}</span>`}</div></div>${cur===k?`<span class="done">${T('使用中','In use')}</span>`:own[k]?btn('use'+a,T('使用','Use'),null,`data-k="${k}"`,'alt'):ok?btn('buy'+a,'¥'+fmt(f.cost),f.cost,`data-k="${k}"`):''}</div>`}return s}
+function styleList(set,own,cur,a){let s='';for(const k in set){const f=set[k],ok=S.shop>=f.ms;s+=`<div class="row ${ok?'':'lock'}">${icon(a==='F'?'floor':'wall',k)}<div><div class="nm">${NM(f)}</div><div class="ds">${ok?T('氣氛 +','Mood +')+f.ap:`<span class="unl">🔒 ${stgLock(f.ms)}</span>`}</div></div>${own[k]&&a==='F'?`<div class="acts" style="margin:0;flex-direction:column">${btn('paintF',T('逐格鋪','By square'),null,`data-k="${k}"`,'alt')}${cur===k&&!Object.keys(S.cells||{}).length?`<span class="done">${T('使用中','In use')}</span>`:btn('useF',T('全部鋪上','Whole floor'),null,`data-k="${k}"`)}</div>`:cur===k?`<span class="done">${T('使用中','In use')}</span>`:own[k]?btn('use'+a,T('使用','Use'),null,`data-k="${k}"`,'alt'):ok?btn('buy'+a,'¥'+fmt(f.cost),f.cost,`data-k="${k}"`):''}</div>`}return s}
 const stoBtns=()=>stoPiles().map(p=>{const full=kLim(p.k)&&kCount(p.k)>=kitMax();return`<button class="stoi" data-act="stoOut" data-k="${p.k}" data-l="${p.l}" ${full?'disabled':''}>${icon('item',p.k)}${p.n>1?`<b>x${p.n}</b>`:''}<span>${NM(ITEM[p.k])}</span><small>${full?T('店內已達上限','At limit'):'Lv'+p.l}</small></button>`}).join('');
 function layIn(){if(layM)return;sel=null;moving=null;placing=null;takeOut=null;doorSel=false;doorMove=false;ghost=null;hover=null;
  layM={items:S.items.slice(),pos:S.items.map(i=>[i,i.x,i.y,i.r]),store:(S.store||[]).slice(),door:[S.doorSide,S.doorX,S.doorY]};
@@ -4876,6 +4882,7 @@ const ACT_I={rot:actI('<path d="M19 12a7 7 0 1 1-2.6-5.4" fill="none" stroke="#2
  stoIn:actI('<path d="M3 9h18v12H3z" fill="#c9975c" stroke="#111" stroke-width="1.6"/><path d="M2 5h20v4H2z" fill="#a8743f" stroke="#111" stroke-width="1.6"/><path d="M9 12h6v3H9z" fill="#fff8e8" stroke="#111" stroke-width="1.4"/>'),
  sell:actI('<path d="M3 3h9l9 9-9 9-9-9z" fill="#e0554a" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8" cy="8" r="2" fill="#fff" stroke="#111" stroke-width="1"/>'),
  desel:actI('<path d="M3 13l6 6L21 6" fill="none" stroke="#111" stroke-width="6"/><path d="M3 13l6 6L21 6" fill="none" stroke="#43c463" stroke-width="3"/>')};
+ACT_I.paintEnd=ACT_I.desel;
 Object.assign(ACT_I,{rotM:ACT_I.rot,doorM:ACT_I.mv,doorR:ACT_I.rot,doorX:ACT_I.desel});
 const btn=(act,label,cost,extra='',cls='')=>`<button class="btn ${cls}" data-act="${act}" ${extra} ${cost!=null?`data-cost="${cost}"`:''}>${ACT_I[act]||''}${label}</button>`;
 let paneH='',barH='';
@@ -4887,7 +4894,8 @@ function render(){
  $('#shopname').textContent=shopN()+' ✎';{const n=S.comp&&S.comp.star;if(n)$('#shopname').insertAdjacentHTML('beforeend',' '+(n<4?redStar(18).repeat(n):redStar(18)+'×'+n))}
  const R=T('轉向','Turn'),X=T('取消','Cancel'),need=s=>`<span class="unl">🔒 ${stgLock(SHOP.indexOf(s))}</span>`;
  let card='';
- if(doorMove)card+=`<div class="card"><div class="nm">${T('移動門口','Move the door')}</div><div class="ds">${T('點擊淺綠色的格子，客人會由新門口出入。紅色格子有傢俬，或者會封住通道。','Tap a light green square and guests will use the new door. Red squares have furniture on them or would cut off the way.')}</div>${doorMsg?`<div class="ds" style="color:#e0322a;font-weight:900">${doorMsg}</div>`:''}<div class="acts"><button class="x xcl" data-act="doorX" aria-label="${T('關閉','Close')}">${XSVG}</button></div></div>`;
+ if(paintF)card+=`<div class="card"><div class="nm">${T(`逐格鋪：${FLOORS[paintF].n}`,`Laying: ${FLOORS[paintF].e}`)}</div><div class="ds">${T('點擊格子鋪上，再點一次拆回。','Tap a square to lay it; tap again to take it up.')}</div><div class="acts">${btn('paintAll',T('全部鋪上','Whole floor'),null,'','alt')}${btn('paintEnd',T('完成','Done'),null,'','ghost')}</div></div>`;
+ else if(doorMove)card+=`<div class="card"><div class="nm">${T('移動門口','Move the door')}</div><div class="ds">${T('點擊淺綠色的格子，客人會由新門口出入。紅色格子有傢俬，或者會封住通道。','Tap a light green square and guests will use the new door. Red squares have furniture on them or would cut off the way.')}</div>${doorMsg?`<div class="ds" style="color:#e0322a;font-weight:900">${doorMsg}</div>`:''}<div class="acts"><button class="x xcl" data-act="doorX" aria-label="${T('關閉','Close')}">${XSVG}</button></div></div>`;
  else if(doorSel)card+=`<div class="card"><div class="nm">${T('門口','Door')}</div><div class="ds">${T('客人由這裏出入。','Guests come and go here.')}</div><div class="acts">${btn('doorM',T('移位','Move'),null,'','alt')}${btn('doorR',T('旋轉到另一邊','Turn to other side'),null,'','alt')}${btn('doorX',T('完成','Done'),null,'','ghost')}</div></div>`;
  if(moving)card+=`<div class="card">${ROTATES[moving.k]&&!isKC(moving.k)?`<canvas class="rpv" width="96" height="96" data-item="${moving.k}" data-r="${rot(moving)}"></canvas>`:''}<div class="nm">${T('搬移中：','Moving: ')}${NM(ITEM[moving.k])}</div><div class="ds">${isKC(moving.k)?KCTIP():T('點擊淺綠色的格子選擇新位置。紅色格子要留空，讓人走路。','Tap a light green square. Red squares must stay clear so people can walk.')}</div>${placeMsg?`<div class="ds" style="color:#e0322a;font-weight:900">${placeMsg}</div>`:''}<div class="acts">${isKC(moving.k)?btn('put',T('放在這裏','Put here'),null,ghost&&canPlace(ghost.x,ghost.y,moving)?'':'disabled')+btn('rotM',R,null,'','alt'):ROTATES[moving.k]?btn('rotM',R):''}${btn('stoIn',T('放入倉庫','Store'),null,'','alt')}<button class="x xcl" data-act="cancel" aria-label="${T('關閉','Close')}">${XSVG}</button></div></div>`;
  else if(sel){const d=ITEM[sel.k],b=!layM&&busy(sel),bz=T('有客人正在使用','Occupied'),blk=needsWay(sel)&&!itemOK(sel);
@@ -5889,8 +5897,11 @@ const onAct=e=>{
  if(a==='mv'&&sel&&(layM||!busy(sel))){moving=sel;sel=null;placing=null;placeMsg='';ghost=null;if(isKC(moving.k)){placeRot=rot(moving);ghost={x:moving.x,y:moving.y};ghostCheck()}}
  if(a==='sell'){if(kcNeeded(sel,1))return;
   S.money+=ITEM[sel.k].cost/2;S.items=S.items.filter(i=>i!==sel);sel=null;syncStaff()}
- if(a==='buyF'&&S.money>=FLOORS[k].cost){S.money-=FLOORS[k].cost;S.ownF[k]=1;S.floor=k;log(T(`換上新地板：${FLOORS[k].n}`,`New floor: ${FLOORS[k].e}`))}
- if(a==='useF')S.floor=k;
+ if(a==='buyF'&&S.money>=FLOORS[k].cost){S.money-=FLOORS[k].cost;S.ownF[k]=1;paintF=k;sel=null;sheet(false);log(T(`買入新地板：${FLOORS[k].n}`,`New floor bought: ${FLOORS[k].e}`))}
+ if(a==='useF'){floorAll(k);paintF=null}
+ if(a==='paintF'){paintF=k;sel=null;sheet(false)}
+ if(a==='paintAll'){floorAll(paintF);paintF=null}
+ if(a==='paintEnd')paintF=null;
  if(a==='buyW'&&S.money>=WALLS[k].cost){S.money-=WALLS[k].cost;S.ownW[k]=1;S.wall=k;log(T(`換上新牆身：${WALLS[k].n}`,`New walls: ${WALLS[k].e}`))}
  if(a==='useW')S.wall=k;
  if(a==='dish'){const d=DISH.find(d=>d.k===k),c=dishCost(d,S.dl[k]);if(S.dl[k]<DMAX&&S.money>=c){S.money-=c;S.dl[k]++;dishFx(b,d,S.dl[k]);if(S.dl[k]===10||S.dl[k]===20)log(T(`${d.n} 到 Lv${S.dl[k]}，售價 ${mile(S.dl[k])} 倍！`,`${d.e} hit Lv${S.dl[k]}: price x${mile(S.dl[k])}!`))}}
@@ -5940,7 +5951,7 @@ const onAct=e=>{
  save();render();
 };
 $('#pane').addEventListener('click',onAct);$('#placeBar').addEventListener('click',onAct);
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{const open=$('#sheet').classList.contains('on');if(open&&tab===b.dataset.t){sheet(false);return}tab=b.dataset.t;sel=null;sheet(true);$('#pane').scrollTop=0});
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{const open=$('#sheet').classList.contains('on');if(open&&tab===b.dataset.t){sheet(false);return}tab=b.dataset.t;sel=null;paintF=null;sheet(true);$('#pane').scrollTop=0});
 $('#sheetX').onclick=()=>sheet(false);
 $('#shopname').onclick=()=>renameShop();
 if(S.speed>1)S.speed=1;
@@ -5965,6 +5976,7 @@ function pieceAt(p){const wh=wallHit(p.x,p.y),w=wh&&wallAt(wh.x,wh.y);for(const 
 function holdStart(p){unhold();if(placing||moving||doorMove||(S.tut!==99&&!S.gOn))return;const hit=pieceAt(p);if(!hit)return;const{it,t,wh}=hit;
  holdT=setTimeout(()=>{holdT=0;if(!drag||drag.moved||!S.items.includes(it))return;
   const say=(txt,col)=>floats.push({x:it.x+.5,y:it.y+.5,z:44,txt,col,t:1.8});
+  if(paintF)return;
   if(!layM&&busy(it)){say(T('有客人坐着，暫時不能移動','Someone is sitting there'),'#ff8f80');drag=null;return}
   say(T('拿起了，拖去新位置','Picked up: drag it'),'#ffd75a');
   const wall=!!ITEM[it.k].wall;const tb=onTable(it.k),f=DV4[rot(it)%4];lift={it,tb,dx:wall||tb?0:it.x-t.x,dy:wall||tb?0:it.y-t.y,from:tb?t.x+','+t.y:it.x+','+it.y,went:false};
@@ -5991,7 +6003,7 @@ cv.addEventListener('pointermove',e=>{const p=local(e);
  hover=tileAt(p.x,p.y);wallHover=wallHit(p.x,p.y)});
 function endPtr(e){const p=local(e);ptrs.delete(e.pointerId);cv.classList.remove('drag');unhold();
  if(lift){if(e.type==='pointerup')liftDrop(p);else liftCancel();drag=null;if(ptrs.size<2)pinch=null;return}
- if(drag&&!drag.moved&&e.type==='pointerup'&&!placing&&!moving&&!doorMove){let m=null;for(const d of [-10,0,14,28,42,56,70,84]){const t=tileAt(p.x,p.y+d*cam.z),it=itemAt(t.x,t.y);if(it&&(it.dirty||it.leak)){m=it;break}}if(m){cleanMess(m);ptrs.delete(e.pointerId);drag=null;if(ptrs.size<2)pinch=null;return}}
+ if(drag&&!drag.moved&&e.type==='pointerup'&&!placing&&!moving&&!doorMove&&!paintF){let m=null;for(const d of [-10,0,14,28,42,56,70,84]){const t=tileAt(p.x,p.y+d*cam.z),it=itemAt(t.x,t.y);if(it&&(it.dirty||it.leak)){m=it;break}}if(m){cleanMess(m);ptrs.delete(e.pointerId);drag=null;if(ptrs.size<2)pinch=null;return}}
  if(drag&&!drag.moved&&e.type==='pointerup')clickAt(tileAt(p.x,p.y),wallHit(p.x,p.y));
  if(ptrs.size<2)pinch=null;drag=null}
 cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
@@ -6051,6 +6063,7 @@ function putNew(p){const d=ITEM[placing];const q=seatKind(placing)?seatAt(p,null
 let turnLast=0;// 1 right after a piece is put down: "Turn" then turns that piece, until the next tap on the shop
 function clickAt(p,wh){
  hover=p;wallHover=wh||null;turnLast=0;
+ if(paintF){paintCell(p.x,p.y);return}
  if(doorMove){if(doorOk(p.x,p.y)){setDoor(p.x,p.y);reroute();doorMove=false;doorSel=false;doorMsg='';save();render()}else doorSay(p.x,p.y);return}
  // the player can pick up food scraps by tapping them
  if(!placing&&!moving){const it=itemAt(p.x,p.y);if(it&&(it.dirty||it.leak)){cleanMess(it);return}}
@@ -6234,7 +6247,8 @@ function testAct(k){const closeP=()=>$('#modal').classList.remove('on');let msg=
 if(TEST){const b=document.createElement('button');b.className='ib';b.id='ztest';b.textContent=T('測試','Test');$('#zset').after(b);b.onclick=testPanel;
  document.addEventListener('click',e=>{const t=e.target.closest('[data-tst]');if(t)testAct(t.dataset.tst)});log(T('測試模式・更新 '+BUILD,'Test mode, updated '+BUILD))}
 function frame(now){
- requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;clock+=dt;if(S.speed)carT+=dt;S.saved=Date.now();if(document.querySelector('.cpg'))return;// the shop waits while the contest is told
+ requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;clock+=dt;carT+=dt;// the street stays alive while the shop is paused
+S.saved=Date.now();if(document.querySelector('.cpg'))return;// the shop waits while the contest is told
  let rem=S.sname&&!layM&&!window.csHold&&!(ivRun&&['q','ask','asknone'].includes(ivRun.ph))?dt*S.speed:0;while(rem>0){const s=Math.min(rem,.05);step(s);rem-=s}
  fameClamp();draw();hud();if(dirty)render();
 }
