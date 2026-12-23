@@ -1925,7 +1925,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/23 22:51';
+const GAMEV='v238',BUILD='12/23 22:57';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3900,7 +3900,7 @@ function seatedFront(c){return !!c.seat}
 const CHEF_HAND={1:[[12.8,-26.1],[13.9,-26.1],[13.9,-24.1],[13.9,-24.1],[13.9,-25.1],[13.9,-26.1],[13.9,-26.1],[12.9,-26.1],[12.9,-24.1]],3:[[14.9,-27.7],[15.2,-29.2],[13.8,-34.7],[11.7,-35.9],[11.5,-34.6],[12.5,-35.8],[13.5,-34],[13.8,-31.5],[13.7,-28.5]],5:[[-15.9,-27.7],[-16.2,-29.2],[-14.8,-34.7],[-12.7,-35.9],[-12.5,-34.6],[-13.5,-35.8],[-14.5,-34],[-14.8,-31.5],[-14.7,-28.5]],7:[[-13.8,-26.1],[-14.9,-26.1],[-14.9,-24.1],[-14.9,-24.1],[-14.9,-25.1],[-14.9,-26.1],[-14.9,-26.1],[-13.9,-26.1],[-13.9,-24.1]]};
 const LEO_SIT={1:[52,81],7:[48,81],5:[48,80],3:[52,80]},LEO_ANC={1:[51.5,79],7:[48.5,79],5:[41.4,71],3:[42.8,71]},LEO_STAND={1:0,7:0,5:7,3:7};const CHEF_ANC={1:[44,74],7:[43,74],5:[41,74],3:[42,74]},CHEF_STAND={1:6,7:6,3:7,5:7},CHEF_ANC2={1:[50,80],7:[50,80],5:[49,80],3:[50,80]};// feet anchor, and the walking frame with the legs together used for standing
 // Bonnie, a hireable chef with her own art (108px frames): walking, making rice, carrying with the upper body held still, and slicing
-const BON_ANC={1:[54,86],7:[54,86],5:[53,86],3:[55,86]},BON_HAND={1:[6,-24],7:[-6,-24],5:[-17,-26],3:[16,-26]};
+const BON_ANC={1:[54,86],7:[54,86],5:[53,86],3:[55,86]},BON_HAND={1:[6,-29],7:[-6,-29],5:[-17,-30],3:[17,-30]};
 function artSpr(o,k,sx,sy,hold,K,wd){const n=8,f=o.moving?Math.floor(wd/(WALK_PX/n))%n:0,i=Math.floor(clock*10)%9,nm=!o.moving&&o.cook!=null?(o.cook>=.5?'make_':'slice_')+K+'_'+i:o.moving&&hold?'hold_'+K+'_'+f:o.moving?'chefwalk_'+K+'_'+f:'make_'+K+'_0',t=spr(o.art+'_'+nm,BON_ANC[K]);
  ell(gx,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(gx,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');
  if(k){if(o.moving&&hold){k._hx=sx+BON_HAND[K][0];k._hy=sy+BON_HAND[K][1]}if(!o.moving&&o.cook!=null&&o.cook<.5){const h=CHEF_SH[K][0];k._kx=sx+h[0];k._ky=sy+h[1]}k._sl=!o.moving&&o.cook!=null?{t,K,x:Math.round(sx),y:Math.round(sy)}:null}
