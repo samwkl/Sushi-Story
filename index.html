@@ -323,6 +323,35 @@ tr.me td{font-weight:900;color:var(--salmon)}
 .rcatb,.stoi,.htoc button,.cat{color:#111!important}.rcatb.on,.stoi.on,.cat.on{background:#ffd37a!important;color:#111!important}
 .cats{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px!important}.cats .cat{width:100%;min-height:44px;padding:8px 4px!important;font-size:15px!important;text-align:center}
 .spkm+h2{margin-top:10px!important}
+.aw-hero{position:relative;overflow:hidden;text-align:center;color:#fff3d6;padding:26px 30px 16px;margin:4px 0 12px;border:3px solid #1c1208;box-shadow:5px 5px 0 #1c1208;background:radial-gradient(ellipse at 50% 42%,#b03a2c 0,#7c1d18 55%,#4a0d0c 100%)}
+.aw-hero::before,.aw-hero::after{content:'';position:absolute;top:0;bottom:0;width:22px;background:repeating-linear-gradient(90deg,#c8382a 0 4px,#8e1f18 4px 8px,#611210 8px 11px);border-right:2px solid #1c1208}
+.aw-hero::before{left:0}.aw-hero::after{right:0;transform:scaleX(-1)}
+.aw-hero em{position:absolute;top:-8px;width:5px;height:8px;animation:awFall linear infinite;pointer-events:none}
+@keyframes awFall{from{transform:translateY(0) rotate(0)}to{transform:translateY(330px) rotate(300deg)}}
+.aw-kick{font-size:12px;letter-spacing:.14em;opacity:.85}
+.aw-title{font-family:"Noto Serif TC","Songti TC",serif;font-size:31px;font-weight:900;letter-spacing:.12em;color:#ffe58a;text-shadow:2px 2px 0 #1c1208;line-height:1.3}
+.aw-mid{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin:8px 0 6px}.aw-cup{width:104px;height:98px}.aw-leaf{width:40px;height:72px}
+.aw-shop{display:inline-block;background:#f7ead0;color:#1c1208;border:2px solid #1c1208;padding:2px 18px;font-weight:700}
+.aw-count{margin-top:8px;font-size:14px}.aw-count b{font-size:20px;margin-left:4px}
+.aw-stars{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:8px auto 0;max-width:260px}
+.aw-stars i{display:flex;flex-direction:column;align-items:center;font-style:normal;font-size:11px;--o:#c98d6c;--f:#4a100e}.aw-stars u{display:grid;place-items:center;width:32px;height:31px;background:var(--o);clip-path:polygon(50% 0,63% 34%,100% 37%,71% 61%,81% 98%,50% 77%,19% 98%,29% 61%,0 37%,37% 34%)}.aw-stars u u{width:24px;height:23px;background:var(--f)}
+.aw-stars i.on{--o:#ffe58a;--f:#ff3b2e}.aw-stars i.nx{--o:#ffe58a;--f:#a8392c}.aw-stars i.nx small{color:#ffe58a;font-weight:700}
+.aw-road{display:grid;grid-template-columns:repeat(3,1fr);margin:6px 0 10px;text-align:center;font-size:13px;color:#111}
+.aw-road div{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px}
+.aw-road div+div::before{content:'';position:absolute;top:15px;right:calc(50% + 18px);width:calc(100% - 36px);border-top:3px dotted #7c1d18}
+.aw-road i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:2px solid #1c1208;background:#fff;font-style:normal;font-weight:700}
+.aw-road .now i{background:#b8321f;color:#fff;box-shadow:0 0 0 4px #e9b9a8}.aw-road .now{font-weight:700}.aw-road .past i{background:#2a7a35;color:#fff}
+.aw-next{text-align:center;color:#7c1d18;font-weight:700;margin:0 0 10px}
+.aw-card{border:3px double #7c1d18;background:#fffaf0;color:#111;padding:0 10px 6px;margin:18px 0 12px}
+.aw-rib{width:fit-content;margin:-13px auto 4px;background:#7c1d18;color:#ffe9b0;border:2px solid #1c1208;padding:2px 20px;font-weight:700;letter-spacing:.08em}.aw-rib span{margin-left:6px}
+.aw-row{display:grid;grid-template-columns:26px minmax(0,1fr) 44px;gap:8px;align-items:center;padding:9px 0;border-bottom:1px dashed #0004}.aw-row:last-child,.aw-log:last-child{border-bottom:0}.aw-row>svg,.aw-row>img,.aw-row>canvas{width:26px;height:26px}
+.aw-l{display:flex;justify-content:space-between;gap:8px;font-size:14px}.aw-l b{color:#b8321f;white-space:nowrap}.aw-row.ok .aw-l b{color:#2a7a35}
+.aw-bar{height:9px;border:2px solid #1c1208;background:#fff;margin-top:3px}.aw-bar u{display:block;height:100%;background:#d6402c}.aw-row.ok .aw-bar u{background:#2a7a35}.aw-row small{display:block;font-size:11px;color:#6a5640;margin-top:2px}
+.aw-seal:not(:empty){width:40px;height:40px;border-radius:50%;border:2px solid #b8321f;outline:1px solid #b8321f;outline-offset:-5px;color:#b8321f;display:grid;place-items:center;font-size:11px;font-weight:700;transform:rotate(-12deg)}
+.aw-btn{display:block;width:100%;min-height:52px;margin:10px 0;font:inherit;font-weight:700;font-size:16px;letter-spacing:.06em;cursor:pointer;background:#b8321f;color:#fff3d6;border:3px solid #1c1208;box-shadow:4px 4px 0 #1c1208}.aw-btn:active{transform:translate(3px,3px);box-shadow:none}.aw-btn:disabled{background:#d9cbb0;color:#5a4a36;box-shadow:none;cursor:default}
+.aw-big{text-align:center;font-size:20px;font-weight:700;color:#7c1d18;margin:8px 0}.aw-note{text-align:center;font-size:13px;margin:0 0 6px}
+.aw-log{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed #0004}.aw-log span{flex:1}.aw-log i{width:28px;height:28px;border-radius:50%;border:2px solid #1c1208;display:grid;place-items:center;font-style:normal;font-weight:700;background:#e8e0d0}.aw-log i.m1{background:#f2b928}.aw-log i.m2{background:#cfd4da}.aw-log i.m3{background:#d79a63}
+@media(prefers-reduced-motion:reduce){.aw-hero em{display:none}}
 </style>
 </head>
 <body>
@@ -1882,7 +1911,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/23 15:03';
+const GAMEV='v238',BUILD='12/23 15:07';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3499,17 +3528,37 @@ const qRow=q=>{const ok=qOk(q),val=q.clean?(ok?T('清潔','Clean'):T(`${q.v} 件
  return`<div class="bk">${q.ic}<span>${q.n}${q.note?`<small>${q.note}</small>`:''}</span><span class="${ok?'inc':'cost'}">${ok?'✔ ':''}${val}</span></div>`};
 const redStar=(s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 20 20" style="vertical-align:-3px" aria-hidden="true"><path d="M10 1.2l2.6 5.6 6.1.7-4.5 4.2 1.2 6.1L10 14.7l-5.4 3.1 1.2-6.1L1.3 7.5l6.1-.7z" fill="#e02b20" stroke="#111" stroke-width="1.6"/></svg>`;
 const compDiv=n=>n?T(n+' 星組','the '+n+'-star division'):T('業餘組','the amateur division');
+// the contest page is dressed as an award hall: stage with trophy, the ten stars, the road to contest day, and the two score sheets
+const awTrophy=()=>{const r=(c,x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`,K='#1c1208',G='#f2b928',L='#ffe58a',D='#b9801a';
+ let s=r(K,13,2,22,3)+r(K,12,4,24,16)+r(K,14,20,20,4)+r(K,18,24,12,3)+r(K,21,26,6,7)+r(K,16,32,16,4)+r(K,13,35,22,8)
+  +r(K,6,6,7,3)+r(K,5,8,3,10)+r(K,7,17,7,3)+r(K,35,6,7,3)+r(K,40,8,3,10)+r(K,34,17,7,3)+r(G,7,7,6,1)+r(G,35,7,6,1)+r(G,6,9,1,8)+r(G,41,9,1,8)+r(G,8,18,5,1)+r(G,35,18,5,1)
+  +r(G,14,4,20,16)+r(G,16,20,16,3)+r(G,20,23,8,3)+r(G,23,26,2,7)+r(L,16,5,4,13)+r(D,29,5,4,14)+r(L,15,3,18,1)+r(G,18,33,12,2)+r('#7a2a1c',15,37,18,5)+r(L,19,39,10,2)
+  +r('#e02b20',22,9,4,8)+r('#e02b20',19,11,10,3)+r('#e02b20',20,16,2,2)+r('#e02b20',26,16,2,2);
+ return`<svg class="aw-cup" viewBox="0 0 48 45" shape-rendering="crispEdges" aria-hidden="true">${s}</svg>`};
+const awLaurel=m=>{let s='';for(let i=0;i<7;i++){const a=(200-i*22)*Math.PI/180,x=30+Math.cos(a)*22,y=30+Math.sin(a)*24;s+=`<ellipse cx="${x}" cy="${y}" rx="7" ry="3.2" transform="rotate(${i*-22+110} ${x} ${y})" fill="${i%2?'#e8c35a':'#f7dc82'}" stroke="#1c1208" stroke-width="1"/>`}return`<svg class="aw-leaf" viewBox="0 0 34 60" aria-hidden="true"${m?' style="transform:scaleX(-1)"':''}>${s}</svg>`};
+const awStar=(k,n)=>`<i class="${k<n?'on':k===n?'nx':''}"><u><u></u></u><small>${k+1}</small></i>`;
+function awHero(n){const t=Date.now()/1000,cols=['#ffe58a','#ffffff','#ff9a86','#9fe0b0'];
+ const conf=Array.from({length:14},(_,i)=>`<em style="left:${(i*37+9)%96}%;background:${cols[i%4]};animation-duration:${7+i%4}s;animation-delay:-${((t+i*1.7)%(7+i%4)).toFixed(2)}s"></em>`).join('');
+ return`<div class="aw-hero">${conf}<div class="aw-kick">${T('全區壽司名店的最高榮譽','The highest honour for a sushi shop')}</div><div class="aw-title">${T('鮨星大賞','SUSHI STAR AWARDS')}</div>
+ <div class="aw-mid">${awLaurel()}${awTrophy()}${awLaurel(1)}</div><div class="aw-shop">${shopN()}</div><div class="aw-count">${T('本店的鮨星','Sushi Stars held')} <b>${n} / 10</b></div>
+ <div class="aw-stars">${Array.from({length:10},(_,k)=>awStar(k,n)).join('')}</div></div>`}
+const awRow=q=>{const ok=qOk(q),p=q.clean?(ok?1:0):q.yn?(q.v?1:0):Math.min(1,q.v/q.q);
+ const val=q.clean?(ok?T('清潔','Clean'):T(`${q.v} 件`,`${q.v} pcs`)):q.yn?(ok?T('清潔','Clean'):T('未清潔','Not clean')):`${q.v}${q.u||''} / ${q.q}${q.u||''}`;
+ return`<div class="aw-row ${ok?'ok':''}">${q.ic}<div><div class="aw-l"><span>${q.n}</span><b>${val}</b></div><div class="aw-bar"><u style="width:${Math.round(p*100)}%"></u></div>${q.note?`<small>${q.note}</small>`:''}</div><span class="aw-seal">${ok?T('達標','PASS'):''}</span></div>`};
+const awCard=(t,body,tag)=>`<div class="aw-card"><div class="aw-rib">${t}${tag?` <span>${tag}</span>`:''}</div>${body}</div>`;
 function compHtml(){const c=compS(),n=c.star,max=n>=10;
- let h=`<div class="card gsv"><span>${T('本店的鮨星','Sushi Stars held')}</span><b class="gbig">${redStar(22)} ${n} / 10</b><small>${max?T('你已取得全部十顆鮨星。','You hold all ten stars.'):T(`下一個目標：第 ${n+1} 顆星`,`Next: star ${n+1}`)}</small></div>`;
- if(max)return h;
- const Q=compQ(n),done=Q.filter(qOk).length,used=c.invY===S.year,ref=c.ref===n+1,btn=(a,t,on)=>`<button class="btn" data-comp="${a}" ${on?'':'disabled'} style="width:100%;margin:8px 0;min-height:46px${on?'':';opacity:.45'}">${t}</button>`;
- const sec=(t,body)=>`<div class="chart"><div class="ds"><b>${t}</b></div><div class="bkt">${body}</div></div>`;
- h+=sec(T(`參賽要求（${done}/5）`,`Entry requirements (${done}/5)`),Q.map(qRow).join(''));
- h+=sec(T('評審員到店檢查','What the assessor checks'),compV(n).map(qRow).join(''));
- if(c.day)h+=`<div class="card gsv"><span>${T('已報名','Registered for')}<br>${compDiv(n)}</span><b class="gbig">${T(`${Math.max(0,c.day-gDay())} 日後`,`in ${Math.max(0,c.day-gDay())} days`)}</b><small>${T('比賽日瑪麗會提醒你。','Mary will tell you on the day.')}</small></div>`;
- else if(ref)h+=`<div class="card gsv"><span>${T('評審員推薦信','Referral letter')}</span><b class="inc gbig">✔</b></div>`+btn('enter',T('報名參賽','Register for the contest'),true);
+ let h=awHero(n);
+ if(max)return h+awCard(T('最高榮譽','The summit'),`<p class="aw-big">${T('你已取得全部十顆鮨星。','You hold all ten stars.')}</p>`);
+ const Q=compQ(n),done=Q.filter(qOk).length,used=c.invY===S.year,ref=c.ref===n+1,step=c.day?2:ref?2:done===5?1:0;
+ const btn=(a,t,on)=>`<button class="aw-btn" data-comp="${a}" ${on?'':'disabled'}>${t}</button>`;
+ h+=`<div class="aw-road">${[T('達成要求','Qualify'),T('評審到訪','Assessor'),T('比賽日','Contest day')].map((x,i)=>`<div class="${i<step?'past':i===step?'now':''}"><i>${i<step?'✔':i+1}</i>${x}</div>`).join('')}</div>`;
+ h+=`<div class="aw-next">${T(`今次挑戰：第 ${n+1} 顆星｜${compDiv(n)}`,`Now contending: star ${n+1} · ${compDiv(n)}`)}</div>`;
+ h+=awCard(T('參賽資格','Entry requirements'),Q.map(awRow).join(''),`${done}/5`);
+ h+=awCard(T('評審員到店檢查',"The assessor's visit"),compV(n).map(awRow).join(''));
+ if(c.day)h+=awCard(T('參賽證','Contest pass'),`<p class="aw-big">${T(`${Math.max(0,c.day-gDay())} 日後舉行`,`In ${Math.max(0,c.day-gDay())} days`)}</p><p class="aw-note">${T(`已報名${compDiv(n)}。比賽日瑪麗會提醒你。`,`Registered for ${compDiv(n)}. Mary will tell you on the day.`)}</p>`);
+ else if(ref)h+=awCard(T('評審員推薦信','Referral letter'),`<p class="aw-big">${T('已獲推薦','Referred')}</p>`)+btn('enter',T('報名參賽','Register for the contest'),true);
  else h+=btn('invite',used?T('今年已評核，明年再邀請','Assessed this year. Invite again next year'):done<5?T(`達成全部要求後可邀請評審員（${done}/5）`,`Meet all requirements to invite (${done}/5)`):T('邀請評審員到店','Invite the assessor'),!used&&done===5);
- if(c.log&&c.log.length)h+=sec(T('往績','Record'),c.log.slice(-5).reverse().map(r=>`<div class="bk"><span>${T(`第 ${r.y} 年｜${compDiv(r.s)}`,`Year ${r.y} · ${compDiv(r.s)}`)}</span><span class="${r.r===1?'inc':''}">${T(`第 ${r.r} 名`,`#${r.r}`)}</span></div>`).join(''));
+ if(c.log&&c.log.length)h+=awCard(T('歷屆往績','Record'),c.log.slice(-5).reverse().map(r=>`<div class="aw-log"><i class="m${Math.min(4,r.r)}">${r.r}</i><span>${T(`第 ${r.y} 年｜${compDiv(r.s)}`,`Year ${r.y} · ${compDiv(r.s)}`)}</span><b>${T(`第 ${r.r} 名`,`#${r.r}`)}</b></div>`).join(''));
  return h}
 const judgeW=()=>({n:T('鮨星評審員','Sushi Star assessor'),l:{body:'#22222a',pants:'#151820',hair:'#888888',hs:0}});
 function compSay(w,txt,btns){modal(`${spkBlock(w)}<p class="bub">${txt}</p>`,btns||[{t:T('好的','OK')}])}
