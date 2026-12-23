@@ -1911,7 +1911,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/23 15:10';
+const GAMEV='v238',BUILD='12/23 16:36';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3545,6 +3545,8 @@ function awHero(n){const t=Date.now()/1000,cols=['#ffe58a','#ffffff','#ff9a86','
 const awRow=q=>{const ok=qOk(q),p=q.clean?(ok?1:0):q.yn?(q.v?1:0):Math.min(1,q.v/q.q);
  const val=q.clean?(ok?T('清潔','Clean'):T(`${q.v} 件`,`${q.v} pcs`)):q.yn?(ok?T('清潔','Clean'):T('未清潔','Not clean')):`${q.v}${q.u||''} / ${q.q}${q.u||''}`;
  return`<div class="aw-row ${ok?'ok':''}">${q.ic}<div><div class="aw-l"><span>${q.n}</span><b>${val}</b></div><div class="aw-bar"><u style="width:${Math.round(p*100)}%"></u></div>${q.note?`<small>${q.note}</small>`:''}</div><span class="aw-seal">${ok?T('達標','PASS'):''}</span></div>`};
+// the assessor's card lists what he looks at, with no scores, so the visit keeps its suspense
+const awItem=q=>`<div class="aw-row">${q.ic}<div><div class="aw-l"><span>${q.n}</span></div><small>${q.note}</small></div></div>`;
 const awCard=(t,body,tag)=>`<div class="aw-card"><div class="aw-rib">${t}${tag?` <span>${tag}</span>`:''}</div>${body}</div>`;
 function compHtml(){const c=compS(),n=c.star,max=n>=10;
  let h=awHero(n);
@@ -3554,7 +3556,7 @@ function compHtml(){const c=compS(),n=c.star,max=n>=10;
  h+=`<div class="aw-road">${[T('達成要求','Qualify'),T('評審到訪','Assessor'),T('比賽日','Contest day')].map((x,i)=>`<div class="${i<step?'past':i===step?'now':''}"><i>${i<step?'✔':i+1}</i>${x}</div>`).join('')}</div>`;
  h+=`<div class="aw-next">${T(`今次挑戰：第 ${n+1} 顆星｜${compDiv(n)}`,`Now contending: star ${n+1} · ${compDiv(n)}`)}</div>`;
  h+=awCard(T('參賽資格','Entry requirements'),Q.map(awRow).join(''),`${done}/5`);
- h+=awCard(T('評審員到店檢查',"The assessor's visit"),compV(n).map(awRow).join(''));
+ h+=awCard(T('評審員到店檢查',"The assessor's visit"),compV(n).map(awItem).join('')+`<p class="aw-note">${T('評審員到訪後才公佈結果','Results are given after the visit')}</p>`);
  if(c.day)h+=awCard(T('參賽證','Contest pass'),`<p class="aw-big">${T(`${Math.max(0,c.day-gDay())} 日後舉行`,`In ${Math.max(0,c.day-gDay())} days`)}</p><p class="aw-note">${T(`已報名${compDiv(n)}。比賽日瑪麗會提醒你。`,`Registered for ${compDiv(n)}. Mary will tell you on the day.`)}</p>`);
  else if(ref)h+=awCard(T('評審員推薦信','Referral letter'),`<p class="aw-big">${T('已獲推薦','Referred')}</p>`)+btn('enter',T('報名參賽','Register for the contest'),true);
  else h+=btn('invite',used?T('今年已評核，明年再邀請','Assessed this year. Invite again next year'):done<5?T(`達成全部要求後可邀請評審員（${done}/5）`,`Meet all requirements to invite (${done}/5)`):T('邀請評審員到店','Invite the assessor'),!used&&done===5);
