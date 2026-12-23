@@ -1933,7 +1933,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/23 23:49';
+const GAMEV='v238',BUILD='12/24 00:04';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3922,7 +3922,7 @@ function spr(n,fix){let s=SPR[n];if(s)return s;const im=new Image();s=SPR[n]={im
  im.onload=()=>{const w=im.width,h=im.height,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,w,h).data;let x0=w,x1=-1,y1=-1;
   for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(d[(j*w+i)*4+3]>8){if(i<x0)x0=i;if(i>x1)x1=i;if(j>y1)y1=j}
   s.cx=fix?fix[0]:(x0+x1+1)/2;s.by=fix?fix[1]:y1+1;s.foot=y1+1;
-  if(/^(char|mary|leo|staff)/.test(n)){const id=x.getImageData(0,0,w,h),a=id.data;for(let i=0;i<a.length;i+=4){if(!a[i+3])continue;const r=a[i],g=a[i+1],b=a[i+2],gr=.3*r+.59*g+.11*b;a[i]=Math.round((gr+(r-gr)*.9)*.86);a[i+1]=Math.round((gr+(g-gr)*.9)*.86);a[i+2]=Math.round((gr+(b-gr)*.9)*.86)}x.putImageData(id,0,0);s.im=c}
+  if(/^(char|mary|leo|staff|mop)/.test(n)){const id=x.getImageData(0,0,w,h),a=id.data;for(let i=0;i<a.length;i+=4){if(!a[i+3])continue;const r=a[i],g=a[i+1],b=a[i+2],gr=.3*r+.59*g+.11*b;a[i]=Math.round((gr+(r-gr)*.9)*.86);a[i+1]=Math.round((gr+(g-gr)*.9)*.86);a[i+2]=Math.round((gr+(b-gr)*.9)*.86)}x.putImageData(id,0,0);s.im=c}
   s.ok=1;if(/^(furn|ing)_/.test(n)){clearTimeout(sprT);sprT=setTimeout(paintIcons,60)}};/* shop pictures drawn before their art arrived are painted again */
  im.src='assets/sprites/'+n+'.png';return s}
 // game direction 0..3 = +x, +y, -x, -y on the grid = south-east, south-west, north-west, north-east on screen
@@ -3948,7 +3948,16 @@ function artSpr(o,k,sx,sy,hold,K,wd){const f=o.moving?Math.floor(wd/(WALK_PX/8))
  ell(gx,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(gx,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');
  if(k){if(o.moving&&hold){const h=artPlate(o.art,K);if(h){k._hx=sx+h[0];k._hy=sy+h[1]-2}}if(busy&&o.cook<.5){const h=CHEF_SH[K][0];k._kx=sx+h[0];k._ky=sy+h[1]}k._sl=busy?{t,K,x:Math.round(sx),y:Math.round(sy)}:null}
  if(!t.ok)return;gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(t.im,-54,-86);gx.restore()}
-STAFF_ART.forEach(a=>spr('staff_'+a));
+// cleaners' own drawn mop: 8 columns of 128px cells, rows walking with the mop (SE, SW, NW, NE) then mopping; feet at (64,100)
+const MF={};
+function mopFrame(a,col,row){const key=a+col+'_'+row;if(MF[key])return MF[key];const sh=spr('mop_'+a);if(!sh.ok)return{ok:0};const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.drawImage(sh.im,col*128,row*128,128,128,0,0,128,128);
+ const d=x.getImageData(0,0,128,128).data;let n=3;while(n<d.length&&d[n]<60)n+=4;return MF[key]={ok:1,im:c,none:n>=d.length}}
+// false when this person has no drawing for what they are doing, so the ordinary walk is used instead
+function mopSpr(o,k,sx,sy){const K=SPR_DIR[o.dir??1],work=!o.moving&&k&&k.work>0;let wd=0;if(o.moving&&k){const d=k._lx!=null?Math.hypot(sx-k._lx,sy-k._ly):0;if(d<80)k._wd=(k._wd||0)+d;wd=k._wd||0}
+ const col=o.moving?Math.floor(wd/(WALK_PX/8))%8:work?Math.floor(clock*10)%8:0,t=mopFrame(o.art,col,ART_ROW[K]+(o.moving?0:4));if(!t.ok||t.none)return false;
+ if(k){k._lx=sx;k._ly=sy;k._hx=null;k._sl=null}
+ ell(gx,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(gx,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(t.im,-64,-100);gx.restore();return true}
+STAFF_ART.forEach(a=>{spr('staff_'+a);spr('mop_'+a)});
 function chefSpr(o,k,sx,sy,hold){const K=SPR_DIR[o.dir??1];
  let wd=0;if(o.moving){const d=k&&k._lx!=null?Math.hypot(sx-k._lx,sy-k._ly):0;if(k){if(d<80)k._wd=(k._wd||0)+d;wd=k._wd||0}}
  if(k){k._lx=sx;k._ly=sy;k._hx=null}
@@ -3976,6 +3985,7 @@ function personW(g,sx,sy,o){
  if(o.mary&&o.kind==='cleaner'&&!o.sit){// Mary as a cleaner: mopping (112px frames, eight per direction) while she cleans, the chef walk between jobs
   if(o.key&&o.key.work>0){const K=SPR_DIR[o.dir??1],m=spr('mary_mop_'+K+'_'+Math.floor(clock*10)%8,MARY_ANC.mop[K]);ell(g,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(g,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');if(m.ok){g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(m.im,-Math.round(m.cx),-m.by);g.restore()}return}
   gx=g;return chefSpr(o,o.key,sx,sy,false)}
+ if(o.art&&o.kind==='cleaner'&&!o.sit&&!o.front){gx=g;if(mopSpr(o,o.key,sx,sy))return}
  if(o.art&&o.front){const t=staffFrame(o.art,o.kind?1:0,16);if(t.ok){g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(t.im,-54,-86);g.restore()}return}
  if((o.art||o.body==='#5f7588'||(o.mary&&o.kind&&o.kind!=='cleaner'))&&!o.sit){gx=g;return chefSpr(o,o.key,sx,sy,!!o.carry)}
  const dir=o.dir??1;
@@ -4742,9 +4752,8 @@ function draw(){
    const L=[w.o,...(w.q||[])],n=L.length-1,sd=fx<0?-1:1;if(n)ell(g,q.x+fx+sd*n*7,q.y+fy,9+n*8,4+n*.4,'#b5713d',1);
    L.forEach((o,i)=>{if(!n)pxPlate(g,q.x+fx,q.y+fy);trio(g,q.x+fx+sd*i*14,q.y+fy,o.d)});if(primeD(w.o.d))primeSpark(g,q.x+fx,q.y+fy-5,11)}
   if(tags)nameTag(g,q.x,q.y-64,sName(w.s))}});
- for(const w of cleaners)parts.push({d:w.x+w.y+.005,f:()=>{const q=P(w.x,w.y),mv=w.path.length>0,sw=Math.sin(clock*(w.work>0?14:5))*4;
+ for(const w of cleaners)parts.push({d:w.x+w.y+.005,f:()=>{const q=P(w.x,w.y),mv=w.path.length>0;
   personW(g,q.x,q.y,{key:w,...staffLook(w.s),eye:EYES[(w.s.c+1)%6],dir:w.dir,moving:mv,ph:clock*12});
-  if(!w.s.mary){line(g,[[q.x+7,q.y-24],[q.x+12+sw,q.y-1]],'#8a5a34',2.5);ell(g,q.x+12+sw,q.y,6,2.5,'#cfd6da',.8)}
   if(tags)nameTag(g,q.x,q.y-64,sName(w.s))}});
  // finished drinks wait on the counter for a waiter
  dup.filter(o=>o.it&&o.it.k==='dcounter').forEach((o,i)=>{const m=midOf(o.it),f=DV[rot(o.it)];parts.push({d:m.x+m.y+.02,f:()=>{const q=P(m.x+f[0]*.22,m.y+f[1]*.22);pxDrink(g,q.x-9+i%3*9,q.y-22,o.d,.85)}})});
@@ -6340,6 +6349,7 @@ function testPanel(){const B=(k,zh,en)=>`<button class="btn alt" data-tst="${k}"
  <h3>${T('劇情','Story')}</h3>${G([B('openStory','開局漫畫（重播）','Opening comic (replay)'),B('maryAsk','瑪麗求職（重播）','Mary asks for a job (replay)'),B('ivComic','蘿拉採訪漫畫','Lara interview comic'),B('compStory','鮨星大賽漫畫','Sushi Star contest comic'),B('lilyQuiz','莉莉漫畫問答','Lily quiz comic'),B('maryReset','瑪麗回復客人身分','Mary back to being a guest')])}
  <h3>${T('員工教學','Staff lessons')}</h3>${G([B('st_mary','1. 瑪麗加入','1. Mary joins'),B('st_radar','2. 五邊形能力圖','2. Ability pentagon'),B('st_hire','3. 招聘新員工及出價','3. Hiring and making an offer'),B('st_promo','4. 升為店長','4. Promote to manager'),B('st_drink','5. 飲品與飲品員','5. Drinks and drinks staff')])}
  <h3>${T('請員工上班','Put staff to work')}</h3>${G(staffPool().filter(p=>p.art).map(p=>B('hire_'+p.art,'請'+p.n+'上班','Hire '+p.e)).concat(B('hireClear','清走測試員工','Remove test staff')))}
+ <h3>${T('請員工做清潔','Put staff to clean')}</h3>${G(staffPool().filter(p=>p.art).map(p=>B('cln_'+p.art,'請'+p.n+'清潔','Cleaner: '+p.e)))}
  <h3>${T('熟客','Regulars')}</h3>${G([B('reg','熟客到店','A regular visits'),B('regU','解鎖一位熟客','Unlock one regular'),B('regAll','解鎖全部熟客','Unlock all regulars'),B('regReset','重設熟客圖鑑','Reset regulars book')])}
  <h3>${T('員工心情','Staff mood')}</h3>${G([B('mdHi','全員心情最好（幹勁十足）','Everyone at top mood'),B('mdMid','全員心情普通','Everyone at okay mood'),B('mdLo','全員心情最差','Everyone at worst mood'),B('poach','立即出現挖角消息','Poaching tip-off now')])}
  <h3>${T('時令與拍賣','Seasons and auction')}</h3>${G([B('mon','轉到下個月份（不結算）','Next month (no settlement)'),B('szn','查看時令表','Season chart'),B('auc','立即舉行魚市拍賣','Fish auction now'),B('limX','取消極上食材及客人流失','Clear prime lot and guest loss')])}
@@ -6361,15 +6371,16 @@ function testAct(k){const closeP=()=>$('#modal').classList.remove('on');let msg=
  if(k==='compStory'){closeP();$('#coach').classList.remove('on');sheet(false);S.tut=99;S.gOn=0;S.sname=S.sname||T('測試小店','Test shop');compComic(compResult(),0);return}
  if(k==='ivComic'){closeP();$('#coach').classList.remove('on');sheet(false);S.tut=99;S.gOn=0;S.sname=S.sname||T('測試小店','Test shop');S.ivEver=0;S.laraBlog=S.laraVisit=S.laraAsk=0;S.iv={at:gDay()};ivRun={ph:'q',t:0,ord:[]};ivIntro();return}
  if(k==='hireClear'){closeP();S.staff=S.staff.filter(s=>s.owner||s.mary);syncStaff();save();render();log(T('測試員工已清走。','Test staff removed.'));return}
- if(k.startsWith('hire_')){closeP();$('#coach').classList.remove('on');sheet(false);S.tut=99;S.gOn=0;S.sname=S.sname||T('測試小店','Test shop');S.money=Math.max(S.money,50000);S.tabs.staff=1;applyTabs();
-  const P=staffPool().find(p=>p.art===k.slice(5));if(S.shop<2){testAct('shop2');$('#modal').classList.remove('on')}
+ if(k.startsWith('hire_')||k.startsWith('cln_')){const cln=k[0]==='c';closeP();$('#coach').classList.remove('on');sheet(false);S.tut=99;S.gOn=0;S.sname=S.sname||T('測試小店','Test shop');S.money=Math.max(S.money,50000);S.tabs.staff=1;applyTabs();
+  const P=staffPool().find(p=>p.art===k.split('_')[1]);if(S.shop<2){testAct('shop2');$('#modal').classList.remove('on')}
   let s=S.staff.find(x=>x.pi===P.i);
   if(!s){const old=S.cands;let c=old.find(x=>x.pi===P.i);if(!c){S.cands=[];for(let n=0;n<400&&(!c||c.pi!==P.i);n++)c=makeCand('news');S.cands=old;c.pi=P.i;c.g=P.g;c.n=P.n}
-   c.sb=salary(c);c.rk=0;c.r='chef';S.staff.push(c);S.cands=S.cands.filter(x=>x.pi!==P.i);s=c;
+   c.sb=salary(c);c.rk=0;c.r=cln?'clean':'chef';S.staff.push(c);S.cands=S.cands.filter(x=>x.pi!==P.i);s=c;
    // a chef needs a counter; once the kitchen is full the newcomer serves instead
    for(let x=0;x<COLS()&&kCounters().length<Math.min(roleCount('chef'),kitMax());x++){if(S.items.some(i=>i.x===x&&i.y===1))continue;const it={id:S.nid++,k:'kcounter',x,y:1,l:1,r:1};S.items.push(it);if(!itemOK(it))S.items.pop()}
    if(roleCount('chef')>kCounters().length)s.r='waiter';syncStaff()}
-  S.speed=1;fitView();save();render();log(sName(s)+(s.r==='chef'?T('已經上班（廚師）。',' is now at work (chef).'):T('已經上班（侍應）。',' is now at work (waiter).')));return}
+  if(cln)s.r='clean';else if(s.r==='clean')s.r=roleCount('chef')<kCounters().length?'chef':'waiter';syncStaff();
+  S.speed=1;fitView();save();render();log(sName(s)+(s.r==='clean'?T('已經上班（清潔員）。',' is now at work (cleaner).'):s.r==='chef'?T('已經上班（廚師）。',' is now at work (chef).'):T('已經上班（侍應）。',' is now at work (waiter).')));return}
  if(k==='compYear'){compS().invY=0;save();render();return}
  if(k==='compFill'){const c=compS();closeP();c.test=1;c.invY=0;S.tabs.comp=1;applyTabs();fitView();tab='comp';sel=null;save();render();sheet(true);return}
  if(k==='compDay'){const c=compS();closeP();c.day=gDay();save();compDayCheck();return}
