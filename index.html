@@ -1873,7 +1873,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/23 11:24';
+const GAMEV='v238',BUILD='12/23 11:29';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3780,7 +3780,7 @@ const USE_SPRITES=true;
 const SEAT_SPR=true;// seated guests use the walk-to-sit frames (char_ws_*), then eating and chewing
 const SPR={};let HIDE_ST=null;
 // three more guest characters (Caitlyn, Benny, Rocky): guest look number -> sprite set and feet anchors
-const NEWC={7:{p:'char8_',w:{1:[51.5,87],7:[52.5,87],5:[52,88.5],3:[52,88.5]},e:{1:[48,84],7:[52,84],5:[50,84],3:[50,84]}},
+const NEWC={7:{p:'char8_',w:{1:[51.5,87],7:[52.5,87],5:[52,88.5],3:[52,88.5]},e:{1:[48,84],7:[52,84],5:[50,84],3:[50,84]},h:{1:[51.5,87],7:[52.5,87],5:[52,88.5],3:[52,88.5]}},
  8:{p:'char9_',w:{1:[50,79],7:[50,79],5:[49,80],3:[51,80]},e:{1:[52,80],7:[48,80],5:[46.5,78],3:[53.5,78]},h:{1:[52.5,80],7:[47.5,80],5:[46,80],3:[54,80]}},
  9:{p:'char10_',w:{1:[50.5,81.5],7:[49.5,81.5],5:[49,80.5],3:[51,80.5]},e:{1:[53,84],7:[47,84],5:[46,81],3:[54,81]},h:{1:[52,83],7:[48,83],5:[44,82],3:[56,82]}},
  10:{p:'char11_',w:{1:[49.5,79.5],7:[50.5,79.5],5:[49,80],3:[51,80]},e:{1:[46,81],7:[48,81],5:[44,79],3:[56,79]},h:{1:[51.5,80],7:[48.5,80],5:[45,80],3:[55,80]}},
