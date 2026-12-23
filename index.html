@@ -1925,7 +1925,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/23 22:41';
+const GAMEV='v238',BUILD='12/23 22:43';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -6300,6 +6300,7 @@ function testPanel(){const B=(k,zh,en)=>`<button class="btn alt" data-tst="${k}"
  <h3>${T('意外壞事','Unlucky surprises')}</h3>${G(HAPS.filter(h=>!h.g).map(h=>B('hap_'+h.k,h.t[0],h.t[1])).concat(B('hapX','清除意外的影響','Clear the effect')))}
  <h3>${T('劇情','Story')}</h3>${G([B('openStory','開局漫畫（重播）','Opening comic (replay)'),B('maryAsk','瑪麗求職（重播）','Mary asks for a job (replay)'),B('maryReset','瑪麗回復客人身分','Mary back to being a guest')])}
  <h3>${T('員工教學','Staff lessons')}</h3>${G([B('st_mary','1. 瑪麗加入','1. Mary joins'),B('st_radar','2. 五邊形能力圖','2. Ability pentagon'),B('st_hire','3. 招聘新員工及出價','3. Hiring and making an offer'),B('st_promo','4. 升為店長','4. Promote to manager'),B('st_drink','5. 飲品與飲品員','5. Drinks and drinks staff')])}
+ <h3>${T('新角色','New character')}</h3>${G([B('bonnie','請邦妮上班（廚師）','Hire Bonnie (chef)')])}
  <h3>${T('熟客','Regulars')}</h3>${G([B('reg','熟客到店','A regular visits'),B('regU','解鎖一位熟客','Unlock one regular'),B('regAll','解鎖全部熟客','Unlock all regulars'),B('regReset','重設熟客圖鑑','Reset regulars book')])}
  <h3>${T('員工心情','Staff mood')}</h3>${G([B('mdHi','全員心情最好（幹勁十足）','Everyone at top mood'),B('mdMid','全員心情普通','Everyone at okay mood'),B('mdLo','全員心情最差','Everyone at worst mood'),B('poach','立即出現挖角消息','Poaching tip-off now')])}
  <h3>${T('時令與拍賣','Seasons and auction')}</h3>${G([B('mon','轉到下個月份（不結算）','Next month (no settlement)'),B('szn','查看時令表','Season chart'),B('auc','立即舉行魚市拍賣','Fish auction now'),B('limX','取消極上食材及客人流失','Clear prime lot and guest loss')])}
@@ -6317,6 +6318,16 @@ function testAct(k){const closeP=()=>$('#modal').classList.remove('on');let msg=
   else{if(k==='st_promo'){S.staff.forEach(s=>delete s.mgr);ABK.forEach(a=>{m.ab[a]=Math.max(m.ab[a],100)});m.jn=monthsNow()-13}
    const g=G_AT[k==='st_mary'?'mary':k.slice(3)];S.fg[k==='st_mary'?'mary':k.slice(3)]=1;S.gOn=k==='st_mary'?'mary':k.slice(3);S.tut=g.a}
   save();render();tutTick();return}
+ if(k==='bonnie'){closeP();$('#coach').classList.remove('on');sheet(false);S.tut=99;S.gOn=0;S.sname=S.sname||T('測試小店','Test shop');S.money=Math.max(S.money,50000);S.tabs.staff=1;applyTabs();
+  const P=staffPool().find(p=>p.art==='bonnie');
+  if(S.shop<2){testAct('shop2');$('#modal').classList.remove('on')}
+  if(!S.staff.some(s=>s.pi===P.i)){
+   let c=S.cands.find(x=>x.pi===P.i);if(!c){const old=S.cands;S.cands=[];c=makeCand('news');S.cands=old}
+   c.sb=salary(c);c.rk=0;S.staff.push(c);S.cands=S.cands.filter(x=>x!==c)}
+  S.staff.find(s=>s.pi===P.i).r='chef';
+   for(let x=0;x<COLS()&&kCounters().length<roleCount('chef');x++){if(S.items.some(i=>i.x===x&&i.y===1))continue;const it={id:S.nid++,k:'kcounter',x,y:1,l:1,r:1};S.items.push(it);if(!itemOK(it))S.items.pop()}
+   syncStaff();
+  S.speed=1;fitView();save();render();log(T('邦妮已經上班。','Bonnie is now at work.'));return}
  if(k==='compYear'){compS().invY=0;save();render();return}
  if(k==='compFill'){const c=compS();closeP();c.test=1;c.invY=0;S.tabs.comp=1;applyTabs();fitView();tab='comp';sel=null;save();render();sheet(true);return}
  if(k==='compDay'){const c=compS();closeP();c.day=gDay();save();compDayCheck();return}
