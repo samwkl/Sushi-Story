@@ -1717,7 +1717,7 @@ const FACE_W=46,FACE_Y=14;
 function faceIc(g,cw,o,vec,cv){if(cv){const w=Math.round(cv.clientWidth*(window.devicePixelRatio||1));if(w>8){if(cv.width!==w){cv.width=cv.height=w;g=cv.getContext('2d')}cv.style.imageRendering='pixelated'}cw=cv.width}
  if(USE_SPRITES&&noArt(o)){blankIc(g,cw,cw);return}
  // every portrait shows the same FACE_W art pixels, so each head is whole and the same size
- if(USE_SPRITES&&o.art){const t=spr(o.art+'_front');if(t.ok){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,cw);g.imageSmoothingEnabled=false;g.drawImage(t.im,54-FACE_W/2,18,FACE_W,FACE_W,0,0,cw,cw);g.restore()}return}
+ if(USE_SPRITES&&o.art){const t=spr(o.art+(o.kind?'_cfront':'_front'));/* hired: in uniform, with the hat */if(t.ok){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,cw);g.imageSmoothingEnabled=false;g.drawImage(t.im,54-FACE_W/2,o.kind?12:18,FACE_W,FACE_W,0,0,cw,cw);g.restore()}return}
  // [art pixels shown, height of the middle above the feet]: closer for Scott's small head, wider for Caitlyn's sun hat
  const FV={7:[52,48],11:[42,52]}[o.ch]||[FACE_W,42],s=cw/FV[0];g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,cw);g.imageSmoothingEnabled=false;
  // the owner (Leo) and Mary have their own front-facing artwork
@@ -1925,7 +1925,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/23 22:40';
+const GAMEV='v238',BUILD='12/23 22:41';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3905,7 +3905,7 @@ function artSpr(o,k,sx,sy,hold,K,wd){const n=hold?9:8,f=o.moving?Math.floor(wd/(
  ell(gx,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(gx,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');
  if(k){if(o.moving&&hold){k._hx=sx+BON_HAND[K][0];k._hy=sy+BON_HAND[K][1]}if(!o.moving&&o.cook!=null&&o.cook<.5){const h=CHEF_SH[K][0];k._kx=sx+h[0];k._ky=sy+h[1]}k._sl=!o.moving&&o.cook!=null?{t,K,x:Math.round(sx),y:Math.round(sy)}:null}
  if(!t.ok)return;gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(t.im,-Math.round(t.cx),-t.by);gx.restore()}
-for(const k of [1,7,5,3]){for(let i=0;i<8;i++)spr('bonnie_chefwalk_'+k+'_'+i,BON_ANC[k]);for(let i=0;i<9;i++)for(const m of ['make_','hold_','slice_'])spr('bonnie_'+m+k+'_'+i,BON_ANC[k])}spr('bonnie_front');
+for(const k of [1,7,5,3]){for(let i=0;i<8;i++)spr('bonnie_chefwalk_'+k+'_'+i,BON_ANC[k]);for(let i=0;i<9;i++)for(const m of ['make_','hold_','slice_'])spr('bonnie_'+m+k+'_'+i,BON_ANC[k])}spr('bonnie_front');spr('bonnie_cfront');
 function chefSpr(o,k,sx,sy,hold){const K=SPR_DIR[o.dir??1];
  let wd=0;if(o.moving){const d=k&&k._lx!=null?Math.hypot(sx-k._lx,sy-k._ly):0;if(k){if(d<80)k._wd=(k._wd||0)+d;wd=k._wd||0}}
  if(k){k._lx=sx;k._ly=sy;k._hx=null}
@@ -3930,7 +3930,7 @@ function personW(g,sx,sy,o){
  if(o.mary&&o.kind==='cleaner'&&!o.sit){// Mary as a cleaner: mopping (112px frames, eight per direction) while she cleans, the chef walk between jobs
   if(o.key&&o.key.work>0){const K=SPR_DIR[o.dir??1],m=spr('mary_mop_'+K+'_'+Math.floor(clock*10)%8,MARY_ANC.mop[K]);ell(g,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(g,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');if(m.ok){g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(m.im,-Math.round(m.cx),-m.by);g.restore()}return}
   gx=g;return chefSpr(o,o.key,sx,sy,false)}
- if(o.art&&o.front){const t=spr(o.art+'_front');if(t.ok){g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(t.im,-54,-86);g.restore()}return}
+ if(o.art&&o.front){const t=spr(o.art+(o.kind?'_cfront':'_front'));if(t.ok){g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(t.im,-54,-86);g.restore()}return}
  if((o.art||o.body==='#5f7588'||(o.mary&&(o.kind==='chef'||o.kind==='waiter')))&&!o.sit){gx=g;return chefSpr(o,o.key,sx,sy,!!o.carry)}
  const dir=o.dir??1;
  if(o.key){if(!o.sit)o.key._sp=null;if(!(o.moving&&!o.sit)){o.key._lx=sx;o.key._ly=sy}}
