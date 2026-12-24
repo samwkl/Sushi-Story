@@ -1,6 +1,6 @@
 // Offline support. The game page is fetched from the network first, so a new version
 // shows up on the next open; the cached copy is only used when there is no connection.
-const CACHE = 'sushi-game-v75-sprites';
+const CACHE = 'sushi-game-v76-sprites';
 const SPRITES = [].concat(
   [1,7,5,3].flatMap(k => [0,1,2,3,4,5,6,7,8].map(i => 'char_make_' + k + '_' + i).concat([0,1,2,3,4,5,6,7,8].map(i => 'char_slice_' + k + '_' + i)).concat([0,1,2,3,4,5,6,7,8].map(i => 'char_hold_' + k + '_' + i)).concat(['char_ws_' + k + '_8', 'char2_ws_' + k + '_8']).concat([0,1,2,3,4,5,6,7].map(i => 'char_chefwalk_' + k + '_' + i))),
   [1,7,5,3].flatMap(k => Array.from({length: (k === 1 || k === 7) ? 11 : 9}, (_, i) => 'char_eat_' + k + '_' + i).concat(Array.from({length: 9}, (_, i) => 'char_chew_' + k + '_' + i))),
@@ -40,7 +40,7 @@ self.addEventListener('fetch', e => {
     // (GitHub Pages lets phones keep a page for up to 10 minutes, so a new version could be missed)
     e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(res => {
       const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(req, copy));
+      if (res.ok || res.type === 'opaque') caches.open(CACHE).then(c => c.put(req, copy)); // never keep a failed download
       return res;
     }).catch(() => caches.match(req).then(r => r || caches.match('index.html'))));
     return;
@@ -49,7 +49,7 @@ self.addEventListener('fetch', e => {
   // cache first for icons and fonts
   e.respondWith(caches.match(req).then(r => r || fetch(req).then(res => {
     const copy = res.clone();
-    caches.open(CACHE).then(c => c.put(req, copy));
+    if (res.ok || res.type === 'opaque') caches.open(CACHE).then(c => c.put(req, copy)); // never keep a failed download
     return res;
   })));
 });
