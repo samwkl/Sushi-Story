@@ -817,7 +817,7 @@ const dealFee=(s,d)=>Math.round(supCost(s)*d.fe);
 const supCost=s=>Math.round(s.cost*(S.mktIdx||1)*locF().fm*(S.ev&&S.ev.k==='market'?.7:1));
 const ingName=i=>EN()?ING[i][1]:ING[i][0];
 // ingredients with their own drawn picture (the rest keep the coloured dot and the older drawings)
-const ING_ART={rice:1,egg:1,nori:1,cucumber:1,salmon:1,kingfish:1,bream:1};
+const ING_ART={rice:1,egg:1,nori:1,cucumber:1,salmon:1,kingfish:1,bream:1,avocado:1,tuna:1,shrimp:1,roe:1,eel:1,uni:1,toro:1,gold:1,tofu:1,crab:1,mackerel:1,squid:1,octopus:1,scallop:1,oshinko:1,shiso:1,natto:1,prawn:1,ume:1,sardine:1,aji:1,amberjack:1,tobiko:1,surfclam:1,bonito:1,whelk:1,botan:1,arkshell:1,conger:1,herring:1,kinme:1,abalone:1};
 const ingSrc=n=>typeof SPRDATA!=='undefined'&&SPRDATA[n]||'assets/sprites/'+n+'.png';
 const ingPic=(i,big)=>ING_ART[i]?`<img class="ingi${big?' big':''}" src="${ingSrc('ing_'+i)}" alt="">`:`<i style="background:${ING[i][2]}"></i>`;
 function ingArt(g,i,x,y,s){const t=spr('ing_'+i);if(!t.ok)return false;g.save();g.imageSmoothingEnabled=false;g.drawImage(t.im,x-s/2,y-s/2,s,s);g.restore();return true}
@@ -1957,7 +1957,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/24 10:21';
+const GAMEV='v238',BUILD='12/24 10:46';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
