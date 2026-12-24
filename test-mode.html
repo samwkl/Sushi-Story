@@ -166,8 +166,8 @@ h3{margin:16px 0 4px;font-size:17px}
 .limst.bad{background:linear-gradient(135deg,#e05a48,#a8322a);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);animation:none}
 @keyframes limglow{50%{box-shadow:0 2px 6px rgba(0,0,0,.3),0 0 18px rgba(255,220,110,1)}}
 #aucFx{position:fixed;inset:0;z-index:9999;background:#000;cursor:pointer}#aucFx canvas{width:100%;height:100%;display:block}
-#aucFx .fxt{position:absolute;left:0;right:0;bottom:16%;text-align:center;color:#fff;text-shadow:0 2px 8px #000;opacity:0}
-#aucFx .fxt b{display:block;font-size:26px;letter-spacing:4px}#aucFx .fxt span{display:block;font-size:15px;margin-top:6px}#aucFx .fxt i{display:block;font-style:normal;font-size:11px;opacity:.6;margin-top:14px}
+#aucFx .fxt{position:absolute;left:18px;right:18px;bottom:14%;text-align:center;color:#111;background:#fff6e2;border:4px solid #111;box-shadow:0 0 0 4px #c4452f,0 0 0 8px #111;padding:12px 10px;opacity:0}
+#aucFx .fxt b{display:block;font-size:24px;letter-spacing:4px;color:#c4452f}#aucFx .fxt span{display:block;font-size:15px;margin-top:6px}#aucFx .fxt i{display:block;font-style:normal;font-size:11px;opacity:.6;margin-top:14px}
 
 .am .typing b{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:#8a7a68;animation:tdot 1s infinite}
 .am .typing b:nth-child(2){animation-delay:.2s}.am .typing b:nth-child(3){animation-delay:.4s}
@@ -277,6 +277,7 @@ tr.me td{font-weight:900;color:var(--salmon)}
 .sgrp{margin:12px 0 4px;font-size:14px}.sgrid{border:2px solid #111;background:#fff;color:#111}.scard{display:grid;grid-template-columns:56px minmax(0,1fr) 96px;column-gap:8px;align-content:center;align-items:center;min-height:56px;padding:0 8px 0 4px;border-bottom:1px solid #0002;line-height:1.3}.scard:last-child{border-bottom:0}.scard canvas{grid-column:1;grid-row:1/span 2;width:76px;height:76px;margin:-10px;background:none;border:0!important}.scard .nm{grid-column:2;grid-row:1;align-self:end;font-size:15px;font-weight:700}.scard .stag{grid-column:2;grid-row:2;align-self:start;font-size:12px;color:#6a5640}.scard button,.scard>.done{grid-column:3;grid-row:1/span 2;text-align:center}.scard .stag .unl{display:block;font-size:11px}.sgrid.kit .scard canvas{width:56px;height:56px;margin:0}.scard button{width:100%;min-height:0;padding:6px 4px;font-size:14px}.scard.lock canvas{opacity:.45}.scard{padding-top:4px;padding-bottom:4px}
 /* market: one card per supplier - stall picture, name and button on top, the ingredients in a full-width row below */
 .row.srow{grid-template-columns:52px minmax(0,1fr) auto;gap:8px;border:2px solid #111;box-shadow:3px 3px 0 #111;background:#fff;color:#111;padding:8px;margin:0 0 12px}.row.srow:last-child{border-bottom:2px solid #111}.row.srow>canvas{grid-column:1;grid-row:1;width:52px;height:52px}.row.srow .nm{grid-column:2;grid-row:1;line-height:1.3}.row.srow>.done,.row.srow>button{grid-column:3;grid-row:1}.row.srow>button{box-shadow:none;padding:6px 10px;min-height:0}.row.srow .ingl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;grid-column:1/-1;grid-row:2}.row.srow .ingl .ing.ingb{flex-direction:column;justify-content:flex-start;gap:0;padding:3px 2px 5px;white-space:normal;text-align:center;line-height:1.25;font-size:13px;box-shadow:none}.row.srow .ingl .ingi{width:44px;height:44px;margin:0}.row.srow .ingl .ing i{width:24px;height:24px;margin:10px 0}.row.srow .ingl .szn{margin:0;font-size:11px}.row.srow .ds,.row.srow .unl,.row.srow .dlx{grid-column:1/-1}.row.srow .ds{font-size:12px}
+.row.srow{background:linear-gradient(to bottom,var(--aw,#888) 0 70px,#fff6e2 70px);background:linear-gradient(to bottom,var(--aw,#888) 0 70px,color-mix(in srgb,var(--aw,#888) 18%,#fff) 70px)}.row.srow .nm{color:#fff;font-size:17px;text-shadow:1px 1px 0 #111,-1px 1px 0 #111,1px -1px 0 #111,-1px -1px 0 #111}.row.srow>.done{background:#fff;border:2px solid #111;border-radius:12px;padding:1px 9px;justify-self:end}.row.srow .ingl .ing.ingb{background:#fff;background:linear-gradient(to bottom,#fff 0 40%,color-mix(in srgb,var(--aw,#888) 34%,#fff));border-color:#111;border-bottom:5px solid var(--aw,#888)}
 :root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#f3e8d0;--panel:#f3e8d0;--ink:#111;--muted:#6b5a3e;--line:#111;--wood:#f3e8d0;--ink2:#111;--indigo:#c4452f;--salmon:#c4452f;--gold:#ffd37a}
 .hcard,.mbox,.sheet,.card,.ticker,.toast,.setg,.gcard,.coach,.hagt,.chart,.why,.aucbox,.sl,.cx,.lfs>div,.dlb>div{background:#f3e8d0 radial-gradient(rgba(0,0,0,.09) 1px,transparent 1.3px) 0 0/6px 6px!important;color:#111!important;border:3px solid #111!important;border-radius:0!important;box-shadow:4px 4px 0 #111!important}
 .mbox{border-top:3px solid #111!important;border-width:4px!important;box-shadow:0 6px 0 rgba(0,0,0,.45)!important}
@@ -1405,9 +1406,12 @@ function aucSkip(A){const r=A.rv[0].n;S.limL={d:gDay()+LIMD,r:[r[0],r[1]],i:A.i}
 // auctions come two to five times a year, never within a month of the last one
 function aucDue(){if(!aucLots().length)return false;if(S.aucY!==S.year){S.aucY=S.year;const n=2+Math.floor(Math.random()*4);let ms=[];for(let k=0;k<300;k++){ms=[...Array(12)].map((_,i)=>i+1).sort(()=>Math.random()-.5).slice(0,n).sort((a,b)=>a-b);if(ms.every((m,i)=>!i||m-ms[i-1]>=2))break}S.aucMs=ms}
  return (S.aucMs||[]).includes(S.month)&&monthsNow()-(S.aucM??-99)>=2}
+// turn a smooth painting into pixel art: few colour steps, with a fine checker pattern where two steps meet
+const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+function pixelate(g,w,h){const im=g.getImageData(0,0,w,h),a=im.data,S=32;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const o=(y*w+x)*4,b=(BAYER[(y&3)*4+(x&3)]/16-.5)*S*.22;for(let k=0;k<3;k++)a[o+k]=Math.round((a[o+k]+b)/S)*S}g.putImageData(im,0,0)}
 // a short scene of walking into the fish market at dawn; tap to skip
 function aucIntro(A,cb){const d=document.createElement('div');d.id='aucFx';d.innerHTML=`<canvas></canvas><div class="fxt"><b>${T('清晨・魚市場','Dawn · Fish market')}</b><span>${T(`今天的賣家：${aucN(A.co)}`,`Today's seller: ${aucN(A.co)}`)}</span><i>${T('輕按略過','Tap to skip')}</i></div>`;document.body.appendChild(d);
- const c=d.querySelector('canvas'),g=c.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;c.width=W*dpr;c.height=H*dpr;
+ const c=d.querySelector('canvas'),g=c.getContext('2d',{willReadFrequently:true}),PX=3,W=innerWidth,H=innerHeight;c.width=Math.ceil(W/PX);c.height=Math.ceil(H/PX);c.style.imageRendering='pixelated';// drawn on big square pixels
  const t0=performance.now(),DUR=10000;let done=0;const fin=()=>{if(done)return;done=1;d.remove();cb()};d.onclick=fin;
  const R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
  // scene one: the harbour at sunrise, boats coming in and the catch being unloaded
@@ -1429,7 +1433,7 @@ function aucIntro(A,cb){const d=document.createElement('div');d.id='aucFx';d.inn
   g.fillStyle='rgba(255,255,255,.06)';for(let k=0;k<3;k++){g.beginPath();g.ellipse(((k*W*.4+t*20)%(W*1.4))-W*.2,hz+H*.02,W*.35,H*.02,0,0,7);g.fill()}};
  const CAP=[[.4,3.5,T('清晨・漁港','Dawn · Harbour'),T('漁船陸續靠岸，送來今天的漁獲','Boats come in with the morning catch')],[4.4,7,T('魚市場','Fish market'),T(`今天的賣家：${aucN(A.co)}`,`Today's seller: ${aucN(A.co)}`)],[7.3,9.5,T('競投即將開始','Bidding is about to start'),T(`${aucN(A.co)}的極上${ingName(A.i)}`,`${aucN(A.co)}'s prime ${ingName(A.i)}`)]];let capI=-1;
  (function fr(now){if(done)return;const t=(now-t0)/1000;if(t*1000>=DUR){fin();return}
-  g.setTransform(dpr,0,0,dpr,0,0);
+  g.setTransform(1/PX,0,0,1/PX,0,0);
   if(t<4)harbor(t);else{const tm=t-4,e=Math.min(1,tm/5.6),z=1+.5*e*e*(3-2*e);g.translate(W/2,H*.56);g.scale(z,z);g.translate(-W/2,-H*.56);
   const hz=H*.36;let gr=g.createLinearGradient(0,0,0,hz);gr.addColorStop(0,'#1b2340');gr.addColorStop(.65,'#d9825a');gr.addColorStop(1,'#f6c27a');R(-W,-H,W*3,hz+H,gr);
   gr=g.createRadialGradient(W*.78,hz,0,W*.78,hz,W*.3);gr.addColorStop(0,'rgba(255,230,160,.9)');gr.addColorStop(.25,'rgba(255,214,130,.6)');gr.addColorStop(1,'rgba(255,200,120,0)');g.fillStyle=gr;g.beginPath();g.arc(W*.78,hz,W*.3,0,7);g.fill();
@@ -1456,13 +1460,14 @@ function aucIntro(A,cb){const d=document.createElement('div');d.id='aucFx';d.inn
   // floor and crates of fish
   const fl=eave+H*.345;R(-W,fl,W*3,H,'#5f6168');g.fillStyle='rgba(255,255,255,.06)';for(let k=0;k<8;k++)g.fillRect(-W,fl+k*H*.04,W*3,1);
   for(let row=0;row<2;row++)for(let k=0;k<4;k++){const cw=W*.2,ch=H*.055,x=W*.05+k*W*.23+(row?W*.06:0),y=fl+H*.04+row*H*.11;R(x,y,cw,ch,'#e9eef2');R(x,y,cw,ch*.18,'#3a7ac0');g.fillStyle='#cfe3ef';g.fillRect(x+3,y+ch*.2,cw-6,ch*.5);
-   for(let f=0;f<3;f++){const fx=x+cw*(.22+f*.28),fy=y+ch*.42;g.fillStyle=row?'#c8d2dc':'#9fb0c0';g.beginPath();g.ellipse(fx,fy,cw*.12,ch*.13,0,0,7);g.fill();g.beginPath();g.moveTo(fx+cw*.1,fy);g.lineTo(fx+cw*.16,fy-ch*.12);g.lineTo(fx+cw*.16,fy+ch*.12);g.fill()}}
+   for(let f=0;f<3;f++){const fx=x+cw*(.22+f*.28),fy=y+ch*.42;g.fillStyle=row?'#e0603a':'#3f5a78';g.beginPath();g.ellipse(fx,fy,cw*.13,ch*.17,0,0,7);g.fill();g.beginPath();g.moveTo(fx+cw*.1,fy);g.lineTo(fx+cw*.16,fy-ch*.12);g.lineTo(fx+cw*.16,fy+ch*.12);g.fill()}}
   // morning mist
   g.fillStyle='rgba(255,255,255,.07)';for(let k=0;k<4;k++){g.beginPath();g.ellipse(((k*W*.35+t*25)%(W*1.4))-W*.2,fl-H*.02+k*8,W*.3,H*.03,0,0,7);g.fill()}
   }
+  pixelate(g,c.width,c.height);
   {const tx=d.querySelector('.fxt'),i=CAP.findIndex(c=>t>=c[0]&&t<c[1]),c=CAP[i];if(i!==capI&&i>=0){capI=i;tx.querySelector('b').textContent=c[2];tx.querySelector('span').textContent=c[3]}
    const o=c?Math.min(1,(t-c[0])/.4,(c[1]-t)/.4):0;tx.style.opacity=o;tx.style.transform=`translateY(${(1-o)*10}px)`}
-  g.setTransform(dpr,0,0,dpr,0,0);const fa=t<.5?1-t/.5:t>3.5&&t<4?(t-3.5)/.5:t>=4&&t<4.5?1-(t-4)/.5:t>9.5?(t-9.5)/.5:0;if(fa>0){g.fillStyle=`rgba(0,0,0,${Math.min(1,fa)})`;g.fillRect(0,0,W,H)}
+  g.setTransform(1/PX,0,0,1/PX,0,0);const fa=t<.5?1-t/.5:t>3.5&&t<4?(t-3.5)/.5:t>=4&&t<4.5?1-(t-4)/.5:t>9.5?(t-9.5)/.5:0;if(fa>0){g.fillStyle=`rgba(0,0,0,${Math.min(1,fa)})`;g.fillRect(0,0,W,H)}
   requestAnimationFrame(fr)})(t0)}
 // in a conversation only prices (and key warnings) are bold
 const boldP=t=>String(t).replace(/¥[\d,]+/g,'<b class="pr">$&</b>');
@@ -1713,19 +1718,19 @@ function staffLook(st,cnd){const h=HAIR[(st.c||0)%6],P0=st.pi!=null&&staffPool()
 const SPKL={};let spkN=0;
 function spkCv(l){const id=++spkN;SPKL[id]=l;delete SPKL[id-60];return`<canvas class="spk" width="168" height="168" data-spk="${id}"></canvas>`}
 const spkBlock=w=>`<div class="spkm">${spkCv(w.l)}<b>${w.n}</b></div>`;
-// every small portrait is a zoomed-in front view of the face and shoulders
+// every small portrait is a zoomed-in front view of the face and hair only, no clothes
 // the picture is made exactly as big as it is shown, and every sprite pixel is a whole number of screen pixels, so the pixels stay square and crisp
-const FACE_W=46,FACE_Y=14;
+const FACE_W=32,FACE_Y=14;
 function faceIc(g,cw,o,vec,cv){if(cv){const w=Math.round(cv.clientWidth*(window.devicePixelRatio||1));if(w>8){if(cv.width!==w){cv.width=cv.height=w;g=cv.getContext('2d')}cv.style.imageRendering='pixelated'}cw=cv.width}
  o=lend(o);if(USE_SPRITES&&noArt(o)){blankIc(g,cw,cw);return}
  // every portrait shows the same FACE_W art pixels, so each head is whole and the same size
- if(USE_SPRITES&&o.art){const t=staffFrame(o.art,o.kind?1:0,16);/* hired: in uniform, with the hat */if(t.ok){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,cw);g.imageSmoothingEnabled=false;g.drawImage(t.im,54-FACE_W/2,Math.max(0,t.top-2),FACE_W,FACE_W,/* the top of the hat or hair sits just under the frame, whatever the height */0,0,cw,cw);g.restore()}return}
+ if(USE_SPRITES&&o.art){const t=staffFrame(o.art,o.kind?1:0,16);/* hired: in uniform, with the hat */if(t.ok){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,cw);g.imageSmoothingEnabled=false;g.drawImage(t.im,54-FACE_W/2,Math.max(0,t.top-1),FACE_W,FACE_W,/* the top of the hat or hair sits just under the frame, whatever the height */0,0,cw,cw);g.restore()}return}
  // [art pixels shown, height of the middle above the feet]: closer for Scott's small head, wider for Caitlyn's sun hat
- const FV={7:[52,48],11:[42,52]}[o.ch]||[FACE_W,42],s=cw/FV[0];g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,cw);g.imageSmoothingEnabled=false;
+ const FV={7:[42,53],11:[30,58]}[o.ch]||[FACE_W,49],s=cw/FV[0];g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,cw);g.imageSmoothingEnabled=false;
  // the owner (Leo) and Mary have their own front-facing artwork
  if(USE_SPRITES){const own=o.body==='#5f7588'&&o.kind,mary=!own&&(o.mary||(!o.kind&&!o.staff&&o.ch===0));
-  if(own){const t=spr('leo_front');if(t.ok){g.drawImage(t.im,50-FACE_W/2,18,FACE_W,FACE_W,0,0,cw,cw);g.restore();return}}
-  else if(mary){const u=o.mary,t=spr(u?'mary_cfront':'mary_front');if(t.ok){g.drawImage(t.im,u?32:50-FACE_W/2,u?21:18,FACE_W,FACE_W,0,0,cw,cw);g.restore();return}}}/* staff Mary wears her uniform; as a guest she is in her own clothes */g.setTransform(s,0,0,s,Math.round(cw/2),Math.round(cw/2+FV[1]*s));personP(g,0,0,{...o,dir:1});g.restore()}
+  if(own){const t=spr('leo_front');if(t.ok){g.drawImage(t.im,50-FACE_W/2,19,FACE_W,FACE_W,0,0,cw,cw);g.restore();return}}
+  else if(mary){const u=o.mary,t=spr(u?'mary_cfront':'mary_front');if(t.ok){g.drawImage(t.im,(u?55:50)-FACE_W/2,u?22:19,FACE_W,FACE_W,0,0,cw,cw);g.restore();return}}}/* staff Mary wears her uniform; as a guest she is in her own clothes */g.setTransform(s,0,0,s,Math.round(cw/2),Math.round(cw/2+FV[1]*s));personP(g,0,0,{...o,dir:1});g.restore()}
 function paintSpk(c){const l=SPKL[c.dataset.spk];if(!l)return;const g=c.getContext('2d');
  if(l.oldm){const sp=spr('oldm_front_0');if(!sp.ok){setTimeout(()=>c.isConnected&&paintSpk(c),250);return}const w=Math.round(c.clientWidth*(window.devicePixelRatio||1));if(w>8&&c.width!==w)c.width=c.height=w;c.style.imageRendering='pixelated';g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.imageSmoothingEnabled=false;g.drawImage(sp.im,50-FACE_W/2,FACE_Y,FACE_W,FACE_W,0,0,c.width,c.width);return}
  if(c.dataset.full){if(USE_SPRITES&&noArt(l)){blankIc(g,c.width,c.height);return}const tall=l.ch===11?6:0,k=c.height/(74+tall);g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(k,0,0,k,0,0);personP(g,c.width/k/2+1,68+tall,{...l,dir:1});return}g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);faceIc(g,c.width,l,0,c)}
@@ -1826,10 +1831,7 @@ const seatedSt=c=>c.st==='ivSit'||c.st==='wait'||c.st==='eat'||c.st==='dWait'||c
 // where a sitter's hips meet the seat, in the chair picture, facing north-west (mirrored for north-east)
 const HIPS={wchair:[[12,31],[30,35],[48,29]],echair:[[14,31],[30,35],[48,29]],mchair:[[14,31],[30,35],[48,29]],pchair:[[14,31],[30,35],[48,29]],nchair:[[3,18],[27,24],[52,15]]};
 // seen from behind, a sitter is centred on the seat: the middle of the seat in each chair picture (facing north-west)...
-let SIT_UP=8,SIT_FWD=5;// a sitter seen from behind: lifted so the hips rest on the seat, and moved forward so the legs show past the chair
-// the outline of a chair picture (without its floor shadow)
-function chairHull(s){if(s.hull)return s.hull;const im=noShadow(s),w=im.width,h=im.height,d=im.getContext('2d').getImageData(0,0,w,h).data,P=[];for(let j=0;j<h;j++){let l=-1,r=-1;for(let i=0;i<w;i++)if(d[(j*w+i)*4+3]>40){if(l<0)l=i;r=i}if(l>=0)P.push([l,j],[l,j+1],[r+1,j],[r+1,j+1])}
- P.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const turn=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),half=Q=>{const H=[];for(const p of Q){while(H.length>1&&turn(H[H.length-2],H[H.length-1],p)<=0)H.pop();H.push(p)}H.pop();return H};return s.hull=half(P).concat(half(P.slice().reverse()))}
+let SIT_UP=2,SIT_FWD=2;// a sitter seen from behind: hips resting on the seat, a touch toward the table
 const SEAT_X={wchair:32,echair:32,mchair:32,pchair:32,nchair:29};
 function seatMidX(it,f){const P0=chairPic(it,f),s=P0.s;if(!s.ok)return 0;const x=SEAT_X[it.k]||32;return((P0.K===3?s.im.width-x:x)-s.cx)*P0.q}
 // ...and the middle of the guest's own hips and back, measured on their seated picture (so a wide or lopsided picture still lands on the seat)
@@ -1840,9 +1842,8 @@ function chairPic(it,f){const K=SPR_DIR[f],isQ=it.k==='pchair'||isMC(it.k),nw=it
 function noShadow(s){if(s.ns)return s.ns;const t=document.createElement('canvas');t.width=s.im.width;t.height=s.im.height;const x=t.getContext('2d');x.drawImage(s.im,0,0);const d=x.getImageData(0,0,t.width,t.height),a=d.data;for(let o=0;o<a.length;o+=4)if(Math.abs(a[o]-63)<5&&Math.abs(a[o+1]-55)<5&&Math.abs(a[o+2]-49)<5)a[o+3]=0;x.putImageData(d,0,0);return s.ns=t}
 // a guest seen from behind, on a chair. From the floor up: their legs, then the chair (which hides them), then their body resting on the seat, then the chair back
 function sitOnChair(g,it,f,c,who,big){const P0=chairPic(it,f),s=P0.s,q=P0.q;if(!s.ok)return;const x0=Math.round(c.x-s.cx*q),y0=Math.round(c.y-s.by*q),W=Math.round(s.im.width*q),H=Math.round(s.im.height*q),img=im=>{g.imageSmoothingEnabled=false;g.drawImage(im,x0,y0,W,H)};
- // the legs, in front of the seat: only what falls outside the chair's outline is drawn, so none of it shows between the chair's legs
- const hull=chairHull(s);g.save();g.beginPath();g.rect(c.x-90,c.y-200,180,300);hull.forEach((p,i)=>g[i?'lineTo':'moveTo'](x0+p[0]*q,y0+p[1]*q));g.closePath();g.clip('evenodd');who();g.restore();
- g.save();img(noShadow(s));g.restore();
+ // the whole chair frame stands in front of the legs, so they are only seen through its gaps and beside it
+ who();g.save();img(noShadow(s));g.restore();
  const L=HIPS[it.k]||HIPS.wchair,pts=L.map(p=>[x0+(P0.K===3?s.im.width-p[0]:p[0])*q,y0+p[1]*q]).sort((a,b)=>a[0]-b[0]);
  g.save();g.beginPath();g.moveTo(c.x-90,pts[0][1]);for(const p of pts)g.lineTo(p[0],p[1]);g.lineTo(c.x+90,pts[pts.length-1][1]);g.lineTo(c.x+90,c.y-200);g.lineTo(c.x-90,c.y-200);g.closePath();g.clip();who();img(chairFront(s,P0.K,it.k==='nchair',it.k,big));g.restore()}
 // everything of a chair below its seat stands in front of a guest seen from behind, so no leg of theirs is painted over a chair leg or rail. Underside line per chair, facing north-west (mirrored for north-east)
@@ -1956,7 +1957,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/24 10:09';
+const GAMEV='v238',BUILD='12/24 10:21';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3185,7 +3186,7 @@ function leakDay(){if(quiet())return;for(const i of S.items)if(!i.leak&&canLeak(
 function messDraw(g,parts){for(const i of S.items){if(!i.dirty&&!i.leak||i===moving)continue;parts.push({d:1e6,f:()=>{const q=P(i.x+.5,i.y+.5);
  if(i.leak){g.globalAlpha=.8;pxo(g,q.x+3,q.y+10,'leak',44,18,t=>{ell(t,-3,-1,15,5.5,'#46a0e0');ell(t,10,3,6,2.4,'#46a0e0');t.fillStyle='#d8efff';t.fillRect(-9,-3,7,2)},false);g.globalAlpha=1}
  else for(const [x,y] of cellsOf(i)){const c=P(x+.5,y+.5);g.globalAlpha=.5;pxo(g,c.x,c.y-12,'grime',32,16,t=>{ell(t,0,0,13,5,'#a89c84');ell(t,-3,0,8,3,'#c4b898')},false);g.globalAlpha=.85;pxo(g,c.x+7,c.y-17,'dot2',8,8,t=>ell(t,0,0,2.4,2.4,'#fff'),false);pxo(g,c.x-8,c.y-9,'dot1',8,8,t=>ell(t,0,0,1.8,1.8,'#fff'),false);g.globalAlpha=1}
- const by=q.y-50;pxo(g,q.x,by,i.leak?'leakb':'sponge',28,28,t=>{ell(t,0,0,11,11,'#fff');ell(t,0,0,9,9,i.leak?'#e3f2fd':'#fbe9d0');
+ const by=q.y-52;pxBubble(g,q.x,by,28,22,'#fff');pxo(g,q.x,by,i.leak?'leaki':'spongei',22,22,t=>{
   if(i.leak){poly(t,[[0,-7],[4.5,1],[-4.5,1]],'#2f8fd8');ell(t,0,1.5,4.5,4,'#2f8fd8')}else{t.fillStyle='#4a2e14';t.fillRect(-7,-5,14,10);t.fillStyle='#f3d34a';t.fillRect(-6,-4,12,8);t.fillStyle='#e0b830';t.fillRect(-6,-4,12,2);t.fillStyle='#4a2e14';t.fillRect(-6,-2,12,1);t.fillStyle='#b8941c';t.fillRect(-3,0,2,2);t.fillRect(2,1,2,2);t.fillStyle='#bfe6f6';t.fillRect(5,-9,3,3);t.fillRect(-9,-7,2,2)}})}})}}
 function mealEnd(c){
  if(!c.star&&c.seat.it&&!quiet()&&Math.random()<.05){c.seat.it.dirty=1;messSay()}
@@ -3858,7 +3859,7 @@ function pxPill(g,x,y,w,h,col){w=Math.ceil(w/2)*2;g.fillStyle=col;const X=Math.r
 function pxPlate(g,x,y){const c=pixelArt('plate',22,12,t=>{ell(t,0,0,7,3.4,'#e6dccb',1);ell(t,0,-.5,6,2.6,'#fffaf0');ell(t,0,-.4,4.2,1.7,'#f1eadb')});g.save();g.imageSmoothingEnabled=false;g.drawImage(c,Math.round(x-11),Math.round(y-6));g.restore()}
 // a plate of three pieces, the same look wherever it is held or put down (x,y is the plate centre)
 function trio(g,x,y,d){for(let i=0;i<3;i++)sushi(g,x-3.5+i*3.4,y-1.5,d,.24)}
-function sushi(g,cx,cy,d,s=1){if(d.k==='tamago'){const t=spr('dish_tamago_1',[19,25]);if(t.ok){const dw=Math.max(4,Math.round((s>=.5?17:27)*s)),dh=Math.max(3,Math.round(dw*25/38));g.save();g.imageSmoothingEnabled=false;g.drawImage(t.im,Math.round(cx-dw/2),Math.round(cy+9*s-dh),dw,dh);g.restore();return}}const w=Math.ceil(46*s)+4,h=Math.ceil(36*s)+4,c=pixelArt('s|'+d.k+'|'+(d.c||'')+'|'+s.toFixed(2),w,h,x=>sushiV(x,0,0,d,s),0,Math.round(h*.1),s>=.4);g.save();g.imageSmoothingEnabled=false;g.drawImage(c,Math.round(cx-w/2),Math.round(cy-h/2-h*.1));g.restore()}
+function sushi(g,cx,cy,d,s=1){const w=Math.ceil(46*s)+4,h=Math.ceil(36*s)+4,c=pixelArt('s|'+d.k+'|'+(d.c||'')+'|'+s.toFixed(2),w,h,x=>sushiV(x,0,0,d,s),0,Math.round(h*.1),s>=.4);g.save();g.imageSmoothingEnabled=false;g.drawImage(c,Math.round(cx-w/2),Math.round(cy-h/2-h*.1));g.restore()}
 function sushiV(g,cx,cy,d,s=1){
  if(ORGD[d.k]&&ORGD[d.k]!=='avocado'){const o=orgK(d.k);if(o)d={...d,c:o.c}}
  if(d.k==='omakase'){g.save();g.translate(cx,cy);g.scale(s,s);ell(g,0,3,15,7,'#b8902a',1);ell(g,0,2,12,5,'#f0d27a');g.restore();sushi(g,cx-5*s,cy,DISH[7],.55*s);sushi(g,cx+6*s,cy,DISH[6],.55*s);return}
@@ -3870,7 +3871,8 @@ function sushiV(g,cx,cy,d,s=1){
  else if(d.gun){rr(g,-9,-3,18,11,4,'#1f2b1f',1);ell(g,0,-4,8,4,d.c,1);if(d.k==='tobiko')for(let i=0;i<12;i++)ell(g,-5.6+(i%6)*2.2,-5.2+(i>5?2.2:0),.7,.7,i%3?'#ffc27a':'#fff0d0');else ell(g,-3,-5,2,1.2,'rgba(255,255,255,.5)')}
  else{rr(g,-9,-1,18,8,4,'#fffaf0',1);g.fillStyle='rgba(0,0,0,.09)';for(let i=-6;i<=6;i+=3)g.fillRect(i,3,1.5,1.5);
   rr(g,-10,-6,20,7,3.5,d.c,1);ell(g,-4,-4.5,4,1.1,'rgba(255,255,255,.45)');
-  if(d.k==='tamago')rr(g,-2,-6,4,13,1,'#1f2b1f');
+// a thick rolled omelette: browned on top, fine layers along the side, tied with a strip of seaweed
+  if(d.k==='tamago'){rr(g,-10,-7.5,20,9,2.5,'#ffd43b',1);rr(g,-9,-7,18,2.6,1.3,'#f0a52c');g.fillStyle='#fff0a0';g.fillRect(-8,-3.6,16,1.2);g.fillStyle='#e9b22a';g.fillRect(-9,-1.4,18,1);rr(g,-2.4,-8.2,4.8,15,1,'#1f3b25');g.fillStyle='#3f6a44';g.fillRect(-1.2,-7.4,1,13)}
   if(d.k==='kani'||d.k==='saba'){g.fillStyle=d.k==='kani'?'rgba(255,255,255,.75)':'rgba(40,60,80,.45)';for(let i=-7;i<=5;i+=4)g.fillRect(i,-6,1.6,7)}
   if(d.k==='tako'){g.fillStyle='rgba(255,230,230,.7)';for(const [cx2,cy2] of [[-5,-3],[0,-4],[5,-3]]){g.beginPath();g.arc(cx2,cy2,1.3,0,7);g.fill()}}
   if(d.k==='ika'){g.strokeStyle='rgba(0,0,0,.18)';g.lineWidth=.8;g.beginPath();for(let i=-6;i<=6;i+=3){g.moveTo(i,-5.5);g.lineTo(i+1,-1)}g.stroke()}
@@ -3968,16 +3970,28 @@ function artPlate(a,K){const key=a+K;if(ART_PL[key])return ART_PL[key];const f=s
  else{const h=find(...(K===5?[30,47]:[64,82]),54,74)||[K===5?42:72,66];p=[h[0],h[1]-3]}
  return ART_PL[key]=[Math.round(p[0])-54,Math.round(p[1])-86]}
 // breathing while standing still: head, hat and hair sink one pixel and rise again. The number is the last row of the chin in that person's standing picture
-const BREATH={rachel:44},BR=new WeakMap();
-function breathIm(im,chin){let c=BR.get(im);if(c)return c;const w=im.width,h=im.height;c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);const src=im.getContext('2d').getImageData(0,0,w,h).data,out=x.getImageData(0,0,w,h),a=out.data,m=new Uint8Array(w*h);
- // the head and hat, plus the hair that hangs from them below the chin (red pixels joined to the head, above the hands)
- for(let j=0;j<h;j++)for(let i=0;i<w;i++){const n=j*w+i,o=n*4;if(src[o+3]<40)continue;if(j<=chin)m[n]=1;else if(j<=chin+17&&src[o]>60&&src[o+1]<src[o]*.45&&src[o+2]<src[o]*.45&&(m[n-w]||m[n-w-1]||m[n-w+1]||m[n-1]))m[n]=1}
+// per person: chin = last row of the face, low = last row the hair reaches, hair = the colour of the hair that hangs below the chin.
+// White hair is the same colour as the jacket, so for those two the hanging hair is outlined by hand, one outline for each of the four ways they face
+const hBrown=(r,g,b)=>r-b>18&&r<200&&g<r*.8,hDark=(r,g,b)=>r<85&&g<80&&b<95;
+const BREATH={rachel:{chin:44,low:61,hair:(r,g,b)=>r>60&&g<r*.45&&b<r*.45},bonnie:{chin:47,low:57,hair:hBrown},chloe:{chin:45,low:50,hair:hBrown},coco:{chin:46,low:48,hair:(r,g,b)=>b>r+15},
+ lee:{chin:50,low:53,hair:hDark},tiana:{chin:46,low:48,hair:hDark},megan:{chin:45,low:63,hair:(r,g,b)=>r-b>30&&g<r*.65},olivia:{chin:49,low:63,hair:(r,g,b)=>r-b>60&&g<r*.72},
+ mia:{chin:45,low:56,hair:(r,g,b)=>r>130&&r-b>60&&g>r*.5},molly:{chin:46,low:49,hair:(r,g,b)=>g>r+15},sophie:{chin:49,low:58,hair:(r,g,b)=>r-g>40&&b>g-8},
+ alice:{chin:47,shape:[[[36,47,47,47,46,50,44,52,43,55,40,55,40,53,36,52],[58,47,68,47,66,50,63,52,60,52]],[[43,47,50,47,49,49,47,54,45,54,43,50],[60,47,72,47,72,52,69,54,66,55,64,53,61,50]],
+   [[42,47,72,47,72,53,68,54,65,56,62,59,56,59,53,56,50,53,47,53,44,50]],[[36,47,66,47,66,52,62,53,59,53,56,58,50,59,46,55,40,54,36,52]]]},
+ sarah:{chin:49,shape:[[[41,48,46,48,45,52,44,57,41,57],[61,48,66,48,65,53,63,53,61,50]],[[45,48,50,48,49,51,47,53,45,53],[65,48,69,48,70,57,67,57,66,52]],
+   [[49,48,68,48,67,56,64,59,62,60,53,60,51,57,50,52]],[[44,48,60,48,60,52,59,57,57,60,47,60,45,56,44,53]]]}},BR=new WeakMap();
+const inPoly=(P,x,y)=>{let c=false;for(let i=0,j=P.length-2;i<P.length;j=i,i+=2)if((P[i+1]>y)!==(P[j+1]>y)&&x<(P[j]-P[i])*(y-P[i+1])/(P[j+1]-P[i+1])+P[i])c=!c;return c};
+function breathMask(d,w,h,art,row){const B=BREATH[art],m=new Uint8Array(w*h);
+ for(let j=0;j<h;j++){const grow=i=>{const n=j*w+i,o=n*4;if(m[n]||d[o+3]<40)return;if(j<=B.chin)m[n]=1;else if(B.shape){if(B.shape[row].some(P=>inPoly(P,i+.5,j+.5)))m[n]=1}else if(j<=B.low&&B.hair(d[o],d[o+1],d[o+2])&&(m[n-w]||m[n-w-1]||m[n-w+1]||m[n-1]||m[n+1]))m[n]=1};
+  for(let i=0;i<w;i++)grow(i);for(let i=w-1;i>=0;i--)grow(i)}return m}
+// the standing picture with everything marked moved down one pixel; nothing else changes
+function breathIm(im,art,row){let c=BR.get(im);if(c)return c;const w=im.width,h=im.height;c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);const src=im.getContext('2d').getImageData(0,0,w,h).data,out=x.getImageData(0,0,w,h),a=out.data,m=breathMask(src,w,h,art,row);
  for(let j=h-1;j>=0;j--)for(let i=0;i<w;i++){const n=j*w+i,o=n*4;if(j&&m[n-w])for(let k=0;k<4;k++)a[o+k]=src[o-w*4+k];else if(m[n]&&(!j||src[o-w*4+3]<40))a[o+3]=0}
  x.putImageData(out,0,0);BR.set(im,c);return c}
 function artSpr(o,k,sx,sy,hold,K,wd){const f=o.moving?Math.floor(wd/(WALK_PX/8))%8:0,busy=!o.moving&&o.cook!=null,set=busy?(o.cook>=.5?1:3):o.moving?(hold?2:0):1,col=busy?Math.floor(clock*10)%(set===1?9:8):f,t=staffFrame(o.art,col,ART_ROW[K]*4+set);
  ell(gx,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(gx,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');
  if(k){if(o.moving&&hold){const h=artPlate(o.art,K);if(h){k._hx=sx+h[0];k._hy=sy+h[1]-2}}if(busy&&o.cook<.5){const h=CHEF_SH[K][0];k._kx=sx+h[0];k._ky=sy+h[1]}k._sl=busy?{t,K,x:Math.round(sx),y:Math.round(sy)}:null}
- if(!t.ok)return;gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(!o.moving&&!busy&&BREATH[o.art]&&Math.floor(clock*1.25)%2?breathIm(t.im,BREATH[o.art]):t.im,-54,-86);gx.restore()}
+ if(!t.ok)return;gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(!o.moving&&!busy&&BREATH[o.art]&&Math.floor(clock*1.25)%2?breathIm(t.im,o.art,ART_ROW[K]):t.im,-54,-86);gx.restore()}
 // cleaners' own drawn mop: 8 columns of 128px cells, rows walking with the mop (SE, SW, NW, NE) then mopping; feet at (64,100)
 const MF={};
 function mopFrame(a,col,row){const key=a+col+'_'+row;if(MF[key])return MF[key];const sh=spr('mop_'+a);if(!sh.ok)return{ok:0};const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.drawImage(sh.im,col*128,row*128,128,128,0,0,128,128);
@@ -4024,7 +4038,7 @@ function personW(g,sx,sy,o){
  if(o.sit){const fr=9;// no sitting-down animation: a guest simply appears seated (the last walk-to-sit frame is the seated pose)
   const EK=SPR_DIR[dir],PX=o.ch===12&&!(o.key&&o.key.st==='ivSit')?'char13g_':NEWC[o.ch]?NEWC[o.ch].p:o.ch===6?'char7_':o.ch===5?'char6_':o.ch===4?'char5_':o.ch===3?'char4_':o.ch===2?'char3_':o.ch?'char2_':'char_',EA=NEWC[o.ch]?NEWC[o.ch].e:o.ch===6?JS_EAT:o.ch===5?JN_EAT:o.ch===3?EM_EAT:o.ch>=2?HG_EAT:o.ch?CH_EAT:EAT_ANC;let en=null;if(fr>=9&&o.eat){const ne=!o.ch&&(EK===1||EK===7)?11:9,pe=2*ne-2,pc=16,u=Math.floor(clock*10)%(pe+pc),pp=(i,n)=>i<n?i:2*n-2-i;en=u<pe?PX+'eat_'+EK+'_'+pp(u,ne):PX+'chew_'+EK+'_'+pp(u-pe,9)}// while eating: raise the food to the mouth (eating), then chew; repeats
   if(o.ch===12&&o.key&&o.key.st==='ivSit'){const k=o.key;if(k._mic==null)k._mic=clock;en=PX+'eat_'+EK+'_'+Math.min(8,Math.max(0,Math.floor((clock-k._mic)*8)))}// interviewing: raises the microphone once and keeps it there
-  const sk=o.key&&o.key.seat&&o.key.seat.it&&o.key.seat.it.k,sb=o.ch===11&&(EK===5||EK===3)&&sk&&isMC(sk)?(EK===5?1:-1):0,mb=sk&&o.ch!==11&&(EK===5||EK===3)&&isCh(sk)?(EK===5?1:-1)*(sk==='wchair'?6:5):0;/* seen from behind, every chair: onto the seat, against the back *//* Scott is wide: seen from behind on the white and black chairs he sits a little lower and nearer the back */const t=en?spr(en,EA[EK]):spr(PX+'ws_'+EK+'_'+Math.min(8,fr),EA[EK]);if(!t.ok)return;g.save();const mc=(EK===7||EK===1)&&o.key&&o.key.seat&&o.key.seat.it&&isMC(o.key.seat.it.k);const bx=(EK===5||EK===3)&&sk&&isCh(sk)?seatMidX(o.key.seat.it,dir)-bodyMid(spr(PX+'ws_'+EK+'_8',EA[EK]),t)+(EK===5?-SIT_FWD:SIT_FWD):null;g.translate(Math.round(bx!=null?sx+bx:sx+(mc?(EK===7?-4:4):0)+sitFwd(EK,sk)),Math.round(EK!==7&&EK!==1?sy+3-(t.foot-t.by)+(sb?4:0)-(bx!=null?SIT_UP+SIT_FWD/2:0):sy+2-(mc?3:0)+(o.ch!==11?7:0)));// seen from behind, everyone's feet stand on the floor, whatever the height of their picture; seen from the front the seated art floats, so it sits 7px lower (Scott's anchor already allows for it)
+  const sk=o.key&&o.key.seat&&o.key.seat.it&&o.key.seat.it.k,sb=o.ch===11&&(EK===5||EK===3)&&sk&&isMC(sk)?(EK===5?1:-1):0,mb=sk&&o.ch!==11&&(EK===5||EK===3)&&isCh(sk)?(EK===5?1:-1)*(sk==='wchair'?6:5):0;/* seen from behind, every chair: onto the seat, against the back *//* Scott is wide: seen from behind on the white and black chairs he sits a little lower and nearer the back */const t=en?spr(en,EA[EK]):spr(PX+'ws_'+EK+'_'+Math.min(8,fr),EA[EK]);if(!t.ok)return;g.save();const mc=(EK===7||EK===1)&&o.key&&o.key.seat&&o.key.seat.it&&isMC(o.key.seat.it.k);const bx=(EK===5||EK===3)&&sk&&isCh(sk)?seatMidX(o.key.seat.it,dir)-bodyMid(spr(PX+'ws_'+EK+'_8',EA[EK]),t)+(EK===5?-SIT_FWD:SIT_FWD):null;g.translate(Math.round(bx!=null?sx+bx:sx+(mc?(EK===7?-4:4):0)+(sk&&isCh(sk)&&(EK===7||EK===1)?(o.ch===10&&EK===1?-9:-3):0)+sitFwd(EK,sk)),Math.round(EK!==7&&EK!==1?sy+3-(t.foot-t.by)+(sb?4:0)-(bx!=null?SIT_UP+SIT_FWD/2:0):sy+2-(mc?3:0)-(sk&&isCh(sk)?3:0)+(o.ch!==11?7:0)));// seen from behind, everyone's feet stand on the floor, whatever the height of their picture; seen from the front the seated art floats, so it sits 7px lower (Scott's anchor already allows for it)
  g.imageSmoothingEnabled=false;g.drawImage(t.im,-Math.round(t.cx),-t.by);g.restore();return}
  if(o.moving&&!o.sit){let wd=0;if(o.key){const k=o.key,d=k._lx==null?0:Math.hypot(sx-k._lx,sy-k._ly);if(d<80)k._wd=(k._wd||0)+d;k._lx=sx;k._ly=sy;wd=k._wd}// frame follows the distance walked, so the feet match the speed
   const f=Math.floor(wd/(WALK_PX/8))%8,t=NEWC[o.ch]?spr(NEWC[o.ch].p+'walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),NEWC[o.ch].w[SPR_DIR[dir]]):o.ch===6?spr('char7_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),JS_WALK[SPR_DIR[dir]]):o.ch===5?spr('char6_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),JN_WALK[SPR_DIR[dir]]):o.ch===4?spr('char5_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),RG_WALK[SPR_DIR[dir]]):o.ch===3?spr('char4_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),EM_WALK[SPR_DIR[dir]]):o.ch===2?spr('char3_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),HG_WALK[SPR_DIR[dir]]):o.ch?spr('char2_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),CH_WALK[SPR_DIR[dir]]):spr('char_walk_'+SPR_DIR[dir]+'_'+(f<0?f+8:f),WALK_ANC[SPR_DIR[dir]]);ell(g,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(g,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');if(!t.ok)return;g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(t.im,-t.cx,-t.by);g.restore();return}
@@ -4950,7 +4964,8 @@ const icon=(t,k)=>`<canvas width="96" height="96" data-${t}="${k}"></canvas>`;
 function withOrigin(ox,oy,fn){const a=OX,b=OY;OX=ox;OY=oy;try{fn()}finally{OX=a;OY=b}}
 // market icon: a little stall with a striped awning, and the goods it sells on the counter
 // bare: only the goods, without the stall, for the accounts
-function supIcon(g,k,bare){if(bare)g.setTransform(1.35,0,0,1.35,48-48*1.35,48-54*1.35);else g.setTransform(1,0,0,1,0,0);const AW={grocer:'#c8423a',veg:'#4f9a3e',tofu:'#8a7a5a',frozen:'#3a7ac0',salmon:'#e07a3a',fruit:'#7cae3a',saba:'#2f6f8f',kingf:'#3a8f8a',squid:'#7a5ab0',tako:'#b04a6a',deep:'#1f3f7a',shell:'#e0708a',roe:'#d9822b',scallop:'#c9a04a',river:'#5a6a3a',north:'#4a5a8a',auction:'#8a2a2a',luxe:'#1a1a1a'}[k]||'#888';
+const AWNING={grocer:'#c8423a',veg:'#4f9a3e',tofu:'#8a7a5a',frozen:'#3a7ac0',salmon:'#e07a3a',fruit:'#7cae3a',saba:'#2f6f8f',kingf:'#3a8f8a',squid:'#7a5ab0',tako:'#b04a6a',deep:'#1f3f7a',shell:'#e0708a',roe:'#d9822b',scallop:'#c9a04a',river:'#5a6a3a',north:'#4a5a8a',auction:'#8a2a2a',luxe:'#1a1a1a'};// each supplier's own colour, used on their stall picture and their market card
+function supIcon(g,k,bare){if(bare)g.setTransform(1.35,0,0,1.35,48-48*1.35,48-54*1.35);else g.setTransform(1,0,0,1,0,0);const AW=AWNING[k]||'#888';
  const F=(c)=>{g.fillStyle=c},O=()=>{g.strokeStyle='rgba(0,0,0,.45)';g.lineWidth=1.6;g.stroke()},E=(x,y,rx,ry,c,a=0)=>{g.beginPath();g.ellipse(x,y,rx,ry,a,0,7);F(c);g.fill();O()},Rr=(x,y,w,h,r,c)=>{g.beginPath();g.roundRect(x,y,w,h,r);F(c);g.fill();O()};
  // awning
  if(!bare){for(let i=0;i<6;i++){g.beginPath();g.moveTo(8+i*13.3,8);g.lineTo(21.3+i*13.3,8);g.lineTo(21.3+i*13.3,22);g.arc(14.65+i*13.3,22,6.65,0,Math.PI);g.closePath();F(i%2?'#f6efe0':AW);g.fill()}
@@ -5151,8 +5166,8 @@ function render(){
    const conds=[[monthsNow()>=s.at,T(`經營至第${y}年${m}月`,`Reach Year ${y} · ${EN_TXT.mon[m-1]}`)]];if(s.fame)conds.push([S.fame>=s.fame,T(`人氣達到 ${s.fame}（現在 ${Math.floor(S.fame)}）`,`Reach ${s.fame} fame (now ${Math.floor(S.fame)})`)]);
    const why=`<span class="unl">🔒 ${T('解鎖條件：','To unlock:')}</span>`+conds.map(c=>`<div class="ds">${c[0]?'✅':'⬜'} ${c[1]}</div>`).join('');
    if(negS(s)&&(own||open)){const L=dealers(s),D=own&&L[S.supD[s.k]],c=L.filter(d=>d.called).length;
-    h+=`<div class="row srow">${icon('sup',s.k)}<div><div class="nm">${D?dealN(s,D):T(`${supIngs(s)}供應商`,`${supIngs(s)} suppliers`)}</div><div class="ingl">${s.ings.map(i=>ingBtn(s,i,D&&boxP(s,D.q,i))).join('')}</div><div class="ds">${D&&orgD(s,D)?T(`${ingName(orgI(s))}產地：${orgD(s,D).p[0]}｜${orgD(s,D).x[0]}`,`${ingName(orgI(s))} from ${orgD(s,D).p[1]} · ${orgD(s,D).x[1]}`)+'<br>':!D&&orgL(s)?T(`${ingName(orgI(s))}產地：${orgL(s).map(o=>o.p[0]).join('、')}`,`${ingName(orgI(s))} from ${orgL(s).map(o=>o.p[1]).join(', ')}`)+'<br>':''}${D?T('以上是每箱入貨價','Prices are per box'):L.every(d=>d.gone)?T('所有公司都離開了，下個月再打電話','They all walked out. Call again next month'):T(`${L.length} 間公司供應｜已問價 ${c} 間`,`${L.length} companies · ${c} called`)}</div>${D&&D.tr>0?`<div class="ds inc">${T('今年可以重新講價','Open to a new price this year')}</div>`:''}</div>${btn('supc',D?D.tr>0?T('重新講價','Renegotiate'):T('比較報價','Compare'):T('打電話','Call'),0,`data-k="${s.k}"`)}</div>`;continue}
-   h+=`<div class="row srow ${own||open?'':'lock'}">${icon('sup',s.k)}<div><div class="nm">${NM(s)}</div><div class="ingl">${s.ings.map(i=>ingBtn(s,i)).join('')}</div>${!own&&!open?why:''}</div>${own?`<span class="done">${T('已合作','Signed')}</span>`:open?btn('sup',T('合作 ¥','Sign ¥')+fmt(cost),cost,`data-k="${s.k}"`):''}</div>`}
+    h+=`<div class="row srow" style="--aw:${AWNING[s.k]||'#888'}">${icon('sup',s.k)}<div><div class="nm">${D?dealN(s,D):T(`${supIngs(s)}供應商`,`${supIngs(s)} suppliers`)}</div><div class="ingl">${s.ings.map(i=>ingBtn(s,i,D&&boxP(s,D.q,i))).join('')}</div><div class="ds">${D&&orgD(s,D)?T(`${ingName(orgI(s))}產地：${orgD(s,D).p[0]}｜${orgD(s,D).x[0]}`,`${ingName(orgI(s))} from ${orgD(s,D).p[1]} · ${orgD(s,D).x[1]}`)+'<br>':!D&&orgL(s)?T(`${ingName(orgI(s))}產地：${orgL(s).map(o=>o.p[0]).join('、')}`,`${ingName(orgI(s))} from ${orgL(s).map(o=>o.p[1]).join(', ')}`)+'<br>':''}${D?T('以上是每箱入貨價','Prices are per box'):L.every(d=>d.gone)?T('所有公司都離開了，下個月再打電話','They all walked out. Call again next month'):T(`${L.length} 間公司供應｜已問價 ${c} 間`,`${L.length} companies · ${c} called`)}</div>${D&&D.tr>0?`<div class="ds inc">${T('今年可以重新講價','Open to a new price this year')}</div>`:''}</div>${btn('supc',D?D.tr>0?T('重新講價','Renegotiate'):T('比較報價','Compare'):T('打電話','Call'),0,`data-k="${s.k}"`)}</div>`;continue}
+   h+=`<div class="row srow ${own||open?'':'lock'}" style="--aw:${AWNING[s.k]||'#888'}">${icon('sup',s.k)}<div><div class="nm">${NM(s)}</div><div class="ingl">${s.ings.map(i=>ingBtn(s,i)).join('')}</div>${!own&&!open?why:''}</div>${own?`<span class="done">${T('已合作','Signed')}</span>`:open?btn('sup',T('合作 ¥','Sign ¥')+fmt(cost),cost,`data-k="${s.k}"`):''}</div>`}
  }
  if(tab==='staff'){
   const cl=Math.round(cleanPct());
