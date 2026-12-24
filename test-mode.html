@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-.dmap{position:relative;max-width:330px;margin:6px auto 0;border:3px solid #111;overflow:hidden;line-height:1.15}.dmap img{display:block;width:100%;height:auto;image-rendering:pixelated}.mtag{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;white-space:nowrap;font-size:11px;color:#111}.mtag span{background:#fffaf0;border:2px solid #111;padding:1px 5px 1px 0;font-weight:700}.mtag span i{display:inline-block;background:var(--c);color:#fff;font-style:normal;font-weight:900;padding:0 4px;margin:-1px 4px -1px 0}.mtag.me span{background:#ffe9a8}.mtag b{background:#111;color:#fff;font-size:10px;padding:0 4px}.marrow{position:absolute;width:14px;height:10px;margin-left:-7px;background:#f2c14e;clip-path:polygon(50% 0,100% 100%,0 100%);animation:mbob 1s steps(2) infinite}@keyframes mbob{50%{transform:translateY(4px)}}
+.chart.amap{margin:8px -10px;padding:6px 0 0}.chart.amap>.ds{padding:0 8px}.dmap{position:relative;margin:6px auto 0;border:3px solid #111;overflow:hidden;line-height:1.15}.dmap img{display:block;width:100%;height:auto;image-rendering:pixelated}.mtag{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;white-space:nowrap;font-size:11px;color:#111}.mtag span{background:#fffaf0;border:2px solid #111;padding:1px 5px 1px 0;font-weight:700}.mtag span i{display:inline-block;background:var(--c);color:#fff;font-style:normal;font-weight:900;padding:0 4px;margin:-1px 4px -1px 0}.mtag.me span{background:#ffe9a8}.mtag b{background:#111;color:#fff;font-size:10px;padding:0 4px}.marrow{position:absolute;width:14px;height:10px;margin-left:-7px;background:#f2c14e;clip-path:polygon(50% 0,100% 100%,0 100%);animation:mbob 1s steps(2) infinite}@keyframes mbob{50%{transform:translateY(4px)}}
 /* VOICE: warm, playful, cozy handheld shop sim
    IDEA: the restaurant fills the whole screen like a pocket shop game; the ledger slides up from the bottom
    PICTURE: the live restaurant canvas, full screen and zoomable
@@ -1983,7 +1983,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/24 16:39';
+const GAMEV='v238',BUILD='12/24 16:42';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3586,10 +3586,20 @@ const YREW=[[.08,80],[.05,40],[.03,20]];
 const RCOL=['#2f6fc4','#2f9e5a','#e0a020','#8455b8'];
 // a pixel map of the whole district, in the same isometric view as the street: the blocks round our shop are
 // the very ones outside its door (same road, same side street, same neighbours), and each rival has a quarter of its own
-const MW=330,MH=440,mP=(x,y)=>[167+(x-y)*4,203+(x+y)*2];
-const RSPOT=[[-40,-15],[-18,-42],[24,47],[57,34]],RQ=[['站前','Station'],['山手','Hillside'],['港口','Harbour'],['南岸','Southbank']];
+let MW=330,MH=440;
+const mP=(x,y)=>[Math.round(MW/2)+2+(x-y)*4,Math.round(MH/2)-17+(x+y)*2];
+function mapSize(){const el=$('#pane');MW=clamp((el&&el.clientWidth||344)-18,300,1000)&~1;MH=clamp(Math.round(el&&el.clientHeight||440),440,620)&~1}
+// where the four rivals stand, as offsets from our shop on the narrowest map; wider windows push them further out
+const RSPOT=[[-98,-127],[98,-137],[-90,125],[94,165]],RQ=[['站前','Station'],['山手','Hillside'],['港口','Harbour'],['南岸','Southbank']];
 let mapC='',mapK='';
-function mapImg(){const cols=Math.min(COLS(),10),rows=Math.min(ROWS(),11),k=cols+'x'+rows;if(mapK===k)return mapC;
+// each rival's tile: the spot nearest its place on screen that is clear of roads, water and rail
+function mapSpots(cols,rows){const road=[rows+2,rows+5],bad=[...[road,[-50,-47],[-24,-21],[40,43]].map(([a,b])=>[-999,a,999,b]),[-62,-999,-59,59],[-24,-999,-21,59],[35,-999,38,59],[60,-999,63,59],[cols+2,-999,cols+5,road[0]],[-4,road[1],-1,59],[-34,-999,-30,59],[-999,19,999,26],[-999,59,999,999],[-13,-10,cols+13,rows+2]];
+ const kx=clamp((MW/2-70)/95,1,3.2),ky=MH/440,[cx,cy]=[Math.round(MW/2),Math.round(MH/2)];
+ return RSPOT.map(([dx,dy])=>{const X=cx+dx*kx,Y=cy+dy*ky,d=(X-Math.round(MW/2)-2)/4,s=(Y-Math.round(MH/2)+17)/2,x0=Math.round((s+d)/2),y0=Math.round((s-d)/2);let best=null,bd=1e9;
+  for(let i=-14;i<=14;i++)for(let j=-14;j<=14;j++){const x=x0+i,y=y0+j;if(bad.some(([a,b,c,e])=>x-4<c&&x+4>a&&y-4<e&&y+5>b))continue;const [px,py]=mP(x,y),m=Math.hypot(px-X,py-Y);if(m<bd){bd=m;best=[x,y]}}
+  return best||[x0,y0]})}
+function mapImg(){const cols=Math.min(COLS(),10),rows=Math.min(ROWS(),11),k=cols+'x'+rows+'/'+MW+'x'+MH;if(mapK===k)return mapC;
+ const spots=mapSpots(cols,rows);
  const c=document.createElement('canvas');c.width=MW;c.height=MH;const g0=c.getContext('2d'),g=hardCtx(g0);
  const quad=(G,x0,y0,x1,y1,col)=>poly(G,[mP(x0,y0),mP(x1,y0),mP(x1,y1),mP(x0,y1)],col,0),ln=(a,b,col,w=1)=>line(g,[mP(...a),mP(...b)],col,w);
  g.fillStyle='#b9b2a4';g.fillRect(0,0,MW,MH);
@@ -3600,21 +3610,21 @@ function mapImg(){const cols=Math.min(COLS(),10),rows=Math.min(ROWS(),11),k=cols
  quad(g,26,-4,31,3,'#5b9ed0');quad(g,27,-3,29,-1,'#8cc4e8');
  // water: the river, and the sea off the harbour
  const wave=(x0,y0,x1,y1,n)=>{for(let i=0;i<n;i++){const [a,b]=mP(x0+(x1-x0)*hash(i,1),y0+(y1-y0)*hash(i,2));g.fillStyle=i%3?'#a9d6f0':'#3f7fb4';g.fillRect(a,b,4,1)}};
- quad(g,-90,19,100,26,'#d8c99a');quad(g,-90,20,100,25,'#5b9ed0');wave(-60,20.4,80,24.4,110);
- quad(g,-20,59,120,130,'#d8c99a');quad(g,-20,61,120,130,'#4f8fc4');wave(10,62,90,100,200);
+ quad(g,-140,19,150,26,'#d8c99a');quad(g,-140,20,150,25,'#5b9ed0');wave(-130,20.4,140,24.4,260);
+ quad(g,-60,59,200,230,'#d8c99a');quad(g,-60,61,200,230,'#4f8fc4');wave(-20,62,170,170,800);
  // roads: ours first (the main road in front, the side street meeting it on the right), then the rest of town
  const side=[cols+2,cols+5],road=[rows+2,rows+5];
- const AX=[road,[-24,-21],[40,43]],AY=[[-24,-21,-90,100],[35,38,-90,100],[side[0],side[1],-90,road[0]],[-4,-1,road[1],59]];
- for(const [y0,y1] of AX)quad(g,-90,y0,100,y1,'#575b66');
+ const AX=[road,[-50,-47],[-24,-21],[40,43]],AY=[[-62,-59,-140,100],[-24,-21,-140,100],[35,38,-140,100],[60,63,-140,100],[side[0],side[1],-140,road[0]],[-4,-1,road[1],59]];
+ for(const [y0,y1] of AX)quad(g,-140,y0,150,y1,'#575b66');
  for(const [x0,x1,a,b] of AY)quad(g,x0,a,x1,Math.min(b,59),'#575b66');
- for(const [y0,y1] of AX){const m=(y0+y1)/2;ln([-90,y0],[100,y0],'#d8d2c4');for(let x=-90;x<100;x+=3)ln([x,m],[x+1.4,m],'#e9e3c8')}
+ for(const [y0,y1] of AX){const m=(y0+y1)/2;ln([-140,y0],[150,y0],'#d8d2c4');for(let x=-140;x<150;x+=3)ln([x,m],[x+1.4,m],'#e9e3c8')}
  for(const [x0,x1,a,b] of AY){const m=(x0+x1)/2;for(let y=a;y<Math.min(b,59)-1;y+=3)ln([m,y],[m,y+1.4],'#e9e3c8')}
  // zebra crossing where the side street meets ours
  for(let i=0;i<4;i++)quad(g,side[0]+.2+i*.75,road[0],side[0]+.6+i*.75,road[1],'#f0f0eb');
  // bridge rails where a road crosses the river
  for(const [x0,x1] of [[-24,-21],[35,38],[-4,-1]]){ln([x0,19],[x0,26],'#1f1512',2);ln([x1,19],[x1,26],'#1f1512',2);ln([x0,19],[x0,26],'#e0483a');ln([x1,19],[x1,26],'#e0483a')}
  // the railway
- quad(g,-34,-90,-30,59,'#8d8272');for(let y=-90;y<59;y+=1.2)ln([-33.4,y],[-30.6,y],'#5c4030');ln([-32.8,-90],[-32.8,59],'#e8ecef');ln([-31.2,-90],[-31.2,59],'#e8ecef');
+ quad(g,-34,-140,-30,59,'#8d8272');for(let y=-140;y<59;y+=1.2)ln([-33.4,y],[-30.6,y],'#5c4030');ln([-32.8,-140],[-32.8,59],'#e8ecef');ln([-31.2,-140],[-31.2,59],'#e8ecef');
  // everything that stands up, drawn from the back to the front
  const L=(x,y,z)=>{const p=mP(x,y);return[p[0],p[1]-z]},items=[],add=(d,f)=>items.push({d,f});
  const solid=(x0,y0,x1,y1,h,draw)=>add(x1+y1,()=>{poly(g,[L(x0,y1,0),L(x1,y1,0),L(x1,y0,0),mP(x1+1,y0),mP(x1+1,y1+1),mP(x0,y1+1)],'rgba(30,20,20,.28)',0);
@@ -3645,20 +3655,20 @@ function mapImg(){const cols=Math.min(COLS(),10),rows=Math.min(ROWS(),11),k=cols
    const [sx,sy]=L((x0+x1)/2,(y0+y1)/2,h),NC={k:'#1f1512',O:'#ff8a5c',w:'#ffd1b8',o:'#e8603c',R:'#fffaf0',r:'#d9cdb4'};
    ['....kkkkkkkkk....','..kkOOOOOOOOOkk..','.kOOwOOOwOOOwOOk.','kOOwOOOwOOOwOOOOk','kOwOOOwOOOwOOOOOk','kookRRRRRRRRRkook','.kkRRRRRRRRRRRkk.','.kRRRRRRRRRRRRRk.','.krRRRRRRRRRRRrk.','..krrrrrrrrrrrk..','...kkkkkkkkkkk...'].forEach((row,j)=>{for(let i=0;i<row.length;i++)if(row[i]!=='.'){t.fillStyle=NC[row[i]];t.fillRect(sx-8+i,sy-11+j,1,1)}})})};
  sushi(0,0,cols,rows,'#d6402c');
- RSPOT.forEach(([x,y],i)=>sushi(x-4,y-4,8,9,RCOL[i]));
+ spots.forEach(([x,y],i)=>sushi(x-4,y-4,8,9,RCOL[i]));
  // the rest of the town: houses wherever there is no road, rail, water, park or sushi shop
- const no=[...AX.map(([a,b])=>[-90,a-1,100,b+1]),...AY.map(([a,b,p,q])=>[a-1,p,b+1,q]),[-35,-90,-25,59],[-90,18,100,27],[-90,57,120,130],PARK,HILL,
-  [-13,-10,cols+13,rows+2],...RSPOT.map(([x,y])=>[x-8,y-9,x+8,y+9]),[-30,0,-24,12]];
+ const no=[...AX.map(([a,b])=>[-140,a-1,150,b+1]),...AY.map(([a,b,p,q])=>[a-1,p,b+1,q]),[-35,-140,-25,59],[-140,18,150,27],[-60,57,200,230],PARK,HILL,
+  [-13,-10,cols+13,rows+2],...spots.map(([x,y])=>[x-8,y-9,x+8,y+9]),[-30,0,-24,12]];
  const hits=(x0,y0,x1,y1)=>no.some(([a,b,c2,d])=>x0<c2&&x1>a&&y0<d&&y1>b);
  const PAL=[['#b98f6a','#9a7454','#8a4f3c'],['#8c9bab','#71808f','#48607a'],['#c8a27a','#a78560','#7a6650'],['#a9b59a','#8b977c','#566b4a'],['#d4b48c','#b39470','#9a5a42'],['#efe6d2','#cfc3a8','#5a5f6e']];
- for(let gx=-90;gx<100;gx+=6)for(let gy=-90;gy<60;gy+=6){const n=hash(gx,gy),x=gx+(n*2|0),y=gy+(hash(gy,gx)*2|0),w=3.4+(hash(gx+1,gy)*2|0),d=3.4+(hash(gx,gy+1)*2|0),[sx,sy]=mP(x+2,y+2);
+ for(let gx=-138;gx<150;gx+=6)for(let gy=-138;gy<210;gy+=6){const n=hash(gx,gy),x=gx+(n*2|0),y=gy+(hash(gy,gx)*2|0),w=3.4+(hash(gx+1,gy)*2|0),d=3.4+(hash(gx,gy+1)*2|0),[sx,sy]=mP(x+2,y+2);
   if(sx<-30||sx>MW+30||sy<-10||sy>MH+30)continue;
   let bx=null;for(const [ax,ay] of [[x,y],[x+1.5,y],[x-1.5,y],[x,y+1.5],[x,y-1.5]])if(!hits(ax,ay,ax+w,ay+d)){bx=[ax,ay];break}
   if(!bx){if(n>.45&&!hits(x,y,x+1.6,y+1.6))items.push({d:x+y+2,tree:[x+.8,y+.8]});continue}
   const p=PAL[hash(gx*3,gy*5)*PAL.length|0];house(bx[0],bx[1],bx[0]+w,bx[1]+d,n>.86?22:n>.5?14:10,...p)}
  // trees: along our road as outside, in the park, on the hill
  const tr=(x,y)=>items.push({d:x+y,tree:[x,y]});
- for(let x=-31;x<45;x+=4)if(!(x>side[1]+2&&x<side[1]+11)&&(x<side[0]-1||x>side[1]+1)&&![[-35,-29],[-25,-20],[34,39],[-6,0]].some(([a,b])=>x>a&&x<b))tr(x,road[1]+.8);
+ for(let x=-139;x<150;x+=4)if(!(x>side[1]+2&&x<side[1]+11)&&(x<side[0]-1||x>side[1]+1)&&![[-63,-58],[-35,-29],[-25,-20],[34,39],[-6,0],[59,64]].some(([a,b])=>x>a&&x<b))tr(x,road[1]+.8);
  for(let x=24;x<34;x+=3)for(let y=-8;y<9;y+=3)if(hash(x,y)>.3&&!(x>25&&x<32&&y>-5&&y<4))tr(x,y);
  for(let x=-62;x<-36;x+=4)for(let y=-70;y<-52;y+=4)tr(x+hash(x,y)*2,y+hash(y,x)*2);
  // a torii on the way up the hill
@@ -3676,10 +3686,10 @@ function mapImg(){const cols=Math.min(COLS(),10),rows=Math.min(ROWS(),11),k=cols
   inked(g0,[[a-8,b-18],[a+8,b+2]],t=>{const R=(c,x,y,w,h)=>{t.fillStyle=c;t.fillRect(a+x,b+y,w,h)};R('#6a4a2a',-1,-5,3,6);R('#2f6134',-5,-13,11,8);R('#2f6134',-3,-15,7,12);R('#457f3c',-4,-13,9,6);R('#63a046',-3,-14,6,5);R('#8cc255',-2,-13,3,2)})});
  mapK=k;return mapC=c.toDataURL()}
 const MCROWN='<svg width="18" height="12" viewBox="0 0 9 6" shape-rendering="crispEdges"><path d="M0 0h1v1h1v1h1V1h1V0h1v1h1v1h1V1h1V0h1v6H0z" fill="#f2c14e"/><path d="M0 5h9v1H0z" fill="#b8860b"/></svg>';
-function anaMap(rows,pc,share,total){const cols=Math.min(COLS(),10),rw=Math.min(ROWS(),11);let ri=0;
- const tags=rows.map((r,i)=>{const id=r.me?-1:Math.max(0,RCOL.indexOf(r.c)),[tx,ty]=r.me?[cols/2,rw/2]:RSPOT[id],[x,y]=mP(tx,ty),max=/[^\x00-\x7f]/.test(r.n)?9:17,name=r.n.length>max?r.n.slice(0,max-1)+'…':r.n,q=r.me?T('本店','You'):T(...RQ[id]);
+function anaMap(rows,pc,share,total){mapSize();const cols=Math.min(COLS(),10),rw=Math.min(ROWS(),11),spots=mapSpots(cols,rw);let ri=0;
+ const tags=rows.map((r,i)=>{const id=r.me?-1:Math.max(0,RCOL.indexOf(r.c)),[tx,ty]=r.me?[cols/2,rw/2]:spots[id],[x,y]=mP(tx,ty),max=/[^\x00-\x7f]/.test(r.n)?9:17,name=r.n.length>max?r.n.slice(0,max-1)+'…':r.n,q=r.me?T('本店','You'):T(...RQ[id]);
   return`<div class="mtag${r.me?' me':''}" style="left:${clamp(x,56,MW-56)/MW*100}%;top:${(y-31)/MH*100}%;--c:${r.c}">${i===0&&total?MCROWN:''}<span><i>${i+1}</i>${name}</span><b>${q} · ${pc(r.v)}</b></div>${r.me?`<div class="marrow" style="left:${x/MW*100}%;top:${(y+22)/MH*100}%"></div>`:''}`}).join('');
- return`<div class="dmap" role="img" aria-label="${T('全區壽司店地圖','Map of sushi shops')}"><img src="${mapImg()}" alt="" width="${MW}" height="${MH}">${tags}</div>`}
+ return`<div class="dmap" style="max-width:${MW+6}px" role="img" aria-label="${T('全區壽司店地圖','Map of sushi shops')}"><img src="${mapImg()}" alt="" width="${MW}" height="${MH}">${tags}</div>`}
 // market analysis, drawn like the Operations page. A shop only knows its own takings: of the others it sees shares, never money
 function anaHtml(){
  const y=S.year,gone=((S.month-1)*MDAYS+S.day)/(12*MDAYS),full=(i,yr)=>RIVALS[i][1]*MDAYS/10*2.2**(yr-1),mine=S.yearRev;
