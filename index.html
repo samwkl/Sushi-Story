@@ -1956,7 +1956,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/24 10:07';
+const GAMEV='v238',BUILD='12/24 10:09';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3967,10 +3967,17 @@ function artPlate(a,K){const key=a+K;if(ART_PL[key])return ART_PL[key];const f=s
  let p;if(K===1||K===7){const h=find(...(K===1?[50,65]:[50,63]),56,76)||[K===1?60:56,66],s=find(...(K===1?[66,82]:[34,49]),50,74);p=[s?(h[0]+s[0])/2:h[0]+(K===1?4:-4),h[1]-3]}
  else{const h=find(...(K===5?[30,47]:[64,82]),54,74)||[K===5?42:72,66];p=[h[0],h[1]-3]}
  return ART_PL[key]=[Math.round(p[0])-54,Math.round(p[1])-86]}
+// breathing while standing still: head, hat and hair sink one pixel and rise again. The number is the last row of the chin in that person's standing picture
+const BREATH={rachel:44},BR=new WeakMap();
+function breathIm(im,chin){let c=BR.get(im);if(c)return c;const w=im.width,h=im.height;c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);const src=im.getContext('2d').getImageData(0,0,w,h).data,out=x.getImageData(0,0,w,h),a=out.data,m=new Uint8Array(w*h);
+ // the head and hat, plus the hair that hangs from them below the chin (red pixels joined to the head, above the hands)
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){const n=j*w+i,o=n*4;if(src[o+3]<40)continue;if(j<=chin)m[n]=1;else if(j<=chin+17&&src[o]>60&&src[o+1]<src[o]*.45&&src[o+2]<src[o]*.45&&(m[n-w]||m[n-w-1]||m[n-w+1]||m[n-1]))m[n]=1}
+ for(let j=h-1;j>=0;j--)for(let i=0;i<w;i++){const n=j*w+i,o=n*4;if(j&&m[n-w])for(let k=0;k<4;k++)a[o+k]=src[o-w*4+k];else if(m[n]&&(!j||src[o-w*4+3]<40))a[o+3]=0}
+ x.putImageData(out,0,0);BR.set(im,c);return c}
 function artSpr(o,k,sx,sy,hold,K,wd){const f=o.moving?Math.floor(wd/(WALK_PX/8))%8:0,busy=!o.moving&&o.cook!=null,set=busy?(o.cook>=.5?1:3):o.moving?(hold?2:0):1,col=busy?Math.floor(clock*10)%(set===1?9:8):f,t=staffFrame(o.art,col,ART_ROW[K]*4+set);
  ell(gx,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(gx,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');
  if(k){if(o.moving&&hold){const h=artPlate(o.art,K);if(h){k._hx=sx+h[0];k._hy=sy+h[1]-2}}if(busy&&o.cook<.5){const h=CHEF_SH[K][0];k._kx=sx+h[0];k._ky=sy+h[1]}k._sl=busy?{t,K,x:Math.round(sx),y:Math.round(sy)}:null}
- if(!t.ok)return;gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(t.im,-54,-86);gx.restore()}
+ if(!t.ok)return;gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(!o.moving&&!busy&&BREATH[o.art]&&Math.floor(clock*1.25)%2?breathIm(t.im,BREATH[o.art]):t.im,-54,-86);gx.restore()}
 // cleaners' own drawn mop: 8 columns of 128px cells, rows walking with the mop (SE, SW, NW, NE) then mopping; feet at (64,100)
 const MF={};
 function mopFrame(a,col,row){const key=a+col+'_'+row;if(MF[key])return MF[key];const sh=spr('mop_'+a);if(!sh.ok)return{ok:0};const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.drawImage(sh.im,col*128,row*128,128,128,0,0,128,128);
