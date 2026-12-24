@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
+.dmap{position:relative;max-width:330px;margin:6px auto 0;border:3px solid #111;overflow:hidden;line-height:1.15}.dmap img{display:block;width:100%;height:auto;image-rendering:pixelated}.mtag{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;white-space:nowrap;font-size:11px;color:#111}.mtag span{background:#fffaf0;border:2px solid #111;padding:1px 5px 1px 0;font-weight:700}.mtag span i{display:inline-block;background:var(--c);color:#fff;font-style:normal;font-weight:900;padding:0 4px;margin:-1px 4px -1px 0}.mtag.me span{background:#ffe9a8}.mtag b{background:#111;color:#fff;font-size:10px;padding:0 4px}.marrow{position:absolute;width:14px;height:10px;margin-left:-7px;background:#f2c14e;clip-path:polygon(50% 0,100% 100%,0 100%);animation:mbob 1s steps(2) infinite}@keyframes mbob{50%{transform:translateY(4px)}}
 /* VOICE: warm, playful, cozy handheld shop sim
    IDEA: the restaurant fills the whole screen like a pocket shop game; the ledger slides up from the bottom
    PICTURE: the live restaurant canvas, full screen and zoomable
@@ -1976,7 +1977,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/24 11:13';
+const GAMEV='v238',BUILD='12/24 16:16';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3577,21 +3578,102 @@ function endMonth(){
 const YREW=[[.08,80],[.05,40],[.03,20]];
 // each shop keeps one colour through every chart; ours is always red
 const RCOL=['#2f6fc4','#2f9e5a','#e0a020','#8455b8'];
-// a small map of the district: a pin for every sushi shop, bigger for a bigger share
-const APIN=[[58,66],[244,60],[252,176],[70,178]];
-function anaMap(rows,pc,share,total){const R=(x,y,w,h,c,x2='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" ${x2}/>`;
- let g=R(0,0,320,230,'#d9e8b8')+R(286,0,34,230,'#8cc4e8')+R(282,0,4,230,'#c9b98a');
- for(let j=8;j<225;j+=22)g+=R(294+(j%3)*4,j,12,2,'#eaf6ff');
- g+=R(0,104,286,18,'#8d8a85')+R(150,0,18,230,'#8d8a85');
- for(let i=6;i<280;i+=18)g+=R(i,112,9,2,'#f4efe0');for(let j=6;j<225;j+=18)g+=R(158,j,2,9,'#f4efe0');
- [[10,10],[108,8],[182,10],[222,12],[10,132],[106,140],[182,136],[216,132],[12,84],[112,78],[182,80],[112,198],[190,196],[14,202],[252,88],[104,40]].forEach(([x,y],i)=>{const c=['#c4673f','#5d7fa8','#b3904e','#8a6a9a'][i%4];g+=R(x+2,y+2,26,18,'rgba(0,0,0,.18)')+R(x,y+7,26,11,'#f1e2c4','stroke="#3a2a1a"')+R(x-2,y,30,8,c,'stroke="#3a2a1a"')+R(x+5,y+11,5,4,'#6aa7c8')+R(x+16,y+11,5,7,'#7a4a2a')});
- [[46,20],[58,28],[128,184],[138,194],[232,208],[268,26],[262,42],[44,140],[132,126],[176,214]].forEach(([x,y])=>g+=R(x-1,y+4,3,6,'#6a4a2a')+`<circle cx="${x}" cy="${y}" r="7" fill="#4f9a3e" stroke="#2c5a24"/>`);
- let ri=0;rows.forEach((r,i)=>{const[x,y]=r.me?[159,150]:APIN[RCOL.indexOf(r.c)>=0?RCOL.indexOf(r.c):ri++],rad=9+Math.min(9,share(r.v)/6),col=r.me?'#d6402c':r.c,name=r.n.length>9?r.n.slice(0,8)+'…':r.n,w=Math.max(58,name.length*(/[^\x00-\x7f]/.test(name)?11:6)+14),ly=y-rad-33;
-  g+=`<circle cx="${x}" cy="${y}" r="${rad+4}" fill="${col}" opacity=".3">${r.me?'<animate attributeName="r" values="'+(rad+3)+';'+(rad+11)+';'+(rad+3)+'" dur="1.8s" repeatCount="indefinite"/>':''}</circle><circle cx="${x}" cy="${y}" r="${rad}" fill="#e0342a" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">${i+1}</text>`
-   +R(x-w/2,ly,w,29,r.me?'#ffe9a8':'#fffaf0','stroke="#111" stroke-width="2"')+R(x-w/2,ly,5,29,col)
-   +`<text x="${x+2}" y="${ly+12}" text-anchor="middle" font-size="10" font-weight="700" fill="#111">${name}</text><text x="${x+2}" y="${ly+25}" text-anchor="middle" font-size="12" font-weight="900" fill="${col}">${pc(r.v)}</text>`;
-  if(i===0&&total)g+=`<path d="M${x-w/2-3} ${ly-2}l2-11 5 5 4-9 4 9 5-5 2 11z" fill="#f2c14e" stroke="#7a5200" stroke-width="1.5"/>`});
- return `<svg viewBox="0 0 320 230" width="100%" role="img" aria-label="${T('全區壽司店地圖','Map of sushi shops')}" style="display:block;border:3px solid #111;margin-top:6px">${g}</svg>`}
+// a pixel map of the whole district, in the same isometric view as the street: the blocks round our shop are
+// the very ones outside its door (same road, same side street, same neighbours), and each rival has a quarter of its own
+const MW=330,MH=440,mP=(x,y)=>[167+(x-y)*4,203+(x+y)*2];
+const RSPOT=[[-40,-15],[-18,-42],[24,47],[57,34]],RQ=[['站前','Station'],['山手','Hillside'],['港口','Harbour'],['南岸','Southbank']];
+let mapC='',mapK='';
+function mapImg(){const cols=Math.min(COLS(),10),rows=Math.min(ROWS(),11),k=cols+'x'+rows;if(mapK===k)return mapC;
+ const c=document.createElement('canvas');c.width=MW;c.height=MH;const g0=c.getContext('2d'),g=hardCtx(g0);
+ const quad=(G,x0,y0,x1,y1,col)=>poly(G,[mP(x0,y0),mP(x1,y0),mP(x1,y1),mP(x0,y1)],col,0),ln=(a,b,col,w=1)=>line(g,[mP(...a),mP(...b)],col,w);
+ g.fillStyle='#b9b2a4';g.fillRect(0,0,MW,MH);
+ for(let j=0;j<MH;j+=4)for(let i=(j/4&1)*4;i<MW;i+=8){const n=hash(i,j);g.fillStyle=n>.5?'#c4bdae':'#aba494';g.fillRect(i,j,2,1)}
+ // grass: the park and the hill behind
+ const PARK=[23,-9,34,9],HILL=[-66,-74,-34,-50];
+ for(const [x0,y0,x1,y1] of [PARK,HILL]){quad(g,x0,y0,x1,y1,'#7fae52');for(let x=x0;x<x1;x++)for(let y=y0;y<y1;y++){const n=hash(x,y);if(n>.6){const [a,b]=mP(x+.5,y+.5);g.fillStyle=n>.82?'#a9d865':'#5f8f3e';g.fillRect(a,b,2,1)}}}
+ quad(g,26,-4,31,3,'#5b9ed0');quad(g,27,-3,29,-1,'#8cc4e8');
+ // water: the river, and the sea off the harbour
+ const wave=(x0,y0,x1,y1,n)=>{for(let i=0;i<n;i++){const [a,b]=mP(x0+(x1-x0)*hash(i,1),y0+(y1-y0)*hash(i,2));g.fillStyle=i%3?'#a9d6f0':'#3f7fb4';g.fillRect(a,b,4,1)}};
+ quad(g,-90,19,100,26,'#d8c99a');quad(g,-90,20,100,25,'#5b9ed0');wave(-60,20.4,80,24.4,110);
+ quad(g,-20,59,120,130,'#d8c99a');quad(g,-20,61,120,130,'#4f8fc4');wave(10,62,90,100,200);
+ // roads: ours first (the main road in front, the side street meeting it on the right), then the rest of town
+ const side=[cols+2,cols+5],road=[rows+2,rows+5];
+ const AX=[road,[-24,-21],[40,43]],AY=[[-24,-21,-90,100],[35,38,-90,100],[side[0],side[1],-90,road[0]],[-4,-1,road[1],59]];
+ for(const [y0,y1] of AX)quad(g,-90,y0,100,y1,'#575b66');
+ for(const [x0,x1,a,b] of AY)quad(g,x0,a,x1,Math.min(b,59),'#575b66');
+ for(const [y0,y1] of AX){const m=(y0+y1)/2;ln([-90,y0],[100,y0],'#d8d2c4');for(let x=-90;x<100;x+=3)ln([x,m],[x+1.4,m],'#e9e3c8')}
+ for(const [x0,x1,a,b] of AY){const m=(x0+x1)/2;for(let y=a;y<Math.min(b,59)-1;y+=3)ln([m,y],[m,y+1.4],'#e9e3c8')}
+ // zebra crossing where the side street meets ours
+ for(let i=0;i<4;i++)quad(g,side[0]+.2+i*.75,road[0],side[0]+.6+i*.75,road[1],'#f0f0eb');
+ // bridge rails where a road crosses the river
+ for(const [x0,x1] of [[-24,-21],[35,38],[-4,-1]]){ln([x0,19],[x0,26],'#1f1512',2);ln([x1,19],[x1,26],'#1f1512',2);ln([x0,19],[x0,26],'#e0483a');ln([x1,19],[x1,26],'#e0483a')}
+ // the railway
+ quad(g,-34,-90,-30,59,'#8d8272');for(let y=-90;y<59;y+=1.2)ln([-33.4,y],[-30.6,y],'#5c4030');ln([-32.8,-90],[-32.8,59],'#e8ecef');ln([-31.2,-90],[-31.2,59],'#e8ecef');
+ // everything that stands up, drawn from the back to the front
+ const L=(x,y,z)=>{const p=mP(x,y);return[p[0],p[1]-z]},items=[],add=(d,f)=>items.push({d,f});
+ const solid=(x0,y0,x1,y1,h,draw)=>add(x1+y1,()=>{poly(g,[L(x0,y1,0),L(x1,y1,0),L(x1,y0,0),mP(x1+1,y0),mP(x1+1,y1+1),mP(x0,y1+1)],'rgba(30,20,20,.28)',0);
+   inked(g0,[L(x0,y1,0),L(x1,y0,0),mP(x1,y1),L(x0,y0,h+22),L(x0,y1,h+22),L(x1,y0,h+22)],draw)});
+ const block=(t,x0,y0,x1,y1,h,wall,sd,roof)=>{const F=(c,...p)=>poly(t,p,c,0);
+  F(wall,L(x0,y1,0),L(x1,y1,0),L(x1,y1,h),L(x0,y1,h));F(sd,L(x1,y1,0),L(x1,y0,0),L(x1,y0,h),L(x1,y1,h));
+  F(shade(roof,.25),L(x0,y0,h),L(x1,y0,h),L(x1,y1,h),L(x0,y1,h));F(roof,L(x0+.6,y0+.6,h),L(x1-.6,y0+.6,h),L(x1-.6,y1-.6,h),L(x0+.6,y1-.6,h));
+  line(t,[L(x0,y1,h),L(x1,y1,h),L(x1,y0,h)],'#f6ead2',1);line(t,[L(x1,y1,0),L(x1,y1,h)],'#1f1512',1)};
+ const windows=(t,x0,y0,x1,y1,h,seed)=>{const dot=(p,on)=>{const X=Math.round(p[0])-1,Y=Math.round(p[1])-2;t.fillStyle='#1f1512';t.fillRect(X,Y-1,3,5);t.fillStyle=on?'#f4cf7c':'#445a75';t.fillRect(X,Y,2,3)};
+  for(let z=5;z<h-3;z+=8){for(let u=x0+1;u<x1-.4;u+=1.6)dot(L(u,y1,z),hash(u+seed,z)>.4);for(let v=y0+1;v<y1-.4;v+=1.6)dot(L(x1,v,z),hash(v,z+seed)>.5)}};
+ const house=(x0,y0,x1,y1,h,wall,sd,roof)=>solid(x0,y0,x1,y1,h,t=>{block(t,x0,y0,x1,y1,h,wall,sd,roof);windows(t,x0,y0,x1,y1,h,x0*3+y0);
+  if(hash(x0,y0+4)>.5){const p=L((x0+x1)/2,(y0+y1)/2,h);t.fillStyle='#c7cfd5';t.fillRect(p[0]-3,p[1]-4,6,4);t.fillStyle='#6f7a83';t.fillRect(p[0]-3,p[1]-1,6,1)}});
+ // the neighbours outside our door, split into houses exactly as the street splits them
+ const B=[[0,-8,cols,-1,150,'#b98f6a','#9a7454','#6e5848'],[-11,-8,-1,2,120,'#8c9bab','#71808f','#59636e'],[-11,3,-1,rows-.2,70,'#c8a27a','#a78560','#7a6650'],
+  [side[1]+.3,-8,cols+12,1,170,'#7d8aa0','#647086','#4f5868'],[side[1]+.3,2,cols+12,road[0]-.3,90,'#d4b48c','#b39470','#8a735c'],[cols,-8,side[0]-.2,-1,110,'#a9b59a','#8b977c','#6b745f']],HM={150:224,120:224,70:112,170:336,90:112,110:224};
+ for(const o of B){const h0=HM[o[4]],w=o[2]-o[0],n=Math.max(1,Math.round(w/4.5));for(let i=0;i<n;i++){const a=o[0]+w*i/n,h=n===1||i%2===0?h0:Math.max(112,Math.round(h0*(.5+hash(a,o[1])*.5)/112)*112);house(a,o[1],o[0]+w*(i+1)/n,o[3],h/11,o[5],o[6],o[7])}}
+ // awnings on the two shop fronts, as outside
+ for(const [x0,x1,yy,col] of [[-10,-2,rows-.2,'#c84b3c'],[side[1]+.5,cols+11,road[0]-.3,'#2f7a6b']])add(x1+yy+.1,()=>{for(let u=x0;u<x1-.5;u+=1)poly(g,[L(u,yy,8),L(u+1,yy,8),L(u+1,yy,6),L(u,yy,6)],Math.floor(u)%2?col:'#f3ead2',0)});
+ // a sushi shop: tiled roof in its own colour, noren over the door, red lantern, a big nigiri on the roof
+ const sushi=(x0,y0,w,d,col)=>{const x1=x0+w,y1=y0+d,h=15;solid(x0,y0,x1,y1,h,t=>{block(t,x0,y0,x1,y1,h,'#f1e2c4','#d3bd98',col);
+   for(let v=y0+1.4;v<y1-.6;v+=1.4)line(t,[L(x0+.7,v,h),L(x1-.7,v,h)],shade(col,-.28),1);
+   const F=(c,...p)=>poly(t,p,c,0),door=x0+1;F('#1f1512',L(door,y1,0),L(door+3.4,y1,0),L(door+3.4,y1,12),L(door,y1,12));F('#f4cf7c',L(door+.3,y1,0),L(door+3.1,y1,0),L(door+3.1,y1,7),L(door+.3,y1,7));
+   for(let i=0;i<3;i++)F(i%2?'#35558a':'#2a4470',L(door+.2+i,y1,6),L(door+1.1+i,y1,6),L(door+1.1+i,y1,11),L(door+.2+i,y1,11));
+   F('#1f1512',L(x1-2.6,y1,3),L(x1-.8,y1,3),L(x1-.8,y1,10),L(x1-2.6,y1,10));F('#8fd0ee',L(x1-2.3,y1,4),L(x1-1.1,y1,4),L(x1-1.1,y1,9),L(x1-2.3,y1,9));
+   windows(t,x1-.1,y0,x1,y1,h,x0);
+   const l=L(x0+.3,y1,8);t.fillStyle='#1f1512';t.fillRect(l[0]-3,l[1]-1,6,9);t.fillStyle='#e0342a';t.fillRect(l[0]-2,l[1],4,7);t.fillStyle='#ffd98a';t.fillRect(l[0]-1,l[1]+2,1,3);
+   // nigiri sign: salmon draped over a pad of rice
+   const [sx,sy]=L((x0+x1)/2,(y0+y1)/2,h),NC={k:'#1f1512',O:'#ff8a5c',w:'#ffd1b8',o:'#e8603c',R:'#fffaf0',r:'#d9cdb4'};
+   ['....kkkkkkkkk....','..kkOOOOOOOOOkk..','.kOOwOOOwOOOwOOk.','kOOwOOOwOOOwOOOOk','kOwOOOwOOOwOOOOOk','kookRRRRRRRRRkook','.kkRRRRRRRRRRRkk.','.kRRRRRRRRRRRRRk.','.krRRRRRRRRRRRrk.','..krrrrrrrrrrrk..','...kkkkkkkkkkk...'].forEach((row,j)=>{for(let i=0;i<row.length;i++)if(row[i]!=='.'){t.fillStyle=NC[row[i]];t.fillRect(sx-8+i,sy-11+j,1,1)}})})};
+ sushi(0,0,cols,rows,'#d6402c');
+ RSPOT.forEach(([x,y],i)=>sushi(x-4,y-4,8,9,RCOL[i]));
+ // the rest of the town: houses wherever there is no road, rail, water, park or sushi shop
+ const no=[...AX.map(([a,b])=>[-90,a-1,100,b+1]),...AY.map(([a,b,p,q])=>[a-1,p,b+1,q]),[-35,-90,-25,59],[-90,18,100,27],[-90,57,120,130],PARK,HILL,
+  [-13,-10,cols+13,rows+2],...RSPOT.map(([x,y])=>[x-8,y-9,x+8,y+9]),[-30,0,-24,12]];
+ const hits=(x0,y0,x1,y1)=>no.some(([a,b,c2,d])=>x0<c2&&x1>a&&y0<d&&y1>b);
+ const PAL=[['#b98f6a','#9a7454','#8a4f3c'],['#8c9bab','#71808f','#48607a'],['#c8a27a','#a78560','#7a6650'],['#a9b59a','#8b977c','#566b4a'],['#d4b48c','#b39470','#9a5a42'],['#efe6d2','#cfc3a8','#5a5f6e']];
+ for(let gx=-90;gx<100;gx+=6)for(let gy=-90;gy<60;gy+=6){const n=hash(gx,gy),x=gx+(n*2|0),y=gy+(hash(gy,gx)*2|0),w=3.4+(hash(gx+1,gy)*2|0),d=3.4+(hash(gx,gy+1)*2|0),[sx,sy]=mP(x+2,y+2);
+  if(sx<-30||sx>MW+30||sy<-10||sy>MH+30)continue;
+  let bx=null;for(const [ax,ay] of [[x,y],[x+1.5,y],[x-1.5,y],[x,y+1.5],[x,y-1.5]])if(!hits(ax,ay,ax+w,ay+d)){bx=[ax,ay];break}
+  if(!bx){if(n>.45&&!hits(x,y,x+1.6,y+1.6))items.push({d:x+y+2,tree:[x+.8,y+.8]});continue}
+  const p=PAL[hash(gx*3,gy*5)*PAL.length|0];house(bx[0],bx[1],bx[0]+w,bx[1]+d,n>.86?22:n>.5?14:10,...p)}
+ // trees: along our road as outside, in the park, on the hill
+ const tr=(x,y)=>items.push({d:x+y,tree:[x,y]});
+ for(let x=-31;x<45;x+=4)if(!(x>side[1]+2&&x<side[1]+11)&&(x<side[0]-1||x>side[1]+1)&&![[-35,-29],[-25,-20],[34,39],[-6,0]].some(([a,b])=>x>a&&x<b))tr(x,road[1]+.8);
+ for(let x=24;x<34;x+=3)for(let y=-8;y<9;y+=3)if(hash(x,y)>.3&&!(x>25&&x<32&&y>-5&&y<4))tr(x,y);
+ for(let x=-62;x<-36;x+=4)for(let y=-70;y<-52;y+=4)tr(x+hash(x,y)*2,y+hash(y,x)*2);
+ // a torii on the way up the hill
+ add(-52,()=>{const [a,b]=mP(-22,-32);inked(g0,[[a-14,b-22],[a+14,b+2]],t=>{const R=(c,x,y,w,h)=>{t.fillStyle=c;t.fillRect(a+x,b+y,w,h)};R('#d6402c',-8,-16,3,17);R('#d6402c',6,-16,3,17);R('#d6402c',-11,-19,23,3);R('#2a2028',-12,-21,25,2);R('#d6402c',-9,-12,19,2)})});
+ // the station, its train and the boats
+ house(-30,1,-25,11,12,'#efe6d2','#cfc3a8','#2f7a6b');
+ for(let i=0;i<3;i++){const y=-22+i*7;solid(-33,y,-31,y+6,8,t=>{block(t,-33,y,-31,y+6,8,'#d8dee4','#aab4bd','#3f8a5a');for(let v=y+1;v<y+5;v+=1.5){const p=L(-31,v,4);t.fillStyle='#2c3a4e';t.fillRect(p[0]-1,p[1]-2,3,3)}})}
+ for(const [x,y,col] of [[22,68,'#d6402c'],[38,66,'#2f6fc4'],[52,74,'#e0a020'],[8,22.5,'#8a5636']])add(x+y+3,()=>{const [a,b]=mP(x,y);inked(g0,[[a-18,b-22],[a+18,b+8]],t=>{const F=(c,...p)=>poly(t,p.map(q=>[a+q[0],b+q[1]]),c,0);
+   F(col,[-12,-3],[12,-3],[8,4],[-8,4]);F('#f3ead2',[-12,-4],[12,-4],[12,-3],[-12,-3]);F('#f3ead2',[-4,-10],[4,-10],[4,-4],[-4,-4]);F('#5d3b25',[5,-16],[6,-16],[6,-4],[5,-4])});g.fillStyle='#cfe9f8';g.fillRect(a-16,b+5,32,1)});
+ // the two cars on our road, one each way, clear of the crossing
+ for(const [x,y,col] of [[-4,road[0]+.8,'#d6402c'],[side[1]+5,road[1]-.8,'#3b6fb6']])add(x+y+2,()=>{const [a,b]=mP(x,y);inked(g0,[[a-12,b-16],[a+22,b+14]],t=>{const F=(c,...p)=>poly(t,p,c,0),box=(x0,x1,z0,z1,top,fr,end)=>{F(fr,L(x0,y+.6,z0),L(x1,y+.6,z0),L(x1,y+.6,z1),L(x0,y+.6,z1));F(end,L(x1,y+.6,z0),L(x1,y-.6,z0),L(x1,y-.6,z1),L(x1,y+.6,z1));F(top,L(x0,y-.6,z1),L(x1,y-.6,z1),L(x1,y+.6,z1),L(x0,y+.6,z1))};
+   box(x,x+3.6,2,6,shade(col,.3),col,shade(col,-.3));box(x+.8,x+2.5,6,10,shade(col,.3),'#8fd0ee','#5d9cc4');line(t,[L(x+1.65,y+.6,6),L(x+1.65,y+.6,10)],col,1);
+   for(const u of [x+.7,x+2.9]){const [p,q]=L(u,y+.6,2);t.fillStyle='#1f1512';t.fillRect(p-2,q-2,5,5);t.fillStyle='#c9cfd6';t.fillRect(p,q,1,1)}const [p,q]=L(x+3.6,y,4);t.fillStyle='#fff2a8';t.fillRect(p-1,q,2,2)})});
+ items.sort((a,b)=>a.d-b.d).forEach(it=>{if(!it.tree)return it.f();const [a,b]=mP(...it.tree);if(a<-8||a>MW+8||b<-4||b>MH+16)return;
+  inked(g0,[[a-8,b-18],[a+8,b+2]],t=>{const R=(c,x,y,w,h)=>{t.fillStyle=c;t.fillRect(a+x,b+y,w,h)};R('#6a4a2a',-1,-5,3,6);R('#2f6134',-5,-13,11,8);R('#2f6134',-3,-15,7,12);R('#457f3c',-4,-13,9,6);R('#63a046',-3,-14,6,5);R('#8cc255',-2,-13,3,2)})});
+ mapK=k;return mapC=c.toDataURL()}
+const MCROWN='<svg width="18" height="12" viewBox="0 0 9 6" shape-rendering="crispEdges"><path d="M0 0h1v1h1v1h1V1h1V0h1v1h1v1h1V1h1V0h1v6H0z" fill="#f2c14e"/><path d="M0 5h9v1H0z" fill="#b8860b"/></svg>';
+function anaMap(rows,pc,share,total){const cols=Math.min(COLS(),10),rw=Math.min(ROWS(),11);let ri=0;
+ const tags=rows.map((r,i)=>{const id=r.me?-1:Math.max(0,RCOL.indexOf(r.c)),[tx,ty]=r.me?[cols/2,rw/2]:RSPOT[id],[x,y]=mP(tx,ty),max=/[^\x00-\x7f]/.test(r.n)?9:17,name=r.n.length>max?r.n.slice(0,max-1)+'…':r.n,q=r.me?T('本店','You'):T(...RQ[id]);
+  return`<div class="mtag${r.me?' me':''}" style="left:${clamp(x,56,MW-56)/MW*100}%;top:${(y-31)/MH*100}%;--c:${r.c}">${i===0&&total?MCROWN:''}<span><i>${i+1}</i>${name}</span><b>${q} · ${pc(r.v)}</b></div>${r.me?`<div class="marrow" style="left:${x/MW*100}%;top:${(y+22)/MH*100}%"></div>`:''}`}).join('');
+ return`<div class="dmap" role="img" aria-label="${T('全區壽司店地圖','Map of sushi shops')}"><img src="${mapImg()}" alt="" width="${MW}" height="${MH}">${tags}</div>`}
 // market analysis, drawn like the Operations page. A shop only knows its own takings: of the others it sees shares, never money
 function anaHtml(){
  const y=S.year,gone=((S.month-1)*MDAYS+S.day)/(12*MDAYS),full=(i,yr)=>RIVALS[i][1]*MDAYS/10*2.2**(yr-1),mine=S.yearRev;
@@ -5155,13 +5237,13 @@ function achMedal(ic,tier,on){const C=!on?['#b9ae9a','#d8cfbd','#8d8270']:[['#c9
  r+='<path fill="'+(on?'#fffaf0':'#e9e3d5')+'" d="M5 5h6v1h1v1h1v7h-1v1h-1v1H5v-1H4v-1H3V7h1V6h1z"/>';
  ACH_PIX[ic].forEach((row,y)=>[...row].forEach((c,x)=>{if(c==='#')r+=`<path fill="${C[2]}" d="M${4.5+x} ${7+y}h1v1h-1z"/>`}));
  return `<svg class="medal" viewBox="0 0 16 18" aria-hidden="true">${r}</svg>`}
-const achGift=a=>`<span>¥${achNum(a[4][1])}</span><span>研究點 ${a[4][0]}</span>`;
+const achGift=a=>`<span>¥${achNum(a[4][1])}</span><span>${T('研究點','Research pts')} ${a[4][0]}</span>`;
 function achHtml(){const list=ACH.filter(a=>a[0]!=='fr1'||S.tabs.fr),got=list.filter(a=>S.ach[a[0]]).length;
  let h=`<div class="achtop">${achMedal('star',2,true)}<div><div class="nm">${T('獎章收藏','Medal collection')}　<b>${got}</b> / ${list.length}</div><div class="abar"><i style="width:${got/list.length*100}%"></i></div></div></div>`;
  for(const g of ACH_GRP){const ks=g[3].filter(k=>list.some(a=>a[0]===k));
   h+=`<h3 class="achh">${T(g[1],g[2])}<span>${ks.filter(k=>S.ach[k]).length}/${ks.length}</span></h3><div class="achg">`;
   ks.forEach((k,i)=>{const a=ACH.find(x=>x[0]===k),on=!!S.ach[k],rdy=achReady(a),p=achProg(k),it=a[4][2]&&!on&&achItem(a),
-    rw=`<div class="arw"><span>¥${achNum(a[4][1])}</span><span>研究點 ${a[4][0]}</span></div>`;
+    rw=`<div class="arw"><span>¥${achNum(a[4][1])}</span><span>${T('研究點','Research pts')} ${a[4][0]}</span></div>`;
    h+=`<div class="ach${on?' on':rdy?' rdy':''}">${achMedal(g[0],Math.min(3,i),on||rdy)}<div class="an">${achN(a)}</div>`
     +(on?`<span class="done">${T('已達成','Done')}</span>`
      :rdy?rw+btn('achGet',T('領取','Claim'),null,`data-k="${k}"`)
