@@ -1956,7 +1956,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/24 10:04';
+const GAMEV='v238',BUILD='12/24 10:07';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3689,7 +3689,7 @@ function compPaint(R){const pg=document.querySelector('.cpg');if(!pg)return;cons
   rival:(g,w,h,t)=>{rays(g,w,h,'#4a4258','#5a5070',-t*.1);anon(g,w*.6,h+6,Math.min(h*.7,w*.5),'#2c2836')},
   boss:(g,w,h,t)=>{rays(g,w,h,'#bcd7ea','#a9c8df',t*.2);face(g,'leo_front',w,h);box(g,0,h-18,w,18,'#c9975c')},
   judge:(g,w,h,t)=>{rays(g,w,h,'#d8cfe8','#c8bcdc',t*.05);anon(g,w*.5,h-14,Math.min(h*.6,w*.4),'#33333d');box(g,0,h-22,w,22,'#8a2f28')},
-  eat:(g,w,h,t)=>{rays(g,w,h,'#f6d98a','#efc468',t*.25);const x=w/2,y=h*.72,k=Math.min(2.2,h/80);box(g,x-44*k,y+8*k,88*k,9*k,'#8a5b33');for(let i=-1;i<=1;i++){box(g,x+i*26*k-11*k,y-2*k,22*k,10*k,'#fff8e8');box(g,x+i*26*k-12*k,y-8*k,24*k,8*k,['#ee7b5a','#c4302b','#f4c542'][i+1])}},
+  eat:(g,w,h,t)=>{rays(g,w,h,'#f6d98a','#efc468',t*.25);box(g,0,h-16,w,16,'#8a5b33');const s=spr('dish_tamago',[42,76]);if(!s.ok)return;const q=Math.max(1,Math.min(w*.7/s.im.width,h*.62/s.im.height)),dw=s.im.width*q,dh=s.im.height*q;g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round((w-dw)/2),Math.round(h-10-dh),Math.round(dw),Math.round(dh));g.restore();for(let i=0;i<5;i++){const x=w/2+Math.cos(i*1.3)*dw*.62,y=h-10-dh*.55+Math.sin(i*2.1)*dh*.4,r=2+2*(Math.sin(t*4+i*1.7)+1);g.fillStyle='#fff';g.fillRect(Math.round(x-r),Math.round(y),Math.round(r*2+1),1);g.fillRect(Math.round(x),Math.round(y-r),1,Math.round(r*2+1))}},
   score:(g,w,h,t)=>{rays(g,w,h,'#f6d98a','#efc468',t*.12);const top=R.rows[0].v||1,gap=w/4,base=h-50,max=Math.max(40,base-h*.36),up=Math.min(1,Math.max(0,t-.4));
    R.rows.forEach((r,i)=>{const bh=max*Math.pow(r.v/top,4)*up,x=i*gap+gap*.18;box(g,x,base-bh,gap*.64,bh,r.me?'#d6402c':'#8a7a66');g.fillStyle='#111';g.textAlign='center';g.textBaseline='middle';g.font='900 14px sans-serif';g.fillText(Math.round(r.v*up),x+gap*.32,base-bh-10);g.font='bold 11px sans-serif';g.fillText(r.n,i*gap+gap/2,base+12,gap-4);if(!i&&up===1)star(g,x+gap*.32,base-bh-34,13,0)})},
   win:(g,w,h,t)=>{rays(g,w,h,'#ffe27a','#ffd23f',t*.3);face(g,'leo_front',w,h,w*.36);face(g,'mary_cfront',w,h,w*.66);star(g,w*.86,h*.62,Math.min(w,h)*.13,Math.sin(t*3)*.2);for(let i=0;i<30;i++){g.fillStyle=['#e02b20','#2f6fc4','#2f9e5a','#fff'][i%4];g.fillRect((i*67+t*18)%w,(i*41+t*60)%h,5,8)}},
