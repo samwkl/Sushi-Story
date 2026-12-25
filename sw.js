@@ -1,6 +1,6 @@
 // Offline support. The game page is fetched from the network first, so a new version
 // shows up on the next open; the cached copy is only used when there is no connection.
-const CACHE = 'sushi-game-v78-sprites';
+const CACHE = 'sushi-game-v79-sprites';
 // Only the game itself is fetched up front. Pictures are cached as they are first shown: asking
 // for several thousand at once makes GitHub Pages refuse requests (429) and the update never installs.
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
