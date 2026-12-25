@@ -403,6 +403,17 @@ tr.me td{font-weight:900;color:var(--salmon)}
 </div>
 <div hidden><button id="pixBtn"></button><button id="reset"></button></div>
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<!-- packs -->
+<div id="boot" style="position:fixed;inset:0;z-index:99999;background:#1c1412;color:#fff6e2;display:flex;align-items:center;justify-content:center;font:16px sans-serif">&#36617;&#20837;&#20013;&#8230; Loading</div>
+<script src="assets/pack/s0.js?v=dae5b5ff"></script>
+<script src="assets/pack/s1.js?v=e89143ad"></script>
+<script src="assets/pack/s2.js?v=f93d9847"></script>
+<script src="assets/pack/s3.js?v=3cd38439"></script>
+<script src="assets/pack/s4.js?v=ba1ab9a1"></script>
+<script src="assets/pack/s5.js?v=167c8fc9"></script>
+<script src="assets/pack/s6.js?v=f82174b2"></script>
+<script>document.getElementById('boot').remove()</script>
+<!-- /packs -->
 <script>
 {
 // open the page with ?test=1 for the hidden test mode: own save slot, no cloud save, test panel
@@ -1989,7 +2000,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/25 13:51';
+const GAMEV='v238',BUILD='12/25 14:26';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4106,7 +4117,7 @@ function spr(n,fix){let s=SPR[n];if(s)return s;const im=new Image();s=SPR[n]={im
   if(/^(char|mary|leo|staff|mop)/.test(n)){const id=x.getImageData(0,0,w,h),a=id.data;for(let i=0;i<a.length;i+=4){if(!a[i+3])continue;const r=a[i],g=a[i+1],b=a[i+2],gr=.3*r+.59*g+.11*b;a[i]=Math.round((gr+(r-gr)*.9)*.86);a[i+1]=Math.round((gr+(g-gr)*.9)*.86);a[i+2]=Math.round((gr+(b-gr)*.9)*.86)}x.putImageData(id,0,0);s.im=c}
   s.ok=1;if(/^(furn|ing)_/.test(n)){clearTimeout(sprT);sprT=setTimeout(paintIcons,60)}};/* shop pictures drawn before their art arrived are painted again */
  let tries=0;im.onerror=()=>{if(++tries<8)setTimeout(()=>{im.src='assets/sprites/'+n+'.png?r='+tries},tries*tries*1500)};/* a refused download is asked for again */
- im.src='assets/sprites/'+n+'.png';return s}
+ im.src=ingSrc(n);return s}
 // game direction 0..3 = +x, +y, -x, -y on the grid = south-east, south-west, north-west, north-east on screen
 const SPR_DIR=[1,7,5,3],EAT_ANC={1:[50,80],7:[51,80],5:[53,78],3:[48,78]},WALK_ANC={1:[49,81],7:[51,81],5:[52,80],3:[48,80]},CH_WALK={1:[48,81],7:[50,81],5:[49,81],3:[49,81]},RG_WALK={1:[50,81],7:[49,81],5:[48,79],3:[51,79]},RG_STAND={1:[48,81],7:[52,81],5:[49,81],3:[50,81]},EM_WALK={1:[42,73],7:[45,73],5:[43,73],3:[44,73]},EM_EAT={1:[51,80],7:[48,80],5:[46,77],3:[52,77]},HG_WALK={1:[44,72],7:[43,72],5:[41,72],3:[41,72]},HG_EAT={1:[51,79],7:[48,79],5:[47,77],3:[51,77]},CH_EAT={1:[49,80],7:[50,80],5:[50,77],3:[49,77]},JN_WALK={1:[49,81],7:[51,81],5:[49,82],3:[51,82]},JN_EAT={1:[52,81],7:[48,81],5:[46,79],3:[54,79]},JS_WALK={1:[48,81],7:[52,81],5:[51,82],3:[49,82]},JS_EAT={1:[48,82],7:[52,82],5:[50,79],3:[50,79]};
 let gx=null;
