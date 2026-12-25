@@ -1455,77 +1455,37 @@ function aucIntro(A,cb){const d=document.createElement('div');d.id='aucFx';d.inn
    const o=c?Math.min(1,(t-c[0])/.4,(c[1]-t)/.4):0;tx.style.opacity=o;tx.style.transform=`translateY(${(1-o)*10}px)`}
   const fa=t<.5?1-t/.5:t>3.5&&t<4?(t-3.5)/.5:t>=4&&t<4.5?1-(t-4)/.5:t>9.5?(t-9.5)/.5:0;if(fa>0){g.fillStyle=`rgba(0,0,0,${Math.min(1,fa)})`;g.fillRect(0,0,W,H)}
   requestAnimationFrame(fr)})(t0)}
-// shared pieces of the two auction scenes: an isometric grid with tiles the size of the shop floor
-function aucKit(W,H,cx,cy,sy){const OX=Math.round(W/2-(cx-cy)*32),OY=Math.round(H*sy-(cx+cy)*16),Q=(x,y,z=0)=>[Math.round(OX+(x-y)*32),Math.round(OY+(x+y)*16-z)];
- const quad=(t,x0,y0,x1,y1,col,z=0)=>poly(t,[Q(x0,y0,z),Q(x1,y0,z),Q(x1,y1,z),Q(x0,y1,z)],col,0);
- // an outlined block: left face, right face, top
- const blk=(t,x0,y0,x1,y1,z0,z1,top,left,right)=>{poly(t,[Q(x0,y1,z0),Q(x1,y1,z0),Q(x1,y1,z1),Q(x0,y1,z1)],left,0);poly(t,[Q(x1,y1,z0),Q(x1,y0,z0),Q(x1,y0,z1),Q(x1,y1,z1)],right,0);quad(t,x0,y0,x1,y1,top,z1);
-  line(t,[Q(x0,y1,z1),Q(x1,y1,z1),Q(x1,y0,z1)],shade('#f6ead2',0),1);line(t,[Q(x1,y1,z0),Q(x1,y1,z1)],'#1f1512',1)};
- // draw something once with its outline and remember it as a stamp: {d: depth, put(g)}
- const stamp=(dp,pts,draw)=>{let r;inked({drawImage:(cv,x,y)=>{r=[cv,x,y]}},pts,draw);return{d:dp,put:G=>G.drawImage(r[0],r[1],r[2])}};
- const solid=(dp,x0,y0,x1,y1,z1,draw)=>stamp(dp==null?x1+y1:dp,[Q(x0,y1),Q(x1,y0),Q(x1,y1),Q(x0,y0,z1),Q(x0,y1,z1),Q(x1,y0,z1)],draw);
- const shadow=(G,x0,y0,x1,y1)=>poly(G,[Q(x0,y1),Q(x1,y1),Q(x1,y0),Q(x1+.35,y0+.15),Q(x1+.35,y1+.35),Q(x0+.15,y1+.35)],'rgba(30,20,20,.25)',0);
- return{Q,quad,blk,stamp,solid,shadow}}
-// a port worker or buyer: nobody in particular, so no face of a known character is borrowed
-function aucFolk(G,X,Y,o){const R=(t,c,x,y,w,h)=>{t.fillStyle=c;t.fillRect(X+x,Y+y-(o.bob||0),w,h)};ell(G,X,Y,12,5,'rgba(0,0,0,.2)');
- inked(G,[[X-22,Y-66],[X+22,Y+2]],t=>{const s=o.step||0;R(t,'#2b2f3a',-8,-14+s,6,11);R(t,'#2b2f3a',2,-14-s,6,11);R(t,'#1f1512',-9,-4+s,8,4);R(t,'#1f1512',1,-4-s,8,4);
-  R(t,o.top,-10,-32,20,19);R(t,shade(o.top,-.22),5,-32,5,19);R(t,o.apron,-7,-27,14,15);R(t,shade(o.apron,.25),-7,-27,14,2);R(t,o.top,-14,-31,5,13);R(t,o.top,9,-31,5,13);R(t,'#e8b48c',-14,-18,5,4);R(t,'#e8b48c',9,-18,5,4);
-  if(o.arm){R(t,o.top,9,-46,5,16);R(t,'#e8b48c',8,-51,6,6);R(t,'#fff',8,-63,9,11)}
-  R(t,o.hair,-12,-55,24,23);R(t,o.hair,-10,-57,20,3);
-  if(!o.back){R(t,'#f1c39c',-9,-48,18,15);R(t,o.hair,-9,-48,5,4);R(t,'#1f1512',-5,-43,3,4);R(t,'#1f1512',3,-43,3,4);R(t,'#d98a78',-2,-36,5,1)}
-  R(t,o.cap,-13,-54,26,5);if(!o.band){R(t,o.cap,-10,-59,20,6);R(t,shade(o.cap,.3),-10,-59,20,2)}
-  if(o.box){R(t,'#e9eef2',-15,-27,30,13);R(t,'#3a7ac0',-15,-27,30,3);R(t,'#cfe3ef',-12,-22,24,5)}})}
-const AUC_LOOK=[{top:'#3b5f8a',apron:'#2a4a3a',hair:'#2a1c18',cap:'#e0e4e8',band:1},{top:'#8a4a3a',apron:'#3a3f4a',hair:'#1f1512',cap:'#2f6b4a'},{top:'#56604a',apron:'#c8742c',hair:'#4a3326',cap:'#2f4a7a'},{top:'#6a6f7a',apron:'#24506a',hair:'#9a9a9a',cap:'#c84b3c',band:1},{top:'#c9a15a',apron:'#3a3f4a',hair:'#2a1c18',cap:'#35393f'}];
-// a fish lying down, nose to the left
-function aucFish(t,x,y,L,h,body){const F=(c,...p)=>poly(t,p.map(q=>[x+q[0]*L,y+q[1]*h]),c,0);F(body,[-.5,0],[-.3,-.45],[.12,-.5],[.34,-.14],[.5,-.5],[.5,.5],[.34,.14],[.12,.5],[-.3,.45]);F(shade(body,.45),[-.5,0],[-.3,.14],[.12,.2],[.34,.08],[.12,.5],[-.3,.45]);
- t.fillStyle='#f4f4ee';t.fillRect(Math.round(x-L*.32),Math.round(y-h*.2),2,2);t.fillStyle='#1f1512';t.fillRect(Math.round(x-L*.32)+1,Math.round(y-h*.2),1,1)}
-// scene one: the harbour at sunrise, boats coming alongside and the catch going into the warehouse
-function aucHarbour(W,H){const K=aucKit(W,H,5,6,.6),{Q,quad,blk,stamp,solid,shadow}=K,hz=Math.round(H*.22),EDGE=4.5;
- const base=document.createElement('canvas');base.width=W;base.height=H;{const b=base.getContext('2d'),g=hardCtx(b);
-  ['#232b52','#4a3b63','#8a4f68','#c9705a','#eb9a64','#f7c27e'].forEach((col,i,a)=>{b.fillStyle=col;b.fillRect(0,Math.round(hz*i/a.length),W,Math.ceil(hz/a.length))});
-  ell(g,Math.round(W*.68),hz,30,30,'#ffd98a');ell(g,Math.round(W*.68),hz,21,21,'#fff0b8');
-  b.fillStyle='#3f6f99';b.fillRect(0,hz,W,H-hz);
-  // far shore with its houses
-  for(let x=-10,i=0;x<W;i++){const w=22+hash(i,3)*30|0,h=9+hash(i,7)*16|0;if(x<W*.55||x>W*.82){b.fillStyle=['#46486a','#54506f','#3d4060'][i%3];b.fillRect(x,hz-h,w,h+2);b.fillStyle='#f4cf7c';if(hash(i,9)>.4)b.fillRect(x+5,hz-h+5,3,4)}x+=w+2}
-  b.fillStyle='#f7c27e';for(let i=0;i<14;i++){const y=hz+5+i*7,w=60-i*3+(i%2)*14;b.fillRect(Math.round(W*.68-w/2),y,w,2)}
-  // the quay: stone slabs, a dark wall where it meets the water
-  poly(g,[Q(-30,EDGE,0),Q(40,EDGE,0),Q(40,EDGE,-14),Q(-30,EDGE,-14)],'#5d5650',0);
-  quad(g,-30,EDGE,40,60,'#b3ab9b');for(let x=-20;x<30;x++)for(let y=Math.floor(EDGE)+1;y<34;y++){const n=hash(x,y);quad(g,x+.03,y+.03,x+.97,y+.97,n>.66?'#bdb5a5':n>.33?'#aea695':'#a69e8e')}
-  quad(g,-30,EDGE,40,EDGE+.35,'#d9d2c0');line(g,[Q(-30,EDGE),Q(40,EDGE)],'#1f1512',2);
-  for(let x=-8;x<20;x+=1.5){const [a,c]=Q(x,EDGE+.3);b.fillStyle='#1f1512';b.fillRect(a-3,c-9,7,10);b.fillStyle='#44484f';b.fillRect(a-2,c-8,5,8);b.fillStyle='#8a9099';b.fillRect(a-2,c-8,2,2)}}
- const items=[];
- // warehouse with a tiled roof and a wide door
- items.push(solid(8,-1,6.2,2.6,10.4,118,t=>{blk(t,-1,6.2,2.6,10.4,0,86,'#8a4f3c','#c8a27a','#a78560');
-  blk(t,-1.25,5.95,2.85,10.65,86,96,'#35558a','#2a4470','#223a60');for(let v=6.6;v<10.4;v+=.7)line(t,[Q(-1.1,v,96),Q(2.7,v,96)],'#223a60',1);
-  const F=(col,y0,y1,z0,z1)=>poly(t,[Q(2.6,y0,z0),Q(2.6,y1,z0),Q(2.6,y1,z1),Q(2.6,y0,z1)],col,0);F('#1f1512',7.2,9.4,0,52);F('#f4cf7c',7.35,9.25,0,46);F('#2a2430',7.35,9.25,30,46);F('#f3ead2',7,9.6,56,72);F('#c4452f',7.2,9.4,59,69);
-  for(let u=-.5;u<2;u+=1.1){poly(t,[Q(u,10.4,30),Q(u+.6,10.4,30),Q(u+.6,10.4,56),Q(u,10.4,56)],'#1f1512',0);poly(t,[Q(u+.08,10.4,33),Q(u+.52,10.4,33),Q(u+.52,10.4,53),Q(u+.08,10.4,53)],'#8fd0ee',0)}}));
- const crate=(x,y,z,fish)=>stamp(x+y+1.2+z*.01,[Q(x,y+.7,z),Q(x+1,y,z),Q(x+1,y+.7,z),Q(x,y,z+22),Q(x,y+.7,z+22),Q(x+1,y,z+22)],t=>{blk(t,x,y,x+1,y+.7,z,z+14,'#e9eef2','#cfd9e0','#a9bac6');quad(t,x+.1,y+.1,x+.9,y+.6,'#7fc0e0',z+14);if(fish){const [a,b]=Q(x+.5,y+.35,z+16);aucFish(t,a,b,30,11,fish)}else blk(t,x,y,x+1,y+.7,z+14,z+18,'#f6f8fa','#3a7ac0','#2f66a5')});
- for(const [x,y,z,f] of [[3.4,8.6,0],[3.4,8.6,18],[3.4,9.6,0],[6.6,5.4,0,'#d6402c'],[7.8,5.4,0,'#5b7fa8'],[7.8,5.4,18,'#8a9aa8'],[2.4,11.4,0,'#5b7fa8'],[8.4,8.8,0,'#d6402c'],[6.4,11.6,0,'#d6402c'],[7.6,11.6,0,'#8a9aa8'],[7.6,11.6,18],[10.6,11,0],[10.6,11,18],[4,14,0,'#5b7fa8'],[5.2,14,0]])items.push(crate(x,y,z,f));
- // nets and floats left to dry at the front of the quay
- for(const [x,y] of [[9.6,12.6],[2.6,13.4]])items.push(stamp(x+y,[[Q(x,y)[0]-40,Q(x,y)[1]-26],[Q(x,y)[0]+40,Q(x,y)[1]+18]],t=>{const [a,b]=Q(x,y);ell(t,a,b,32,13,'#4f6b5a');for(let i=-26;i<=26;i+=8){line(t,[[a+i,b-9],[a+i+9,b+9]],'#7f9a82',1);line(t,[[a+i+9,b-9],[a+i,b+9]],'#7f9a82',1)}for(const [u,v,c] of [[-18,-6,'#d6402c'],[14,3,'#f2c14e'],[2,-10,'#d6402c']])ell(t,a+u,b+v,6,6,c)}));
- // a lamp post and a stack of barrels
- for(const [x,y] of [[4.6,5.2],[10.2,5.2]])items.push(stamp(x+y,[[Q(x,y)[0]-12,Q(x,y,96)[1]],[Q(x,y)[0]+12,Q(x,y)[1]+2]],t=>{const [a,b]=Q(x,y);const R=(col,dx,dy,w,h)=>{t.fillStyle=col;t.fillRect(a+dx,b+dy,w,h)};R('#35393f',-2,-78,4,78);R('#35393f',-5,-4,10,4);R('#35393f',-8,-90,16,13);R('#ffe7a8',-6,-88,12,9);R('#35393f',-10,-93,20,4)}));
- for(const [x,y] of [[9.2,7],[9.8,7.6],[9.4,7.8]])items.push(stamp(x+y,[[Q(x,y)[0]-16,Q(x,y,34)[1]],[Q(x,y)[0]+16,Q(x,y)[1]+10]],t=>{const [a,b]=Q(x,y);ell(t,a,b,13,7,'#7a4a2a');t.fillStyle='#8a5636';t.fillRect(a-13,b-24,26,24);t.fillStyle='#4a4f58';t.fillRect(a-13,b-20,26,3);t.fillRect(a-13,b-6,26,3);ell(t,a,b-24,13,7,'#a9714a')}));
- const boat=(G,x,y,col,bob)=>{const q=(a,b,z=0)=>Q(a,b,z+bob);G.save();poly(G,[q(x-.3,y+1.5,-6),q(x+3.8,y+1.5,-6),q(x+4.6,y+.7,-6),q(x+4.2,y+.4,-6)],'rgba(20,30,60,.35)',0);
-  inked(G,[q(x,y+1.4,-4),q(x+4.6,y+.2,-4),q(x+4.6,y,60),q(x,y,80),q(x+3.6,y+1.4,-4),q(x,y,0)],t=>{const F=(cc,...p)=>poly(t,p,cc,0);
-   F(shade(col,-.25),q(x+3.4,y+1.4,-2),q(x+4.5,y+.7,14),q(x+4.5,y+.7,18),q(x+3.4,y+1.4,16));F(shade(col,-.4),q(x+3.4,y+0,16),q(x+4.5,y+.7,18),q(x+3.4,y+1.4,16));
-   F(col,q(x,y+1.4,-2),q(x+3.4,y+1.4,-2),q(x+3.4,y+1.4,16),q(x,y+1.4,16));F('#f3ead2',q(x,y+1.4,11),q(x+3.4,y+1.4,11),q(x+3.4,y+1.4,16),q(x,y+1.4,16));
-   F('#b98a5a',q(x,y,16),q(x+3.4,y,16),q(x+4.5,y+.7,18),q(x+3.4,y+1.4,16),q(x,y+1.4,16));
-   blk(t,x+.3,y+.25,x+1.5,y+1.15,16,44,'#c4452f','#f2efe6','#d9d2c0');for(const u of [.45,1])F('#6aa0c8',q(x+u,y+1.15,26),q(x+u+.35,y+1.15,26),q(x+u+.35,y+1.15,38),q(x+u,y+1.15,38));
-   line(t,[q(x+2.4,y+.7,16),q(x+2.4,y+.7,72)],'#4a321e',3);F('#ffd34d',q(x+2.4,y+.7,72),q(x+3.2,y+.7,66),q(x+2.4,y+.7,60));
-   for(let i=0;i<3;i++){const [a,b]=q(x+2+i*.45,y+.7,20);t.fillStyle='#e9eef2';t.fillRect(a-6,b-4,12,7);t.fillStyle='#3a7ac0';t.fillRect(a-6,b-4,12,2)}});
-  G.restore();for(let i=0;i<4;i++){const [a,b]=Q(x+4.8+i*.55,y+.8+((i%2)-.5)*.5);G.fillStyle='rgba(255,255,255,'+(.5-i*.1)+')';G.fillRect(a,b,10-i,2)}};
- return(g,t)=>{g.drawImage(base,0,0);
-  for(let i=0;i<46;i++){const x=(hash(i,5)*(W+60)+t*9*(1+i%3))%(W+60)-30,y=hz+6+hash(i,11)*(H*.55),o=Q(0,0);if(((y-o[1])/16-(x+10-o[0])/32)/2>EDGE-.8)continue;g.fillStyle=i%3?'#6fa8cf':'#2f5678';g.fillRect(Math.round(x),Math.round(y),10,2)}
-  const e=1-Math.pow(1-Math.min(1,t/3.6),2);
-  boat(g,4.6-e*5,-1.8,'#2c6e9b',Math.round(Math.sin(t*2.6+2)*2));
-  boat(g,7.6-e*5.6,2.3,'#b8322a',Math.round(Math.sin(t*2.6)*2));
-  const L=items.slice();
-  for(let k=0;k<3;k++){const ph=(t*.22+k*.34)%1,go=ph<.5,u=go?ph*2:2-ph*2,x=3+u*4.2-k*.3,y=8.4-u*2.6+k*.55;L.push({d:x+y,put:G=>{const [a,b]=Q(x,y);aucFolk(G,a,b,{...AUC_LOOK[k],box:go,back:go,step:Math.round(Math.sin(t*10+k)*2),bob:Math.abs(Math.sin(t*10+k))>.5?1:0})}})}
-  L.sort((a,b)=>a.d-b.d).forEach(o=>o.put(g));
-  // gulls
-  for(let k=0;k<4;k++){const x=Math.round((W*(.1+k*.27)+t*34)%(W+40))-20,y=Math.round(hz*(.35+.16*k)+Math.sin(t*3+k)*4),f=Math.sin(t*9+k)>0?3:-1;g.fillStyle='#1f1512';for(let i=1;i<=7;i++){const dy=-Math.round(f*i/7);g.fillRect(x-i,y+dy,2,2);g.fillRect(x+i,y+dy,2,2)}g.fillStyle='#f4f4ee';g.fillRect(x-1,y,4,2)}}}
-// scene two: inside the market hall, the lots laid out on ice, the auctioneer on his stand, and the boss walking in
+// scene one: the harbour by day, from the user's own picture. Its sky and sea are clear, so they are
+// painted behind it; the clouds and the two boats are layers of their own so that they can move.
+const aucPort=()=>spr('auc_harbour',[0,0]);
+function aucHarbour(W,H){const AW=192,AH=416,HZ=96,wide=W>H*.6,Z=wide?H*.96/AH:Math.max(W/AW,H/AH),DW=Math.round(AW*Z),DH=Math.round(AH*Z),DX=Math.round((W-DW)/2),DY=Math.round((H-DH)*(wide?.5:.35));aucPort();
+ const art=document.createElement('canvas');art.width=AW;art.height=AH;const a=art.getContext('2d');
+ const R=(col,x,y,w,h)=>{a.fillStyle=col;a.fillRect(Math.round(x),Math.round(y),w,h)};
+ // a gull in flight: wings up, level, down
+ const gull=(x,y,f)=>{const up=[-2,0,1][f];for(const s of [-1,1]){R('#41506a',x+s*2-(s<0?1:0),y+up/2,2,1);R('#41506a',x+s*4-(s<0?1:0),y+up,2,1);R('#ffffff',x+s*2-(s<0?1:0),y+up/2+1,2,1)}R('#ffffff',x-1,y,3,2);R('#e8a23a',x+2,y,1,1)};
+ return(g,t)=>{const m=aucPort();
+  // sky, sun and sea
+  ['#4f9fe0','#5fabe6','#74b9ea','#8cc8ee','#a6d7f2','#c2e6f7','#dcf1fa'].forEach((c,i)=>R(c,0,i*HZ/7,AW,Math.ceil(HZ/7)+1));
+  for(const [r,col] of [[15,'rgba(255,250,214,.35)'],[11,'rgba(255,246,196,.6)'],[8,'#fff6c8']]){a.fillStyle=col;for(let y=-r;y<=r;y++){const w=Math.round(Math.sqrt(r*r-y*y));a.fillRect(36-w,34+y,w*2+1,1)}}
+  ['#b4dcec','#9ccbe4','#84bada','#6fa8cd','#5d97c0','#4d87b2','#4279a3','#396d95'].forEach((c,i)=>R(c,0,[96,110,124,138,156,186,236,306][i],AW,AH));
+  // the sun on the water, and small waves
+  for(let i=0;i<34;i++){const y=HZ+2+i*2.1,w=3+((i*7+Math.floor(t*5))%9),x=36-w/2+Math.sin(t*2.2+i*1.7)*(2+i*.18);if((i+Math.floor(t*4))%5)R(i<12?'#fffbe0':'#eaf6fb',x,y,w,1)}
+  for(let i=0;i<46;i++){const y=HZ+8+((i*53)%(AH-HZ-12)),x=((i*37+t*(3+i%3))%(AW+16))-8,ph=Math.sin(t*2.4+i);if(ph>-.2)R(ph>.6?'#d6eef8':'#9fc9e2',x,y,4+i%4,1)}
+  a.imageSmoothingEnabled=false;
+  const lay=(n,x,y)=>{if(m.ok)a.drawImage(m.im,n*AW,0,AW,AH,Math.round(x),Math.round(y),AW,AH)};
+  // the clouds drift, and come round again from the other side
+  const cx=(t*2.6)%AW;lay(3,cx,0);lay(3,cx-AW,0);
+  lay(0,0,0);
+  // both boats rise and fall with the swell
+  lay(2,0,Math.sin(t*1.7+2)>.25?1:0);lay(1,0,Math.round(Math.sin(t*1.9)*1.2));
+  // water lapping along the hulls, and the wet quay catching the light
+  for(const [x,y,p] of [[4,306,0],[14,303,2],[24,297,4],[38,282,1],[52,268,3],[62,250,5],[72,232,2],[80,176,4],[92,172,1]]){const s=Math.sin(t*3+p);if(s>0)R('#dff2fb',x+Math.round(s*2),y+2,3+Math.round(s*3),1)}
+  for(const [x,y,p] of [[118,214,0],[138,300,2],[96,338,4],[124,372,1],[150,246,3],[66,392,5],[132,180,2.6]]){const s=Math.sin(t*2.6+p*1.9);if(s>.7){R('#ffffff',x,y,1,1);if(s>.9){R('#ffffff',x-2,y,5,1);R('#ffffff',x,y-2,1,5)}}}
+  // gulls crossing the sky
+  [[0,58,17,0],[70,76,12,1],[150,44,9,2],[30,150,21,1]].forEach(([x0,y0,sp,k])=>{const x=((x0+t*sp)%(AW+40))-20;gull(x,y0+Math.sin(t*1.6+k*2)*3,[0,1,2,1][Math.floor(t*7+k)%4])});
+  g.fillStyle='#1c1412';g.fillRect(0,0,W,H);g.imageSmoothingEnabled=false;
+  if(wide){g.fillStyle='#111';g.fillRect(DX-8,DY-8,DW+16,DH+16);g.fillStyle='#c4452f';g.fillRect(DX-4,DY-4,DW+8,DH+8)}
+  g.drawImage(art,DX,DY,DW,DH)}}
 // the market floor itself: the user's own picture (9 frames, 3 across), looked over from left to right
 const aucPic=()=>spr('auc_market',[0,0]);
 function aucMarket(W,H,mary){const Z=Math.max(Math.ceil(W/160),Math.min(4,Math.floor(H*.7/114))),PW=160*Z,PH=114*Z,Y=Math.max(0,Math.round((H*.7-PH)/2)),CZ=Math.max(2,Math.round(Z/3));aucPic();
@@ -2029,7 +1989,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/25 12:11';
+const GAMEV='v238',BUILD='12/25 13:51';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4202,7 +4162,7 @@ function mopSpr(o,k,sx,sy){const K=SPR_DIR[o.dir??1],work=!o.moving&&k&&k.work>0
  if(k){k._lx=sx;k._ly=sy;k._hx=null;k._sl=null}
  ell(gx,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(gx,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(t.im,-64,-100);gx.restore();return true}
 STAFF_ART.forEach(a=>{spr('staff_'+a);spr('mop_'+a)});
-aucPic();
+aucPic();aucPort();
 function chefSpr(o,k,sx,sy,hold){const K=SPR_DIR[o.dir??1];
  let wd=0;if(o.moving){const d=k&&k._lx!=null?Math.hypot(sx-k._lx,sy-k._ly):0;if(k){if(d<80)k._wd=(k._wd||0)+d;wd=k._wd||0}}
  if(k){k._lx=sx;k._ly=sy;k._hx=null}
