@@ -405,13 +405,13 @@ tr.me td{font-weight:900;color:var(--salmon)}
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <!-- packs -->
 <div id="boot" style="position:fixed;inset:0;z-index:99999;background:#1c1412;color:#fff6e2;display:flex;align-items:center;justify-content:center;font:16px sans-serif">&#36617;&#20837;&#20013;&#8230; Loading</div>
-<script src="assets/pack/s0.js?v=627c1847"></script>
-<script src="assets/pack/s1.js?v=5c951ffa"></script>
-<script src="assets/pack/s2.js?v=d9b81523"></script>
-<script src="assets/pack/s3.js?v=f9110343"></script>
-<script src="assets/pack/s4.js?v=87b65108"></script>
-<script src="assets/pack/s5.js?v=4e74fbb3"></script>
-<script src="assets/pack/s6.js?v=f82174b2"></script>
+<script src="assets/pack/s0.js?v=2579a3bb"></script>
+<script src="assets/pack/s1.js?v=0e38d96b"></script>
+<script src="assets/pack/s2.js?v=b9810b13"></script>
+<script src="assets/pack/s3.js?v=f62f206b"></script>
+<script src="assets/pack/s4.js?v=b39c9286"></script>
+<script src="assets/pack/s5.js?v=5bab82d7"></script>
+<script src="assets/pack/s6.js?v=b98fd368"></script>
 <script>document.getElementById('boot').remove()</script>
 <!-- /packs -->
 <script>
@@ -1457,14 +1457,14 @@ function pixelate(g,w,h){const im=g.getImageData(0,0,w,h),a=im.data,S=32;for(let
 // Drawn like the district map: isometric blocks, flat colours, dark pixel outlines, at the same pixel size as the characters
 function aucIntro(A,cb){const d=document.createElement('div');d.id='aucFx';d.innerHTML=`<canvas></canvas><div class="fxt"><b>${T('清晨・魚市場','Dawn · Fish market')}</b><span>${T(`今天的賣家：${aucN(A.co)}`,`Today's seller: ${aucN(A.co)}`)}</span><i>${T('輕按略過','Tap to skip')}</i></div>`;document.body.appendChild(d);
  const c=d.querySelector('canvas'),g=c.getContext('2d'),Z=Math.max(1,Math.floor(Math.min(innerWidth/390,innerHeight/640))),W=Math.ceil(innerWidth/Z),H=Math.ceil(innerHeight/Z);c.width=W;c.height=H;c.style.imageRendering='pixelated';
- const t0=performance.now(),DUR=10000;let done=0;const fin=()=>{if(done)return;done=1;d.remove();cb()};d.onclick=fin;
- const harbour=aucHarbour(W,H),hall=aucMarket(W,H);
- const CAP=[[.4,3.5,T('清晨・漁港','Dawn · Harbour'),T('漁船陸續靠岸，送來今天的漁獲','Boats come in with the morning catch')],[4.4,7,T('魚市場','Fish market'),T(`今天的賣家：${aucN(A.co)}`,`Today's seller: ${aucN(A.co)}`)],[7.3,9.5,T('競投即將開始','Bidding is about to start'),T(`${aucN(A.co)}的極上${ingName(A.i)}`,`${aucN(A.co)}'s prime ${ingName(A.i)}`)]];let capI=-1;
+ const t0=performance.now(),DUR=13500;let done=0;const fin=()=>{if(done)return;done=1;d.remove();cb()};d.onclick=fin;
+ const harbour=aucHarbour(W,H),hall=aucMarket(W,H),last=aucFishers(W,H);
+ const CAP=[[.4,3.5,T('清晨・漁港','Dawn · Harbour'),T('漁船陸續靠岸，送來今天的漁獲','Boats come in with the morning catch')],[4.4,7.8,T('魚市場','Fish market'),T(`今天的賣家：${aucN(A.co)}`,`Today's seller: ${aucN(A.co)}`)],[9.1,12.9,T('競投即將開始','Bidding is about to start'),T(`${aucN(A.co)}的極上${ingName(A.i)}`,`${aucN(A.co)}'s prime ${ingName(A.i)}`)]];let capI=-1;
  (function fr(now){if(done)return;const t=Math.max(0,(now-t0)/1000);if(t*1000>=DUR){fin();return}
-  g.imageSmoothingEnabled=false;(t<4?harbour:hall)(g,t<4?t:t-4);
+  g.imageSmoothingEnabled=false;(t<4?harbour:t<8.5?hall:last)(g,t<4?t:t<8.5?t-4:t-8.5);
   {const tx=d.querySelector('.fxt'),i=CAP.findIndex(c=>t>=c[0]&&t<c[1]),c=CAP[i];if(i!==capI&&i>=0){capI=i;tx.querySelector('b').textContent=c[2];tx.querySelector('span').textContent=c[3]}
    const o=c?Math.min(1,(t-c[0])/.4,(c[1]-t)/.4):0;tx.style.opacity=o;tx.style.transform=`translateY(${(1-o)*10}px)`}
-  const fa=t<.5?1-t/.5:t>3.5&&t<4?(t-3.5)/.5:t>=4&&t<4.5?1-(t-4)/.5:t>9.5?(t-9.5)/.5:0;if(fa>0){g.fillStyle=`rgba(0,0,0,${Math.min(1,fa)})`;g.fillRect(0,0,W,H)}
+  const fa=t<.5?1-t/.5:t>3.5&&t<4?(t-3.5)/.5:t>=4&&t<4.5?1-(t-4)/.5:t>8&&t<8.5?(t-8)/.5:t>=8.5&&t<9?1-(t-8.5)/.5:t>13?(t-13)/.5:0;if(fa>0){g.fillStyle=`rgba(0,0,0,${Math.min(1,fa)})`;g.fillRect(0,0,W,H)}
   requestAnimationFrame(fr)})(t0)}
 // scene one: the harbour by day, from the user's own picture. Its sky and sea are clear, so they are
 // painted behind it; the clouds and the two boats are layers of their own so that they can move.
@@ -1498,9 +1498,10 @@ function aucHarbour(W,H){const AW=192,AH=416,HZ=96,wide=W>H*.6,Z=wide?H*.96/AH:M
   if(wide){g.fillStyle='#111';g.fillRect(DX-8,DY-8,DW+16,DH+16);g.fillStyle='#c4452f';g.fillRect(DX-4,DY-4,DW+8,DH+8)}
   g.drawImage(art,DX,DY,DW,DH)}}
 // the market floor itself: the user's own picture of the tuna laid out on pallets, with the floor painted in
-const aucPic=()=>spr('auc_market',[0,0]);
-function aucMarket(W,H){const AW=192,AH=416,wide=W>H*.6,Z=wide?H*.96/AH:Math.max(W/AW,H/AH),DW=Math.round(AW*Z),DH=Math.round(AH*Z),DX=Math.round((W-DW)/2),DY=Math.round((H-DH)*(wide?.5:.35));aucPic();
- return(g,t)=>{const m=aucPic(),e=Math.min(1,Math.max(0,t/5.5)),k=1+.09*e*e*(3-2*e),S2=Z*k,
+const aucPic=()=>spr('auc_market',[0,0]),aucPic3=()=>spr('auc_hall',[0,0]);
+// a picture with cold air rising off the fish (mist) and light catching the wet floor (glints)
+function aucShot(W,H,pic,push,glints,mist){const AW=192,AH=416,wide=W>H*.6,Z=wide?H*.96/AH:Math.max(W/AW,H/AH),DW=Math.round(AW*Z),DH=Math.round(AH*Z),DX=Math.round((W-DW)/2),DY=Math.round((H-DH)*(wide?.5:.35));pic();
+ return(g,t)=>{const m=pic(),e=Math.min(1,Math.max(0,t/5.5)),k=1+push*e*e*(3-2*e),S2=Z*k,
    // the camera eases in towards the middle of the floor
    X=DX-(DW*k-DW)*.5,Y=DY-(DH*k-DH)*.45,px=x=>Math.round(X+x*S2),py=y=>Math.round(Y+y*S2),
    R=(col,x,y,w,h)=>{g.fillStyle=col;g.fillRect(px(x),py(y),Math.max(1,px(x+w)-px(x)),Math.max(1,py(y+h)-py(y)))};
@@ -1509,12 +1510,15 @@ function aucMarket(W,H){const AW=192,AH=416,wide=W>H*.6,Z=wide?H*.96/AH:Math.max
   g.save();g.beginPath();g.rect(DX,DY,DW,DH);g.clip();
   if(m.ok)g.drawImage(m.im,px(0),py(0),px(AW)-px(0),py(AH)-py(0));
   // water glinting on the wet floor
-  for(const [x,y,p] of [[88,243,0],[40,257,2],[128,268,4],[10,352,1],[34,380,3],[118,286,5],[86,196,2.6],[100,100,1.4],[150,92,3.7]]){const s=Math.sin(t*2.6+p*1.9);if(s>.7){R('#ffffff',x,y,1,1);if(s>.9){R('#ffffff',x-2,y,5,1);R('#ffffff',x,y-2,1,5)}}}
+  for(const [x,y,p] of glints){const s=Math.sin(t*2.6+p*1.9);if(s>.7){R('#ffffff',x,y,1,1);if(s>.9){R('#ffffff',x-2,y,5,1);R('#ffffff',x,y-2,1,5)}}}
   // cold air lifting off the fish
-  [[34,188,1],[62,168,.8],[108,146,.6],[146,108,.45],[150,212,1],[172,178,.8],[40,244,1.1],[82,318,1.5],[126,332,1.5],[180,372,1.4],[62,132,.55]].forEach(([x,y,sc],i)=>{
+  mist.forEach(([x,y,sc],i)=>{
    for(let n=0;n<3;n++){const u=(t*.42+i*.37+n/3)%1,ax=x+Math.sin(u*5+i+n)*3*sc+(n-1)*7*sc,ay=y-u*22*sc,w=(5+u*9)*sc;
     ell(g,px(ax),py(ay),w*.5*S2,w*.22*S2,`rgba(236,246,252,${(.2*Math.sin(u*Math.PI)).toFixed(3)})`)}});
   g.restore()}}
+const aucMarket=(W,H)=>aucShot(W,H,aucPic,.09,[[88,243,0],[40,257,2],[128,268,4],[10,352,1],[34,380,3],[118,286,5],[86,196,2.6],[100,100,1.4],[150,92,3.7]],[[34,188,1],[62,168,.8],[108,146,.6],[146,108,.45],[150,212,1],[172,178,.8],[40,244,1.1],[82,318,1.5],[126,332,1.5],[180,372,1.4],[62,132,.55]]);
+// the third shot: the two fishers, Chi and Hiro, standing by their catch
+const aucFishers=(W,H)=>aucShot(W,H,aucPic3,.04,[[110,268,0],[60,300,2],[176,292,4],[40,344,1],[120,180,3],[90,196,5]],[[22,188,.6],[52,208,.7],[92,232,.8],[20,232,.8],[58,256,.9],[120,226,.7]]);
 // in a conversation only prices (and key warnings) are bold
 const boldP=t=>String(t).replace(/¥[\d,]+/g,'<b class="pr">$&</b>');
 const coSt=c=>c?` co" style="--c:${c[0]};--b:${c[1]}`:'';
@@ -2006,7 +2010,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/25 17:13';
+const GAMEV='v238',BUILD='12/25 17:17';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4179,7 +4183,7 @@ function mopSpr(o,k,sx,sy){const K=SPR_DIR[o.dir??1],work=!o.moving&&k&&k.work>0
  if(k){k._lx=sx;k._ly=sy;k._hx=null;k._sl=null}
  ell(gx,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(gx,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(t.im,-64,-100);gx.restore();return true}
 STAFF_ART.forEach(a=>{spr('staff_'+a);spr('mop_'+a)});
-aucPic();aucPort();
+aucPic();aucPic3();aucPort();
 function chefSpr(o,k,sx,sy,hold){const K=SPR_DIR[o.dir??1];
  let wd=0;if(o.moving){const d=k&&k._lx!=null?Math.hypot(sx-k._lx,sy-k._ly):0;if(k){if(d<80)k._wd=(k._wd||0)+d;wd=k._wd||0}}
  if(k){k._lx=sx;k._ly=sy;k._hx=null}
