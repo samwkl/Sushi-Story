@@ -405,12 +405,12 @@ tr.me td{font-weight:900;color:var(--salmon)}
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <!-- packs -->
 <div id="boot" style="position:fixed;inset:0;z-index:99999;background:#1c1412;color:#fff6e2;display:flex;align-items:center;justify-content:center;font:16px sans-serif">&#36617;&#20837;&#20013;&#8230; Loading</div>
-<script src="assets/pack/s0.js?v=dae5b5ff"></script>
-<script src="assets/pack/s1.js?v=e89143ad"></script>
-<script src="assets/pack/s2.js?v=f93d9847"></script>
-<script src="assets/pack/s3.js?v=3cd38439"></script>
-<script src="assets/pack/s4.js?v=ba1ab9a1"></script>
-<script src="assets/pack/s5.js?v=167c8fc9"></script>
+<script src="assets/pack/s0.js?v=627c1847"></script>
+<script src="assets/pack/s1.js?v=5c951ffa"></script>
+<script src="assets/pack/s2.js?v=d9b81523"></script>
+<script src="assets/pack/s3.js?v=f9110343"></script>
+<script src="assets/pack/s4.js?v=87b65108"></script>
+<script src="assets/pack/s5.js?v=4e74fbb3"></script>
 <script src="assets/pack/s6.js?v=f82174b2"></script>
 <script>document.getElementById('boot').remove()</script>
 <!-- /packs -->
@@ -1458,7 +1458,7 @@ function pixelate(g,w,h){const im=g.getImageData(0,0,w,h),a=im.data,S=32;for(let
 function aucIntro(A,cb){const d=document.createElement('div');d.id='aucFx';d.innerHTML=`<canvas></canvas><div class="fxt"><b>${T('清晨・魚市場','Dawn · Fish market')}</b><span>${T(`今天的賣家：${aucN(A.co)}`,`Today's seller: ${aucN(A.co)}`)}</span><i>${T('輕按略過','Tap to skip')}</i></div>`;document.body.appendChild(d);
  const c=d.querySelector('canvas'),g=c.getContext('2d'),Z=Math.max(1,Math.floor(Math.min(innerWidth/390,innerHeight/640))),W=Math.ceil(innerWidth/Z),H=Math.ceil(innerHeight/Z);c.width=W;c.height=H;c.style.imageRendering='pixelated';
  const t0=performance.now(),DUR=10000;let done=0;const fin=()=>{if(done)return;done=1;d.remove();cb()};d.onclick=fin;
- const harbour=aucHarbour(W,H),hall=aucMarket(W,H,!!maryStaff());
+ const harbour=aucHarbour(W,H),hall=aucMarket(W,H);
  const CAP=[[.4,3.5,T('清晨・漁港','Dawn · Harbour'),T('漁船陸續靠岸，送來今天的漁獲','Boats come in with the morning catch')],[4.4,7,T('魚市場','Fish market'),T(`今天的賣家：${aucN(A.co)}`,`Today's seller: ${aucN(A.co)}`)],[7.3,9.5,T('競投即將開始','Bidding is about to start'),T(`${aucN(A.co)}的極上${ingName(A.i)}`,`${aucN(A.co)}'s prime ${ingName(A.i)}`)]];let capI=-1;
  (function fr(now){if(done)return;const t=Math.max(0,(now-t0)/1000);if(t*1000>=DUR){fin();return}
   g.imageSmoothingEnabled=false;(t<4?harbour:hall)(g,t<4?t:t-4);
@@ -1497,18 +1497,24 @@ function aucHarbour(W,H){const AW=192,AH=416,HZ=96,wide=W>H*.6,Z=wide?H*.96/AH:M
   g.fillStyle='#1c1412';g.fillRect(0,0,W,H);g.imageSmoothingEnabled=false;
   if(wide){g.fillStyle='#111';g.fillRect(DX-8,DY-8,DW+16,DH+16);g.fillStyle='#c4452f';g.fillRect(DX-4,DY-4,DW+8,DH+8)}
   g.drawImage(art,DX,DY,DW,DH)}}
-// the market floor itself: the user's own picture (9 frames, 3 across), looked over from left to right
+// the market floor itself: the user's own picture of the tuna laid out on pallets, with the floor painted in
 const aucPic=()=>spr('auc_market',[0,0]);
-function aucMarket(W,H,mary){const Z=Math.max(Math.ceil(W/160),Math.min(4,Math.floor(H*.7/114))),PW=160*Z,PH=114*Z,Y=Math.max(0,Math.round((H*.7-PH)/2)),CZ=Math.max(2,Math.round(Z/3));aucPic();
- return(g,t)=>{const m=aucPic(),e=Math.min(1,Math.max(0,(t-.3)/3.4)),X=Math.round(-(PW-W)*e*e*(3-2*e));
+function aucMarket(W,H){const AW=192,AH=416,wide=W>H*.6,Z=wide?H*.96/AH:Math.max(W/AW,H/AH),DW=Math.round(AW*Z),DH=Math.round(AH*Z),DX=Math.round((W-DW)/2),DY=Math.round((H-DH)*(wide?.5:.35));aucPic();
+ return(g,t)=>{const m=aucPic(),e=Math.min(1,Math.max(0,t/5.5)),k=1+.09*e*e*(3-2*e),S2=Z*k,
+   // the camera eases in towards the middle of the floor
+   X=DX-(DW*k-DW)*.5,Y=DY-(DH*k-DH)*.45,px=x=>Math.round(X+x*S2),py=y=>Math.round(Y+y*S2),
+   R=(col,x,y,w,h)=>{g.fillStyle=col;g.fillRect(px(x),py(y),Math.max(1,px(x+w)-px(x)),Math.max(1,py(y+h)-py(y)))};
   g.fillStyle='#1c1412';g.fillRect(0,0,W,H);g.imageSmoothingEnabled=false;
-  if(Y){g.fillStyle='#111';g.fillRect(0,Y-8,W,PH+16);g.fillStyle='#c4452f';g.fillRect(0,Y-4,W,PH+8)}
-  if(m.ok){const f=Math.floor(t*7)%9;g.drawImage(m.im,f%3*160,Math.floor(f/3)*114,160,114,X,Y,PW,PH)}
-  // the boss walks up the aisle on the right, Mary a step behind
-  const who=(lead,x0,y0,x1,y1)=>{const u=Math.min(1,Math.max(0,(t-1.2)/3.6)),x=X+Math.round((x0+(x1-x0)*u)*Z),y=Y+Math.round((y0+(y1-y0)*u)*Z),mv=u>0&&u<1,f=Math.floor(t*11)%8,
-    s=spr(mv?(lead?'leo_walk_3_':'mary_chefwalk_3_')+f:lead?'leo_idle_3_'+Math.floor(t*7)%LIDN[3]:'mary_idle_3_'+Math.floor(t*7)%13,lead?(mv?LEO_ANC[3]:LIDL[3]):mv?MARY_ANC.walk[3]:MIDL[3]);
-   ell(g,x,y,11*CZ,4.5*CZ,'rgba(0,0,0,.3)');if(s.ok){g.imageSmoothingEnabled=false;g.drawImage(s.im,x-Math.round(s.cx*CZ),y-Math.round(s.by*CZ),s.im.width*CZ,s.im.height*CZ)}};
-  who(1,143,95,150,68);if(mary)who(0,130,99,137,78)}}
+  if(wide){g.fillStyle='#111';g.fillRect(DX-8,DY-8,DW+16,DH+16);g.fillStyle='#c4452f';g.fillRect(DX-4,DY-4,DW+8,DH+8)}
+  g.save();g.beginPath();g.rect(DX,DY,DW,DH);g.clip();
+  if(m.ok)g.drawImage(m.im,px(0),py(0),px(AW)-px(0),py(AH)-py(0));
+  // water glinting on the wet floor
+  for(const [x,y,p] of [[88,243,0],[40,257,2],[128,268,4],[10,352,1],[34,380,3],[118,286,5],[86,196,2.6],[100,100,1.4],[150,92,3.7]]){const s=Math.sin(t*2.6+p*1.9);if(s>.7){R('#ffffff',x,y,1,1);if(s>.9){R('#ffffff',x-2,y,5,1);R('#ffffff',x,y-2,1,5)}}}
+  // cold air lifting off the fish
+  [[34,188,1],[62,168,.8],[108,146,.6],[146,108,.45],[150,212,1],[172,178,.8],[40,244,1.1],[82,318,1.5],[126,332,1.5],[180,372,1.4],[62,132,.55]].forEach(([x,y,sc],i)=>{
+   for(let n=0;n<3;n++){const u=(t*.42+i*.37+n/3)%1,ax=x+Math.sin(u*5+i+n)*3*sc+(n-1)*7*sc,ay=y-u*22*sc,w=(5+u*9)*sc;
+    ell(g,px(ax),py(ay),w*.5*S2,w*.22*S2,`rgba(236,246,252,${(.2*Math.sin(u*Math.PI)).toFixed(3)})`)}});
+  g.restore()}}
 // in a conversation only prices (and key warnings) are bold
 const boldP=t=>String(t).replace(/¥[\d,]+/g,'<b class="pr">$&</b>');
 const coSt=c=>c?` co" style="--c:${c[0]};--b:${c[1]}`:'';
@@ -2000,7 +2006,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/25 17:10';
+const GAMEV='v238',BUILD='12/25 17:13';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
