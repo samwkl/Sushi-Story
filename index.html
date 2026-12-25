@@ -1447,7 +1447,7 @@ function pixelate(g,w,h){const im=g.getImageData(0,0,w,h),a=im.data,S=32;for(let
 function aucIntro(A,cb){const d=document.createElement('div');d.id='aucFx';d.innerHTML=`<canvas></canvas><div class="fxt"><b>${T('清晨・魚市場','Dawn · Fish market')}</b><span>${T(`今天的賣家：${aucN(A.co)}`,`Today's seller: ${aucN(A.co)}`)}</span><i>${T('輕按略過','Tap to skip')}</i></div>`;document.body.appendChild(d);
  const c=d.querySelector('canvas'),g=c.getContext('2d'),Z=Math.max(1,Math.floor(Math.min(innerWidth/390,innerHeight/640))),W=Math.ceil(innerWidth/Z),H=Math.ceil(innerHeight/Z);c.width=W;c.height=H;c.style.imageRendering='pixelated';
  const t0=performance.now(),DUR=10000;let done=0;const fin=()=>{if(done)return;done=1;d.remove();cb()};d.onclick=fin;
- const harbour=aucHarbour(W,H),hall=aucHall(W,H,A,!!maryStaff());
+ const harbour=aucHarbour(W,H),hall=aucMarket(W,H,!!maryStaff());
  const CAP=[[.4,3.5,T('清晨・漁港','Dawn · Harbour'),T('漁船陸續靠岸，送來今天的漁獲','Boats come in with the morning catch')],[4.4,7,T('魚市場','Fish market'),T(`今天的賣家：${aucN(A.co)}`,`Today's seller: ${aucN(A.co)}`)],[7.3,9.5,T('競投即將開始','Bidding is about to start'),T(`${aucN(A.co)}的極上${ingName(A.i)}`,`${aucN(A.co)}'s prime ${ingName(A.i)}`)]];let capI=-1;
  (function fr(now){if(done)return;const t=Math.max(0,(now-t0)/1000);if(t*1000>=DUR){fin();return}
   g.imageSmoothingEnabled=false;(t<4?harbour:hall)(g,t<4?t:t-4);
@@ -1526,57 +1526,18 @@ function aucHarbour(W,H){const K=aucKit(W,H,5,6,.6),{Q,quad,blk,stamp,solid,shad
   // gulls
   for(let k=0;k<4;k++){const x=Math.round((W*(.1+k*.27)+t*34)%(W+40))-20,y=Math.round(hz*(.35+.16*k)+Math.sin(t*3+k)*4),f=Math.sin(t*9+k)>0?3:-1;g.fillStyle='#1f1512';for(let i=1;i<=7;i++){const dy=-Math.round(f*i/7);g.fillRect(x-i,y+dy,2,2);g.fillRect(x+i,y+dy,2,2)}g.fillStyle='#f4f4ee';g.fillRect(x-1,y,4,2)}}}
 // scene two: inside the market hall, the lots laid out on ice, the auctioneer on his stand, and the boss walking in
-function aucHall(W,H,A,mary){const K=aucKit(W,H,4.2,4.2,.52),{Q,quad,blk,stamp,solid,shadow}=K,WH=132;
- const base=document.createElement('canvas');base.width=W;base.height=H;{const b=base.getContext('2d'),g=hardCtx(b);
-  b.fillStyle='#2a1c16';b.fillRect(0,0,W,H);
-  // wet concrete floor, painted lines and a drain
-  quad(g,0,0,30,30,'#70737c');for(let x=0;x<22;x++)for(let y=0;y<22;y++){const n=hash(x,y);quad(g,x+.02,y+.02,x+.98,y+.98,n>.66?'#787b84':n>.33?'#6d7079':'#686b74');if(n>.8){const [a,c]=Q(x+.5,y+.5);b.fillStyle='#9fb4c4';b.fillRect(a-7,c,14,2);b.fillRect(a-3,c+3,8,1)}}
-  quad(g,0,6.9,30,7.05,'#d9b23a');quad(g,7,0,7.15,30,'#d9b23a');
-  quad(g,8.1,4.3,9.3,5.5,'#1f1512');quad(g,8.18,4.38,9.22,5.42,'#8a9099');for(let i=0;i<5;i++)quad(g,8.3+i*.19,4.46,8.39+i*.19,5.34,'#3a3d44');
-  // the two back walls: timber below, plaster above, windows onto the sunrise
-  const wall=(p,col,low)=>{poly(g,[p(0,0),p(22,0),p(22,WH),p(0,WH)],col,0);poly(g,[p(0,0),p(22,0),p(22,42),p(0,42)],low,0);line(g,[p(0,42),p(22,42)],'#1f1512',2);line(g,[p(0,WH),p(22,WH)],'#1f1512',3);
-   for(let u=.5;u<20;u+=.6)line(g,[p(u,0),p(u,40)],shade(low,-.18),1);for(let u=0;u<=20;u+=3.2){poly(g,[p(u,0),p(u+.22,0),p(u+.22,WH),p(u,WH)],'#4a2e22',0);line(g,[p(u,0),p(u,WH)],'#1f1512',1)}};
-  const pl=(u,z)=>Q(0,u,z),pr=(u,z)=>Q(u,0,z);wall(pl,'#d8c7a3','#8a5a38');wall(pr,'#e6d6b2','#9a663f');
-  for(const p of [pl,pr])for(let u=.7;u<18;u+=3.2){if(p===pr&&u>.7&&u<7)continue;const F=(col,a,c,z0,z1)=>poly(g,[p(a,z0),p(c,z0),p(c,z1),p(a,z1)],col,0);F('#1f1512',u,u+1.7,58,108);F('#c9705a',u+.1,u+1.6,62,104);F('#f7c27e',u+.1,u+1.6,62,80);F('#2c4a6a',u+.1,u+1.6,62,70);F('#4a2e22',u+.81,u+.89,62,104)}
-  // the sign over the right wall
-  const F=(col,a,c,z0,z1)=>poly(g,[pr(a,z0),pr(c,z0),pr(c,z1),pr(a,z1)],col,0);F('#1f1512',2,6,62,118);F('#f2d39a',2.1,5.9,66,114);F('#b8322a',2.25,5.75,71,109);
-  {const [a,c]=pr(4,90),s=T('魚市場','FISH MARKET');b.save();b.translate(a,c);b.transform(1,.5,0,1,0,0);b.font=`900 ${s.length>4?15:26}px sans-serif`;b.textAlign='center';b.textBaseline='middle';b.fillStyle='#fff';b.fillText(s,0,0);b.restore()}
-  // above the walls: roof beams
-  {const top=Q(0,0,WH)[1]-16,R=(c,x,y,w,h)=>{b.fillStyle=c;b.fillRect(x,y,w,h)};for(let x=-((W/2|0)%96);x<W;x+=96)R('#3b2a1e',x,0,10,Math.max(0,top));
-   for(let y=top-6;y>20;y-=74){R('#1f1512',0,y-2,W,16);R('#4a3424',0,y,W,12);R('#5d4430',0,y,W,3);for(let x=-((W/2|0)%96);x<W;x+=96){R('#1f1512',x-3,y-4,16,20);R('#4a3424',x-1,y-2,12,16)}}}}
- const items=[];
- const iceBox=(x,y,w,dp,fish,n)=>items.push(solid(null,x,y,x+w,y+dp,44,t=>{blk(t,x,y,x+w,y+dp,0,8,'#8d8272','#7a5636','#5d3f28');blk(t,x+.05,y+.05,x+w-.05,y+dp-.05,8,24,'#e9eef2','#cfd9e0','#a9bac6');quad(t,x+.14,y+.14,x+w-.14,y+dp-.14,'#bfe2f2',24);
-  for(let i=0;i<26;i++){const [a,b]=Q(x+.2+hash(i,x*7)*(w-.4),y+.2+hash(i,y*5)*(dp-.4),24);t.fillStyle=i%2?'#fff':'#8fd0ee';t.fillRect(a,b,3,2)}
-  for(let i=0;i<n;i++){const [a,b]=Q(x+w*(i+.5)/n,y+dp/2,30);aucFish(t,a,b,34,13,fish)}
-  const [a,b]=Q(x+w*.5,y+dp,16);t.fillStyle='#1f1512';t.fillRect(a-9,b-5,18,11);t.fillStyle='#fffaf0';t.fillRect(a-8,b-4,16,9);t.fillStyle='#c4452f';t.fillRect(a-5,b-1,10,3)}));
- // stalls along both walls
- const AW=['#c84b3c','#2f7a6b','#35558a'];
- [[0.3,2,'#d6402c'],[0.3,5,'#5b7fa8'],[0.3,8,'#e0a020']].forEach(([x,y,f],i)=>{iceBox(x,y,1.3,2.2,f,2)});
- [[2.2,.3,'#5b7fa8'],[4.6,.3,'#d6402c'],[7.6,.3,'#8a9aa8'],[10.4,.3,'#e0603a']].forEach(([x,y,f])=>iceBox(x,y,2,1.1,f,2));
- for(const [x,y,col] of [[7.6,0,AW[0]],[10.4,0,AW[1]]])items.push(stamp(x+y+1.4,[Q(x,y,96),Q(x+2.1,y+1,78),Q(x+2.1,y,96),Q(x,y+1,66),Q(x,y+1.1),Q(x+2.1,y+1.1)],t=>{for(const u of [x+.05,x+2.05])line(t,[Q(u,y+.95),Q(u,y+.95,76)],'#4a2e22',4);for(let i=0;i<7;i++){const a=x+i*.3,c2=i%2?col:'#f3ead2';poly(t,[Q(a,y,96),Q(a+.3,y,96),Q(a+.3,y+1,78),Q(a,y+1,78)],c2,0);poly(t,[Q(a,y+1,78),Q(a+.3,y+1,78),Q(a+.3,y+1,70),Q(a,y+1,70)],shade(c2[0]==='#'?c2:'#f3ead2',-.2),0)}}));
- // the big tuna, in a row on pallets
- for(let i=0;i<4;i++){const x=2.4+i*.15,y=4+i*.95;items.push(stamp(x+y+1.4,[[Q(x,y)[0]-20,Q(x,y,44)[1]],[Q(x+2.2,y)[0]+20,Q(x+2.2,y+.7)[1]+8]],t=>{blk(t,x,y,x+2,y+.65,0,7,'#c99a5a','#a9743e','#8a5a30');const [a,b]=Q(x+1,y+.35,19);
-  t.save();const F=(col,...p)=>poly(t,p.map(q=>[a+q[0],b+q[1]+q[0]*.5]),col,0);F('#33465f',[-40,0],[-28,-10],[4,-13],[24,-5],[30,-5],[40,-15],[37,0],[40,13],[30,5],[24,5],[4,13],[-28,9]);F('#b9c6d4',[-40,0],[-26,3],[6,4],[26,2],[24,5],[4,13],[-28,9]);F('#22303f',[-6,-13],[6,-22],[10,-12]);F('#f4f4ee',[-31,-4],[-27,-4],[-27,0],[-31,0]);F('#1f1512',[-30,-3],[-28,-3],[-28,-1],[-30,-1]);t.restore()}))}
- // the auctioneer's stand with its bell
- items.push(solid(7.6,3.9,2.4,5.1,3.6,58,t=>{blk(t,3.9,2.4,5.1,3.6,0,22,'#c99a5a','#8a5a30','#6d4424');blk(t,4,2.5,5,3.5,22,25,'#e0b878','#a9743e','#8a5a30');for(let u=4.1;u<5;u+=.3)line(t,[Q(u,3.6,2),Q(u,3.6,20)],'#5d3b25',1)}));
- for(const [x,y,z] of [[9.3,2.6,0],[9.3,2.6,18],[1.9,9.6,0],[10,7.6,0]])items.push(stamp(x+y+1.2+z*.01,[Q(x,y+.8,z),Q(x+.9,y,z),Q(x+.9,y+.8,z),Q(x,y,z+18),Q(x+.9,y,z+18),Q(x,y+.8,z+18)],t=>{blk(t,x,y,x+.9,y+.8,z,z+18,'#e9eef2','#cfd9e0','#a9bac6');poly(t,[Q(x,y+.8,z+12),Q(x+.9,y+.8,z+12),Q(x+.9,y+.8,z+18),Q(x,y+.8,z+18)],'#3a7ac0',0)}));
- // more lots waiting at the front of the hall
- [[10.2,9.6,'#d6402c'],[5,11.2,'#5b7fa8'],[10.6,6.2,'#e0a020']].forEach(([x,y,f])=>iceBox(x,y,1.8,1.1,f,2));
- // where everyone stands: [x,y,look,facing away,bids at second]
- const crowd=[[6,2.6,0,0,2.2],[2.2,3.2,1,0,9],[6.4,4.2,2,1,3.4],[5.4,5.8,3,1,4.6],[4.6,7.6,4,1,9],[8.4,3.2,1,1,5]];
- const who=(name,x0,y0,x1,y1,t)=>{const u=Math.min(1,Math.max(0,(t-.6)/3.2)),x=x0+(x1-x0)*u,y=y0+(y1-y0)*u,mv=u>0&&u<1,f=Math.floor(t*11)%8;
-  return{d:x+y,put:G=>{const lead=name==='leo',s=spr(mv?(lead?'leo_walk_3_':'mary_chefwalk_3_')+f:lead?'leo_idle_3_'+Math.floor(t*7)%LIDN[3]:'mary_idle_3_'+Math.floor(t*7)%13),[a,b]=Q(x,y);ell(G,a,b,11,4.5,'rgba(0,0,0,.25)');if(s.ok){G.imageSmoothingEnabled=false;G.drawImage(s.im,a-Math.round(s.cx),b-Math.round(s.by))}}}};
- return(g,t)=>{g.drawImage(base,0,0);
-  const L=items.slice();
-  L.push({d:7.7,put:G=>{const [a,b]=Q(4.5,3,25);aucFolk(G,a,b,{top:'#f2efe6',apron:'#c4452f',hair:'#2a1c18',cap:'#c4452f',band:1,arm:Math.floor(t*3)%2,bob:Math.floor(t*6)%2})}});
-  crowd.forEach(([x,y,i,back,at],n)=>L.push({d:x+y,put:G=>{const [a,b]=Q(x,y),up=t>at&&t<at+.9;aucFolk(G,a,b,{...AUC_LOOK[i],back,arm:up,bob:(Math.floor(t*2+n*.7)%3===0)?1:0})}}));
-  // the boss walks in from the front, Mary a step behind
-  L.push(who('leo',7.2,10.8,7.2,6.6,t));if(mary)L.push(who('mary',8.9,10.1,8.9,5.9,t));
-  L.sort((a,b)=>a.d-b.d).forEach(o=>o.put(g));
-  // hanging lamps with a warm pool of light
-  for(const [x,y,k] of [[1.5,6,0],[3,9,1],[5.5,1.5,3],[9.5,3,4]]){const a0=Math.sin(t*1.7+k)*3,[a,b]=Q(x,y,196),X=Math.round(a+a0);g.strokeStyle='#6a5444';g.lineWidth=1;g.beginPath();g.moveTo(a,0);g.lineTo(X,b);g.stroke();
-   g.fillStyle='rgba(255,220,140,.10)';g.beginPath();g.moveTo(X-8,b+10);g.lineTo(X+8,b+10);g.lineTo(X+44,b+120);g.lineTo(X-44,b+120);g.fill();
-   g.fillStyle='#1f1512';g.fillRect(X-11,b-1,22,11);g.fillStyle='#2f6b4a';g.fillRect(X-9,b,18,7);g.fillStyle='#4a9a6c';g.fillRect(X-9,b,18,2);g.fillStyle='#ffe7a8';g.fillRect(X-6,b+7,12,4)}}}
+// the market floor itself: the user's own picture (9 frames, 3 across), looked over from left to right
+const aucPic=()=>spr('auc_market',[0,0]);
+function aucMarket(W,H,mary){const Z=Math.max(Math.ceil(W/160),Math.min(4,Math.floor(H*.7/114))),PW=160*Z,PH=114*Z,Y=Math.max(0,Math.round((H*.7-PH)/2)),CZ=Math.max(2,Math.round(Z/3));aucPic();
+ return(g,t)=>{const m=aucPic(),e=Math.min(1,Math.max(0,(t-.3)/3.4)),X=Math.round(-(PW-W)*e*e*(3-2*e));
+  g.fillStyle='#1c1412';g.fillRect(0,0,W,H);g.imageSmoothingEnabled=false;
+  if(Y){g.fillStyle='#111';g.fillRect(0,Y-8,W,PH+16);g.fillStyle='#c4452f';g.fillRect(0,Y-4,W,PH+8)}
+  if(m.ok){const f=Math.floor(t*7)%9;g.drawImage(m.im,f%3*160,Math.floor(f/3)*114,160,114,X,Y,PW,PH)}
+  // the boss walks up the aisle on the right, Mary a step behind
+  const who=(lead,x0,y0,x1,y1)=>{const u=Math.min(1,Math.max(0,(t-1.2)/3.6)),x=X+Math.round((x0+(x1-x0)*u)*Z),y=Y+Math.round((y0+(y1-y0)*u)*Z),mv=u>0&&u<1,f=Math.floor(t*11)%8,
+    s=spr(mv?(lead?'leo_walk_3_':'mary_chefwalk_3_')+f:lead?'leo_idle_3_'+Math.floor(t*7)%LIDN[3]:'mary_idle_3_'+Math.floor(t*7)%13,lead?(mv?LEO_ANC[3]:LIDL[3]):mv?MARY_ANC.walk[3]:MIDL[3]);
+   ell(g,x,y,11*CZ,4.5*CZ,'rgba(0,0,0,.3)');if(s.ok){g.imageSmoothingEnabled=false;g.drawImage(s.im,x-Math.round(s.cx*CZ),y-Math.round(s.by*CZ),s.im.width*CZ,s.im.height*CZ)}};
+  who(1,143,95,150,68);if(mary)who(0,130,99,137,78)}}
 // in a conversation only prices (and key warnings) are bold
 const boldP=t=>String(t).replace(/¥[\d,]+/g,'<b class="pr">$&</b>');
 const coSt=c=>c?` co" style="--c:${c[0]};--b:${c[1]}`:'';
@@ -2068,7 +2029,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/25 12:01';
+const GAMEV='v238',BUILD='12/25 12:11';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4241,6 +4202,7 @@ function mopSpr(o,k,sx,sy){const K=SPR_DIR[o.dir??1],work=!o.moving&&k&&k.work>0
  if(k){k._lx=sx;k._ly=sy;k._hx=null;k._sl=null}
  ell(gx,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(gx,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(t.im,-64,-100);gx.restore();return true}
 STAFF_ART.forEach(a=>{spr('staff_'+a);spr('mop_'+a)});
+aucPic();
 function chefSpr(o,k,sx,sy,hold){const K=SPR_DIR[o.dir??1];
  let wd=0;if(o.moving){const d=k&&k._lx!=null?Math.hypot(sx-k._lx,sy-k._ly):0;if(k){if(d<80)k._wd=(k._wd||0)+d;wd=k._wd||0}}
  if(k){k._lx=sx;k._ly=sy;k._hx=null}
