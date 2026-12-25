@@ -2068,7 +2068,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/25 11:54';
+const GAMEV='v238',BUILD='12/25 11:57';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4090,7 +4090,7 @@ function pxAsk(g,x,y){pxo(g,x,y,'ask',20,20,t=>{ell(t,0,0,8,8,'#fff');t.fillStyl
 function pxStop(g,x,y){pxo(g,x,y,'stop',20,20,t=>{ell(t,0,0,8,8,'#d63a3a');t.fillStyle='#fff';t.fillRect(-5,-1,10,3)})}
 function pxBar(g,x,y,f){const n=Math.max(0,Math.min(26,Math.round(26*f)));g.fillStyle='#2a1a14';g.fillRect(Math.round(x)-14,Math.round(y),28,6);g.fillStyle='#6a5a50';g.fillRect(Math.round(x)-13,Math.round(y)+1,26,4);g.fillStyle='#6fd36a';g.fillRect(Math.round(x)-13,Math.round(y)+1,n,4);g.fillStyle='#b8f0a8';g.fillRect(Math.round(x)-13,Math.round(y)+1,n,1)}
 function pxPill(g,x,y,w,h,col){w=Math.ceil(w/2)*2;g.fillStyle=col;const X=Math.round(x-w/2),Y=Math.round(y);g.fillRect(X+2,Y,w-4,h);g.fillRect(X+1,Y+1,w-2,h-2);g.fillRect(X,Y+2,w,h-4)}
-function pxPlate(g,x,y){const c=pixelArt('plate',22,12,t=>{ell(t,0,0,7,3.4,'#e6dccb',1);ell(t,0,-.5,6,2.6,'#fffaf0');ell(t,0,-.4,4.2,1.7,'#f1eadb')});g.save();g.imageSmoothingEnabled=false;g.drawImage(c,Math.round(x-11),Math.round(y-6));g.restore()}
+function pxPlate(g,x,y,wide){const c=wide?pixelArt('plate2',30,16,t=>{ell(t,0,0,10.6,5,'#e6dccb',1);ell(t,0,-.6,9.4,4,'#fffaf0');ell(t,0,-.5,7,2.8,'#f1eadb')}):pixelArt('plate',22,12,t=>{ell(t,0,0,7,3.4,'#e6dccb',1);ell(t,0,-.5,6,2.6,'#fffaf0');ell(t,0,-.4,4.2,1.7,'#f1eadb')});g.save();g.imageSmoothingEnabled=false;g.drawImage(c,Math.round(x-(wide?15:11)),Math.round(y-(wide?8:6)));g.restore()}
 // a plate of three pieces, the same look wherever it is held or put down (x,y is the plate centre)
 function trio(g,x,y,d){for(let i=0;i<3;i++)sushi(g,x-3.5+i*3.4,y-1.5,d,.24)}
 function sushi(g,cx,cy,d,s=1){const w=Math.ceil(46*s)+4,h=Math.ceil(36*s)+4,c=pixelArt('s|'+d.k+'|'+(d.c||'')+'|'+s.toFixed(2),w,h,x=>sushiV(x,0,0,d,s),0,Math.round(h*.1),s>=.4);g.save();g.imageSmoothingEnabled=false;g.drawImage(c,Math.round(cx-w/2),Math.round(cy-h/2-h*.1));g.restore()}
@@ -4193,18 +4193,21 @@ const WALK_PX=48;// screen pixels walked in one full 8-frame cycle; raise it for
 function seatedFront(c){return !!c.seat}
 // chef sprites: anchor [cx,by] per direction, and where the held plate sits (hand x,y from the feet) in each of the 9 carrying frames
 // hand position (from the feet anchor) in each of the 9 plate-carrying frames, per direction
-const CHEF_HAND={1:[[12.8,-26.1],[13.9,-26.1],[13.9,-24.1],[13.9,-24.1],[13.9,-25.1],[13.9,-26.1],[13.9,-26.1],[12.9,-26.1],[12.9,-24.1]],3:[[14.9,-27.7],[15.2,-29.2],[13.8,-34.7],[11.7,-35.9],[11.5,-34.6],[12.5,-35.8],[13.5,-34],[13.8,-31.5],[13.7,-28.5]],5:[[-15.9,-27.7],[-16.2,-29.2],[-14.8,-34.7],[-12.7,-35.9],[-12.5,-34.6],[-13.5,-35.8],[-14.5,-34],[-14.8,-31.5],[-14.7,-28.5]],7:[[-13.8,-26.1],[-14.9,-26.1],[-14.9,-24.1],[-14.9,-24.1],[-14.9,-25.1],[-14.9,-26.1],[-14.9,-26.1],[-13.9,-26.1],[-13.9,-24.1]]};
+// where the carried plate goes for Mary and the boss: on the hands, hiding them (x, y from the feet, 1 = the wide plate over both hands)
+const MARY_PL={1:[8,-28,0],7:[-8,-28,0],5:[-13,-33,0],3:[13,-33,0]},LEO_PL={1:[7,-23,1],7:[-7,-23,1]};
+// seen from behind the boss's hand rises and falls as he walks, and the plate goes with it (frame by frame)
+const LEO_BACK=[[15,-27],[15,-29],[14,-34],[12,-36],[12,-35],[13,-36],[14,-34],[14,-31],[14,-29]];
 const LEO_SIT={1:[52,81],7:[48,81],5:[48,80],3:[52,80]},LEO_ANC={1:[51.5,79],7:[48.5,79],5:[41.4,71],3:[42.8,71]},LEO_STAND={1:0,7:0,5:7,3:7};const CHEF_ANC={1:[44,74],7:[43,74],5:[41,74],3:[42,74]},CHEF_STAND={1:6,7:6,3:7,5:7},CHEF_ANC2={1:[50,80],7:[50,80],5:[49,80],3:[50,80]};// feet anchor, and the walking frame with the legs together used for standing
 // hireable staff with their own art: one sheet each (108px cells). Rows 0-15: for SE, SW, NW, NE -> walk, make rice, carry, slice (the slice rows are each person's own standing picture with the drawn GIF's working arm and the boss's knife). Row 16: front, front with hat
 const STAFF_ART=['bonnie','megan','molly','alice','olivia','sophie','sarah','coco','chloe','mia','tiana','rachel','lee'],SF={},ART_ROW={1:0,7:1,5:2,3:3};
 function staffFrame(a,col,row){const key=a+':'+col+':'+row;if(SF[key])return SF[key];const sh=spr('staff_'+a);if(!sh.ok)return{ok:0};const c=document.createElement('canvas');c.width=c.height=108;const x=c.getContext('2d');x.drawImage(sh.im,col*108,row*108,108,108,0,0,108,108);const d=x.getImageData(0,0,108,108).data;let n=3;while(n<d.length&&d[n]<60)n+=4;return SF[key]={ok:1,im:c,cx:54,by:86,top:(n/4|0)/108|0}}
 // where the carried plate rests, found in each person's own carrying picture: on the hands seen from the front, on the one visible hand seen from behind
 const ART_PL={};
-function artPlate(a,K){const key=a+K;if(ART_PL[key])return ART_PL[key];const f=staffFrame(a,0,ART_ROW[K]*4+2);if(!f.ok)return null;const d=f.im.getContext('2d').getImageData(0,0,108,108).data;
+function artPlate(a,K,fr){const key=a+K+fr;if(ART_PL[key])return ART_PL[key];const f=staffFrame(a,fr,ART_ROW[K]*4+2);if(!f.ok)return null;const d=f.im.getContext('2d').getImageData(0,0,108,108).data;
  const find=(x0,x1,y0,y1)=>{let mx=0,my=0,n=0;for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const i=(y*108+x)*4,r=d[i],g=d[i+1],b=d[i+2];if(d[i+3]>200&&r>120&&g>r*.6&&g<r*.92&&b>r*.52&&b<r*.84){mx+=x;my+=y;n++}}return n>3?[mx/n,my/n]:null};
- let p;if(K===1||K===7){const h=find(...(K===1?[50,65]:[50,63]),56,76)||[K===1?60:56,66],s=find(...(K===1?[66,82]:[34,49]),50,74);p=[s?(h[0]+s[0])/2:h[0]+(K===1?4:-4),h[1]-3]}
- else{const h=find(...(K===5?[30,47]:[64,82]),54,74)||[K===5?42:72,66];p=[h[0],h[1]-3]}
- return ART_PL[key]=[Math.round(p[0])-54,Math.round(p[1])-86]}
+ let p;if(K===1||K===7){const h=find(...(K===1?[50,65]:[50,63]),56,76)||[K===1?60:56,66],s=find(...(K===1?[66,82]:[34,49]),50,74);p=[s?(h[0]+s[0])/2:h[0]+(K===1?4:-4),s?(h[1]+s[1])/2-1:h[1]-1,1]}// one wide plate over both hands
+ else{const h=find(...(K===5?[30,47]:[64,82]),54,74)||[K===5?42:72,66];p=[h[0],h[1]-1,0]}// the plate sits right on the hand, hiding it
+ return ART_PL[key]=[Math.round(p[0])-54,Math.round(p[1])-86,p[2]]}
 // breathing while standing still: head, hat and hair sink one pixel and rise again. The number is the last row of the chin in that person's standing picture
 // per person: chin = last row of the face, low = last row the hair reaches, hair = the colour of the hair that hangs below the chin.
 // White hair is the same colour as the jacket, so for those two the hanging hair is outlined by hand, one outline for each of the four ways they face
@@ -4226,7 +4229,7 @@ function breathIm(im,art,row){let c=BR.get(im);if(c)return c;const w=im.width,h=
  x.putImageData(out,0,0);BR.set(im,c);return c}
 function artSpr(o,k,sx,sy,hold,K,wd){const f=o.moving?Math.floor(wd/(WALK_PX/8))%8:0,busy=!o.moving&&o.cook!=null,set=busy?(o.cook>=.5?1:3):o.moving?(hold?2:0):1,col=busy?Math.floor(clock*10)%(set===1?9:8):f,t=staffFrame(o.art,col,ART_ROW[K]*4+set);
  ell(gx,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(gx,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');
- if(k){if(o.moving&&hold){const h=artPlate(o.art,K);if(h){k._hx=sx+h[0];k._hy=sy+h[1]-2}}if(busy&&o.cook<.5){const h=CHEF_SH[K][0];k._kx=sx+h[0];k._ky=sy+h[1]}k._sl=busy?{t,K,x:Math.round(sx),y:Math.round(sy)}:null}
+ if(k){if(o.moving&&hold){const h=artPlate(o.art,K,f);if(h){k._hx=sx+h[0];k._hy=sy+h[1]-2;k._hw=h[2]}}if(busy&&o.cook<.5){const h=CHEF_SH[K][0];k._kx=sx+h[0];k._ky=sy+h[1]}k._sl=busy?{t,K,x:Math.round(sx),y:Math.round(sy)}:null}
  if(!t.ok)return;gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(!o.moving&&!busy&&BREATH[o.art]&&Math.floor(clock*1.25)%2?breathIm(t.im,o.art,ART_ROW[K]):t.im,-54,-86);gx.restore()}
 // cleaners' own drawn mop: 8 columns of 128px cells, rows walking with the mop (SE, SW, NW, NE) then mopping; feet at (64,100)
 const MF={};
@@ -4243,7 +4246,7 @@ function chefSpr(o,k,sx,sy,hold){const K=SPR_DIR[o.dir??1];
  if(k){k._lx=sx;k._ly=sy;k._hx=null}
  if(o.art)return artSpr(o,k,sx,sy,hold,K,wd);
  const n=o.moving?(hold?9:8):1,f=o.moving?Math.floor(wd/(WALK_PX/n))%n:0,mk=!o.moving&&o.cook!=null&&o.cook>=.5,sf=Math.floor(clock*10)%9,PF=o.mary?'mary_':'char_',nm=mk?PF+'make_'+K+'_'+(Math.floor(clock*10)%9):o.moving&&hold?PF+'hold_'+K+'_'+f:!o.moving&&o.cook!=null?PF+'slice_'+K+'_'+sf:!o.moving&&o.mary&&o.kind!=='cleaner'?'mary_idle_'+K+'_'+(Math.abs(Math.floor(clock*7))%13):!o.mary&&!o.moving?'leo_idle_'+K+'_'+(Math.abs(Math.floor(clock*7))%LIDN[K]):!o.mary?'leo_walk_'+K+'_'+(o.moving?f:LEO_STAND[K]):PF+(o.mary&&o.kind==='cleaner'?'mopwalk_':'chefwalk_')+K+'_'+(o.moving?f:CHEF_STAND[K]),MS=mk?'make':o.moving&&hold?'hold':!o.moving&&o.cook!=null?'slice':'walk',t=spr(nm,o.mary?(nm[5]==='i'?MIDL[K]:MARY_ANC[MS][K]):nm[4]==='i'?LIDL[K]:MS==='walk'?LEO_ANC[K]:mk||(o.moving&&hold)||o.cook!=null?CHEF_ANC2[K]:CHEF_ANC[K]);// second half of cooking: forming the sushi, 9 frames
- ell(gx,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(gx,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');if(o.moving&&hold&&k){const h=CHEF_HAND[K][f];k._hx=sx+h[0];k._hy=sy+h[1]}if(!o.moving&&o.cook!=null&&o.cook<.5&&k){const h=CHEF_SH[K][0];k._kx=sx+h[0];k._ky=sy+h[1]}
+ ell(gx,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(gx,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');if(o.moving&&hold&&k){const h=!o.mary&&(K===3||K===5)?[(K===3?1:-1)*LEO_BACK[f][0],LEO_BACK[f][1],0]:(o.mary?MARY_PL:LEO_PL)[K];k._hx=sx+h[0];k._hy=sy+h[1]-2;k._hw=h[2]}if(!o.moving&&o.cook!=null&&o.cook<.5&&k){const h=CHEF_SH[K][0];k._kx=sx+h[0];k._ky=sy+h[1]}
  if(k)k._sl=!o.moving&&o.cook!=null?{t,K,x:Math.round(sx),y:Math.round(sy)}:null;// remembered so the overlay can draw the fish under the chef's arms and knife
  if(!t.ok)return;gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(t.im,-t.cx,-t.by);gx.restore()}
 for(let i=0;i<8;i++)spr('char_idle_dir'+i);for(const k of SPR_DIR){for(let i=0;i<8;i++){spr('char_walk_'+k+'_'+i,WALK_ANC[k]);spr('char_chefwalk_'+k+'_'+i,CHEF_ANC[k])}spr('char_ws_'+k+'_8',EAT_ANC[k]);for(let i=0;i<8;i++)spr('char2_walk_'+k+'_'+i,CH_WALK[k]);spr('char2_ws_'+k+'_8',CH_EAT[k]);spr('char3_ws_'+k+'_8',HG_EAT[k]);spr('char4_ws_'+k+'_8',EM_EAT[k]);spr('char5_ws_'+k+'_8',HG_EAT[k]);spr('char5_stand_'+k,RG_STAND[k]);for(let i=0;i<8;i++)spr('char5_walk_'+k+'_'+i,RG_WALK[k]);for(let i=0;i<9;i++){spr('char5_eat_'+k+'_'+i,HG_EAT[k]);spr('char5_chew_'+k+'_'+i,HG_EAT[k])}for(let i=0;i<8;i++)spr('char4_walk_'+k+'_'+i,EM_WALK[k]);for(let i=0;i<9;i++){spr('char4_eat_'+k+'_'+i,EM_EAT[k]);spr('char4_chew_'+k+'_'+i,EM_EAT[k])}for(let i=0;i<8;i++)spr('char3_walk_'+k+'_'+i,HG_WALK[k]);for(let i=0;i<9;i++){spr('char3_eat_'+k+'_'+i,HG_EAT[k]);spr('char3_chew_'+k+'_'+i,HG_EAT[k])}for(let i=0;i<9;i++){spr('char2_eat_'+k+'_'+i,CH_EAT[k]);spr('char2_chew_'+k+'_'+i,CH_EAT[k])}}for(const k of SPR_DIR){for(let i=0;i<(k===1||k===7?11:9);i++)spr('char_eat_'+k+'_'+i,EAT_ANC[k]);for(let i=0;i<9;i++)spr('char_chew_'+k+'_'+i,EAT_ANC[k])}for(const k of SPR_DIR){for(let i=0;i<9;i++)spr('char_make_'+k+'_'+i,[50,80]);for(let i=0;i<9;i++)spr('char_slice_'+k+'_'+i,CHEF_ANC2[k]);for(let i=0;i<9;i++)spr('char_hold_'+k+'_'+i,CHEF_ANC2[k])}for(const k of SPR_DIR){spr('furn_otable_'+k,FO_ANC[k]);spr('furn_ptable_'+k,FP_ANC[k]);spr('furn_pchair_'+k,FQ_ANC[k]);spr('furn_mchair_'+k,MC_ANC[k]);spr('furn_echair_'+k,MC_ANC[k]);spr('furn_etable_'+k,FP_ANC[k]);spr('furn_kc_'+k,FKC_ANC[k]);spr('furn_kc2_'+k,FKC2_ANC[k]);spr('furn_kc3_'+k,FKC3_ANC[k]);spr('furn_kc4_'+k,FKC4_ANC[k]);spr('furn_kc6_'+k,FKC6_ANC[k]);if(k===5||k===3)spr('furn_kc6g_'+k,FKC6_ANC[k]);spr('furn_toilet_'+k,FWC_ANC[k]);spr('furn_sink_'+k,FSK_ANC[k]);spr('furn_fridge4_'+k,FF4_ANC[k]);spr('furn_fridge_'+k,FF1_ANC[k]);spr('furn_dcounter_'+k,DC_ANC[k]);spr('furn_fridge5_'+k,FF5_ANC[k]);spr('furn_nchair_'+k,FN_ANC[k]);spr('furn_table_'+k,FT_ANC[k]);spr('furn_chair_'+k,FC_ANC[k])}
@@ -5013,7 +5016,7 @@ function draw(){
  for(const a of chefs){parts.push({d:a.x+a.y+.005,f:()=>{const q=P(a.x,a.y),mv=a.path.length>0,cooking=a.st==='cook';
    personW(g,q.x,q.y,{key:a,...staffLook(a.s),eye:EYES[(a.s.c+2)%6],dir:a.dir,moving:mv,ph:clock*12,cook:cooking?1-a.t/a.T:null,dish:a.o&&a.o.d,carry:a.st==='deliver'||dkCarry(a)});if(dkCarry(a))dkHand(g,a,q);
    if(a.noK){const by=q.y-58+Math.sin(clock*3)*1.5,bx=q.x+15;pxAsk(g,bx,by+8)}
-   if(a.st==='deliver'){const fx=(a.dir===1||a.dir===2)?-13:13;const px=USE_SPRITES&&a._hx!=null?a._hx:q.x+fx,py=USE_SPRITES&&a._hy!=null?a._hy+2:q.y-23;pxPlate(g,px,py);trio(g,px,py,a.o.d);if(primeD(a.o.d))primeSpark(g,px,py-5,11)}
+   if(a.st==='deliver'){const fx=(a.dir===1||a.dir===2)?-13:13;const px=USE_SPRITES&&a._hx!=null?a._hx:q.x+fx,py=USE_SPRITES&&a._hy!=null?a._hy+2:q.y-23;pxPlate(g,px,py,USE_SPRITES&&a._hx!=null&&a._hw);trio(g,px,py,a.o.d);if(primeD(a.o.d))primeSpark(g,px,py-5,11)}
    if(cooking){pxBar(g,q.x,q.y-76,1-a.t/a.T)}
    if(tags)nameTag(g,q.x,q.y-80-(cooking?8:0),sName(a.s))}});
   if(a.st==='cook')parts.push({d:(a.H?a.H.kd:Math.floor(a.x)+1)+1.03,f:()=>cookOverlay(g,a)});}
@@ -5032,9 +5035,9 @@ function draw(){
  if(!layM)for(const p of peds)parts.push({d:p.x+p.y+.005,f:()=>{const q=P(p.x,p.y);personW(g,q.x,q.y,{key:p,...p.look,dir:p.dir,moving:true,ph:clock*12})}});
  for(const w of waiters)parts.push({d:w.x+w.y+.005,f:()=>{const q=P(w.x,w.y),cr=w.o&&w.st==='go',mv=w.path.length>0;
   personW(g,q.x,q.y,{key:w,...staffLook(w.s),eye:EYES[(w.s.c+4)%6],dir:w.dir,moving:mv,ph:clock*12,carry:cr||dkCarry(w)});if(dkCarry(w))dkHand(g,w,q);
-  if(cr){const mh=w.s.mary&&w._hx!=null,fx=mh?w._hx-q.x:(w.dir===1||w.dir===2)?-13:13,fy=mh?w._hy+2-q.y:-23;// one plate, or a long tray with everything for this trip side by side
+  if(cr){const mh=USE_SPRITES&&w._hx!=null,fx=mh?w._hx-q.x:(w.dir===1||w.dir===2)?-13:13,fy=mh?w._hy+2-q.y:-23;// one plate, or a long tray with everything for this trip side by side
    const L=[w.o,...(w.q||[])],n=L.length-1,sd=fx<0?-1:1;if(n)ell(g,q.x+fx+sd*n*7,q.y+fy,9+n*8,4+n*.4,'#b5713d',1);
-   L.forEach((o,i)=>{if(!n)pxPlate(g,q.x+fx,q.y+fy);trio(g,q.x+fx+sd*i*14,q.y+fy,o.d)});if(primeD(w.o.d))primeSpark(g,q.x+fx,q.y+fy-5,11)}
+   L.forEach((o,i)=>{if(!n)pxPlate(g,q.x+fx,q.y+fy,mh&&w._hw);trio(g,q.x+fx+sd*i*14,q.y+fy,o.d)});if(primeD(w.o.d))primeSpark(g,q.x+fx,q.y+fy-5,11)}
   if(tags)nameTag(g,q.x,q.y-64,sName(w.s))}});
  for(const w of cleaners)parts.push({d:w.x+w.y+.005,f:()=>{const q=P(w.x,w.y),mv=w.path.length>0;
   personW(g,q.x,q.y,{key:w,...staffLook(w.s),eye:EYES[(w.s.c+1)%6],dir:w.dir,moving:mv,ph:clock*12});
