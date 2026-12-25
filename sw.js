@@ -1,6 +1,6 @@
 // Offline support. The game page is fetched from the network first, so a new version
 // shows up on the next open; the cached copy is only used when there is no connection.
-const CACHE = 'sushi-game-v77-sprites';
+const CACHE = 'sushi-game-v78-sprites';
 // Only the game itself is fetched up front. Pictures are cached as they are first shown: asking
 // for several thousand at once makes GitHub Pages refuse requests (429) and the update never installs.
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
@@ -14,10 +14,10 @@ self.addEventListener('activate', e => {
     const next = await caches.open(CACHE);
     for (const k of (await caches.keys()).filter(k => k !== CACHE)) {
       // keep the pictures that downloaded properly, so an update does not ask for thousands again.
-      // Failed downloads are dropped, and so are the staff sheets, which change under the same name.
+      // Failed downloads are dropped, and so are the staff sheets and chef counters, which change under the same name.
       const old = await caches.open(k);
       for (const req of await old.keys()) {
-        if (!req.url.includes('/assets/sprites/') || /\/(staff|mop)_/.test(req.url)) continue;
+        if (!req.url.includes('/assets/sprites/') || /\/(staff|mop|furn_kc\d?)_/.test(req.url)) continue;
         const res = await old.match(req);
         if (res && res.ok) await next.put(req, res);
       }
