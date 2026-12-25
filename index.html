@@ -2010,7 +2010,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/25 17:17';
+const GAMEV='v238',BUILD='12/26 00:06';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3749,7 +3749,9 @@ function anaHtml(){
 // the sushi star contest: ten stars in order. Meet the entry requirements, invite the assessor (once a year), and with a referral register; contest day comes a few days later and is told as a comic
 const STARQ={dish:[3,4,6,8,10,13,16,20,25,30],staff:[1,2,2,3,3,4,4,5,5,6],sat:[60,64,68,71,74,77,80,83,86,90],seat:[4,6,8,10,13,16,20,24,28,32],
  lv:[2,3,4,6,8,10,12,14,17,20],train:[11,14,18,23,29,36,44,52,62,74]};
-const compS=()=>S.comp=S.comp||{star:0,invY:0,ref:0,day:0,log:[]};
+const compS=()=>S.comp=S.comp||{star:0,invD:0,ref:0,day:0,log:[]};
+// the assessor comes back two months after his last visit
+const compAgain=c=>c.invD?c.invD+2*MDAYS:0,compWait=c=>gDay()<compAgain(c);
 // how happy the last 40 guests were; the average needs ten of them before it counts
 const satRec=v=>{S.sat=(S.sat||[]).concat(Math.round(v)).slice(-40)},satAvg=()=>(S.sat||[]).length>=10?Math.round(S.sat.reduce((a,v)=>a+v,0)/S.sat.length):0;
 const compDirty=()=>(S.trash||[]).length;
@@ -3795,7 +3797,7 @@ const awCard=(t,body,tag)=>`<div class="aw-card"><div class="aw-rib">${t}${tag?`
 function compHtml(){const c=compS(),n=c.star,max=n>=10;
  let h=awHero(n);
  if(max)return h+awCard(T('最高榮譽','The summit'),`<p class="aw-big">${T('你已取得全部十顆鮨星。','You hold all ten stars.')}</p>`);
- const Q=compQ(n),done=Q.filter(qOk).length,used=c.invY===S.year,ref=c.ref===n+1,step=c.day?2:ref?2:c.visit||done===5?1:0;
+ const Q=compQ(n),done=Q.filter(qOk).length,used=compWait(c),ref=c.ref===n+1,step=c.day?2:ref?2:c.visit||done===5?1:0;
  const btn=(a,t,on)=>`<button class="aw-btn" data-comp="${a}" ${on?'':'disabled'}>${t}</button>`;
  h+=`<div class="aw-road">${[T('達成要求','Qualify'),T('評審到訪','Assessor'),T('比賽日','Contest day')].map((x,i)=>`<div class="${i<step?'past':i===step?'now':''}"><i>${i<step?'✔':i+1}</i>${x}</div>`).join('')}</div>`;
  h+=`<div class="aw-next">${T(`今次挑戰：第 ${n+1} 顆星｜${compDiv(n)}`,`Now contending: star ${n+1} · ${compDiv(n)}`)}</div>`;
@@ -3803,19 +3805,19 @@ function compHtml(){const c=compS(),n=c.star,max=n>=10;
  h+=awCard(T('評審員到店檢查',"The assessor's visit"),compV(n).map(awItem).join('')+`<p class="aw-note">${T('評審員到訪後才公佈結果','Results are given after the visit')}</p>`);
  if(c.day)h+=awCard(T('參賽證','Contest pass'),`<p class="aw-big">${T(`${Math.max(0,c.day-gDay())} 日後舉行`,`In ${Math.max(0,c.day-gDay())} days`)}</p><p class="aw-note">${T(`已報名${compDiv(n)}。比賽日瑪麗會提醒你。`,`Registered for ${compDiv(n)}. Mary will tell you on the day.`)}</p>`);
  else if(ref)h+=awCard(T('評審員推薦信','Referral letter'),`<p class="aw-big">${T('已獲推薦','Referred')}</p>`)+btn('enter',T('報名參賽','Register for the contest'),true);
- else h+=btn('invite',c.visit?T('評審員正在店內評核','The assessor is in the shop'):used?T('今年已評核，明年再邀請','Assessed this year. Invite again next year'):done<5?T(`達成全部要求後可邀請評審員（${done}/5）`,`Meet all requirements to invite (${done}/5)`):T('邀請評審員到店','Invite the assessor'),!used&&done===5);
+ else h+=btn('invite',c.visit?T('評審員正在店內評核','The assessor is in the shop'):used?T(`剛評核完，${gDate(compAgain(c))}起可再邀請`,`Just assessed. Invite again from ${gDate(compAgain(c))}`):done<5?T(`達成全部要求後可邀請評審員（${done}/5）`,`Meet all requirements to invite (${done}/5)`):T('邀請評審員到店','Invite the assessor'),!used&&done===5);
  if(c.log&&c.log.length)h+=awCard(T('歷屆往績','Record'),c.log.slice(-5).reverse().map(r=>`<div class="aw-log"><i class="m${Math.min(4,r.r)}">${r.r}</i><span>${T(`第 ${r.y} 年｜${compDiv(r.s)}`,`Year ${r.y} · ${compDiv(r.s)}`)}</span><b>${T(`第 ${r.r} 名`,`#${r.r}`)}</b></div>`).join(''));
  return h}
 const judgeW=()=>({n:T('鮨星評審員','Sushi Star assessor'),l:{body:'#22222a',pants:'#151820',hair:'#888888',hs:0,judge:1}});
 function compSay(w,txt,btns){modal(`${spkBlock(w)}<p class="bub">${txt}</p>`,btns||[{t:T('好的','OK')}])}
-function compInvite(){const c=compS(),n=c.star;if(c.invY===S.year||n>=10||c.ref===n+1||c.visit||compQ(n).some(q=>!qOk(q)))return;
- compSay(judgeW(),T('你好，我是鮨星評審員。今天我會檢查食物品質、店內環境和員工訓練。請如常營業就可以了。','Good day. I am the Sushi Star assessor. Today I will check the food, the environment and how your staff are trained. Please carry on as usual.'),[{t:T('請多指教','Please go ahead'),fn:()=>{c.invY=S.year;c.visit=1;save();tab=null;sel=null;render();sheet(false)}}])}
+function compInvite(){const c=compS(),n=c.star;if(compWait(c)||n>=10||c.ref===n+1||c.visit||compQ(n).some(q=>!qOk(q)))return;
+ compSay(judgeW(),T('你好，我是鮨星評審員。今天我會檢查食物品質、店內環境和員工訓練。請如常營業就可以了。','Good day. I am the Sushi Star assessor. Today I will check the food, the environment and how your staff are trained. Please carry on as usual.'),[{t:T('請多指教','Please go ahead'),fn:()=>{c.invD=gDay();c.visit=1;save();tab=null;sel=null;render();sheet(false)}}])}
 // visit 1: he is on his way or in the shop. visit 2: he has left and the verdict is due
 function judgeStep(){const c=S.comp;if(!c||!c.visit)return;
  if(c.visit===2){if(!quiet()&&!$('#cs')&&!$('#modal').classList.contains('on')&&!ivRun)compVerdict();return}
  if(cust.some(x=>x.judge)||S.tour||ivRun||S.buyout&&S.buyout.on)return;spawn({judge:1})}
 function compVerdict(){const c=compS(),n=c.star,V=compV(n),pass=V.every(qOk);c.visit=0;if(pass)c.ref=n+1;save();render();
- modal(`<h2>${T('評核結果','The assessment')}</h2><div class="bkt">${V.map(qRow).join('')}</div>${spkBlock(judgeW())}<p class="bub">${pass?T(`「水準很好。這是我的推薦信，你可以報名${compDiv(n)}比賽了。」`,`“Very good. Here is my referral letter: you may register for ${compDiv(n)}.”`):T('「今年仍未達到水準。期待明年再來拜訪。」','“Not up to the standard this year. I look forward to visiting again.”')}</p>`)}
+ modal(`<h2>${T('評核結果','The assessment')}</h2><div class="bkt">${V.map(qRow).join('')}</div>${spkBlock(judgeW())}<p class="bub">${pass?T(`「水準很好。這是我的推薦信，你可以報名${compDiv(n)}比賽了。」`,`“Very good. Here is my referral letter: you may register for ${compDiv(n)}.”`):T('「仍未達到水準。兩個月後可以再邀請我。」','“Not up to the standard yet. You may invite me again in two months.”')}</p>`)}
 function compEnter(){const c=compS(),n=c.star;if(c.ref!==n+1||n>=10||c.day)return;c.day=gDay()+3;save();render();
  compSay(judgeW(),T('「報名已收到。比賽在三日後舉行，期待你的表現。」','“Your registration is in. The contest is in three days. I look forward to it.”'))}
 // on the day, Mary calls the boss to set off
@@ -3837,11 +3839,11 @@ function compComic(R,i){const M=T('瑪麗','Mary'),L=T('主持人蘿拉','MC Lar
   [{k:'judge',nm:J,x:T('時間到。讓我逐一品嚐各位的作品。','Time. Let me taste each of your dishes.')},{k:'eat',nm:J,x:win?T('……這飯的溫度、魚的熟成，很用心。','…The warmth of the rice, the ageing of the fish. Great care went into this.'):T('……很不錯，不過還差那麼一點。','…Very good, but still a touch short.')}],
   [{k:'score',nm:L,x:T(`結果揭曉！冠軍是——「${R.rows[0].n}」！`,`The result! First place goes to ${R.rows[0].n}!`)}],
   win?[{k:'win',nm:O,x:T('我們做到了！','We did it!')},{k:'old',nm:Y,x:T('好！這顆星，是你用每一貫壽司換來的。不過，路還很長。','Well done. You earned that star one piece of sushi at a time. But the road is still long.')}]
-     :[{k:'sad',nm:M,x:T(`第 ${R.rank} 名……老闆，只差一點。`,`Number ${R.rank}… so close, Boss.`)},{k:'old',nm:Y,x:T('輸贏都是修行。看清楚自己欠缺甚麼，明年再來。','Winning or losing, it is all training. See what you lack, and come back next year.')}]];
+     :[{k:'sad',nm:M,x:T(`第 ${R.rank} 名……老闆，只差一點。`,`Number ${R.rank}… so close, Boss.`)},{k:'old',nm:Y,x:T('輸贏都是修行。看清楚自己欠缺甚麼，下次再來。','Winning or losing, it is all training. See what you lack, and come back again.')}]];
  const last=i===P.length-1,pg=P[i];
  const html=pg.map(p=>`<div class="cs-pn" data-t="${p.k}"><canvas></canvas>${p.x?`<div class="cs-bub" style="font-size:14px">${p.x}</div><div class="cs-nm">${p.nm}</div>`:`<div class="cs-cap">${p.cap}</div>`}</div>`).join('');
  ivFull(`<b>${T(`鮨星大賽 · ${compDiv(R.n)}`,`Sushi Star contest · ${compDiv(R.n)}`)}</b>`,`<div class="cpg" style="display:grid;grid-template-rows:${pg.length>1?'1fr 1fr':'1fr'};gap:8px;height:100%">${html}</div>`,
-  [{t:last?T('回到店裏','Back to the shop'):T('下一步','Next'),fn:()=>{if(!last){compComic(R,i+1);return}render();compSay(maryStaff()?{n:sName(maryStaff()),l:staffLook(maryStaff())}:who('accountant'),win?T(`我們取得第 ${star} 顆鮨星了！店名旁邊多了一顆紅星。`,`We won Sushi Star number ${star}! There is a red star by our name now.`):T('沒關係，我們回去準備，明年再挑戰！','Never mind. Let us get ready and try again next year!'))}}],pg.length);
+  [{t:last?T('回到店裏','Back to the shop'):T('下一步','Next'),fn:()=>{if(!last){compComic(R,i+1);return}render();compSay(maryStaff()?{n:sName(maryStaff()),l:staffLook(maryStaff())}:who('accountant'),win?T(`我們取得第 ${star} 顆鮨星了！店名旁邊多了一顆紅星。`,`We won Sushi Star number ${star}! There is a red star by our name now.`):T('沒關係，我們回去準備，下次再挑戰！','Never mind. Let us get ready and try again!'))}}],pg.length);
  setTimeout(()=>compPaint(R),40)}
 function compPaint(R){const pg=document.querySelector('.cpg');if(!pg)return;const ps=[...pg.querySelectorAll('.cs-pn')],t0=performance.now();
  ps.forEach((p,i)=>{const cv=p.querySelector('canvas');cv.width=Math.max(60,p.clientWidth);cv.height=Math.max(60,p.clientHeight);setTimeout(()=>{p.classList.add('on');p.querySelectorAll('.cs-bub,.cs-cap').forEach(b=>b.style.display='block')},180+i*520)});
@@ -6679,8 +6681,8 @@ function testAct(k){const closeP=()=>$('#modal').classList.remove('on');let msg=
    if(roleCount('chef')>kPlaces())s.r='waiter';syncStaff()}
   if(cln)s.r='clean';else if(s.r==='clean')s.r=roleCount('chef')<kPlaces()?'chef':'waiter';syncStaff();
   S.speed=1;fitView();save();render();log(sName(s)+(s.r==='clean'?T('已經上班（清潔員）。',' is now at work (cleaner).'):s.r==='chef'?T('已經上班（廚師）。',' is now at work (chef).'):T('已經上班（侍應）。',' is now at work (waiter).')));return}
- if(k==='compYear'){compS().invY=0;compS().visit=0;save();render();return}
- if(k==='compFill'){const c=compS();closeP();c.test=1;c.invY=0;S.tabs.comp=1;applyTabs();fitView();tab='comp';sel=null;save();render();sheet(true);return}
+ if(k==='compYear'){compS().invD=0;compS().visit=0;save();render();return}
+ if(k==='compFill'){const c=compS();closeP();c.test=1;c.invD=0;S.tabs.comp=1;applyTabs();fitView();tab='comp';sel=null;save();render();sheet(true);return}
  if(k==='compDay'){const c=compS();closeP();c.day=gDay();save();compDayCheck();return}
  if(k==='comp'){closeP();S.tabs.comp=1;S.unAdm=1;applyTabs();fitView();tab='comp';sel=null;save();render();sheet(true);$('#pane').scrollTop=0;return}
  if(k==='ana'){closeP();S.tabs.ana=1;applyTabs();fitView();tab='ana';sel=null;save();render();sheet(true);$('#pane').scrollTop=0;return}
