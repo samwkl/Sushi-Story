@@ -421,8 +421,8 @@ tr.me td{font-weight:900;color:var(--salmon)}
 <script src="assets/pack/s1.js?v=0e38d96b"></script>
 <script src="assets/pack/s2.js?v=b9810b13"></script>
 <script src="assets/pack/s3.js?v=f62f206b"></script>
-<script src="assets/pack/s4.js?v=896b0644"></script>
-<script src="assets/pack/s5.js?v=c3a1e11f"></script>
+<script src="assets/pack/s4.js?v=34dfb8a7"></script>
+<script src="assets/pack/s5.js?v=15e0ed89"></script>
 <script src="assets/pack/s6.js?v=5341c3d5"></script>
 <script>document.getElementById('boot').remove()</script>
 <!-- /packs -->
@@ -1876,7 +1876,7 @@ function seatDefs(it){if(isCh(it.k)){const f=chairDir(it);if(f<0)return[];const 
  for(const [a,f] of [[ends[0],ay?1:0],[ends[1],ay?3:2]])for(const w of ws)L.push(ay?{dx:w+ox,dy:a+oy,f,z}:{dx:a+ox,dy:w+oy,f,z});
  return L}
 // the wooden set drawn from sprites: a chair faces the table it touches (the first one found, starting from the way it was turned)
-const FSC=.72,FSCC=.9,FT_H=22,CH_BACK=40,CH_X={3:[0,35],5:[30,34]},CH_POST={3:[29,7],5:[28,7]},CH_POST_Y=53,CH_SIDE={3:[35,7],5:[22,7]},FNS={1:.67,7:.67,5:.57,3:.57},FWT=.62,FN_KEEP=31,FN_KEEP5=25,FN_POST=[23,31],FN_PY=22,FN_ANC={1:[28,46],7:[28,46],5:[28,46],3:[28,46]},FF1_ANC={1:[32,55],7:[31,55],5:[31,55],3:[31,55]},DC_ANC={1:[48,90],7:[48,90],5:[48,90],3:[48,90]},DC_S=1,FF5_ANC={1:[20,54],7:[20,54],5:[20,54],3:[20,54]},FF4_ANC={1:[30,58],7:[30,58],5:[30,58],3:[30,58]},FSK_S=1,FSK_ANC={1:[32,53],7:[31,53],5:[30,52],3:[32,52]},FSK_W=[31,53],FSK_TAP={7:[29,19],5:[31,18],3:[30,18]},FWC_S=1,FWC_ANC={1:[31,52],7:[32,52],5:[32,48],3:[31,48]},FKC_S=1,FKC_ANC={1:[34,50],7:[35,50],5:[35,50],3:[34,50]},FKC2_ANC={1:[32,44],7:[32,44],5:[32,44],3:[32,44]},FKC3_ANC={1:[32.5,46],7:[31.5,46],5:[32,46],3:[32,46]},FKC4_ANC={1:[64,73],7:[62,73],5:[62.5,74],3:[64,74]},FKC6_ANC={1:[63.5,80],7:[64.5,80],5:[63.5,80],3:[64.5,80]},SEAT_PZ=-3,FPS=.72,FP_ANC={1:[31.5,47],7:[31.5,47],5:[31.5,47],3:[31.5,47]},MC_ANC={1:[31.5,44],7:[31,44],5:[30.5,44],3:[32,44]},FQ_ANC={1:[32,45],7:[31,45],5:[30.5,45],3:[32,45]},FO_H=19,FO_ANC={1:[32,46],7:[31,46],5:[31,46],3:[31,46]},FT_ANC={1:[34,52],7:[34,52],5:[34,50],3:[34,50]},FC_ANC={1:[33,45],7:[30,45],5:[30,45],3:[32,45]};
+const FSC=.72,FSCC=.9,FT_H=22,CH_BACK=40,CH_X={3:[0,35],5:[30,34]},CH_POST={3:[29,7],5:[28,7]},CH_POST_Y=53,CH_SIDE={3:[35,7],5:[22,7]},FNS={1:.67,7:.67,5:.57,3:.57},FWT=.62,FN_KEEP=31,FN_KEEP5=25,FN_POST=[23,31],FN_PY=22,FN_ANC={1:[28,46],7:[28,46],5:[28,46],3:[28,46]},FF1_ANC={1:[20,54],7:[20,54],5:[20,54],3:[20,54]},DC_ANC={1:[48,90],7:[48,90],5:[48,90],3:[48,90]},DC_S=1,FF5_ANC={1:[20,54],7:[20,54],5:[20,54],3:[20,54]},FF4_ANC={1:[30,58],7:[30,58],5:[30,58],3:[30,58]},FSK_S=1,FSK_ANC={1:[32,53],7:[31,53],5:[30,52],3:[32,52]},FSK_W=[31,53],FSK_TAP={7:[29,19],5:[31,18],3:[30,18]},FWC_S=1,FWC_ANC={1:[31,52],7:[32,52],5:[32,48],3:[31,48]},FKC_S=1,FKC_ANC={1:[34,50],7:[35,50],5:[35,50],3:[34,50]},FKC2_ANC={1:[32,44],7:[32,44],5:[32,44],3:[32,44]},FKC3_ANC={1:[32.5,46],7:[31.5,46],5:[32,46],3:[32,46]},FKC4_ANC={1:[64,73],7:[62,73],5:[62.5,74],3:[64,74]},FKC6_ANC={1:[63.5,80],7:[64.5,80],5:[63.5,80],3:[64.5,80]},SEAT_PZ=-3,FPS=.72,FP_ANC={1:[31.5,47],7:[31.5,47],5:[31.5,47],3:[31.5,47]},MC_ANC={1:[31.5,44],7:[31,44],5:[30.5,44],3:[32,44]},FQ_ANC={1:[32,45],7:[31,45],5:[30.5,45],3:[32,45]},FO_H=19,FO_ANC={1:[32,46],7:[31,46],5:[31,46],3:[31,46]},FT_ANC={1:[34,52],7:[34,52],5:[34,50],3:[34,50]},FC_ANC={1:[33,45],7:[30,45],5:[30,45],3:[32,45]};
 // a chair turned by the player (tn) keeps that direction; otherwise it faces whichever table is beside it
 const chairFace=it=>{const f=chairDir(it);return f<0?rot(it):f};
 function chairDir(it){const r=rot(it);for(let n=0;n<(it.tn?1:4);n++){const f=(r+n)%4,t=itemAt(it.x+DV4[f][0],it.y+DV4[f][1]);if(t&&isTb(t.k)&&t!==it)return f}return-1}
@@ -2014,7 +2014,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/26 12:23';
+const GAMEV='v238',BUILD='12/26 12:28';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4438,6 +4438,8 @@ function kitDraw(g,it){const {x,y}=it,k=BK(it.k),V=ITEM[it.k],r=rot(it),fr=r<2;
  const B=(u,v,w,d,...o)=>boxC(g,...AB(u,v,w,d),...o);
  // where a piece stands so that its back touches the back line of its square (d = how deep its picture is, 32 = a whole square)
  const wallAt=d=>{const q=Q(.5,d/64);return{x:q[0],y:q[1]}};
+ // the shadow of a square cabinet against the wall runs along the floor lines too
+ const boxShade=(w,d)=>{g.beginPath();[[.5-w/2,0],[.5+w/2,0],[.5+w/2,d],[.5-w/2,d]].forEach((c,i)=>{const q=Q(c[0],c[1]);g[i?'lineTo':'moveTo'](q[0],q[1])});g.closePath();g.fillStyle='rgba(0,0,0,.16)';g.fill()};
  // the two sides of a box that the viewer sees, as [point at (t, height)] helpers
  const sides=(u,v,w,d)=>{const [X,Y,W,D]=AB(u,v,w,d);return[(t,z)=>{const p=P(X+W*t,Y+D);return[p.x,p.y-z]},(t,z)=>{const p=P(X+W,Y+D*(1-t));return[p.x,p.y-z]}]};
  if(k==='kcounter'){const c1=V.c1||'#d8b88a',c2=V.c2||'#b0906a',c3=V.c3||'#8e7050',h=V.glass?24:it.k==='kcounter'?26:22;
@@ -4454,15 +4456,15 @@ function kitDraw(g,it){const {x,y}=it,k=BK(it.k),V=ITEM[it.k],r=rot(it),fr=r<2;
   const un=DISH.filter(d=>S.dl[d.k]),d=un.length?un[Math.abs(x)%un.length]:null,q=it.k==='kcounter'?Q(.5,.5,30):it.k==='kcounter2'?Q(.5,.5,31):it.k==='kcounter3'?Q(.5,.5,27):Q(.5,.3,h+5);if(d&&!isDuo(it.k))sushi(g,q[0],q[1],d,.45);
   if(V.glass)B(0,.14,1,.3,24,11,'rgba(225,245,255,.3)','rgba(205,235,255,.38)','rgba(185,220,245,.38)',.6)}
  else if(k==='dfridge'){// the glass-door drinks fridge
-  const K=SPR_DIR[r%4],cc=wallAt(14),s=spr('furn_fridge_'+K,FF1_ANC[K]);ell(g,cc.x,cc.y+3,17,7.5,'rgba(0,0,0,.16)');if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx),Math.round(cc.y-s.by));g.restore()}}
+  const K=SPR_DIR[r%4],cc=wallAt(12),s=spr('furn_fridge_'+K,FF1_ANC[K]);boxShade(.74,.5);if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx),Math.round(cc.y-s.by));g.restore()}}
  else if(k==='dcounter'){// the sake station: shelves of bottles, lanterns and a wooden counter
   const K=SPR_DIR[r%4],md=midOf(it),fw=DV[r],cc=P(md.x-fw[0]/16,md.y-fw[1]/16),s=spr('furn_dcounter_'+K,DC_ANC[K]);ell(g,cc.x,cc.y+4,36,15,'rgba(0,0,0,.16)');if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx*DC_S),Math.round(cc.y-s.by*DC_S),Math.round(s.im.width*DC_S),Math.round(s.im.height*DC_S));g.restore()}}
  else if(it.k==='prep'){const q=Q(.5,.17),t=spr('furn_prep_'+r%4,PREP_ANC);ell(g,q[0],q[1],19,7,'rgba(0,0,0,.16)');if(t.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(t.im,Math.round(q[0]-t.cx),Math.round(q[1]-t.by));g.restore()}}
  else if(it.k==='prep2'){const q=Q(.5,16/64),t=spr('furn_prepb_'+r%4,PREPB_ANC[r%4]);ell(g,q[0],q[1],21,9,'rgba(0,0,0,.16)');if(t.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(t.im,Math.round(q[0]-t.cx),Math.round(q[1]-t.by));g.restore()}}
  else if(k==='freezer'){// a white chest freezer with a blue band and a glass lid over the frozen seafood
   const q=Q(.5,16/64),t=spr('furn_chest_'+r%4,[30,39]);ell(g,q[0],q[1],21,9,'rgba(0,0,0,.16)');if(t.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(t.im,Math.round(q[0]-t.cx),Math.round(q[1]-t.by));g.restore()}}
- else if(k==='fridge'){if(it.k==='fridge5'){const K=SPR_DIR[r%4],cc=wallAt(12),s=spr('furn_fridge5_'+K,FF5_ANC[K]);ell(g,cc.x,cc.y+3,17,7.5,'rgba(0,0,0,.16)');if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx),Math.round(cc.y-s.by));g.restore()}return}if(it.k==='fridge4'){const K=SPR_DIR[r%4],cc=wallAt(16),s=spr('furn_fridge4_'+K,FF4_ANC[K]);ell(g,cc.x,cc.y+4,22,9,'rgba(0,0,0,.16)');if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx),Math.round(cc.y-s.by));g.restore()}return}{// the French-door fridge
-  const cc=wallAt(14),s=spr((it.k==='fridge6'?'furn_prem_':'furn_french_')+r%4,[24,54]);ell(g,cc.x,cc.y+2,17,7.5,'rgba(0,0,0,.16)');if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx),Math.round(cc.y-s.by));g.restore()}}}
+ else if(k==='fridge'){if(it.k==='fridge5'){const K=SPR_DIR[r%4],cc=wallAt(12),s=spr('furn_fridge5_'+K,FF5_ANC[K]);boxShade(.74,.5);if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx),Math.round(cc.y-s.by));g.restore()}return}if(it.k==='fridge4'){const K=SPR_DIR[r%4],cc=wallAt(16),s=spr('furn_fridge4_'+K,FF4_ANC[K]);boxShade(.94,.62);if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx),Math.round(cc.y-s.by));g.restore()}return}{// the French-door fridge
+  const cc=wallAt(14),s=spr((it.k==='fridge6'?'furn_prem_':'furn_french_')+r%4,[24,54]);boxShade(.86,.56);if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx),Math.round(cc.y-s.by));g.restore()}}}
  else if(it.k==='cabinet'){const q=Q(.5,12/64),t=spr('furn_cab_'+r%4,CAB_ANC[r%4]);ell(g,q[0],q[1],13,6,'rgba(0,0,0,.16)');if(t.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(t.im,Math.round(q[0]-t.cx),Math.round(q[1]-t.by));g.restore()}}
  else if(k==='toilet'){// a cistern against the wall, a rounded bowl on a pedestal, the lid up, a roll of paper at the side; each model has its own colours and details
   const T5={toilet:'b',etoilet:'e',wtoilet:'w',stoilet:'s',gtoilet:'g'}[it.k]||'b',c1=V.c1||'#f7f9fa',cab={b:'#cfe2ea',e:'#d3e6d3',w:'#ece2cc',s:'#e4ebef',g:'#6b4430'}[T5],
