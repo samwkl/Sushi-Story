@@ -421,8 +421,8 @@ tr.me td{font-weight:900;color:var(--salmon)}
 <script src="assets/pack/s1.js?v=0e38d96b"></script>
 <script src="assets/pack/s2.js?v=b9810b13"></script>
 <script src="assets/pack/s3.js?v=f62f206b"></script>
-<script src="assets/pack/s4.js?v=d9279b62"></script>
-<script src="assets/pack/s5.js?v=892e4b3c"></script>
+<script src="assets/pack/s4.js?v=67ad516b"></script>
+<script src="assets/pack/s5.js?v=5e29e5cf"></script>
 <script src="assets/pack/s6.js?v=b98fd368"></script>
 <script>document.getElementById('boot').remove()</script>
 <!-- /packs -->
@@ -602,7 +602,8 @@ Object.assign(ITEM,{
  kcounter7:{n:'御用金雀雙人壽司吧枱',e:'Royal Gold Two-chef Counter',v:'kcounter',cost:40000,kz:1,cat:'kit',ms:4,ksp:.22,c1:'#2a2a2c',c2:'#a80f16',c3:'#4a0d0d',d:'佔兩格，兩位廚師並排工作，紅漆金框配金雀紋與玻璃壽司櫃，製作速度 +22%',de:'Takes two squares, two chefs side by side. Red lacquer, gold frame and a glass case. Making speed +22%.'},
  prep2:{n:'不銹鋼備料枱',e:'Steel Prep Counter',v:'prep',cost:1800,kz:0,cat:'kit',ms:1,kq:2,c1:'#d8dde2',d:'容易清潔的不銹鋼工作枱，壽司質素 +2',de:'An easy-clean steel counter. Sushi quality +2.'},
  cabinet2:{n:'漆器廚具櫃',e:'Lacquer Cabinet',v:'cabinet',cost:5000,kz:0,cat:'kit',ms:2,kq:3,c1:'#5a1a1a',c2:'#d4a537',d:'黑紅漆器廚具櫃，壽司質素 +3',de:'A red and black lacquer cabinet. Sushi quality +3.'},
- ksink2:{n:'雙槽鋅盤',e:'Double Sink',v:'ksink',cost:3000,kz:0,cat:'kit',ms:2,kq:2,two:1,c1:'#dfe3e6',d:'兩個水槽，洗得更快，壽司質素 +2',de:'Two basins for faster washing. Sushi quality +2.'},
+ ksink2:{n:'不銹鋼櫃鋅盤',e:'Steel Cabinet Sink',v:'ksink',cost:3000,kz:0,cat:'kit',ms:2,kq:2,d:'兩門不銹鋼櫃配大水槽，洗得更快，壽司質素 +2',de:'A big basin on a two-door steel cabinet. Sushi quality +2.'},
+ ksink3:{n:'胡桃木雲石鋅盤',e:'Walnut Marble Sink',v:'ksink',cost:12000,kz:0,cat:'kit',ms:3,kq:3,d:'胡桃木櫃身配雲石面和銅色水龍頭，壽司質素 +3',de:'Walnut cabinet, marble top and a brass tap. Sushi quality +3.'},
  fridge2:{n:'不銹鋼雪櫃',e:'Steel Fridge',v:'fridge',cost:4000,kz:0,cat:'kit',ms:1,kq:2,c1:'#c9ced3',d:'大容量不銹鋼雪櫃，壽司質素 +2',de:'A big steel fridge. Sushi quality +2.'},
  fridge5:{n:'經典雪櫃',e:'Classic Fridge',v:'fridge',cost:6000,kz:0,cat:'kit',ms:2,kq:3,d:'簡單實用的方形雪櫃，壽司質素 +3',de:'A simple, sturdy square fridge. Sushi quality +3.'},
  fridge4:{n:'熟成肉展示櫃',e:'Dry-Aging Display Fridge',v:'fridge',cost:40000,kz:0,cat:'kit',ms:4,kq:5,d:'玻璃門熟成櫃，掛着熟成中的肉，壽司質素 +5',de:'A glass-door dry-aging cabinet with hanging meat. Sushi quality +5.'},
@@ -1843,7 +1844,7 @@ const emo=s=>String(s).replace(EMO_RE,m=>m==='\uFE0F'?'':SVGI(EMO[m]));
 // ---- every piece works on the eight squares around it ----
 // kitchen equipment lifts the abilities of a chef who stands in range; the other pieces change the mood of seats in range
 const AURA={freezer:{cook:1},freezer2:{cook:2,speed:1},fridge:{cook:1,speed:1},fridge2:{cook:2,speed:1},fridge3:{cook:3,speed:2},fridge4:{cook:4,speed:2},fridge5:{cook:2,speed:1},prep:{cook:2,speed:2},prep2:{cook:2,speed:3},
- cabinet:{speed:2},cabinet2:{cook:1,speed:3},ksink:{speed:1},ksink2:{cook:1,speed:2},stove:{cook:2},stove2:{cook:3,speed:1}};
+ cabinet:{speed:2},cabinet2:{cook:1,speed:3},ksink:{speed:1},ksink2:{cook:1,speed:2},ksink3:{cook:2,speed:3},stove:{cook:2},stove2:{cook:3,speed:1}};
 const auraOf=it=>{const a=AURA[it.k],o={};if(a)for(const k in a)o[k]=Math.round(a[k]*(1+.25*((it.l||1)-1)));return o};
 const KCNA={kcounter:1,kcounter2:1,kcounter3:2,kcounter4:2,kcounter6:2,kcounter7:3};
 // mood a piece gives to the seats next to it, on top of its decor value (which also counts for the whole shop)
@@ -2014,7 +2015,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/26 11:25';
+const GAMEV='v238',BUILD='12/26 11:30';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4520,10 +4521,7 @@ function kitDraw(g,it){const {x,y}=it,k=BK(it.k),V=ITEM[it.k],r=rot(it),fr=r<2;
   if(M==='a')ell(g,t0[0],t0[1]-6,1.3,1.3,us?'#6fe38a':'#3fb4ff');else for(const u of [.36,.64]){const p=Q(u,.11,H);ell(g,p[0],p[1]-1.5,2,1.6,mt,.7)}
   {const p=Q(.8,.16,H);rr(g,p[0]-2.4,p[1]-7,4.8,7,1.4,M==='s'?'#7a9a5a':M==='c'?'#e8d9b0':'#f5b8c8',.8);rr(g,p[0]-.8,p[1]-10,1.6,3,.4,'#fff',.5)}
   if(!fr)mirror()}
- else if(k==='ksink'){const c1=V.c1||'#c9ced3';B(.05,.04,.9,.3,0,22,c1,shade(c1,-.15),shade(c1,-.28),1);const n=V.two?2:1;
-  if(fr){const F=(u,z)=>Q(u,.34,z);line(g,[F(.5,3),F(.5,18)],'rgba(0,0,0,.28)',1);for(const u of [.44,.56])line(g,[F(u,9),F(u,14)],'#6f7a82',1.6)}
-  for(let i=0;i<n;i++){const q=Q(.3+i*(.45/n)+(n===1?.2:0),.19,22);ell(g,q[0],q[1],n===2?6:9,3,'#8d969c',.6)}
-  const t=Q(.5,.08),e=Q(.5,.2);line(g,[[t[0],t[1]-22],[t[0],t[1]-34],[e[0],e[1]-32]],'#9aa3ab',2)}
+ else if(k==='ksink'){const s=it.k==='ksink3'?2:it.k==='ksink2'?1:0,a=SINK_ANC[s][r%4],q=Q(.5,.5),t=spr('furn_sink'+(s+1)+'_'+r%4,a);ell(g,q[0],q[1],[13,19,21][s],[5,8,9][s],'rgba(0,0,0,.16)');if(t.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(t.im,Math.round(q[0]-t.cx),Math.round(q[1]-t.by));g.restore()}}
 }
 // partitions join up by themselves: which of the four sides (DV order: +x, +y, -x, -y) this piece reaches.
 // It spans its own direction, adds an arm towards any neighbour that runs into it, and at a corner drops the end that would stick out
@@ -5089,6 +5087,7 @@ const hasArt=s=>!!(s.pi!=null&&staffPool()[s.pi]&&staffPool()[s.pi].art);
 // each two-chef counter's pictures, and the middle of its glass lid (from the floor point) for each of them
 const DUO={kcounter4:{p:'furn_kc4_',top:{1:[-6,-34],3:[-5,-29],5:[4,-28],7:[7,-35]},half:12},kcounter6:{p:'furn_kc6_',top:{1:[-8,-38],3:[-6,-30],5:[6,-30],7:[8,-38]},half:14},kcounter7:{p:'furn_kc7_',top:{1:[-6,-42],3:[-3,-39],5:[-1,-40],7:[3,-42]},half:14}};
 const PREP_ANC=[32,46];
+const SINK_ANC=[[[33,49],[30,49],[31,49],[33,49]],[[32,47],[32,47],[32,48],[32,48]],[[32,45],[32,46],[32,48],[32,47]]];
 const CAB_ANC=[[32.5,48],[31,48],[31,48],[32,48]];
 const duoSpr=(k,K)=>spr(DUO[k].p+K,(k==='kcounter4'?FKC4_ANC:FKC6_ANC)[K]);
 function glassTop(gc){if(!gc||gc.kc===moving||!S.items.includes(gc.kc))return null;const K=SPR_DIR[(rot(gc.kc)+2)%4],m=midOf(gc.kc),q=P(m.x,m.y),s=Math.sign(P(gc.at[0]+.5,gc.at[1]+.5).x-q.x),up=K===1||K===5;
