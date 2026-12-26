@@ -2014,7 +2014,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/26 13:41';
+const GAMEV='v238',BUILD='12/26 13:46';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2035,7 +2035,7 @@ const DV=[[1,0],[0,1],[-1,0],[0,-1]],walkT=(x,y)=>x>=0&&x<COLS()&&y>=0&&y<ROWS()
 function kSpot(kc,at=[kc.x,kc.y]){const f=DV[rot(kc)],st=[-f[0],-f[1]],cx=at[0]+.5,cy=at[1]+.5;
  // the chef always stands behind the counter; plates go to the front, or to whichever other side a waiter can reach
  const R=reachSet(),C=COLS(),open=d=>walkT(at[0]+d[0],at[1]+d[1])&&R.has((at[1]+d[1])*C+at[0]+d[0]),pk=[f,[f[1],-f[0]],[-f[1],f[0]]].find(open)||st;
- return{x:cx+st[0]*.65,y:cy+st[1]*.65,dir:DV.findIndex(v=>v[0]===-st[0]&&v[1]===-st[1]),fx:-st[0],fy:-st[1],px:cx+pk[0]*.65,py:cy+pk[1]*.65,ox:cx+pk[0]*.17,oy:cy+pk[1]*.17,kd:at[0]+at[1]+1,kc,at,st:[at[0]-f[0],at[1]-f[1]]}}
+ return{x:cx+st[0]*.65,y:cy+st[1]*.65,dir:DV.findIndex(v=>v[0]===-st[0]&&v[1]===-st[1]),fx:-st[0],fy:-st[1],px:cx+pk[0]*.65,py:cy+pk[1]*.65,...(rot(kc)<2?{ox:cx+.13,oy:cy+.13,fr:1}:{ox:cx+f[0]*.3,oy:cy+f[1]*.3,fr:0}),/* the finished dish waits at the corner nearest to us, or at the far edge, clear of the board and the fish of the next order */kd:at[0]+at[1]+1,kc,at,st:[at[0]-f[0],at[1]-f[1]]}}
 // a chef without a counter waits on a free square at the back of the shop and cannot cook
 function chefSpot(i){const U=kCounters().filter(itemOK).flatMap(c=>cellsOf(c).map(q=>[c,q])),u=U[i];if(u)return kSpot(...u);let n=i-U.length;const R=reachSet();
  for(let y=0;y<ROWS();y++)for(let x=COLS()-1;x>=0;x--)if(R.has(y*COLS()+x)&&n--<=0)return{x:x+.5,y:y+.5,dir:1,fx:0,fy:1,kd:x+y+1};return{x:.5,y:.5,dir:1,fx:0,fy:1,kd:1}}
@@ -4012,7 +4012,7 @@ function step(dt){
   if(a.st==='idle'&&!waiters.length&&!bars.length&&dup.length&&(a.noK||!orders.length||dkWant(15))&&dkTake(a))continue;
   if(a.st==='idle'&&!a.noK){while(orders.length&&!a.o){const o=orders.shift();if(!o.c.gone)a.o=o}
    if(a.o){const kc=H.kc,kf=kc?1+(ITEM[kc.k].ksp||0)+.05*((kc.l||1)-1):1;a.st='cook';a.dir=H.dir;const au=chefAura(kc,H.st);a.T=a.t=a.o.d.t/(cookMult()*kf*(skOn(a.s,'blade')?1.3:1)*(1+(abw(a.s,'cook')+au.cook)*.004+(abw(a.s,'speed')+au.speed)*.002))}}
-  else if(a.st==='cook'){a.t-=dt;if(a.t<=0){a.o.x=H.ox;a.o.y=H.oy;a.o.px=H.px;a.o.py=H.py;a.o.kd=H.kd;a.o.gc=H.kc&&isDuo(H.kc.k)?{kc:H.kc,at:H.at}:null;a.o.cl=1+(abw(a.s,'cook')+chefAura(H.kc,H.st).cook)/10;a.o.cs=a.s;grow(a.s,'cook',.06);grow(a.s,'speed',.02);
+  else if(a.st==='cook'){a.t-=dt;if(a.t<=0){a.o.x=H.ox;a.o.y=H.oy;a.o.px=H.px;a.o.py=H.py;a.o.kd=H.kd;a.o.fr=H.fr;a.o.gc=H.kc&&isDuo(H.kc.k)?{kc:H.kc,at:H.at}:null;a.o.cl=1+(abw(a.s,'cook')+chefAura(H.kc,H.st).cook)/10;a.o.cs=a.s;grow(a.s,'cook',.06);grow(a.s,'speed',.02);
    if(waiters.length){ready.push(a.o);a.o=null;a.st='idle'}
    else{a.st='deliver';a.path=srvTo(a,a.o.c)}}}
   else if(a.st==='deliver'){if(move(a,spd,dt)){if(a.fd!=null)a.dir=a.fd;a.o.c.sv=a.s;serve(a.o.c,a.o,1+abw(a.s,'serve')/15);a.o=null;a.st='return';a.hk=hk;a.path=route(a.x,a.y,H.x,H.y)}}
@@ -5012,8 +5012,9 @@ function draw(){
   if(a.st==='cook')parts.push({d:(a.H?a.H.kd:Math.floor(a.x)+1)+1.03,f:()=>cookOverlay(g,a)});}
  // the two-chef counter has a glass case on the guests' side: seen from the front it goes back over the food being cut
  for(const it of S.items)if(isDuo(it.k)&&it!==moving&&rot(it)<2&&chefs.some(a=>a.st==='cook'&&a.H&&a.H.kc===it))parts.push({d:it.x+it.y+3.06,f:()=>kc4Glass(g,it)});
- for(const o of ready)if(!o.c.gone){const top=glassTop(o.gc),kc=top&&o.gc.kc;// on the two-chef counter a finished dish waits on top of the glass case
-  parts.push({d:top?(rot(kc)<2&&chefs.some(a=>a.st==='cook'&&a.H&&a.H.kc===kc)?kc.x+kc.y+3.07:kc.x+kc.y+1.52):(o.kd??Math.floor(o.x)+1)+1.01,f:()=>{const q=top||P(o.x,o.y??1.66),y=top?q.y:q.y-24;pxPlate(g,q.x,y);trio(g,q.x,y,o.d);if(primeD(o.d))primeSpark(g,q.x,y-5,12)}})}
+ // a dish stays on the counter until the waiter who is coming for it has really picked it up
+ for(const o of [...ready,...waiters.flatMap(w=>w.st==='pick'&&w.o?[w.o,...(w.q||[])]:[])])if(!o.c.gone){const top=glassTop(o.gc),kc=top&&o.gc.kc;// on the two-chef counter a finished dish waits on top of the glass case
+  parts.push({d:top?(rot(kc)<2&&chefs.some(a=>a.st==='cook'&&a.H&&a.H.kc===kc)?kc.x+kc.y+3.07:kc.x+kc.y+1.52):(o.kd??Math.floor(o.x)+1)+(o.fr?1.04:1.01),f:()=>{const q=top||P(o.x,o.y??1.66),y=top?q.y:q.y-24;pxPlate(g,q.x,y);trio(g,q.x,y,o.d);if(primeD(o.d))primeSpark(g,q.x,y-5,12)}})}
  for(const c of cust){if(c.st==='eat'){const it=c.seat.it,F=DV4[c.seat.f],px=c.seat.x+F[0]*(isCh(it.k)?(isPT((tableOf(it)||{}).k)?((tableOf(it)||{}).k==='ptable'?.76:.9):.86):seatKind(it.k)===3?.66:.8),py=c.seat.y+F[1]*(isCh(it.k)?(isPT((tableOf(it)||{}).k)?((tableOf(it)||{}).k==='ptable'?.76:.9):.86):seatKind(it.k)===3?.66:.8),hh=isCh(it.k)&&isPT((tableOf(it)||{}).k)?((tableOf(it)||{}).k==='ptable'?17:16):isCh(it.k)&&(tableOf(it)||{}).k==='otable'?FO_H:isCh(it.k)&&(tableOf(it)||{}).k==='wtable'?Math.round(FT_H*FWT):tblH(it.k),left=Math.ceil(c.eatT/c.eatMax*3),d=c.dish;
   parts.push({d:seatKind(it.k)===3?it.x+it.y+2.01:Math.floor(px)+Math.floor(py)+1.01,f:()=>{const m=P(px,py);pxPlate(g,m.x,m.y-hh);for(let i=0;i<left;i++)sushi(g,m.x-3.5+i*3.4,m.y-hh-1.5,d,.24);if(primeD(d))primeSpark(g,m.x,m.y-hh-3,9)}})}
   if(c.st==='inLoo'){parts.push({d:c.x+c.y+.02,f:()=>looPerson(g,c)});continue}
