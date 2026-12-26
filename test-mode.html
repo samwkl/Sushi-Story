@@ -421,8 +421,8 @@ tr.me td{font-weight:900;color:var(--salmon)}
 <script src="assets/pack/s1.js?v=0e38d96b"></script>
 <script src="assets/pack/s2.js?v=b9810b13"></script>
 <script src="assets/pack/s3.js?v=f62f206b"></script>
-<script src="assets/pack/s4.js?v=b39c9286"></script>
-<script src="assets/pack/s5.js?v=5bab82d7"></script>
+<script src="assets/pack/s4.js?v=d9279b62"></script>
+<script src="assets/pack/s5.js?v=892e4b3c"></script>
 <script src="assets/pack/s6.js?v=b98fd368"></script>
 <script>document.getElementById('boot').remove()</script>
 <!-- /packs -->
@@ -599,7 +599,7 @@ Object.assign(ITEM,{
  kcounter3:{n:'胡桃木廚師枱',e:'Walnut Chef Counter',v:'kcounter',cost:6000,kz:1,cat:'kit',ms:2,ksp:.15,c1:'#f3d6a4',c2:'#9b6a3e',c3:'#7a5030',d:'胡桃木櫃配白石枱面，製作速度 +15%',de:'Walnut cabinet with a white stone top. Making speed +15%.'},
  kcounter4:{n:'雙人壽司吧枱',e:'Two-chef Sushi Counter',v:'kcounter',cost:15000,kz:1,cat:'kit',ms:3,ksp:.17,c1:'#eceae4',c2:'#9aa0a6',c3:'#7d848a',d:'佔兩格，兩位廚師並排工作，製作速度 +17%',de:'Takes two squares, two chefs side by side. Making speed +17%.'},
  kcounter6:{n:'黑漆雙人壽司吧枱',e:'Black Lacquer Two-chef Counter',v:'kcounter',cost:25000,kz:1,cat:'kit',ms:3,ksp:.2,c1:'#fce6c8',c2:'#1e1e1e',c3:'#141414',d:'佔兩格，兩位廚師並排工作，黑漆金邊配海鮮玻璃櫃，製作速度 +20%',de:'Takes two squares, two chefs side by side. Black lacquer, gold trim and a seafood case. Making speed +20%.'},
- kcounter5:{n:'黑檀金邊廚師枱',e:'Ebony Gold Chef Counter',v:'kcounter',cost:40000,kz:1,cat:'kit',ms:4,ksp:.3,glass:1,c1:'#3a2a1e',c2:'#1e1612',c3:'#140e0a',trim:'#d4a537',d:'黑檀木鑲金邊，製作速度 +30%',de:'Ebony with gold trim. Making speed +30%.'},
+ kcounter7:{n:'御用金雀雙人壽司吧枱',e:'Royal Gold Two-chef Counter',v:'kcounter',cost:40000,kz:1,cat:'kit',ms:4,ksp:.22,c1:'#2a2a2c',c2:'#a80f16',c3:'#4a0d0d',d:'佔兩格，兩位廚師並排工作，紅漆金框配金雀紋與玻璃壽司櫃，製作速度 +22%',de:'Takes two squares, two chefs side by side. Red lacquer, gold frame and a glass case. Making speed +22%.'},
  prep2:{n:'不銹鋼備料枱',e:'Steel Prep Counter',v:'prep',cost:1800,kz:0,cat:'kit',ms:1,kq:2,c1:'#d8dde2',d:'容易清潔的不銹鋼工作枱，壽司質素 +2',de:'An easy-clean steel counter. Sushi quality +2.'},
  cabinet2:{n:'漆器廚具櫃',e:'Lacquer Cabinet',v:'cabinet',cost:5000,kz:0,cat:'kit',ms:2,kq:3,c1:'#5a1a1a',c2:'#d4a537',d:'黑紅漆器廚具櫃，壽司質素 +3',de:'A red and black lacquer cabinet. Sushi quality +3.'},
  ksink2:{n:'雙槽鋅盤',e:'Double Sink',v:'ksink',cost:3000,kz:0,cat:'kit',ms:2,kq:2,two:1,c1:'#dfe3e6',d:'兩個水槽，洗得更快，壽司質素 +2',de:'Two basins for faster washing. Sushi quality +2.'},
@@ -1073,10 +1073,11 @@ const seatKind=k=>{if(!ITEM[k]||!ITEM[k].seats||isCh(k))return 0;const K=BK(k);r
 const axisY=i=>BK(i.k)==='booth'?!(rot(i)%2):!!(rot(i)%2);
 // the sake station is long: two squares, running across the way it faces; its middle is where it is drawn
 // the two-chef counters: two squares, two chefs
-const isDuo=k=>k==='kcounter4'||k==='kcounter6';
+const isDuo=k=>k==='kcounter4'||k==='kcounter6'||k==='kcounter7';
 const isWide=k=>BK(k)==='dcounter'||isDuo(k),midOf=i=>{const L=isWide(i.k)?cellsOf(i):[[i.x,i.y]];return{x:L.reduce((a,c)=>a+c[0],0)/L.length+.5,y:L.reduce((a,c)=>a+c[1],0)/L.length+.5}};
 // one-off: stations placed while they took one square. Turn or slide them to fit; with no room they go to storage
-function barFit(){if(!S.mbar){S.mbar=1;wideFit(i=>BK(i.k)==='dcounter')}if(!S.mkc4){S.mkc4=1;wideFit(i=>i.k==='kcounter4')}}
+function ebonyMig(){const all=[S,...Object.values((S.chain&&S.chain.shops)||{})].flatMap(o=>o.items||[]).concat(S.store||[]).filter(i=>i.k==='kcounter5');if(!all.length)return;all.forEach(i=>i.k='kcounter3');S.money+=34000*all.length}
+function barFit(){ebonyMig();if(!S.mbar){S.mbar=1;wideFit(i=>BK(i.k)==='dcounter')}if(!S.mkc4){S.mkc4=1;wideFit(i=>i.k==='kcounter4')}}
 function wideFit(pick){for(const it of S.items.filter(pick)){S.items.splice(S.items.indexOf(it),1);const x=it.x,y=it.y,r0=rot(it);let ok=false;
   for(let k=0;k<4&&!ok;k++){const r=(r0+k)%4,o=r%2?[1,0]:[0,1];for(const s of [0,1])if(!ok&&canPlace(x-s*o[0],y-s*o[1],null,it.k,r)){it.x=x-s*o[0];it.y=y-s*o[1];it.r=r;S.items.push(it);ok=true}}
   if(!ok){const e={...it};delete e.x;delete e.y;delete e.id;(S.store=S.store||[]).push(e)}}}
@@ -1841,10 +1842,10 @@ const EMO_RE=new RegExp(Object.keys(EMO).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,
 const emo=s=>String(s).replace(EMO_RE,m=>m==='\uFE0F'?'':SVGI(EMO[m]));
 // ---- every piece works on the eight squares around it ----
 // kitchen equipment lifts the abilities of a chef who stands in range; the other pieces change the mood of seats in range
-const AURA={freezer:{cook:1},freezer2:{cook:2,speed:1},fridge:{cook:1,speed:1},fridge2:{cook:2,speed:1},fridge3:{cook:3,speed:2},fridge4:{cook:4,speed:2},fridge5:{cook:2,speed:1},prep:{cook:1,speed:2},prep2:{cook:2,speed:3},
- cabinet:{speed:1},cabinet2:{cook:1,speed:3},ksink:{speed:1},ksink2:{cook:1,speed:2},stove:{cook:2},stove2:{cook:3,speed:1}};
+const AURA={freezer:{cook:1},freezer2:{cook:2,speed:1},fridge:{cook:1,speed:1},fridge2:{cook:2,speed:1},fridge3:{cook:3,speed:2},fridge4:{cook:4,speed:2},fridge5:{cook:2,speed:1},prep:{cook:2,speed:2},prep2:{cook:2,speed:3},
+ cabinet:{speed:2},cabinet2:{cook:1,speed:3},ksink:{speed:1},ksink2:{cook:1,speed:2},stove:{cook:2},stove2:{cook:3,speed:1}};
 const auraOf=it=>{const a=AURA[it.k],o={};if(a)for(const k in a)o[k]=Math.round(a[k]*(1+.25*((it.l||1)-1)));return o};
-const KCNA={kcounter:1,kcounter2:1,kcounter3:2,kcounter4:2,kcounter6:2,kcounter5:3};
+const KCNA={kcounter:1,kcounter2:1,kcounter3:2,kcounter4:2,kcounter6:2,kcounter7:3};
 // mood a piece gives to the seats next to it, on top of its decor value (which also counts for the whole shop)
 const nearMood=it=>{const d=ITEM[it.k];if(d.seats)return 0;if(d.fac==='toilet')return(it.uses||0)>looCap(it)?-3:0;
  const b=isKC(it.k)?KCNA[it.k]||1:(d.fac==='sink'||BK(it.k)==='part')&&!d.ap?1:0;return b*(1+.25*((it.l||1)-1))};
@@ -2013,7 +2014,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/26 11:13';
+const GAMEV='v238',BUILD='12/26 11:25';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4441,6 +4442,7 @@ function kitDraw(g,it){const {x,y}=it,k=BK(it.k),V=ITEM[it.k],r=rot(it),fr=r<2;
   const K=SPR_DIR[r%4],cc=P(x+.5,y+.5),s=spr('furn_fridge_'+K,FF1_ANC[K]);ell(g,cc.x,cc.y+3,17,7.5,'rgba(0,0,0,.16)');if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx),Math.round(cc.y-s.by));g.restore()}}
  else if(k==='dcounter'){// the sake station: shelves of bottles, lanterns and a wooden counter
   const K=SPR_DIR[r%4],md=midOf(it),cc=P(md.x,md.y),s=spr('furn_dcounter_'+K,DC_ANC[K]);ell(g,cc.x,cc.y+4,36,15,'rgba(0,0,0,.16)');if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx*DC_S),Math.round(cc.y-s.by*DC_S),Math.round(s.im.width*DC_S),Math.round(s.im.height*DC_S));g.restore()}}
+ else if(it.k==='prep'){const q=Q(.5,.17),t=spr('furn_prep_'+r%4,PREP_ANC);ell(g,q[0],q[1],19,7,'rgba(0,0,0,.16)');if(t.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(t.im,Math.round(q[0]-t.cx),Math.round(q[1]-t.by));g.restore()}}
  else if(k==='prep'){const c1=V.c1||'#c9a46e';B(0,.04,1,.26,0,22,c1,shade(c1,-.2),shade(c1,-.32),1);const q=Q(.5,.17),un=DISH.filter(d=>S.dl[d.k]);
   if(fr){const F=(u,z)=>Q(u,.3,z);line(g,[F(.04,14),F(.96,14)],'rgba(0,0,0,.28)',1);line(g,[F(.5,2),F(.5,20)],'rgba(0,0,0,.28)',1);for(const u of [.25,.75])line(g,[F(u-.07,17),F(u+.07,17)],'rgba(0,0,0,.45)',1.6)}
   rr(g,q[0]-8,q[1]-26,16,6,2,'#c8a06a',.8);if(un.length)sushi(g,q[0],q[1]-27,un[Math.abs(x)%un.length],.4)}
@@ -4463,6 +4465,7 @@ function kitDraw(g,it){const {x,y}=it,k=BK(it.k),V=ITEM[it.k],r=rot(it),fr=r<2;
   if(V.glass){poly(g,[F(.2,10),F(.85,10),F(.85,52),F(.2,52)],'rgba(190,230,245,.45)',.6);for(let i=0;i<3;i++){const s=F(.35+i*.17,20+i*9);ell(g,s[0],s[1],2.5,1.4,['#f58b5e','#c8323c','#9ccc65'][i])}}
   line(g,[F(W/2-.07,16),F(W/2-.07,34)],'#8a9298',2.4);line(g,[F(W/2+.07,16),F(W/2+.07,34)],'#8a9298',2.4);line(g,[F(.3,52),F(.6,52)],'#8a9298',2.4);
   poly(g,[F(.68,48),F(.82,48),F(.82,52),F(.68,52)],'#2a3a4a',0);line(g,[F(.7,50),F(.76,50)],'#7fd4ff',1)}
+ else if(it.k==='cabinet'){const q=Q(.5,.24),t=spr('furn_cab_'+r%4,CAB_ANC[r%4]);ell(g,q[0],q[1],13,6,'rgba(0,0,0,.16)');if(t.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(t.im,Math.round(q[0]-t.cx),Math.round(q[1]-t.by));g.restore()}}
  else if(k==='cabinet'){const c1=V.c1||'#a8794e',c2=V.c2||'#d4a537',F=(u,z)=>Q(u,.34,z);B(.05,.04,.9,.3,0,40,c1,shade(c1,-.18),shade(c1,-.3),1);
   if(fr){line(g,[F(.5,4),F(.5,36)],'rgba(0,0,0,.35)',1);line(g,[F(.05,20),F(.95,20)],'rgba(0,0,0,.25)',1);for(const z of [12,28])for(const u of [.43,.57]){const p=F(u,z);ell(g,p[0],p[1],1,1,c2)}}}
  else if(k==='toilet'){// a cistern against the wall, a rounded bowl on a pedestal, the lid up, a roll of paper at the side; each model has its own colours and details
@@ -5084,15 +5087,17 @@ function maryKnife(g,s){const fi=Math.floor(clock*10)%9,h=MARY_HAND[s.K][fi],hx=
 // staff with their own art hold their own knife: no drawn arms on top of them
 const hasArt=s=>!!(s.pi!=null&&staffPool()[s.pi]&&staffPool()[s.pi].art);
 // each two-chef counter's pictures, and the middle of its glass lid (from the floor point) for each of them
-const DUO={kcounter4:{p:'furn_kc4_',top:{1:[-6,-34],3:[-5,-29],5:[4,-28],7:[7,-35]},half:12},kcounter6:{p:'furn_kc6_',top:{1:[-8,-38],3:[-6,-30],5:[6,-30],7:[8,-38]},half:14}};
-const duoSpr=(k,K)=>spr(DUO[k].p+K,(k==='kcounter6'?FKC6_ANC:FKC4_ANC)[K]);
+const DUO={kcounter4:{p:'furn_kc4_',top:{1:[-6,-34],3:[-5,-29],5:[4,-28],7:[7,-35]},half:12},kcounter6:{p:'furn_kc6_',top:{1:[-8,-38],3:[-6,-30],5:[6,-30],7:[8,-38]},half:14},kcounter7:{p:'furn_kc7_',top:{1:[-6,-42],3:[-3,-39],5:[-1,-40],7:[3,-42]},half:14}};
+const PREP_ANC=[32,46];
+const CAB_ANC=[[32.5,48],[31,48],[31,48],[32,48]];
+const duoSpr=(k,K)=>spr(DUO[k].p+K,(k==='kcounter4'?FKC4_ANC:FKC6_ANC)[K]);
 function glassTop(gc){if(!gc||gc.kc===moving||!S.items.includes(gc.kc))return null;const K=SPR_DIR[(rot(gc.kc)+2)%4],m=midOf(gc.kc),q=P(m.x,m.y),s=Math.sign(P(gc.at[0]+.5,gc.at[1]+.5).x-q.x),up=K===1||K===5;
  const D=DUO[gc.kc.k],h=s*D.half;return{x:Math.round(q.x+D.top[K][0]+h),y:Math.round(q.y+D.top[K][1]+(up?-h/2:h/2))}}
 // only the glass pixels of the counter's picture (tint see-through, frame solid)
 const GLASS={};
 function kc4Glass(g,it){const K=SPR_DIR[(rot(it)+2)%4];
  // the black counter has its glass as a picture of its own
- if(it.k==='kcounter6'){const t=spr('furn_kc6g_'+K,FKC6_ANC[K]);if(t.ok){const m=midOf(it),q=P(m.x,m.y);g.save();g.imageSmoothingEnabled=false;g.drawImage(t.im,Math.round(q.x-t.cx),Math.round(q.y-t.by));g.restore()}return}
+ if(it.k!=='kcounter4'){const t=spr(DUO[it.k].p.slice(0,-1)+'g_'+K,FKC6_ANC[K]);if(t.ok){const m=midOf(it),q=P(m.x,m.y);g.save();g.imageSmoothingEnabled=false;g.drawImage(t.im,Math.round(q.x-t.cx),Math.round(q.y-t.by));g.restore()}return}
  const s=spr('furn_kc4_'+K,FKC4_ANC[K]);if(!s.ok)return;
  if(!GLASS[K]){const c=document.createElement('canvas');c.width=s.im.width;c.height=s.im.height;const x=c.getContext('2d');x.drawImage(s.im,0,0);const D=x.getImageData(0,0,c.width,c.height),d=D.data,W=c.width,o=new Uint8ClampedArray(d),blue=i=>i>=0&&i<d.length&&d[i+3]>8&&d[i+2]>d[i]+12;
   for(let i=0;i<d.length;i+=4){const dark=d[i+3]>8&&d[i]+d[i+1]+d[i+2]<230;o[i+3]=blue(i)?140:dark&&(blue(i-4)||blue(i+4))&&(blue(i-W*4)||blue(i+W*4)||blue(i-W*8)||blue(i+W*8))?255:0}
