@@ -421,8 +421,8 @@ tr.me td{font-weight:900;color:var(--salmon)}
 <script src="assets/pack/s1.js?v=0e38d96b"></script>
 <script src="assets/pack/s2.js?v=b9810b13"></script>
 <script src="assets/pack/s3.js?v=f62f206b"></script>
-<script src="assets/pack/s4.js?v=d336b631"></script>
-<script src="assets/pack/s5.js?v=37e0221b"></script>
+<script src="assets/pack/s4.js?v=cea627f1"></script>
+<script src="assets/pack/s5.js?v=c8412583"></script>
 <script src="assets/pack/s6.js?v=b98fd368"></script>
 <script>document.getElementById('boot').remove()</script>
 <!-- /packs -->
@@ -2014,7 +2014,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/26 11:57';
+const GAMEV='v238',BUILD='12/26 12:13';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3867,7 +3867,7 @@ function compComic(R,i){const M=T('瑪麗','Mary'),L=T('主持人蘿拉','MC Lar
      :[{k:'sad',nm:M,x:T(`第 ${R.rank} 名……老闆，只差一點。`,`Number ${R.rank}… so close, Boss.`)},{k:'old',nm:Y,x:T('輸贏都是修行。看清楚自己欠缺甚麼，下次再來。','Winning or losing, it is all training. See what you lack, and come back again.')}]];
  const last=i===P.length-1,pg=P[i];
  const html=pg.map(p=>`<div class="cs-pn" data-t="${p.k}"><canvas></canvas>${p.x?`<div class="cs-bub" style="font-size:14px">${p.x}</div><div class="cs-nm">${p.nm}</div>`:`<div class="cs-cap">${p.cap}</div>`}</div>`).join('');
- ivFull(`<b>${T(`鮨星大賽 · ${compDiv(R.n)}`,`Sushi Star contest · ${compDiv(R.n)}`)}</b>`,`<div class="cpg" style="display:grid;grid-template-rows:${pg.length>1?'1fr 1fr':'1fr'};gap:8px;height:100%">${html}</div>`,
+ ivFull(`<b>${T(`鮨星大賽 · ${compDiv(R.n)}`,`Sushi Star contest · ${compDiv(R.n)}`)}</b>`,`<div class="cpg" style="display:grid;grid-template-rows:${pg[0].k==='hall'?'1.6fr 1fr':pg.length>1?'1fr 1fr':'1fr'};gap:8px;height:100%">${html}</div>`,
   [{t:last?T('回到店裏','Back to the shop'):T('下一步','Next'),fn:()=>{if(!last){compComic(R,i+1);return}render();compSay(maryStaff()?{n:sName(maryStaff()),l:staffLook(maryStaff())}:who('accountant'),win?T(`我們取得第 ${star} 顆鮨星了！店名旁邊多了一顆紅星。`,`We won Sushi Star number ${star}! There is a red star by our name now.`):T('沒關係，我們回去準備，下次再挑戰！','Never mind. Let us get ready and try again!'))}}],pg.length);
  setTimeout(()=>compPaint(R),40)}
 function compPaint(R){const pg=document.querySelector('.cpg');if(!pg)return;const ps=[...pg.querySelectorAll('.cs-pn')],t0=performance.now();
@@ -3884,7 +3884,12 @@ function compPaint(R){const pg=document.querySelector('.cpg');if(!pg)return;cons
  const face=(g,nm,w,h,x)=>put(g,nm,x==null?w/2:x,h+4,Math.max(1,h*.62/58));
  const lara=(g,w,h,x)=>face(g,FRONT_ART[12],w,h,x);
  const draw={
-  hall:(g,w,h,t)=>{rays(g,w,h,'#bcd7ea','#a9c8df',t*.08);box(g,w*.08,h*.55,w*.84,h*.5,'#e8d3a8');for(let i=0;i<6;i++)box(g,w*.12+i*w*.135,h*.68,w*.07,h*.4,'#8a5b33');banner(g,w,h);crowd(g,w,h,t)},
+  // the street of the contest hall: five frames of a cheering crowd, side by side in one picture, repeated to the left and right to fill the panel
+  hall:(g,w,h,t)=>{g.fillStyle='#56d5ff';g.fillRect(0,0,w,h);const s=spr('comp_hall',[0,0]);if(!s.ok)return;const q=Math.max(1,Math.floor(h/140)),f=Math.floor(t*7)%5,n=Math.max(0,206-Math.ceil(h/q)),vh=206-n,x0=Math.round(w/2)-48*q;g.imageSmoothingEnabled=false;
+   for(let x=x0-Math.ceil(x0/(192*q))*192*q;x<w;x+=192*q)g.drawImage(s.im,f*192,n,192,vh,x,h-vh*q,192*q,vh*q);
+   // the wooden boards say which contest this is, for example the 1st star, amateur division
+   const sg=R.n?T(`第 ${R.n+1} 顆星`,`Star No. ${R.n+1}`):T("1 星 業餘組","1 Star Amateur");g.fillStyle='#4a2614';g.textAlign='center';g.textBaseline='middle';let z=9*q;do g.font='900 '+z+'px "Noto Sans HK",sans-serif';while(g.measureText(sg).width>48*q&&--z>6);
+   for(let x=x0+48*q-Math.ceil(x0/(96*q)+1)*96*q;x<w+48*q;x+=96*q)g.fillText(sg,x,h-(206-88.5)*q)},
   mary:(g,w,h,t)=>{rays(g,w,h,'#f0c9c0','#e6b5aa',t*.1);face(g,'mary_cfront',w,h)},
   mc:(g,w,h,t)=>{rays(g,w,h,'#f6d98a','#efc468',t*.15);lara(g,w,h,w*.62);crowd(g,w,h,t)},
   mc2:(g,w,h,t)=>{rays(g,w,h,'#d8cfe8','#c8bcdc',-t*.15);lara(g,w,h,w*.3);star(g,w*.72,h*.68,Math.min(w,h)*.2,Math.sin(t*2)*.15)},
