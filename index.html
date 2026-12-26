@@ -421,8 +421,8 @@ tr.me td{font-weight:900;color:var(--salmon)}
 <script src="assets/pack/s1.js?v=0e38d96b"></script>
 <script src="assets/pack/s2.js?v=b9810b13"></script>
 <script src="assets/pack/s3.js?v=f62f206b"></script>
-<script src="assets/pack/s4.js?v=27b635cc"></script>
-<script src="assets/pack/s5.js?v=b59ddaf7"></script>
+<script src="assets/pack/s4.js?v=7daf13ca"></script>
+<script src="assets/pack/s5.js?v=663525f1"></script>
 <script src="assets/pack/s6.js?v=5341c3d5"></script>
 <script>document.getElementById('boot').remove()</script>
 <!-- /packs -->
@@ -1876,7 +1876,7 @@ function seatDefs(it){if(isCh(it.k)){const f=chairDir(it);if(f<0)return[];const 
  for(const [a,f] of [[ends[0],ay?1:0],[ends[1],ay?3:2]])for(const w of ws)L.push(ay?{dx:w+ox,dy:a+oy,f,z}:{dx:a+ox,dy:w+oy,f,z});
  return L}
 // the wooden set drawn from sprites: a chair faces the table it touches (the first one found, starting from the way it was turned)
-const FSC=.72,FSCC=.9,FT_H=22,CH_BACK=40,CH_X={3:[0,35],5:[30,34]},CH_POST={3:[29,7],5:[28,7]},CH_POST_Y=53,CH_SIDE={3:[35,7],5:[22,7]},FNS={1:.67,7:.67,5:.57,3:.57},FWT=.62,FN_KEEP=31,FN_KEEP5=25,FN_POST=[23,31],FN_PY=22,FN_ANC={1:[28,46],7:[28,46],5:[28,46],3:[28,46]},FF1_ANC={1:[20,54],7:[20,54],5:[20,54],3:[20,54]},DC_ANC={1:[48,90],7:[48,90],5:[48,90],3:[48,90]},DC_S=1,FF5_ANC={1:[20,54],7:[20,54],5:[20,54],3:[20,54]},FF4_ANC={1:[30,58],7:[30,58],5:[30,58],3:[30,58]},FSK_S=1,FSK_ANC={1:[32,53],7:[31,53],5:[30,52],3:[32,52]},FSK_W=[31,53],FSK_TAP={7:[29,19],5:[31,18],3:[30,18]},FWC_S=1,FWC_ANC={1:[31,52],7:[32,52],5:[32,48],3:[31,48]},FKC_S=1,FKC_ANC={1:[34,50],7:[35,50],5:[35,50],3:[34,50]},FKC2_ANC={1:[32,44],7:[32,44],5:[32,44],3:[32,44]},FKC3_ANC={1:[32.5,46],7:[31.5,46],5:[32,46],3:[32,46]},FKC4_ANC={1:[64,73],7:[62,73],5:[62.5,74],3:[64,74]},FKC6_ANC={1:[63.5,80],7:[64.5,80],5:[63.5,80],3:[64.5,80]},SEAT_PZ=-3,FPS=.72,FP_ANC={1:[31.5,47],7:[31.5,47],5:[31.5,47],3:[31.5,47]},MC_ANC={1:[31.5,44],7:[31,44],5:[30.5,44],3:[32,44]},FQ_ANC={1:[32,45],7:[31,45],5:[30.5,45],3:[32,45]},FO_H=19,FO_ANC={1:[32,46],7:[31,46],5:[31,46],3:[31,46]},FT_ANC={1:[34,52],7:[34,52],5:[34,50],3:[34,50]},FC_ANC={1:[33,45],7:[30,45],5:[30,45],3:[32,45]};
+const FSC=.72,FSCC=.9,FT_H=22,CH_BACK=40,CH_X={3:[0,35],5:[30,34]},CH_POST={3:[29,7],5:[28,7]},CH_POST_Y=53,CH_SIDE={3:[35,7],5:[22,7]},FNS={1:.67,7:.67,5:.57,3:.57},FWT=.62,FN_KEEP=31,FN_KEEP5=25,FN_POST=[23,31],FN_PY=22,FN_ANC={1:[28,46],7:[28,46],5:[28,46],3:[28,46]},FF1_ANC={1:[22,80],7:[22,80],5:[22,80],3:[22,80]},DC_ANC={1:[48,90],7:[48,90],5:[48,90],3:[48,90]},DC_S=1,FF5_ANC={1:[22,80],7:[22,80],5:[22,80],3:[22,80]},FF4_ANC={1:[24,81],7:[24,81],5:[24,81],3:[24,81]},FSK_S=1,FSK_ANC={1:[32,53],7:[31,53],5:[30,52],3:[32,52]},FSK_W=[31,53],FSK_TAP={7:[29,19],5:[31,18],3:[30,18]},FWC_S=1,FWC_ANC={1:[31,52],7:[32,52],5:[32,48],3:[31,48]},FKC_S=1,FKC_ANC={1:[34,50],7:[35,50],5:[35,50],3:[34,50]},FKC2_ANC={1:[32,44],7:[32,44],5:[32,44],3:[32,44]},FKC3_ANC={1:[32.5,46],7:[31.5,46],5:[32,46],3:[32,46]},FKC4_ANC={1:[64,73],7:[62,73],5:[62.5,74],3:[64,74]},FKC6_ANC={1:[63.5,80],7:[64.5,80],5:[63.5,80],3:[64.5,80]},SEAT_PZ=-3,FPS=.72,FP_ANC={1:[31.5,47],7:[31.5,47],5:[31.5,47],3:[31.5,47]},MC_ANC={1:[31.5,44],7:[31,44],5:[30.5,44],3:[32,44]},FQ_ANC={1:[32,45],7:[31,45],5:[30.5,45],3:[32,45]},FO_H=19,FO_ANC={1:[32,46],7:[31,46],5:[31,46],3:[31,46]},FT_ANC={1:[34,52],7:[34,52],5:[34,50],3:[34,50]},FC_ANC={1:[33,45],7:[30,45],5:[30,45],3:[32,45]};
 // a chair turned by the player (tn) keeps that direction; otherwise it faces whichever table is beside it
 const chairFace=it=>{const f=chairDir(it);return f<0?rot(it):f};
 function chairDir(it){const r=rot(it);for(let n=0;n<(it.tn?1:4);n++){const f=(r+n)%4,t=itemAt(it.x+DV4[f][0],it.y+DV4[f][1]);if(t&&isTb(t.k)&&t!==it)return f}return-1}
@@ -2014,7 +2014,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/26 13:54';
+const GAMEV='v238',BUILD='12/26 14:03';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3273,7 +3273,7 @@ function leakDay(){if(quiet())return;for(const i of S.items)if(!i.leak&&canLeak(
 function messDraw(g,parts){for(const i of S.items){if(!i.dirty&&!i.leak||i===moving)continue;parts.push({d:1e6,f:()=>{const q=P(i.x+.5,i.y+.5);
  if(i.leak){g.globalAlpha=.8;pxo(g,q.x+3,q.y+10,'leak',44,18,t=>{ell(t,-3,-1,15,5.5,'#46a0e0');ell(t,10,3,6,2.4,'#46a0e0');t.fillStyle='#d8efff';t.fillRect(-9,-3,7,2)},false);g.globalAlpha=1}
  else for(const [x,y] of cellsOf(i)){const c=P(x+.5,y+.5);g.globalAlpha=.5;pxo(g,c.x,c.y-12,'grime',32,16,t=>{ell(t,0,0,13,5,'#a89c84');ell(t,-3,0,8,3,'#c4b898')},false);g.globalAlpha=.85;pxo(g,c.x+7,c.y-17,'dot2',8,8,t=>ell(t,0,0,2.4,2.4,'#fff'),false);pxo(g,c.x-8,c.y-9,'dot1',8,8,t=>ell(t,0,0,1.8,1.8,'#fff'),false);g.globalAlpha=1}
- const by=q.y-52;pxBubble(g,q.x,by,28,22,'#fff');pxo(g,q.x,by,i.leak?'leaki':'spongei',22,22,t=>{
+ const by=q.y-(/^d?fridge$/.test(BK(i.k))?96:52);pxBubble(g,q.x,by,28,22,'#fff');pxo(g,q.x,by,i.leak?'leaki':'spongei',22,22,t=>{
   if(i.leak){poly(t,[[0,-7],[4.5,1],[-4.5,1]],'#2f8fd8');ell(t,0,1.5,4.5,4,'#2f8fd8')}else{t.fillStyle='#4a2e14';t.fillRect(-7,-5,14,10);t.fillStyle='#f3d34a';t.fillRect(-6,-4,12,8);t.fillStyle='#e0b830';t.fillRect(-6,-4,12,2);t.fillStyle='#4a2e14';t.fillRect(-6,-2,12,1);t.fillStyle='#b8941c';t.fillRect(-3,0,2,2);t.fillRect(2,1,2,2);t.fillStyle='#bfe6f6';t.fillRect(5,-9,3,3);t.fillRect(-9,-7,2,2)}})}})}}
 function mealEnd(c){
  if(!c.star&&!c.judge&&c.seat.it&&!quiet()&&Math.random()<.05){c.seat.it.dirty=1;messSay()}
@@ -4254,7 +4254,7 @@ function chefSpr(o,k,sx,sy,hold){const K=SPR_DIR[o.dir??1];
  ell(gx,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(gx,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');if(o.moving&&hold&&k){const h=!o.mary&&(K===3||K===5)?[(K===3?1:-1)*LEO_BACK[f][0],LEO_BACK[f][1],0]:(o.mary?MARY_PL:LEO_PL)[K];k._hx=sx+h[0];k._hy=sy+h[1]-2;k._hw=h[2]}if(!o.moving&&o.cook!=null&&o.cook<.5&&k){const h=CHEF_SH[K][0];k._kx=sx+h[0];k._ky=sy+h[1]}
  if(k)k._sl=!o.moving&&o.cook!=null?{t,K,x:Math.round(sx),y:Math.round(sy)}:null;// remembered so the overlay can draw the fish under the chef's arms and knife
  if(!t.ok)return;gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(t.im,-t.cx,-t.by);gx.restore()}
-for(const k of[1,7,5,3])for(let i=1;i<4;i++)spr('furn_fridgeo_'+k+'_'+i,[40,54]);
+for(const k of[1,7,5,3])for(let i=1;i<4;i++)spr('furn_fridgeo_'+k+'_'+i,[54,80]);
 for(let i=0;i<8;i++)spr('char_idle_dir'+i);for(const k of SPR_DIR){for(let i=0;i<8;i++){spr('char_walk_'+k+'_'+i,WALK_ANC[k]);spr('char_chefwalk_'+k+'_'+i,CHEF_ANC[k])}spr('char_ws_'+k+'_8',EAT_ANC[k]);for(let i=0;i<8;i++)spr('char2_walk_'+k+'_'+i,CH_WALK[k]);spr('char2_ws_'+k+'_8',CH_EAT[k]);spr('char3_ws_'+k+'_8',HG_EAT[k]);spr('char4_ws_'+k+'_8',EM_EAT[k]);spr('char5_ws_'+k+'_8',HG_EAT[k]);spr('char5_stand_'+k,RG_STAND[k]);for(let i=0;i<8;i++)spr('char5_walk_'+k+'_'+i,RG_WALK[k]);for(let i=0;i<9;i++){spr('char5_eat_'+k+'_'+i,HG_EAT[k]);spr('char5_chew_'+k+'_'+i,HG_EAT[k])}for(let i=0;i<8;i++)spr('char4_walk_'+k+'_'+i,EM_WALK[k]);for(let i=0;i<9;i++){spr('char4_eat_'+k+'_'+i,EM_EAT[k]);spr('char4_chew_'+k+'_'+i,EM_EAT[k])}for(let i=0;i<8;i++)spr('char3_walk_'+k+'_'+i,HG_WALK[k]);for(let i=0;i<9;i++){spr('char3_eat_'+k+'_'+i,HG_EAT[k]);spr('char3_chew_'+k+'_'+i,HG_EAT[k])}for(let i=0;i<9;i++){spr('char2_eat_'+k+'_'+i,CH_EAT[k]);spr('char2_chew_'+k+'_'+i,CH_EAT[k])}}for(const k of SPR_DIR){for(let i=0;i<(k===1||k===7?11:9);i++)spr('char_eat_'+k+'_'+i,EAT_ANC[k]);for(let i=0;i<9;i++)spr('char_chew_'+k+'_'+i,EAT_ANC[k])}for(const k of SPR_DIR){for(let i=0;i<9;i++)spr('char_make_'+k+'_'+i,[50,80]);for(let i=0;i<9;i++)spr('char_slice_'+k+'_'+i,CHEF_ANC2[k]);for(let i=0;i<9;i++)spr('char_hold_'+k+'_'+i,CHEF_ANC2[k])}for(const k of SPR_DIR){spr('furn_otable_'+k,FO_ANC[k]);spr('furn_ptable_'+k,FP_ANC[k]);spr('furn_pchair_'+k,FQ_ANC[k]);spr('furn_mchair_'+k,MC_ANC[k]);spr('furn_echair_'+k,MC_ANC[k]);spr('furn_etable_'+k,FP_ANC[k]);spr('furn_kc_'+k,FKC_ANC[k]);spr('furn_kc2_'+k,FKC2_ANC[k]);spr('furn_kc3_'+k,FKC3_ANC[k]);spr('furn_kc4_'+k,FKC4_ANC[k]);spr('furn_kc6_'+k,FKC6_ANC[k]);if(k===5||k===3)spr('furn_kc6g_'+k,FKC6_ANC[k]);spr('furn_toilet_'+k,FWC_ANC[k]);spr('furn_sink_'+k,FSK_ANC[k]);spr('furn_fridge4_'+k,FF4_ANC[k]);spr('furn_fridge_'+k,FF1_ANC[k]);spr('furn_dcounter_'+k,DC_ANC[k]);spr('furn_fridge5_'+k,FF5_ANC[k]);spr('furn_nchair_'+k,FN_ANC[k]);spr('furn_table_'+k,FT_ANC[k]);spr('furn_chair_'+k,FC_ANC[k])}
 // hand washing: bending at the sink, nine frames per direction. Roger has no front-facing portrait yet
 // Mary as a chef (her own nine-frame make, slice and plate-carrying sets and an eight-frame walk): feet anchor per direction
@@ -4479,15 +4479,15 @@ function kitDraw(g,it){const {x,y}=it,k=BK(it.k),V=ITEM[it.k],r=rot(it),fr=r<2;
   const un=DISH.filter(d=>S.dl[d.k]),d=un.length?un[Math.abs(x)%un.length]:null,q=it.k==='kcounter'?Q(.5,.5,30):it.k==='kcounter2'?Q(.5,.5,31):it.k==='kcounter3'?Q(.5,.5,27):Q(.5,.3,h+5);if(d&&!isDuo(it.k))sushi(g,q[0],q[1],d,.45);
   if(V.glass)B(0,.14,1,.3,24,11,'rgba(225,245,255,.3)','rgba(205,235,255,.38)','rgba(185,220,245,.38)',.6)}
  else if(k==='dfridge'){// the glass-door drinks fridge
-  const K=SPR_DIR[r%4],cc=wallAt(12),op=dfDoor(it),so=op?spr('furn_fridgeo_'+K+'_'+op,[40,54]):null,s=so&&so.ok?so:spr('furn_fridge_'+K,FF1_ANC[K]);boxShade(.74,.5);if(op){poly(g,[Q(.2,.5),Q(.8,.5),Q(.8+op*.03,.55+op*.13),Q(.2-op*.03,.55+op*.13)],'rgba(214,240,255,.3)')}if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx),Math.round(cc.y-s.by));g.restore()}}
+  const K=SPR_DIR[r%4],cc=wallAt(16),op=dfDoor(it),so=op?spr('furn_fridgeo_'+K+'_'+op,[54,80]):null,s=so&&so.ok?so:spr('furn_fridge_'+K,FF1_ANC[K]);boxShade(.86,.62);if(op){poly(g,[Q(.2,.5),Q(.8,.5),Q(.8+op*.03,.55+op*.13),Q(.2-op*.03,.55+op*.13)],'rgba(214,240,255,.3)')}if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx),Math.round(cc.y-s.by));g.restore()}}
  else if(k==='dcounter'){// the sake station: shelves of bottles, lanterns and a wooden counter
   const K=SPR_DIR[r%4],md=midOf(it),fw=DV[r],cc=P(md.x-fw[0]/16,md.y-fw[1]/16),s=spr('furn_dcounter_'+K,DC_ANC[K]);ell(g,cc.x,cc.y+4,36,15,'rgba(0,0,0,.16)');if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx*DC_S),Math.round(cc.y-s.by*DC_S),Math.round(s.im.width*DC_S),Math.round(s.im.height*DC_S));g.restore()}}
  else if(it.k==='prep'){const q=Q(.5,.17),t=spr('furn_prep_'+r%4,PREP_ANC);ell(g,q[0],q[1],19,7,'rgba(0,0,0,.16)');if(t.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(t.im,Math.round(q[0]-t.cx),Math.round(q[1]-t.by));g.restore()}}
  else if(it.k==='prep2'){const q=Q(.5,16/64),t=spr('furn_prepb_'+r%4,PREPB_ANC[r%4]);ell(g,q[0],q[1],21,9,'rgba(0,0,0,.16)');if(t.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(t.im,Math.round(q[0]-t.cx),Math.round(q[1]-t.by));g.restore()}}
  else if(k==='freezer'){// a white chest freezer with a blue band and a glass lid over the frozen seafood
   const q=Q(.5,16/64),t=spr('furn_chest_'+r%4,[30,39]);ell(g,q[0],q[1],21,9,'rgba(0,0,0,.16)');if(t.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(t.im,Math.round(q[0]-t.cx),Math.round(q[1]-t.by));g.restore()}}
- else if(k==='fridge'){if(it.k==='fridge5'){const K=SPR_DIR[r%4],cc=wallAt(12),s=spr('furn_fridge5_'+K,FF5_ANC[K]);boxShade(.74,.5);if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx),Math.round(cc.y-s.by));g.restore()}return}if(it.k==='fridge4'){const K=SPR_DIR[r%4],cc=wallAt(16),s=spr('furn_fridge4_'+K,FF4_ANC[K]);boxShade(.94,.62);if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx),Math.round(cc.y-s.by));g.restore()}return}{// the French-door fridge
-  const cc=wallAt(14),s=spr((it.k==='fridge6'?'furn_prem_':'furn_french_')+r%4,[24,54]);boxShade(.86,.56);if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx),Math.round(cc.y-s.by));g.restore()}}}
+ else if(k==='fridge'){if(it.k==='fridge5'){const K=SPR_DIR[r%4],cc=wallAt(16),s=spr('furn_fridge5_'+K,FF5_ANC[K]);boxShade(.86,.62);if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx),Math.round(cc.y-s.by));g.restore()}return}if(it.k==='fridge4'){const K=SPR_DIR[r%4],cc=wallAt(16),s=spr('furn_fridge4_'+K,FF4_ANC[K]);boxShade(.94,.62);if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx),Math.round(cc.y-s.by));g.restore()}return}{// the French-door fridge
+  const cc=wallAt(16),s=spr((it.k==='fridge6'?'furn_prem_':'furn_french_')+r%4,[24,81]);boxShade(.94,.62);if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx),Math.round(cc.y-s.by));g.restore()}}}
  else if(it.k==='cabinet'){const q=Q(.5,12/64),t=spr('furn_cab_'+r%4,CAB_ANC[r%4]);ell(g,q[0],q[1],13,6,'rgba(0,0,0,.16)');if(t.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(t.im,Math.round(q[0]-t.cx),Math.round(q[1]-t.by));g.restore()}}
  else if(k==='toilet'){// a cistern against the wall, a rounded bowl on a pedestal, the lid up, a roll of paper at the side; each model has its own colours and details
   const T5={toilet:'b',etoilet:'e',wtoilet:'w',stoilet:'s',gtoilet:'g'}[it.k]||'b',c1=V.c1||'#f7f9fa',cab={b:'#cfe2ea',e:'#d3e6d3',w:'#ece2cc',s:'#e4ebef',g:'#6b4430'}[T5],
@@ -5149,7 +5149,7 @@ function auraTag(g,x,y,t,bad){g.font='900 8px "Noto Sans HK",sans-serif';const w
 function auraTags(g,parts,it){const put=(x,y,z,t,bad)=>parts.push({d:2e6,f:()=>{const q=P(x,y);auraTag(g,q.x,q.y-z,t,bad)}});
  if(AURA[it.k]){for(const c of S.items)if(isKC(c.k)&&c!==moving)for(const [x,y] of standsOf(c)){if(inAura(it,x,y))put(x+.5,y+.5,66,auTxt(auraOf(it)))}return}
  // a counter also shows what its chef gets from the equipment around
- if(isKC(it.k)){const L=standsOf(it);for(const o of S.items)if(AURA[o.k]&&L.some(([x,y])=>inAura(o,x,y)))put(o.x+.5,o.y+.5,BK(o.k)==='fridge'?66:44,auTxt(auraOf(o)))}
+ if(isKC(it.k)){const L=standsOf(it);for(const o of S.items)if(AURA[o.k]&&L.some(([x,y])=>inAura(o,x,y)))put(o.x+.5,o.y+.5,BK(o.k)==='fridge'?92:44,auTxt(auraOf(o)))}
  const d=ITEM[it.k],m=(d.seats?0:decorAp({k:it.k,l:it.l||1}))+nearMood(it);if(m)for(const o of S.items)if(ITEM[o.k].seats&&o.id!==it.id&&o!==moving&&cellsOf(o).some(([a,b])=>inAura(it,a,b)))put(o.x+.5,o.y+.5,30,T('氣氛 ','Mood ')+sg(m),m<0)}
 // a see-through chef on the standing place of a counter, so you can see which way it faces; red when nobody can stand there
 function ghostChef(g,parts,it,ok){const f=DV[rot(it)];for(const [n,[cx,cy]] of cellsOf(it).entries()){const x=cx-f[0],y=cy-f[1],px=cx+.5-f[0]*.65,py=cy+.5-f[1]*.65,q=P(px,py);
@@ -5310,6 +5310,7 @@ function paintIcons0(){
   if(c.dataset.wall){g.setTransform(2,0,0,2*48/WALL,0,0);wallPaint(g,c.dataset.wall,48,0);return}
   if(c.dataset.item&&(seatKind(c.dataset.item)||isWide(c.dataset.item))){const it={k:c.dataset.item,x:0,y:0,l:1,r:+(c.dataset.r||1)},L=cellsOf(it),mx=L.reduce((a,q)=>a+q[0],0)/L.length+.5,my=L.reduce((a,q)=>a+q[1],0)/L.length+.5,sc=isWide(it.k)?.72:L.length>3?.68:L.length>2?.82:L.length>1?1:isCh(it.k)||isTb(it.k)?1.7:1;
    g.setTransform(sc,0,0,sc,48,sc>1?72:BK(it.k)==='dcounter'?70:62);withOrigin(0,0,()=>{const m=P(mx,my);withOrigin(-m.x,-m.y,()=>itemParts(g,it,0).sort((a,b)=>a.d-b.d).forEach(p=>p.f()))});return}
+  if(c.dataset.item&&/^d?fridge$/.test(BK(c.dataset.item))){const r=+(c.dataset.r||1)%4,f=DV[r];g.setTransform(1,0,0,1,0,0);withOrigin(48+(f[0]-f[1])*8,66+(f[0]+f[1])*4,()=>itemParts(g,{k:c.dataset.item,x:0,y:0,l:1,r},0).sort((a,b)=>a.d-b.d).forEach(p=>p.f()));return}// taller than a person, so drawn whole at its own size
   const s=.62;g.setTransform(2*s,0,0,2*s,0,0);
   if(c.dataset.item&&ITEM[c.dataset.item].wall){withOrigin(22,72,()=>{const a=P(0,0),b=P(1,0);poly(g,[[a.x,a.y],[b.x,b.y],[b.x,b.y-76],[a.x,a.y-76]],'#a87a52');itemParts(g,{k:c.dataset.item,x:0,y:0,l:1,r:1},0).forEach(p=>p.f())});return}
   // pieces that stand against the wall are brought back to the middle of the little picture, tall ones a bit lower
@@ -6526,7 +6527,7 @@ cv.addEventListener('pointermove',e=>{const p=local(e);
  hover=tileAt(p.x,p.y);wallHover=wallHit(p.x,p.y)});
 function endPtr(e){const p=local(e);ptrs.delete(e.pointerId);cv.classList.remove('drag');unhold();
  if(lift){if(e.type==='pointerup')liftDrop(p);else liftCancel();drag=null;if(ptrs.size<2)pinch=null;return}
- if(drag&&!drag.moved&&e.type==='pointerup'&&!placing&&!moving&&!doorMove&&!paintF){let m=null;for(const d of [-10,0,14,28,42,56,70,84]){const t=tileAt(p.x,p.y+d*cam.z),it=itemAt(t.x,t.y);if(it&&(it.dirty||it.leak)){m=it;break}}if(m){cleanMess(m);ptrs.delete(e.pointerId);drag=null;if(ptrs.size<2)pinch=null;return}}
+ if(drag&&!drag.moved&&e.type==='pointerup'&&!placing&&!moving&&!doorMove&&!paintF){let m=null;for(const d of [-10,0,14,28,42,56,70,84,98]){const t=tileAt(p.x,p.y+d*cam.z),it=itemAt(t.x,t.y);if(it&&(it.dirty||it.leak)){m=it;break}}if(m){cleanMess(m);ptrs.delete(e.pointerId);drag=null;if(ptrs.size<2)pinch=null;return}}
  if(drag&&!drag.moved&&e.type==='pointerup')clickAt(tileAt(p.x,p.y),wallHit(p.x,p.y));
  if(ptrs.size<2)pinch=null;drag=null}
 cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
