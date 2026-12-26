@@ -421,8 +421,8 @@ tr.me td{font-weight:900;color:var(--salmon)}
 <script src="assets/pack/s1.js?v=0e38d96b"></script>
 <script src="assets/pack/s2.js?v=b9810b13"></script>
 <script src="assets/pack/s3.js?v=f62f206b"></script>
-<script src="assets/pack/s4.js?v=364f8ef5"></script>
-<script src="assets/pack/s5.js?v=15e0ed89"></script>
+<script src="assets/pack/s4.js?v=27b635cc"></script>
+<script src="assets/pack/s5.js?v=b59ddaf7"></script>
 <script src="assets/pack/s6.js?v=5341c3d5"></script>
 <script>document.getElementById('boot').remove()</script>
 <!-- /packs -->
@@ -2014,7 +2014,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/26 13:34';
+const GAMEV='v238',BUILD='12/26 13:41';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2081,14 +2081,17 @@ function dkFail(c){dord=dord.filter(o=>o.c!==c);dup=dup.filter(o=>o.c!==c);c.dk=
 // staff bring every drink: waiters first; without any, drinks staff do it, and failing that the chefs. a.dk = the drink in hand or being fetched
 const dkWant=(t=6)=>dup.length&&dup[0].c.dw>t;// a guest has waited long enough to go ahead of the next dish
 function dkTake(a){while(dup.length){const o=dup.shift();if(o.c.gone||o.c.st!=='dWait')continue;const s=S.items.includes(o.it)&&sideSpot(o.it,[0,1,3,2]);if(!s){dkFail(o.c);continue}
+  if(o.it.k==='dfridge'&&rot(o.it)<2&&s.dir===(rot(o.it)+2)%4){const k=rot(o.it);s[k?'x':'y']-=.28;s[k?'y':'x']+=.1}// a step to the side, past the end of the door, so the open door and the shelves are in view
   a.dk={...o,s};a.dkS='to';a.st='dk';a.path=route(a.x,a.y,s.x,s.y);return true}return false}
 function dkRun(a,spd,dt){const o=a.dk,c=o.c;if(c.gone||c.st!=='dWait'){a.dk=null;a.path=[];return false}
- if(a.dkS==='to'){if(move(a,spd,dt)){a.dkS='grab';a.dkT=.5;a.dir=o.s.dir}}
+ if(a.dkS==='to'){if(move(a,spd,dt)){a.dkS='grab';a.dkT=o.s.it.k==='dfridge'?DF_T:.5;a.dir=o.s.dir}}
  else if(a.dkS==='grab'){a.dkT-=dt;if(a.dkT<=0)dkGo(a)}
  else if(move(a,spd,dt)){if(a.fd!=null)a.dir=a.fd;dkServe(c,o.d,o.m);grow(a.s,'serve',.06);a.dk=null;return false}
  return true}
 function dkGo(a){a.dkS='go';a.st='dk';a.path=srvTo(a,a.dk.c)}
-const dkCarry=a=>!!a.dk&&a.dkS==='go';
+const dkCarry=a=>!!a.dk&&(a.dkS==='go'||a.dkS==='grab'&&a.dk.s.it.k==='dfridge'&&a.dkT<.4);// the drink is in hand once the door starts to close
+// the drinks fridge while someone is at it: the door swings open, stays open as they reach in, and closes. 0 = shut, 3 = wide open
+const DF_T=1.2,dfDoor=it=>{let m=0;for(const L of[chefs,waiters,bars])for(const a of L)if(a.dk&&a.dkS==='grab'&&a.dk.s&&a.dk.s.it===it)m=Math.max(m,Math.min(3,Math.ceil((DF_T-a.dkT)/.1),Math.ceil(a.dkT/.1)));return m};
 function dkHand(g,a,q){pxDrink(g,q.x+(a.dir===1||a.dir===2?-13:13),q.y-21,a.dk.d,.9)}
 function drinkStep(c,dt){
  if(c.st==='dWait'){c.dw+=dt;if(c.dw>30)dkFail(c)}
@@ -4251,6 +4254,7 @@ function chefSpr(o,k,sx,sy,hold){const K=SPR_DIR[o.dir??1];
  ell(gx,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(gx,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');if(o.moving&&hold&&k){const h=!o.mary&&(K===3||K===5)?[(K===3?1:-1)*LEO_BACK[f][0],LEO_BACK[f][1],0]:(o.mary?MARY_PL:LEO_PL)[K];k._hx=sx+h[0];k._hy=sy+h[1]-2;k._hw=h[2]}if(!o.moving&&o.cook!=null&&o.cook<.5&&k){const h=CHEF_SH[K][0];k._kx=sx+h[0];k._ky=sy+h[1]}
  if(k)k._sl=!o.moving&&o.cook!=null?{t,K,x:Math.round(sx),y:Math.round(sy)}:null;// remembered so the overlay can draw the fish under the chef's arms and knife
  if(!t.ok)return;gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(t.im,-t.cx,-t.by);gx.restore()}
+for(const k of[1,7,5,3])for(let i=1;i<4;i++)spr('furn_fridgeo_'+k+'_'+i,[40,54]);
 for(let i=0;i<8;i++)spr('char_idle_dir'+i);for(const k of SPR_DIR){for(let i=0;i<8;i++){spr('char_walk_'+k+'_'+i,WALK_ANC[k]);spr('char_chefwalk_'+k+'_'+i,CHEF_ANC[k])}spr('char_ws_'+k+'_8',EAT_ANC[k]);for(let i=0;i<8;i++)spr('char2_walk_'+k+'_'+i,CH_WALK[k]);spr('char2_ws_'+k+'_8',CH_EAT[k]);spr('char3_ws_'+k+'_8',HG_EAT[k]);spr('char4_ws_'+k+'_8',EM_EAT[k]);spr('char5_ws_'+k+'_8',HG_EAT[k]);spr('char5_stand_'+k,RG_STAND[k]);for(let i=0;i<8;i++)spr('char5_walk_'+k+'_'+i,RG_WALK[k]);for(let i=0;i<9;i++){spr('char5_eat_'+k+'_'+i,HG_EAT[k]);spr('char5_chew_'+k+'_'+i,HG_EAT[k])}for(let i=0;i<8;i++)spr('char4_walk_'+k+'_'+i,EM_WALK[k]);for(let i=0;i<9;i++){spr('char4_eat_'+k+'_'+i,EM_EAT[k]);spr('char4_chew_'+k+'_'+i,EM_EAT[k])}for(let i=0;i<8;i++)spr('char3_walk_'+k+'_'+i,HG_WALK[k]);for(let i=0;i<9;i++){spr('char3_eat_'+k+'_'+i,HG_EAT[k]);spr('char3_chew_'+k+'_'+i,HG_EAT[k])}for(let i=0;i<9;i++){spr('char2_eat_'+k+'_'+i,CH_EAT[k]);spr('char2_chew_'+k+'_'+i,CH_EAT[k])}}for(const k of SPR_DIR){for(let i=0;i<(k===1||k===7?11:9);i++)spr('char_eat_'+k+'_'+i,EAT_ANC[k]);for(let i=0;i<9;i++)spr('char_chew_'+k+'_'+i,EAT_ANC[k])}for(const k of SPR_DIR){for(let i=0;i<9;i++)spr('char_make_'+k+'_'+i,[50,80]);for(let i=0;i<9;i++)spr('char_slice_'+k+'_'+i,CHEF_ANC2[k]);for(let i=0;i<9;i++)spr('char_hold_'+k+'_'+i,CHEF_ANC2[k])}for(const k of SPR_DIR){spr('furn_otable_'+k,FO_ANC[k]);spr('furn_ptable_'+k,FP_ANC[k]);spr('furn_pchair_'+k,FQ_ANC[k]);spr('furn_mchair_'+k,MC_ANC[k]);spr('furn_echair_'+k,MC_ANC[k]);spr('furn_etable_'+k,FP_ANC[k]);spr('furn_kc_'+k,FKC_ANC[k]);spr('furn_kc2_'+k,FKC2_ANC[k]);spr('furn_kc3_'+k,FKC3_ANC[k]);spr('furn_kc4_'+k,FKC4_ANC[k]);spr('furn_kc6_'+k,FKC6_ANC[k]);if(k===5||k===3)spr('furn_kc6g_'+k,FKC6_ANC[k]);spr('furn_toilet_'+k,FWC_ANC[k]);spr('furn_sink_'+k,FSK_ANC[k]);spr('furn_fridge4_'+k,FF4_ANC[k]);spr('furn_fridge_'+k,FF1_ANC[k]);spr('furn_dcounter_'+k,DC_ANC[k]);spr('furn_fridge5_'+k,FF5_ANC[k]);spr('furn_nchair_'+k,FN_ANC[k]);spr('furn_table_'+k,FT_ANC[k]);spr('furn_chair_'+k,FC_ANC[k])}
 // hand washing: bending at the sink, nine frames per direction. Roger has no front-facing portrait yet
 // Mary as a chef (her own nine-frame make, slice and plate-carrying sets and an eight-frame walk): feet anchor per direction
@@ -4475,7 +4479,7 @@ function kitDraw(g,it){const {x,y}=it,k=BK(it.k),V=ITEM[it.k],r=rot(it),fr=r<2;
   const un=DISH.filter(d=>S.dl[d.k]),d=un.length?un[Math.abs(x)%un.length]:null,q=it.k==='kcounter'?Q(.5,.5,30):it.k==='kcounter2'?Q(.5,.5,31):it.k==='kcounter3'?Q(.5,.5,27):Q(.5,.3,h+5);if(d&&!isDuo(it.k))sushi(g,q[0],q[1],d,.45);
   if(V.glass)B(0,.14,1,.3,24,11,'rgba(225,245,255,.3)','rgba(205,235,255,.38)','rgba(185,220,245,.38)',.6)}
  else if(k==='dfridge'){// the glass-door drinks fridge
-  const K=SPR_DIR[r%4],cc=wallAt(12),s=spr('furn_fridge_'+K,FF1_ANC[K]);boxShade(.74,.5);if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx),Math.round(cc.y-s.by));g.restore()}}
+  const K=SPR_DIR[r%4],cc=wallAt(12),op=dfDoor(it),so=op?spr('furn_fridgeo_'+K+'_'+op,[40,54]):null,s=so&&so.ok?so:spr('furn_fridge_'+K,FF1_ANC[K]);boxShade(.74,.5);if(op){poly(g,[Q(.2,.5),Q(.8,.5),Q(.8+op*.03,.55+op*.13),Q(.2-op*.03,.55+op*.13)],'rgba(214,240,255,.3)')}if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx),Math.round(cc.y-s.by));g.restore()}}
  else if(k==='dcounter'){// the sake station: shelves of bottles, lanterns and a wooden counter
   const K=SPR_DIR[r%4],md=midOf(it),fw=DV[r],cc=P(md.x-fw[0]/16,md.y-fw[1]/16),s=spr('furn_dcounter_'+K,DC_ANC[K]);ell(g,cc.x,cc.y+4,36,15,'rgba(0,0,0,.16)');if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx*DC_S),Math.round(cc.y-s.by*DC_S),Math.round(s.im.width*DC_S),Math.round(s.im.height*DC_S));g.restore()}}
  else if(it.k==='prep'){const q=Q(.5,.17),t=spr('furn_prep_'+r%4,PREP_ANC);ell(g,q[0],q[1],19,7,'rgba(0,0,0,.16)');if(t.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(t.im,Math.round(q[0]-t.cx),Math.round(q[1]-t.by));g.restore()}}
