@@ -354,6 +354,18 @@ tr.me td{font-weight:900;color:var(--salmon)}
 .aw-road .now i{background:#b8321f;color:#fff;box-shadow:0 0 0 4px #e9b9a8}.aw-road .now{font-weight:700}.aw-road .past i{background:#2a7a35;color:#fff}
 .aw-next{text-align:center;color:#7c1d18;font-weight:700;margin:0 0 10px}
 .aw-card{border:3px double #7c1d18;background:#fffaf0;color:#111;padding:0 10px 6px;margin:18px 0 12px}
+.crv{background:#fff8e8;border:3px solid #1c1208;box-shadow:0 4px 0 #1c1208;margin:0 0 12px;padding:8px}
+.crv-h{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;background:none;border:0;padding:0;text-align:left;font:inherit;color:#1c1208;cursor:pointer}
+.crv-h canvas,.crv-h>i{width:56px;height:56px}.crv-h>i svg{width:100%;height:100%}.crv-st{display:flex;gap:2px}.crv-st svg{width:21px;height:21px}.crv-h small{display:block;font-size:12px;margin-top:3px;opacity:.75}
+.crv-seal{border:3px double;padding:4px 7px;font-size:13px;transform:rotate(-7deg);white-space:nowrap}.crv-seal.g{color:#2f8540}.crv-seal.b{color:#c4452f}.crv-seal.x{color:#6a6258}
+.crv-say{display:flex;gap:10px;align-items:center;margin:10px 0 4px}.crv-say canvas{width:54px;height:54px;flex:none}.crv-say p{position:relative;margin:0;flex:1;background:#fff;border:3px solid #1c1208;border-radius:14px;padding:8px 11px;line-height:1.5}
+.crv-say p::before{content:'';position:absolute;left:-9px;top:50%;width:11px;height:11px;margin-top:-7px;background:#fff;border-left:3px solid #1c1208;border-bottom:3px solid #1c1208;transform:rotate(45deg)}
+.crv-t{margin:10px 0 6px;font-size:13px}.crv-t b{display:inline-block;min-width:20px;text-align:center;color:#fff;border-radius:10px;padding:0 5px}.crv-t.g b{background:#3a9a4a}.crv-t.b b{background:#c4452f}
+.crv-chips{display:flex;flex-wrap:wrap;gap:6px}.crv-chips span{display:flex;align-items:center;gap:5px;background:#dff0d4;border:2px solid #1c1208;border-radius:18px;padding:3px 11px 3px 5px;font-size:13px}.crv-chips svg{width:24px;height:24px}
+.crv-row{display:flex;align-items:center;gap:9px;background:#fbe3d8;border:2px solid #1c1208;padding:6px 7px;margin-top:5px}.crv-row>svg{width:32px;height:32px;flex:none}.crv-row>div{flex:1;min-width:0;font-size:14px}
+.crv-low{display:flex;gap:4px;margin-top:3px}.crv-low canvas{width:34px;height:34px}
+.crv-row button{flex:none;background:#fff6e2;border:2px solid #1c1208;box-shadow:0 2px 0 #1c1208;padding:6px 10px;font:inherit;font-size:13px;color:#1c1208;cursor:pointer}
+.crv.pop .crv-st svg{animation:crvStar .35s calc(var(--i)*.07s) both}@keyframes crvStar{from{transform:scale(0)}to{transform:scale(1)}}
 .aw-rib{width:fit-content;margin:-13px auto 4px;background:#7c1d18;color:#ffe9b0;border:2px solid #1c1208;padding:2px 20px;font-weight:700;letter-spacing:.08em}.aw-rib span{margin-left:6px}
 .aw-row{display:grid;grid-template-columns:26px minmax(0,1fr) 44px;gap:8px;align-items:center;padding:9px 0;border-bottom:1px dashed #0004}.aw-row:last-child,.aw-log:last-child{border-bottom:0}.aw-row>svg,.aw-row>img,.aw-row>canvas{width:26px;height:26px}
 .aw-l{display:flex;justify-content:space-between;gap:8px;font-size:14px}.aw-l b{color:#b8321f;white-space:nowrap}.aw-row.ok .aw-l b{color:#2a7a35}
@@ -2001,7 +2013,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/26 00:17';
+const GAMEV='v238',BUILD='12/26 11:13';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3318,32 +3330,53 @@ function crNotes(c){const g=[],b=[],it=c.seat&&c.seat.it,done=c.waitDone!=null,d
  if(dkOpen()){const n=DRINK.filter(x=>dkOwn(x)&&dkCan(x)).length;if(!n)b.push(['nodrink']);else if(n>=3)g.push(['drink'])}
  const w=wishList().length;if(w)b.push(['menu',w]);if(!has('rice'))b.push(['rice']);if((S.trend||0)<80&&S.tabs.ad)b.push(['heat']);
  return{g,b}}
-const CR_TXT={g:{
- quick:()=>T('上菜快，不用久等','Food arrived quickly'),sushi:k=>{const d=DISH.find(x=>x.k===k);return T(`「${d.n}」水準出色`,`The ${d.e} was excellent`)},
- chef:()=>T('廚師手藝了得','The chef is very skilled'),serve:()=>T('侍應招呼周到','Attentive service'),seat:()=>T('座位舒適','Comfortable seating'),decor:()=>T('座位四周佈置雅致','A tasteful spot to sit'),
- clean:()=>T('店內整潔','The shop is spotless'),drink:()=>T('飲品選擇豐富','A good choice of drinks')},
- b:{
- gone:()=>T('等得太久，未吃到便離開了。多請廚師和侍應，或者添置更好的廚具。','Left before being served. Hire more chefs and waiters, or get better kitchen gear.'),
- slow:()=>T('上菜太慢。多請廚師和侍應，或者添置更好的廚具。','Food was slow. Hire more chefs and waiters, or get better kitchen gear.'),
- low:(...k)=>{const n=k.map(k=>DISH.find(x=>x.k===k));return T(`部分壽司水準一般：${n.map(d=>d.n).join('、')}。到「餐牌」升級。`,`Some sushi is only ordinary: ${n.map(d=>d.e).join(', ')}. Upgrade them in "Menu".`)},
- chef:()=>T('廚師手藝尚淺。讓廚師接受培訓，或者聘請更好的廚師。','The chef is still green. Train them or hire a better one.'),
- serve:()=>T('侍應招呼生疏。培訓侍應，或者聘請更好的人手。','Service felt clumsy. Train the waiters or hire better ones.'),
- seat:()=>T('座位太簡陋。換上更舒適的座位。','The seating is very basic. Swap in more comfortable seats.'),
- decor:()=>T('座位四周太單調。在附近添置裝飾。','The spot felt bare. Add decorations nearby.'),
- trash:()=>T('地上有垃圾。多請清潔員。','Litter on the floor. Hire cleaners.'),loo:()=>T('洗手間不夠清潔。多請清潔員，或者增加洗手間。','The toilet is not clean. Hire cleaners or add toilets.'),
- noloo:()=>T('店內沒有洗手間。','There is no toilet.'),nosink:()=>T('沒有洗手盆。在洗手間附近放一個。','No hand sink. Put one near the toilet.'),
- nodrink:()=>T('沒有飲品供應。添置飲品雪櫃或飲品櫃檯。','No drinks on offer. Add a drinks fridge or counter.'),
- menu:n=>T(`有 ${n} 款食材已齊的款式尚未推出。到「研究」學會。`,`${n} items you have the ingredients for are not on the menu. Learn them in "Lab".`),
- rice:()=>T('醋飯平平無奇。可研究「秘製醋飯」。','The rice is ordinary. Research the secret sushi rice.'),
- heat:()=>T('店舖話題不多。到「廣告」宣傳。','Not much buzz about the shop. Advertise it.')}};
 // ok: 1 praised, -1 marked down, 0 walked out
 function crRecord(c,ok){S.crNext=mIdx()+2;critic=false;const N=crNotes(c);
  S.crv=[{y:S.year,m:S.month,d:S.day,ok,k:c.dish&&c.dish.k,g:N.g,b:N.b},...(S.crv||[])].slice(0,12);
  if(!S.tabs.rv){S.tabs.rv=1;if(applyTabs())fitView();setTimeout(()=>celebrate('',T('新分頁：評論','New tab: Reviews'),T('老闆，食評家的評語我都記在「評論」頁了，做得好和要改善的地方一目了然。食評家每兩個月會來一次。','Boss, I write down what the critic says in "Reviews": what went well and what to fix. They visit every two months.'),null,who('helper')),1500)}
  dirty=1;save()}
-function crHtml(){return(S.crv||[]).map(r=>{const d=DISH.find(x=>x.k===r.k),head=r.ok>0?'★★★★★':r.ok<0?'★★':'★',col=r.ok>0?'#3a9a4a':'#d8443a';
- const list=(t,a,fn)=>a.length?`<div class="ds" style="margin-top:6px"><b>${t}</b>${a.map(x=>`<div style="padding-left:2px">・${CR_TXT[fn][x[0]](...x.slice(1))}</div>`).join('')}</div>`:'';
- return`<div class="card"><div class="nm"><span style="color:${col}">${head}</span> ${T(`第${r.y}年 ${r.m}月 ${r.d}日`,`Year ${r.y} · ${EN_TXT.mon[r.m-1]} ${r.d}`)}</div>${d?`<div class="ds">${T(`點了「${d.n}」`,`Ordered ${d.e}`)}</div>`:''}${list(T('做得好','Done well'),r.g,'g')}${list(T('需要改善','Needs work'),r.b,'b')}</div>`}).join('')}
+// the column is laid out as report cards: stars and a stamp, what the critic said, then one chip or row per point
+const crSvg=d=>`<svg viewBox="0 0 40 40" aria-hidden="true">${d.replace(/\/>/g,' stroke="#111" stroke-width="2.4" stroke-linejoin="round"/>')}</svg>`;
+const CR_IC={time:crSvg('<circle cx="20" cy="21" r="15" fill="#fff"/><path d="M20 12v9l7 4" fill="none"/>'),
+ sushi:crSvg('<rect x="6" y="22" width="28" height="12" rx="6" fill="#fff"/><path d="M4 22c2-12 30-12 32 0-8 4-24 4-32 0z" fill="#f06a52"/>'),
+ chef:crSvg('<path d="M11 24c-8-2-6-13 2-12 2-8 12-8 14 0 8-1 10 10 2 12v10H11z" fill="#fff"/><path d="M11 28h18" fill="none"/>'),
+ bell:crSvg('<path d="M6 30c0-20 28-20 28 0z" fill="#f2c14e"/><path d="M4 31h32v5H4z" fill="#b5862a"/><path d="M20 15v-5M16 9h8" fill="none"/>'),
+ chair:crSvg('<path d="M10 4h6v18H10zM10 22h20v6H10zM11 28v9M29 28v9" fill="#c98a52"/>'),
+ flower:crSvg('<path d="M14 26h12l-2 11h-8z" fill="#8cb4d8"/><circle cx="20" cy="9" r="5" fill="#f28ab0"/><circle cx="12" cy="15" r="5" fill="#f28ab0"/><circle cx="28" cy="15" r="5" fill="#f28ab0"/><circle cx="20" cy="17" r="4" fill="#f2c14e"/><path d="M20 21v5" fill="none"/>'),
+ broom:crSvg('<path d="M31 4L19 20" fill="none" stroke-width="4"/><path d="M13 16l13 9-7 12-15-8z" fill="#e8b84a"/>'),
+ drop:crSvg('<path d="M20 4c8 11 12 16 12 22a12 12 0 0 1-24 0c0-6 4-11 12-22z" fill="#6fb8e8"/>'),
+ cup:crSvg('<path d="M9 9h22l-3 27H12z" fill="#fff"/><path d="M11 18h18l-2 18H13z" fill="#8fcf6a"/>'),
+ book:crSvg('<path d="M6 8h13v27H6zM21 8h13v27H21z" fill="#f4e3c0"/><path d="M10 15h5M10 21h5M25 15h5M25 21h5" fill="none"/>'),
+ horn:crSvg('<path d="M6 16h8l18-10v28L14 24H6z" fill="#e08a3a"/><path d="M11 25l3 11h6l-3-11" fill="#c4452f"/>')};
+// for each point: its picture, a short name, the tab that fixes it, and what the critic says about it
+const CR_G={quick:['time','上菜快','Quick food','上菜很快。','The food came quickly.'],sushi:['sushi','壽司出色','Great sushi','壽司很出色。','The sushi was excellent.'],chef:['chef','廚藝了得','Skilled chef','師傅手藝了得。','The chef has real skill.'],serve:['bell','招呼周到','Good service','招呼很周到。','The service was attentive.'],
+ seat:['chair','座位舒適','Comfy seats','座位坐得舒服。','The seat was comfortable.'],decor:['flower','佈置雅致','Lovely decor','佈置很雅致。','A tasteful room.'],clean:['broom','店內整潔','Spotless','店內很整潔。','The shop was spotless.'],drink:['cup','飲品豐富','Good drinks','飲品選擇很多。','A good choice of drinks.']};
+const CR_B={gone:['time','客人等到離開','Left unserved','staff','我還未吃到便要走了。','I had to leave before eating.'],slow:['time','上菜太慢','Slow food','staff','可惜上菜太慢。','Sadly the food was slow.'],
+ low:['sushi','壽司要升級','Upgrade sushi','menu','有些壽司只算一般。','Some sushi is only ordinary.'],chef:['chef','廚藝尚淺','Green chef','staff','師傅手藝還要磨練。','The chef needs practice.'],serve:['bell','招呼生疏','Clumsy service','staff','招呼有點生疏。','The service felt clumsy.'],
+ seat:['chair','座位簡陋','Basic seats','build','這張椅子坐得不舒服。','That seat was not comfortable.'],decor:['flower','四周單調','Bare corner','build','四周有點單調。','The corner felt bare.'],trash:['broom','地上有垃圾','Litter','staff','地上竟然有垃圾。','There was litter on the floor.'],
+ loo:['drop','洗手間骯髒','Dirty toilet','staff','洗手間不夠清潔。','The toilet was not clean.'],noloo:['drop','沒有洗手間','No toilet','build','店內竟然沒有洗手間。','There is no toilet at all.'],nosink:['drop','沒有洗手盆','No hand sink','build','找不到地方洗手。','I could not wash my hands.'],
+ nodrink:['cup','沒有飲品','No drinks','build','想喝杯茶也沒有。','Not even a cup of tea.'],menu:['book','有新款式未推出','Items not learnt','res','菜式可以再多一些。','The menu could be longer.'],rice:['sushi','醋飯平平','Ordinary rice','res','醋飯未有特色。','The rice has no character.'],heat:['horn','店舖話題少','Little buzz','ad','知道這間店的人不多。','Few people know this place.']};
+const crOpen=new Set();let crFirst=null,crNew='';
+const crStar=(on,i)=>`<svg viewBox="0 0 20 20" style="--i:${i}" aria-hidden="true"><path d="M10 1.2l2.6 5.6 6.1.7-4.5 4.2 1.2 6.1L10 14.7l-5.4 3.1 1.2-6.1L1.3 7.5l6.1-.7z" fill="${on?'#e02b20':'#ddd0b4'}" stroke="#111" stroke-width="1.6"/></svg>`;
+function crHtml(){const L=S.crv||[],who=SPK.critic,look={...who.l,skin:SKIN[0]},top=L[0]?`${L[0].y}-${L[0].m}-${L[0].d}`:'';
+ // a new review opens by itself and the older ones fold away
+ if(crFirst!==top){crFirst=top;crOpen.clear();crOpen.add(top)}
+ const h=L.map(r=>{const id=`${r.y}-${r.m}-${r.d}`,open=crOpen.has(id),d=DISH.find(x=>x.k===r.k),n=r.ok>0?5:r.ok<0?2:1,
+  stamp=r.ok>0?['g',T('非常滿意','Delighted')]:r.ok<0?['b',T('有待改善','Needs work')]:['x',T('中途離開','Walked out')],
+  head=`<button class="crv-h" data-crv="${id}" aria-expanded="${open}">${d?`<canvas width="96" height="96" data-dish="${d.k}"></canvas>`:`<i>${CR_IC.sushi}</i>`}<div><div class="crv-st">${[0,1,2,3,4].map(i=>crStar(i<n,i)).join('')}</div><small>${T(`第${r.y}年 ${r.m}月 ${r.d}日`,`Year ${r.y} · ${EN_TXT.mon[r.m-1]} ${r.d}`)}${d?'・'+NM(d):''}</small></div><span class="crv-seal ${stamp[0]}">${stamp[1]}</span></button>`;
+  if(!open)return`<div class="crv">${head}</div>`;
+  const g=r.g.filter(x=>CR_G[x[0]]),b=r.b.filter(x=>CR_B[x[0]]),G=g[0]&&CR_G[g[0][0]],B=b[0]&&CR_B[b[0][0]],
+   say=EN()?[G&&G[4],B&&B[5]].filter(Boolean).join(' '):[G&&G[3],B&&B[4]].filter(Boolean).join('');
+  return`<div class="crv open${crNew===id?' pop':''}">${head}
+   <div class="crv-say">${spkCv(look)}<p>${say||T('沒有甚麼特別想說。','Nothing much to say.')}</p></div>
+   ${g.length?`<div class="crv-t g">${T('做得好','Done well')} <b>${g.length}</b></div><div class="crv-chips">${g.map(x=>`<span>${CR_IC[CR_G[x[0]][0]]}${T(CR_G[x[0]][1],CR_G[x[0]][2])}</span>`).join('')}</div>`:''}
+   ${b.length?`<div class="crv-t b">${T('需要改善','Needs work')} <b>${b.length}</b></div>${b.map(x=>{const C=CR_B[x[0]],tb=document.querySelector(`#tabs [data-t="${C[3]}"]`),go=tb&&!tb.hidden,
+     low=x[0]==='low'?x.slice(1).map(k=>`<canvas width="96" height="96" data-dish="${k}"></canvas>`).join(''):'';
+     return`<div class="crv-row">${CR_IC[C[0]]}<div><span>${T(C[1],C[2])}${x[0]==='menu'?T(`（${x[1]} 款）`,` (${x[1]})`):''}</span>${low?`<div class="crv-low">${low}</div>`:''}</div>${go?`<button data-crgo="${C[3]}">${tb.textContent} ›</button>`:''}</div>`}).join('')}`:''}</div>`}).join('');
+ crNew='';return h}
+document.addEventListener('click',e=>{const q=s=>e.target.closest&&e.target.closest(s),h=q('[data-crv]'),go=q('[data-crgo]');
+ if(h){const id=h.dataset.crv;if(crOpen.has(id))crOpen.delete(id);else{crOpen.add(id);crNew=id}render()}
+ else if(go){const b=document.querySelector(`#tabs [data-t="${go.dataset.crgo}"]`);if(b)b.click()}});
 function boost(f,t){S.fame=Math.max(0,S.fame+f);S.trend=clamp((S.trend||0)+t,0,100);dirty=1}
 const GOOD_REV=[['「{d}很新鮮，一定會再來！」','"The {d} was so fresh. Coming back for sure!"'],['「師傅手藝一流！」','"The chef really knows his craft!"'],['「價錢實惠，份量充足。」','"Great value for money."'],['「座位舒適，環境很有氣氛。」','"Comfy seats and a lovely vibe."'],['「上菜很快，服務很好！」','"Fast and friendly service!"']];
 const BAD_REV=[['「等了很久還沒有食物……」','"Waited forever and got nothing…"'],['「人太多，等得不耐煩。」','"Too busy, I gave up waiting."']];
