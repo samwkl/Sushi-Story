@@ -993,7 +993,8 @@ const ACH=[
  ['all','全餐牌','解鎖所有壽司',()=>DISH.every(d=>S.dl[d.k]),[400,30000]],
  ['fr1','第一間分店','首次開設連鎖分店',()=>S.fr>=1,[500,50000]],
 ];
-const RIVALS=[['鮨大將',90000],['海鮮丸',55000],['魚河岸',30000],['迴轉一番',15000]];
+// second number: size against the biggest rival. RIVTOP is what the biggest one takes in a full year; from the fifth year it grows 3% a year
+const RIVALS=[['鮨大將',1],['海鮮丸',.72],['魚河岸',.45],['迴轉一番',.25]],RIVTOP=[2200000,3800000,4200000,4400000],rivalYr=(i,y)=>RIVALS[i][1]*(y<=4?RIVTOP[y-1]:RIVTOP[3]*1.03**(y-4));
 const ONAMES=['Ming','Mei','Keung','Kayan','Chiwai','Wingsze','Kaho','Hiulam','Chunkit','Meiling','Tszhin','Waiman','Waiyip','Hoikei','Kwokwah','Ngating','Houyin','Chingyi'];
 // English version: ordinary first name + last name, not a romanised Chinese name
 const ESUR='Abbott,Bramwell,Bennett,Brooks,Carver,Chambers,Colby,Crawford,Dawson,Dixon,Doyle,Ellis,Everett,Finch,Fletcher,Foster,Garrett,Grover,Griffin,Harper,Hartley,Harvey,Hayes,Hughes,Ingram,Jennings,Keller,Kerr,Lambert,Lawson,Lowell,Marsh,Mercer,Monroe,Osborne,Palmer,Parrish,Pearce,Porter,Quinn,Ramsey,Reed,Sawyer,Spencer,Sullivan,Thornton,Underwood,Vaughn,Walsh,Warren,Webb,Whitaker,Winslow,Wyatt,York,Barlow,Cooke'.split(',');
@@ -1028,7 +1029,7 @@ const COLS=()=>4+extTot()+(S.gC||0),DEP=()=>3+extTot()+(S.gD||0),ROWS=()=>DEP()+
 // the last four works only ask you to stay famous (a little under what the biggest shop itself took): money, months and guests set the pace there
 // every extension costs more than the one before; the big ones in between are SHOP[n].cost (5,000 / 28,000 / 220,000 / 1,000,000)
 // ten extensions in all, each one adds a row and a column; every second one (the big ones) also lifts the shop to the next rank
-const EXTCOST=[600,20000,40000,120000,200000,700000,1000000,3000000,4000000,5000000],EXTFAME=[75,150,600,1050,2475,3900,5550,7200,8100,9600];
+const EXTCOST=[600,20000,40000,120000,200000,700000,1000000,1200000,1500000,1800000],EXTFAME=[75,150,600,1050,2475,3900,5550,7200,8100,9600];
 const extMaxS=()=>S.shop<4?1:2,isBig=()=>(S.ext||0)>=extMaxS()&&S.shop<4;
 // fame cannot climb past what the next extension asks for; it keeps growing only after you extend (what you already have is kept)
 const fameCap=()=>S.noCap||extTot()>=EXTMAX?1/0:EXTFAME[extTot()],fameFull=()=>S.fame>=fameCap();
@@ -1291,10 +1292,10 @@ const roleCap=r=>r==='chef'?chefCap():genCap();
 const roleCount=r=>S.staff.filter(s=>s.r===r).length;
 const trainCost=s=>Math.round((300+roleMain(s)**1.6*3)/10)*10;
 // monthly wage: the worker's skill and grade, times the going rate for a shop of this size (bigger, busier shops pay more)
-const WAGE=[.8,3,6,10,15];
-const salary=s=>s.owner?0:Math.round((250+absum(s)*3)*WAGE[Math.min(4,S.shop||0)]*(s.mgr?1.5:1)*(s.g!=null?GRW[s.g]:s.el?2.5:1)*(s.wm||1)/10)*10;
+const WAGE=[.8,3,6,10,12];
+const salary=s=>s.owner?0:Math.round((400+absum(s)*1.8)*WAGE[Math.min(4,S.shop||0)]*(s.mgr?1.5:1)*(s.g!=null?GRW[s.g]:s.el?2.5:1)*(s.wm||1)/10)*10;
 // job ranks follow skill alone (the older wage scale), so a big extension does not promote everyone at once
-const rankPay=s=>Math.round((100+absum(s)*1.5)*(s.mgr?1.5:1)*(s.g!=null?GRW[s.g]:s.el?2.5:1)*(s.wm||1));
+const rankPay=s=>Math.round((100+absum(s)*1.5)*(s.mgr?1.5:1)*(s.g!=null?GRK[s.g]:s.el?2.5:1)*(s.wm||1));
 const CHANNEL={news:['📰','報紙招聘','Newspaper ad',200,[2,3],[0,0],'只有 E、D 級新手','Only E and D grade beginners'],web:['💻','網上招聘','Online job post',600,[2,3],[0,0],'以 D、C 級為主','Mostly D and C grades'],hunt:['🕵️','獵頭公司','Headhunter',2500,[2,3],[0,0],'C 至 A 級的人才','C to A grade talent'],star:['⭐','星級人才中介','Star talent agency',6000,[1,2],[0,0],'A、S 級，偶爾有 SS 級名廚','A and S grades, now and then an SS master']};
 const chanCost=k=>CHANNEL[k][3]*(1+S.shop);
 // a manager needs the abilities and a full year in the shop
@@ -1306,7 +1307,7 @@ const promoCost=()=>5000*(1+S.shop);
 const GRADES=['E','D','C','B','A','S','SS'],GRC=['#8a8f96','#6f9a5a','#3f9a8a','#3a7ad8','#8a5ad8','#e0932a','#d8443a'];
 // per grade: starting ability low/high, potential low/high
 const GRS=[[5,18,30,50],[12,26,45,66],[22,38,60,84],[34,52,76,102],[48,66,94,120],[62,82,114,140],[80,100,132,150]];
-const GRW=[1,1,1,1.1,1.3,1.8,2.5],GRN=[15,14,13,12,11,10,5];
+const GRW=[1,1,1,1.05,1.1,1.25,1.5],GRK=[1,1,1,1.1,1.3,1.8,2.5],GRN=[15,14,13,12,11,10,5];
 const ASP=[['開一間屬於自己的壽司店','Open a sushi shop of their own'],['成為名震全城的大廚','Become a famous head chef'],['儲錢環遊世界','Save up and travel the world'],['早日買樓','Buy a flat one day'],['養活一家大小','Support the whole family'],['去日本拜師學藝','Train under a master in Japan'],['成為美食網紅','Become a food influencer'],['找到真愛','Find true love'],['早日退休去釣魚','Retire early and go fishing'],['證明給父母看','Prove their parents wrong'],['發明一款新口味壽司','Invent a new kind of sushi'],['成為全城最快的侍應','Be the fastest server in town'],['考取調酒師牌照','Get a bartender licence'],['學好日文','Learn Japanese properly']];
 const BIO=[['以前在小餐館工作了五年，手腳很快。','Worked five years in a diner and is very quick.'],['剛剛大學畢業，對壽司一竅不通，但很肯學。','Fresh out of university: knows nothing about sushi but keen to learn.'],['曾經在酒店廚房做學徒，刀工不錯。','Trained in a hotel kitchen and is handy with a knife.'],['做過速遞員，對附近的街道瞭如指掌。','Used to be a courier and knows every street around here.'],['在家中排行第五，最擅長照顧別人。','Fifth of six children and great at looking after people.'],['曾經在烹飪比賽中得到亞軍，至今仍然耿耿於懷。','Came second in a cooking contest and still talks about it.'],['退休後覺得太悶，於是重出江湖。','Got bored in retirement and came back to work.'],['每天第一個上班，最後一個下班。','First in every morning, last out every night.'],['夢想是做歌手，上班時經常哼歌。','Dreams of being a singer and hums at work.'],['有潔癖，看到污漬就忍不住要抹乾淨。','A neat freak who cannot leave a stain alone.'],['從日本回流，略懂日文和壽司禮儀。','Back from Japan; knows some Japanese and sushi manners.'],['曾經在多間名店工作，履歷非常漂亮。','Has worked at several famous shops and has a fine CV.'],['養了三隻貓，休息時只會看貓的影片。','Has three cats and only watches cat videos on breaks.'],['說話很少，但做事非常仔細。','Says little but is very careful.'],['很會說笑話，客人都喜歡和這位員工聊天。','Tells good jokes; guests love a chat.'],['曾經在漁船上工作，對魚非常熟悉。','Used to work on a fishing boat and knows fish inside out.']];
 const IMP=[['覺得老闆人很好，只是有點囉嗦。','Thinks the Boss is kind, if a bit of a nag.'],['懷疑老闆其實不太懂得切魚。','Suspects the Boss cannot really fillet a fish.'],['認為老闆將來一定會成為壽司之神。','Believes the Boss will be a sushi legend one day.'],['覺得老闆的髮型很有個性。','Finds the haircut of the Boss very… unique.'],['記得老闆欠自己一頓飯，一直耿耿於懷。','Remembers the Boss owes them a meal.'],['覺得老闆太拼搏，擔心老闆的健康。','Worries the Boss works too hard.'],['認為老闆的笑話一點也不好笑。','Thinks the jokes of the Boss are not funny at all.'],['覺得老闆是全城最公道的老闆。','Thinks this is the fairest Boss in town.'],['懷疑老闆偷偷吃了員工的零食。','Suspects the Boss eats the staff snacks.'],['欣賞老闆白手興家的志氣。','Admires the Boss for starting from nothing.'],['覺得老闆對魚比對人更溫柔。','Thinks the Boss is gentler with fish than with people.'],['認為老闆應該加人工。','Thinks the Boss should raise wages.']];
@@ -2009,7 +2010,8 @@ const useSeats=()=>seats().filter(s=>canReach(Math.floor(s.x),Math.floor(s.y)));
 const seats=()=>S.items.filter(i=>ITEM[i.k].seats).flatMap(i=>seatDefs(i).map((d,n)=>({id:i.id+':'+n,it:i,x:i.x+d.dx,y:i.y+d.dy,f:d.f,z:d.z})));
 const busy=it=>!!ITEM[it.k].seats&&Object.keys(occ).some(id=>id.split(':')[0]==it.id);
 // guests expect more from a famous shop, but past 900 fame the bar rises only half as fast, so the last stretch keeps moving
-const expect=()=>35+Math.sqrt(S.fame>900?900+(S.fame-900)*.5:S.fame)*1.6;
+// guests get pickier with fame, but ever more slowly, and no further past 12,000: there is no fame limit after the last extension
+const expect=()=>{const f=Math.min(S.fame,12000);return 35+Math.sqrt(f>3900?2400+(f-3900)*.25:f>900?900+(f-900)*.5:f)*1.6};
 
 // every mention of money, fame, research points, trend or gold plates gets the same icon as the top bar
 function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,IC.star+'人氣').replace(/研究點/g,IC.bulb+'研究點').replace(/熱度/g,IC.flame+'熱度').replace(/金盤/g,IC.plate+'金盤');
@@ -2017,7 +2019,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/27 22:05';
+const GAMEV='v238',BUILD='12/27 23:25';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3320,7 +3322,7 @@ function pay(c){
  // the cook who made this plate and the person who carried it both count: poor service (under 40) takes points off
  const score=40+l*3+(c.cl||1)*2+(((c.wl||1)-1)*15-40)*.15+(it.l-1)*3+(ITEM[it.k].cm||0)+seatAp(it)*2+qBonus()+orgFx(d.k,'s',0)+([c.sv,c.ck].some(p=>skOn(p,'charm'))?8:0);
  const sat=clamp(50+score+adFx('s')-expect()-Math.max(0,c.waitDone-10)*1.5-Math.min(20,(S.trash||[]).length*3)-(c.dmiss||0),5,100);
- let amt=price(d,l)*(1+.1*(it.l-1))*(1+seatTip(it)+fameTip()+moodTip())*incMult()*(sat>=80?1.15:1)*(1+.05*((c.wl||1)-1));
+ let amt=price(d,l)*(1+.1*(it.l-1))*(1+seatTip(it)+fameTip()+moodTip())*incMult()*(sat>=80?1.15:1)*(1+.05*((c.wl||1)-1))*(1+.04*((c.cl||1)-1));// good service and good cooking are both worth more
 
  if(c.reg!=null){const R=REG[c.reg];if(regSt(R).u)amt*=1.25;if(d.k===R.fav)amt*=1.25;if(c.star&&c.fin)amt+=Math.round((3000+S.shop*8000)*(.6+sat/100))}
  if(c.disc)amt*=c.disc;
@@ -3571,6 +3573,7 @@ function newDay(){
  for(const s of SUP)if(!quiet()&&!S.supSeen[s.k]&&supOpen(s)){S.supSeen[s.k]=1;dirty=1;
   celebrate('🏪',T('新供應商出現！','A new supplier appears!'),T(`你好，我們是「${s.n}」。我們可以供應${s.ings.map(ingName).join('、')}，想合作的話，請到「市場」${negS(s)?'打電話給我們談價錢':'找我們簽約'}！`,`Hello, we're ${s.e}. We can supply ${s.ings.map(ingName).join(', ')}. If you'd like to work together, ${negS(s)?'give us a call from the "Market" and let\'s talk prices':'come and sign with us at the "Market"'}!`),supWhy(s),who('supplier',BOSS[s.k]?{n:T(...BOSS[s.k].n),l:BOSS[s.k].l}:{n:T(s.n,s.e)}))}
  if(S.ev&&--S.ev.days<=0)S.ev=null;
+ if(S.day===MDAYS-5)billSoon();
  if(S.day>MDAYS){S.day=1;endMonth();S.month++;if(S.month>12){S.month=1;endYear();S.year++}
   {const nw=Object.keys(ITEM).filter(k=>!ITEM[k].seats&&ITEM[k].mo===monthsNow()&&S.shop>=ITEM[k].ms).map(k=>NM(ITEM[k]));if(nw.length&&!quiet())toast('',T('傢俬店新貨','New furniture'),T(`老闆，傢俬店剛到了新貨：${nw.join('、')}。可以到「建設」看看！`,`Boss, the furniture shop just got new stock: ${nw.join(', ')}. Have a look in "Shop"!`),'','builder')}
   if(S.month===1&&!quiet()&&SUP.some(s=>S.sup[s.k]&&negS(s)))toast('',T('新一年的報價','New year, new prices'),T('老闆，新一年到了，供應商願意重新講價。可以到「市場」打電話給他們。','Boss, it is a new year and suppliers are open to new prices. Give them a call from the "Market".'));
@@ -3594,7 +3597,7 @@ function newDay(){
   toast('',T('今日消息','Today'),say[1],'',who(say[0],e==='market'?{n:T('魚市場職員','Fish market staff')}:null));if(e==='tv')S.fame+=tvF();if(e==='critic')critic=true}
 }
 // monthly bills by shop level: rent, electricity, water and gas
-const RENT=[200,1600,6000,20000,50000],POWER=[50,200,500,1200,2500],WATER=[30,150,350,800,1600];
+const RENT=[200,1600,6000,20000,35000],POWER=[50,200,500,1200,2500],WATER=[30,150,350,800,1600];
 // one bill over the months; the month in progress is drawn lighter
 function costChart(k,B){const L=B.filter(h=>h.tt).slice(-10);if(L.length<2)return'';const W=300,H=100,mx=Math.max(1,...L.map(h=>h.tt[k])),gw=W/10;
  return`<div class="chart"><div class="ds"><b>${T('每月走勢','Month by month')}</b></div><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${T('每月支出圖表','Monthly cost chart')}"><line x1="0" y1="${H-16}" x2="${W}" y2="${H-16}" stroke="currentColor" opacity=".25"/>${L.map((h,i)=>{const v=h.tt[k]/mx*(H-34),x=i*gw+gw*.2;return`<rect x="${x}" y="${H-16-v}" width="${gw*.6}" height="${v}" rx="2" fill="#e0554a" opacity="${h===B[B.length-1]?.45:1}"/><text x="${x+gw*.3}" y="${H-20-v}" font-size="8" text-anchor="middle" fill="currentColor">${h.tt[k]>=10000?(h.tt[k]/1000).toFixed(0)+'k':h.tt[k]}</text><text x="${x+gw*.3}" y="${H-3}" font-size="10" text-anchor="middle" fill="currentColor" opacity=".7">${h.m}${T('月','')}</text>`}).join('')}</svg></div>`}
@@ -3656,6 +3659,9 @@ function bookTable(h,pop){const net=h.inc+(h.div||0)-h.cost,n={sal:h.bd&&T(`（$
  return`<div class="bkt">${h.vis!=null?`<div class="bk">${BK_I.use}<span>${T('本月到訪客人','Guests this month')}</span><span>${T(`${fmt(h.vis)} 位`,fmt(h.vis))}</span></div>`:''}${row(`<b>${T('本月收入','Income this month')}</b>`,h.inc,'',BK_I.inc)}${h.div?row(T(`分店分紅（${h.dn} 間）`,`Branch dividends (${h.dn})`),h.div,'',BK_I.base):''}
  ${h.bd?Object.keys(BK_N).map(k=>`<details ${pop?'':`data-bk="${k}" ${bkOpen[k]?'open':''}`}><summary class="bk">${bkCat(k)}<span>${T(...BK_N[k])}${n[k]||''}</span><span class="cost">−¥${fmt(h.tt[k])}</span></summary><div class="bls">${bkLines(k,h)}</div></details>`).join(''):row(T('總開支','Total costs'),-h.cost,'',BK_I.base)}
  ${row(`<b>${T('本月盈虧','Profit this month')}</b>`,net,'',bkCat('rep'))}</div>${sv>0?`<div class="ds">${T('講價為你節省了食材費','Bargaining saved on groceries:')} <b class="inc">¥${fmt(sv)}</b></div>`:''}`}
+// five days before the bills: what is coming, so the money is not all spent by then. Groceries are the part still growing
+function billSoon(){if(quiet())return;const h=bookNow(),ing=Math.round(h.tt.ing*MDAYS/(MDAYS-6)/10)*10,all=Math.round((h.cost-h.tt.ing)/10)*10+ing,sp=maryIn()?who('accountant'):{n:T(...OLDM.n),l:OLDM.l},gap=all-S.money;
+ toast('',T('月結提醒','Bills are coming'),T(`${maryIn()?'老闆':'年輕人'}，還有 5 天就要月結，預計要付 <b>¥${fmt(all)}</b>，當中食材費約 ¥${fmt(ing)}。`,`${maryIn()?'Boss':'Young one'}, the monthly bills are due in 5 days: about <b>¥${fmt(all)}</b>, of which groceries are about ¥${fmt(ing)}.`)+(gap>0?T(`<b>現在的錢還差 ¥${fmt(gap)}</b>，請先不要買東西。`,` <b>We are still ¥${fmt(gap)} short</b>, so please hold off on buying anything.`):T('請預留足夠的錢。',' Please keep enough aside.')),'',sp)}
 function endMonth(){
  S.mktIdx=clamp((S.mktIdx||1)+(Math.random()-.5)*.3,.75,1.3);
  const h=bookNow(),{inc,div}=h,total=h.cost,mon=bkMon(h);
@@ -3788,7 +3794,7 @@ const RPROF=[
   hi:['做壽司，最重要的是魚。這一點我們不會輸！','Sushi is all about the fish, and there we will not lose!'],lo:['好傢伙！下次拍賣場見，我不會讓你的。','Well done! See you at the auction. I will not go easy on you.']},
  {b:['小翔','Sho'],y:6,seat:48,st:12,p:['便宜','Low'],pf:.8,fm:3,d:['tamago','cali','prawn'],ab:['南岸的迴轉壽司店，款式多，價錢便宜。','A conveyor-belt shop on the south bank: lots of choice, low prices.'],who:['學生、帶小孩的家庭','Students and families with children'],up:['便宜，上菜快','Cheap and quick'],dn:['師傅經驗較淺','Its chefs are less experienced'],
   hi:['我們又便宜又快，你跟得上嗎？','We are cheap and we are fast. Can you keep up?'],lo:['你的店怎麼會這麼多客人？教教我們吧！','How do you get so many guests? Teach us!']}];
-const anaRows=()=>{const y=S.year,gone=((S.month-1)*MDAYS+S.day)/(12*MDAYS);return RIVALS.map((r,i)=>({id:i,n:rivalN(i),v:r[1]*MDAYS/10*2.2**(y-1)*gone,c:RCOL[i%4]})).concat({n:shopN(),v:S.yearRev,me:1,c:'#d6402c'}).sort((a,b)=>b.v-a.v)};
+const anaRows=()=>{const y=S.year,gone=((S.month-1)*MDAYS+S.day)/(12*MDAYS);return RIVALS.map((r,i)=>({id:i,n:rivalN(i),v:rivalYr(i,y)*gone,c:RCOL[i%4]})).concat({n:shopN(),v:S.yearRev,me:1,c:'#d6402c'}).sort((a,b)=>b.v-a.v)};
 function rivalProfile(id){const P=RPROF[id],rows=anaRows(),k=rows.findIndex(r=>r.id===id),R=rows[k],me=rows.find(r=>r.me),q=me.v?R.v/me.v:9,
   biz=q>=2?T('比本店旺得多','Far busier than you'):q>=1.1?T('比本店旺一些','A little busier than you'):q>.9?T('和本店差不多','About the same as you'):T('比本店淡靜','Quieter than you');
  modal(`<div class="prof gcard"><h2>${R.n}</h2><canvas class="rvpic" data-own="1" width="150" height="84"></canvas>
@@ -3802,7 +3808,7 @@ function rivalProfile(id){const P=RPROF[id],rows=anaRows(),k=rows.findIndex(r=>r
  im.onload=()=>{const g=cv.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(im,clamp(x-75,0,MW-150),clamp(y-50,0,MH-84),150,84,0,0,150,84)};im.src=mapImg()}
 // market analysis, drawn like the Operations page. A shop only knows its own takings: of the others it sees shares, never money
 function anaHtml(){
- const y=S.year,full=(i,yr)=>RIVALS[i][1]*MDAYS/10*2.2**(yr-1),mine=S.yearRev;
+ const y=S.year,full=rivalYr,mine=S.yearRev;
  const rows=anaRows();
  const k=rows.findIndex(r=>r.me),total=rows.reduce((a,r)=>a+r.v,0),share=v=>total?v/total*100:0,pc=v=>share(v).toFixed(1)+'%';
  let h=`<div class="card gsv"><span>${T(`第${y}年 本店市場名次`,`Year ${y} · your place`)}</span><b class="gbig">${T(`第 ${k+1} 名`,`#${k+1}`)}</b><small>${T(`全區 ${rows.length} 間壽司店`,`out of ${rows.length} sushi shops`)}</small></div>`;
@@ -3962,7 +3968,7 @@ function compPaint(R){const pg=document.querySelector('.cpg');if(!pg)return;cons
  requestAnimationFrame(loop)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-comp]');if(!b||b.disabled)return;b.dataset.comp==='invite'?compInvite():compEnter()});
 function endYear(){
- const y=S.year,rows=RIVALS.map((r,i)=>({n:rivalN(i),v:r[1]*MDAYS/10*2.2**(y-1)})).concat({n:shopN(),v:S.yearRev,me:1}).sort((a,b)=>b.v-a.v);
+ const y=S.year,rows=RIVALS.map((r,i)=>({n:rivalN(i),v:rivalYr(i,y)})).concat({n:shopN(),v:S.yearRev,me:1}).sort((a,b)=>b.v-a.v);
  const rank=rows.findIndex(r=>r.me)+1,rew=YREW[rank-1]||[0,5];
  const m=Math.round(S.yearRev*rew[0]),rp=Math.round(rew[1]*y);S.money+=m;S.rp+=rp;
  const tbl=`<table>${rows.map((r,i)=>`<tr class="${r.me?'me':''}"><td>${i+1}. ${r.n}</td><td class="n">¥${fmt(r.v)}</td></tr>`).join('')}</table>`;
@@ -5793,7 +5799,7 @@ const HELP=[
   ['🍽️','客人的流程','How guests behave',['客人到店後會找空位坐下並點菜，你或廚師做好壽司後由侍應送上，客人吃完付錢離開。','沒有空位時客人會在門外等候，等太久便會離開。'],['Guests find a free seat and order. You or your chefs make the sushi, waiters serve it, and guests pay and leave.','With no free seat they wait outside, and leave if they wait too long.']],
   ['😠','客人滿意度','Guest satisfaction',['每位客人吃完後，都會在心裏給你 0 至 100 分，這就是「滿意度」。','加分：壽司等級高、做這碟壽司的廚師廚藝好、送餐的員工服務好、座位舒適、裝飾漂亮。','扣分：等得太久、地上有垃圾、服務太差。人氣越高，客人的要求亦越高。'],['After eating, every guest quietly gives you a score from 0 to 100. That is "satisfaction".','Points up: a high-level dish, good Cooking from the chef who made it, good Service from whoever carried it, a comfy seat, nice decor.','Points down: a long wait, litter on the floor, poor service. The more famous you are, the more guests expect.']],
   ['⭐','分數有甚麼用','What the score does',['80 分或以上：客人頭上出現心心，這一餐多付 15%。','高於 45 分：人氣上升，分數越高升得越快。低於 45 分：人氣下跌。','每位客人分開計算，只看為他做壽司和送餐的員工。只有一位高手並不足夠，整隊人都要好。'],['80 or more: a heart appears over the guest, who pays 15% extra for the meal.','Above 45: fame rises, faster for higher scores. Below 45: fame falls.','Each guest is counted separately, by the staff who made and carried that plate. One star is not enough: the whole team has to be good.']],
-  ['🔪','五項能力的作用','What each ability does',['廚藝：廚師做得更快，客人更滿意；飲品員的飲品賣得更貴。','服務：侍應令客人更滿意、付更多錢，熟練之後更可以一次端幾碟壽司；飲品員的飲品亦賣得更貴。','速度：走路更快；廚師做壽司亦會更快。','清潔：清潔員清理得更快。','管理：只有升為店長後才有用，令全店收入增加。'],['Cooking: chefs work faster and please guests more; drinks staff sell drinks for more.','Service: waiters please guests more and earn more, and with practice they carry several plates at once; drinks staff also sell drinks for more.','Speed: everyone walks faster, and chefs also make sushi faster.','Cleaning: cleaners tidy up faster.','Management: only counts once promoted to manager, and raises the whole shop\'s income.']],
+  ['🔪','五項能力的作用','What each ability does',['廚藝：廚師做得更快，壽司賣得更貴，客人更滿意；飲品員的飲品賣得更貴。','服務：侍應令客人更滿意、付更多錢，熟練之後更可以一次端幾碟壽司；飲品員的飲品亦賣得更貴。','速度：走路更快；廚師做壽司亦會更快。','清潔：清潔員清理得更快。','管理：只有升為店長後才有用，令全店收入增加。'],['Cooking: chefs work faster, sell sushi for more and please guests more; drinks staff sell drinks for more.','Service: waiters please guests more and earn more, and with practice they carry several plates at once; drinks staff also sell drinks for more.','Speed: everyone walks faster, and chefs also make sushi faster.','Cleaning: cleaners tidy up faster.','Management: only counts once promoted to manager, and raises the whole shop\'s income.']],
   ['💬','評語','Reviews',['客人離開時頭上會出現評語，可以從中知道哪方面需要改善，例如等太久或太骯髒。'],['Guests show a comment as they leave. It tells you what to fix, such as long waits or a dirty shop.']],
   ['💬','熟客','Regulars',['有些客人會在用餐後和你聊天。不同的回應帶來不同的結果：可能影響好感度、人氣、熱度、資金或研究點，也可能甚麼都沒有改變。','每次光臨最多聊一次。好感度滿了，客人就會成為熟客。熟客每次結帳，熱度 +0.1%。進度可以在「熟客」頁查看。','亦有人因雜誌採訪、明星包場而成為熟客。','熟客會記錄在「熟客」頁，點擊即可查看他們的資料卡，包括本名、職業和最愛的壽司。'],['Some guests chat with you after their meal. Each answer leads somewhere different: it may move affection, fame, heat, money or research, or change nothing at all.','There is at most one chat per visit. When affection is full, the guest becomes a regular. Each time a regular pays the bill, heat rises by 0.1%. See the progress in "Regulars".','Others become regulars through a magazine interview or a celebrity buy-out.','They are listed in "Regulars". Tap one to see their card: real name, job and favourite sushi.']]]],
  ['店舖','Your shop',[
@@ -6228,7 +6234,7 @@ function radarSVG(s,hk){const main=(ROLES[s.r]||[])[3]||[],cur=ABK.map(k=>ab(s,k
  if(hi>=0){const [x,y]=pt(hi,M),L=lab(hi),rx=L.mid-L.w/2,ry=L.y-13,rh=L.two?38:25;h+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#c4452f" stroke-width="5" stroke-linecap="round"/><rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${L.w}" height="${rh}" rx="5" fill="#ffd95e" stroke="#c4452f" stroke-width="2.5"/><circle cx="${(rx+L.w).toFixed(1)}" cy="${ry.toFixed(1)}" r="9" fill="#c4452f"/><text x="${(rx+L.w).toFixed(1)}" y="${(ry+5).toFixed(1)}" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">!</text>`+txt(hk,hi)}
  h+=`<polygon points="${poly(need)}" fill="rgba(242,185,48,.34)" stroke="#c98a0a" stroke-width="2.5" stroke-linejoin="round"/><polygon points="${poly(cur)}" fill="rgba(46,154,72,.55)" stroke="#1f7a36" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
  return h+`<div class="rleg"><span><i style="background:#e8a81e"></i>${ROLES[s.r]?T(`${ROLES[s.r][0]}所需能力`,`What a ${ROLES[s.r][1].toLowerCase()} needs`):''}</span><span><i style="background:#2e9a48"></i>${T('現時能力','Current abilities')}</span></div>`}
-const ABTIP={cook:['影響做壽司的快慢和味道。想壽司更好吃、出得更快，就培訓廚藝。','sets how fast the sushi is made and how good it tastes. For tastier, quicker sushi, train Cooking.'],
+const ABTIP={cook:['影響做壽司的快慢、味道和售價。想壽司更好吃、賣得更貴，就培訓廚藝。','sets how fast the sushi is made, how good it tastes and what it sells for. For tastier, dearer sushi, train Cooking.'],
  serve:['影響客人的評分和付出的金額，低於 40 客人更會扣分。想客人更滿意，就培訓服務。','changes what guests score and pay, and below 40 they take points off. For happier guests, train Service.'],
  speed:['影響走動和做事的快慢。想客人不用久等，就培訓速度。','sets how fast they move and work. So that guests do not wait, train Speed.'],
  clean:['影響打掃的快慢，清潔員最需要。想店舖保持乾淨，就培訓清潔。','sets how fast they clean, which matters most for a cleaner. For a spotless shop, train Cleaning.'],
