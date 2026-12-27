@@ -421,8 +421,8 @@ tr.me td{font-weight:900;color:var(--salmon)}
 <script src="assets/pack/s1.js?v=0e38d96b"></script>
 <script src="assets/pack/s2.js?v=5cfd4c2d"></script>
 <script src="assets/pack/s3.js?v=006c58f0"></script>
-<script src="assets/pack/s4.js?v=8ebc2f55"></script>
-<script src="assets/pack/s5.js?v=ad11e7d5"></script>
+<script src="assets/pack/s4.js?v=e3dbebd1"></script>
+<script src="assets/pack/s5.js?v=a1f8b8eb"></script>
 <script src="assets/pack/s6.js?v=4dad8cb1"></script>
 <script>document.getElementById('boot').remove()</script>
 <!-- /packs -->
@@ -498,7 +498,6 @@ const ITEM={
  stool:{n:'雙人木凳',cost:300,seats:2,ms:0,d:'2 個座位，兩張並排的小木凳，可以轉向'},
  table:{n:'二人枱',cost:900,seats:2,cm:2,ms:1,d:'2 個座位，客人較舒適'},
  booth:{n:'卡位',cost:3500,seats:4,cm:5,ms:2,d:'4 個座位，滿意度高'},
- crate:{n:'木箱',cost:50,ap:1,ms:0,d:'撿回來的木箱，用作裝飾也不錯'},
  lantern:{n:'紅燈籠',cost:300,ap:2,ms:0,d:'附近座位 +氣氛'},
  bonsai:{n:'盆栽',cost:900,ap:4,ms:1,d:'附近座位 ++氣氛'},
  bamboo:{n:'竹盆栽',cost:1500,ap:5,ms:1,d:'清幽竹子'},
@@ -550,14 +549,15 @@ Object.assign(ITEM,{
  bcat:{n:'黑招財貓',e:'Black Lucky Cat',v:'cat',cost:3500,ap:3,tip:.1,ms:1,mo:9,c1:'#2a2a2a',d:'據說能擋走壞運',de:'Said to keep bad luck away.'},
  sakurab:{n:'櫻花盆栽',e:'Cherry Bonsai',v:'bonsai',cost:3500,ap:7,ms:1,mo:10,c1:'#f2a0b8',c2:'#3a3a3a',c3:'#ffd0de',d:'粉紅櫻花盛開',de:'Pink blossoms in full bloom.'},
  gbamboo:{n:'金竹',e:'Golden Bamboo',v:'bamboo',cost:4000,ap:7,ms:2,mo:11,c1:'#e3c04a',c2:'#c9a227',d:'金黃色的竹子',de:'Golden yellow bamboo.'},
+ bdaruma:{n:'黑達摩',e:'Black Daruma',v:'udaruma',cost:4500,ap:6,tip:.08,ms:1,mo:12,c1:'#2c2a30',d:'相傳能驅走厄運，令生意興隆',de:'Said to drive away bad luck and bring good business.'},
  glantern:{n:'金燈籠',e:'Gold Lantern',v:'lantern',cost:5000,ap:8,tip:.05,ms:2,mo:14,c1:'#e3b34a',c2:'#7a1414',d:'金色燈籠，喜氣洋洋',de:'A festive golden lantern.'},
  maple:{n:'楓葉盆栽',e:'Maple Bonsai',v:'bonsai',cost:5500,ap:8,ms:2,mo:13,c1:'#c8402a',c2:'#5b3a1e',c3:'#f08a3c',d:'紅葉似火',de:'Leaves red as fire.'},
  wscreen:{n:'海浪屏風',e:'Wave Screen',v:'screen',cost:7000,ap:9,ms:2,mo:15,c1:'#cfe3ef',c2:'#e6f0f6',c3:'#24406e',d:'畫上海浪的屏風，可以轉向',de:'A screen painted with waves. Can be turned.'},
  gscreen:{n:'金屏風',e:'Gold Screen',v:'screen',cost:12000,ap:12,ms:3,mo:18,c1:'#e3b34a',c2:'#f0d27a',c3:'#3a2416',d:'金箔屏風，可以轉向',de:'A gold leaf screen. Can be turned.'},
- tropical:{n:'熱帶魚缸',e:'Tropical Tank',v:'aquarium',cost:14000,ap:14,ms:3,mo:22,c1:'#3fa3d8',c2:'#f2c14e',d:'色彩繽紛的熱帶魚，可以轉向',de:'Colourful tropical fish. Can be turned.'},
+ tropical:{n:'熱帶魚缸',e:'Tropical Tank',v:'aquarium',cost:14000,ap:14,ms:3,mo:22,c1:'#3fa3d8',c2:'#f2c14e',d:'佔兩格，熱帶魚在珊瑚間暢泳，可以轉向',de:'Takes two squares. Tropical fish among the corals. Can be turned.'},
  gcat:{n:'金招財貓',e:'Golden Lucky Cat',v:'cat',cost:15000,ap:6,tip:.25,ms:3,mo:20,c1:'#e8c25a',d:'金光閃閃，附近客人多付更多',de:'Shiny gold: nearby guests pay even more.'},
  snowlamp:{n:'雪見燈籠',e:'Snow Lantern',v:'stonelamp',cost:20000,ap:15,ms:3,mo:26,c1:'#c8c4bc',d:'淺色石材的雪見燈籠',de:'A pale stone snow-viewing lantern.'},
- goldkoi:{n:'金鯉池',e:'Golden Koi Pond',v:'koi',cost:45000,ap:25,ms:4,mo:32,c1:'#f2c14e',c2:'#ffffff',d:'金色錦鯉帶來財運',de:'Golden koi bring good fortune.'},
+ goldkoi:{n:'金鯉池',e:'Golden Koi Pond',v:'koi',cost:45000,ap:25,ms:4,mo:32,c1:'#f2c14e',c2:'#ffffff',d:'佔兩格，金色錦鯉在紅橋下暢游，帶來財運',de:'Takes two squares. Golden koi swim under a red bridge and bring good fortune.'},
  wnoren:{n:'暖簾',e:'Noren Curtain',v:'wnoren',wall:1,cost:1500,ap:3,ms:1,mo:5,c1:'#24406e',d:'掛在牆上的布簾',de:'A cloth curtain on the wall.'},
  wgclock:{n:'古董掛鐘',e:'Antique Clock',v:'wclock',wall:1,cost:2500,ap:4,ms:1,mo:8,c1:'#c9902a',d:'金色框的古董鐘',de:'An antique clock with a gold frame.'},
  wwave:{n:'浮世繪版畫',e:'Ukiyo-e Print',v:'wpaint',wall:1,cost:3000,ap:5,ms:1,mo:9,c1:'#f0e6cc',c2:'#24406e',c3:'#e07a3a',d:'藍色調的浮世繪',de:'A blue ukiyo-e print.'},
@@ -695,7 +695,7 @@ Object.assign(ITEM,{
  mchair:{n:'乳白餐椅',e:'Milky White Chair',v:'mchair',cost:140,seats:1,cat:'seat',cm:1,ms:0,d:'乳白色軟墊配木腳的靠背餐椅，坐起來舒服。要貼着餐枱（上下左右任何一邊）才有客人坐。',de:'A milky white cushioned chair with wooden legs. It seats a guest only when it touches a table on one of its four sides.'}});
 const isPT=k=>k==='ptable'||k==='etable',isMC=k=>k==='mchair'||k==='echair',isCh=k=>k==='wchair'||k==='nchair'||k==='pchair'||isMC(k),isTb=k=>k==='wtable'||k==='otable'||isPT(k);
 for(const k in ITEM)if(ITEM[k].seats&&!isCh(k))ITEM[k].old=1;// the former tables, stools, cushions and booths are retired
-const BASE_ITEMS=['dfridge','wtable','otable','wchair','nchair','mchair','ptable','echair','etable','pstool','stool','crate','lantern','toilet','sink','part','wclock','kcounter','freezer','prep','cabinet','ksink'];
+const BASE_ITEMS=['dfridge','wtable','otable','wchair','nchair','mchair','ptable','echair','etable','pstool','stool','lantern','toilet','sink','part','wclock','kcounter','freezer','prep','cabinet','ksink'];
 const FLOORS={concrete:{n:'殘舊木地板',cost:0,ap:0,ms:0},wood:{n:'木地板',cost:1500,ap:3,ms:0},tatami:{n:'榻榻米',cost:6000,ap:8,ms:1},stone:{n:'石板地',cost:15000,ap:14,ms:2},ebony:{n:'黑檀木',cost:40000,ap:26,ms:3},check:{n:'黑白格磚',cost:2300,ap:4,ms:0},terra:{n:'赤陶地磚',cost:3000,ap:5,ms:0},bamboo:{n:'竹地板',cost:4500,ap:7,ms:1},parquet:{n:'席紋拼木',cost:7500,ap:9,ms:1},terrazzo:{n:'水磨石',cost:9000,ap:10,ms:1},porcelain:{n:'青花瓷磚',cost:18000,ap:16,ms:2},slate:{n:'黑石板',cost:24000,ap:19,ms:2},marble:{n:'金線雲石',cost:33000,ap:23,ms:3}};
 const WALLS={shabby:{n:'殘舊灰牆',cost:0,ap:0,ms:0},wood:{n:'木牆',cost:1500,ap:3,ms:0},shoji:{n:'和紙格窗',cost:5000,ap:7,ms:1},indigo:{n:'藍染青海波',cost:12000,ap:12,ms:2},gold:{n:'金箔牆',cost:50000,ap:28,ms:3},plaster:{n:'白灰泥木柱',cost:2300,ap:4,ms:0},brick:{n:'紅磚牆',cost:3000,ap:5,ms:0},bamboo:{n:'竹牆',cost:6000,ap:8,ms:1},matcha:{n:'抹茶土牆',cost:7500,ap:9,ms:1},namako:{n:'海鼠壁',cost:14000,ap:13,ms:2},asanoha:{n:'麻葉紋組子',cost:18000,ap:15,ms:2},sakura:{n:'櫻花壁畫',cost:22000,ap:17,ms:2},urushi:{n:'黑漆金雲',cost:35000,ap:22,ms:3},pine:{n:'金地老松',cost:42000,ap:25,ms:3}};
 const RES=[
@@ -870,7 +870,7 @@ function migrateSup(){dropFz();S.sup=S.sup||{grocer:1};for(const k in S.dl)for(c
 const EN_TXT={
  shop:[['Roadside Stall','Just you: you cook and you serve.'],['Neighbourhood Shop','The builder throws in a wood floor and walls. You can hire waiters.'],['Sushi House','A proper sushi house with a sign.'],['Popular Spot','A big shop with room for fancy decor.'],['Grand Ryotei','The finest sushi house in town, with a gold-lacquer sign.']],
  dish:{tamago:'Tamago Nigiri',kappa:'Cucumber Roll',salmon:'Salmon Nigiri',maguro:'Tuna Nigiri',ebi:'Sweet Shrimp Nigiri',unagi:'Eel Nigiri',uni:'Sea Urchin Gunkan',otoro:'Otoro',dragon:'Dragon Roll',omakase:'Chef\'s Omakase',hamachi:'Kingfish Nigiri',avoroll:'Salmon Avocado Roll',ikura:'Salmon Roe Gunkan'},
- item:{pstool:['Broken Wooden Stool','1 seat with a battered plank table. Can be turned.'],stool:['Wooden Stools for Two','2 seats: two little wooden stools side by side. Can be turned.'],table:['Table for Two','2 seats, comfier for guests.'],booth:['Booth','4 seats, high satisfaction.'],crate:['Wooden Crate','A salvaged crate. Works as decor.'],lantern:['Red Lantern','Nearby seats + mood'],bonsai:['Bonsai','Nearby seats ++ mood'],bamboo:['Bamboo Pot','Calm bamboo'],cat:['Lucky Cat','Nearby guests pay 15% more'],screen:['Folding Screen','Can be turned'],aquarium:['Aquarium','Can be turned. Draws guests in.'],stonelamp:['Stone Lantern','A Japanese stone lamp'],koi:['Koi Pond','Koi swimming around']},
+ item:{pstool:['Broken Wooden Stool','1 seat with a battered plank table. Can be turned.'],stool:['Wooden Stools for Two','2 seats: two little wooden stools side by side. Can be turned.'],table:['Table for Two','2 seats, comfier for guests.'],booth:['Booth','4 seats, high satisfaction.'],lantern:['Red Lantern','Nearby seats + mood'],bonsai:['Bonsai','Nearby seats ++ mood'],bamboo:['Bamboo Pot','Calm bamboo'],cat:['Lucky Cat','Nearby guests pay 15% more'],screen:['Folding Screen','Can be turned'],aquarium:['Aquarium','Can be turned. Draws guests in.'],stonelamp:['Stone Lantern','A Japanese stone lamp'],koi:['Koi Pond','Koi swimming around']},
  floor:{concrete:'Worn Wood Floor',wood:'Wood Floor',tatami:'Tatami',stone:'Flagstone',ebony:'Ebony',check:'Checkered Tile',terra:'Terracotta Tile',bamboo:'Bamboo Floor',parquet:'Woven Parquet',terrazzo:'Terrazzo',porcelain:'Blue Porcelain Tile',slate:'Black Slate',marble:'Gold-lined Marble'},
  wall:{shabby:'Shabby Plaster',wood:'Wood Wall',shoji:'Shoji Lattice',indigo:'Indigo Waves',gold:'Gold Leaf',plaster:'White Plaster and Posts',brick:'Red Brick',bamboo:'Bamboo Wall',matcha:'Matcha Clay Wall',namako:'Namako Tile Wall',asanoha:'Hemp-leaf Lattice',sakura:'Cherry Blossom Mural',urushi:'Black Lacquer, Gold Clouds',pine:'Old Pine on Gold'},
  res:{d_kappa:['Cucumber Roll Recipe'],kit1:['Kitchen Expansion I','Chef counter limit +1'],kit2:['Kitchen Expansion II','Chef counter limit +1'],kit3:['Kitchen Expansion III','Chef counter limit +1'],rice:['Secret Sushi Rice','All sushi quality +5'],knife:['Master Knives','Sushi speed +20%'],ice:['Flash Freezing','Sushi speed +25%'],master:['Way of the Master','All sushi quality +12']},
@@ -1072,10 +1072,10 @@ const axisY=i=>BK(i.k)==='booth'?!(rot(i)%2):!!(rot(i)%2);
 // the sake station is long: two squares, running across the way it faces; its middle is where it is drawn
 // the two-chef counters: two squares, two chefs
 const isDuo=k=>k==='kcounter4'||k==='kcounter6'||k==='kcounter7';
-const isWide=k=>BK(k)==='dcounter'||k==='fridge4'||isDuo(k),midOf=i=>{const L=isWide(i.k)?cellsOf(i):[[i.x,i.y]];return{x:L.reduce((a,c)=>a+c[0],0)/L.length+.5,y:L.reduce((a,c)=>a+c[1],0)/L.length+.5}};
+const isWide=k=>BK(k)==='dcounter'||k==='fridge4'||k==='tropical'||k==='goldkoi'||isDuo(k),midOf=i=>{const L=isWide(i.k)?cellsOf(i):[[i.x,i.y]];return{x:L.reduce((a,c)=>a+c[0],0)/L.length+.5,y:L.reduce((a,c)=>a+c[1],0)/L.length+.5}};
 // one-off: stations placed while they took one square. Turn or slide them to fit; with no room they go to storage
 function ebonyMig(){const all=[S,...Object.values((S.chain&&S.chain.shops)||{})].flatMap(o=>o.items||[]).concat(S.store||[]).filter(i=>i.k==='kcounter5');if(!all.length)return;all.forEach(i=>i.k='kcounter3');S.money+=34000*all.length}
-function barFit(){ebonyMig();if(!S.mbar){S.mbar=1;wideFit(i=>BK(i.k)==='dcounter')}if(!S.mkc4){S.mkc4=1;wideFit(i=>i.k==='kcounter4')}if(!S.mfr4){S.mfr4=1;wideFit(i=>i.k==='fridge4')}}
+function barFit(){ebonyMig();if(!S.mbar){S.mbar=1;wideFit(i=>BK(i.k)==='dcounter')}if(!S.mkc4){S.mkc4=1;wideFit(i=>i.k==='kcounter4')}if(!S.mfr4){S.mfr4=1;wideFit(i=>i.k==='fridge4')}if(!S.mtk2){S.mtk2=1;wideFit(i=>i.k==='tropical'||i.k==='goldkoi')}}
 function wideFit(pick){for(const it of S.items.filter(pick)){S.items.splice(S.items.indexOf(it),1);const x=it.x,y=it.y,r0=rot(it);let ok=false;
   for(let k=0;k<4&&!ok;k++){const r=(r0+k)%4,o=r%2?[1,0]:[0,1];for(const s of [0,1])if(!ok&&canPlace(x-s*o[0],y-s*o[1],null,it.k,r)){it.x=x-s*o[0];it.y=y-s*o[1];it.r=r;S.items.push(it);ok=true}}
   if(!ok){const e={...it};delete e.x;delete e.y;delete e.id;(S.store=S.store||[]).push(e)}}}
@@ -1687,7 +1687,7 @@ function migWood(){if(S.mWood)return;S.mWood=1;let back=0,n=0;const old=k=>ITEM[
  if(S.store)S.store=S.store.filter(e=>{if(!old(e.k))return true;back+=ITEM[e.k].cost;n++;return false});
  if(n){S.money+=back;setTimeout(()=>toast('',T('換上新的枱椅','New tables and chairs'),T(`店裏舊的枱凳都已收走，退回 ¥${fmt(back)}。請到「建設」買木枱和木椅，把木椅放在木枱的上下左右，就湊成餐枱。`,`The old seating is gone and ¥${fmt(back)} was refunded. Buy wooden tables and chairs under Shop, and put a chair beside a table to make a dining set.`)),2500)}}
 // the stoves, the lacquer cabinet and the three plain fridges and freezers were taken out of the game: whoever owns one gets the price back (runs before anything looks the items up)
-function goneMig(){const GONE={stove:2500,stove2:9000,cabinet2:5000,fridge:1200,fridge2:4000,freezer2:3500},drop=a=>a&&a.filter(i=>{if(!GONE[i.k])return true;S.money+=GONE[i.k];return false});
+function goneMig(){const GONE={crate:50,stove:2500,stove2:9000,cabinet2:5000,fridge:1200,fridge2:4000,freezer2:3500},drop=a=>a&&a.filter(i=>{if(!GONE[i.k])return true;S.money+=GONE[i.k];return false});
  S.items=drop(S.items);S.store=drop(S.store);for(const o of Object.values((S.chain&&S.chain.shops)||{}))o.items=drop(o.items)}
 function migrate2(){goneMig();migWood();mdayMig();{const keep=s=>s.owner||s.mary||s.pi==null||!(staffPool()[s.pi]||{gone:1}).gone;S.staff=S.staff.filter(keep);S.cands=(S.cands||[]).filter(keep)}/* people from the retired pool leave */if(S.trash&&S.trash.length){const old=S.trash.slice(0,TRASH_MAX);S.trash=[];for(const t of old){if(!blockedT(Math.floor(t.x),Math.floor(t.y)))S.trash.push(t);else{const p=trashSpot(t.x,t.y);if(p)S.trash.push({...t,...p})}}}regMig();treeRefund();if(!S.m172){S.m172=1;S.trend=100}seatAnchor();seatFit();barFit();
  // v127: take the v126 origins out of the quotes again (a signed price only ever goes down)
@@ -1853,7 +1853,9 @@ const KCNA={kcounter:1,kcounter2:1,kcounter3:2,kcounter4:2,kcounter6:2,kcounter7
 // mood a piece gives to the seats next to it, on top of its decor value (which also counts for the whole shop)
 const nearMood=it=>{const d=ITEM[it.k];if(d.seats)return 0;if(d.fac==='toilet')return(it.uses||0)>looCap(it)?-3:0;
  const b=isKC(it.k)?KCNA[it.k]||1:(d.fac==='sink'||BK(it.k)==='part')&&!d.ap?1:0;return b*(1+.25*((it.l||1)-1))};
-const inAura=(it,x,y)=>{const e=effP(it);return Math.abs(e.x-x)<=1&&Math.abs(e.y-y)<=1};
+// the squares a piece works from: both of them for a two-square piece
+const auSq=o=>isWide(o.k)&&!isKC(o.k)?cellsOf(o).map(([x,y])=>({x,y})):[effP(o)];
+const inAura=(it,x,y)=>auSq(it).some(e=>Math.abs(e.x-x)<=1&&Math.abs(e.y-y)<=1);
 // everything the equipment around a counter adds to its chef
 const chefAura=(kc,st)=>{const o={cook:0,speed:0};if(kc){const [x,y]=st||standOf(kc);for(const i of S.items)if(AURA[i.k]&&!i.leak&&inAura(i,x,y)){const a=auraOf(i);for(const k in a)o[k]+=a[k]}}return o};
 const N1=v=>String(+v.toFixed(1)),sg=v=>(v>=0?'+':'')+N1(v);
@@ -1867,7 +1869,7 @@ const decoAp=()=>floorAp()+WALLS[S.wall].ap+SH().ap;
 const decorAp=i=>(ITEM[i.k].ap||0)*(1+.5*(i.l-1));
 // right-wall decor (y=0) counts as standing at the first dining row
 const effP=o=>ITEM[o.k].wall&&o.y===0?{x:o.x,y:2}:o;
-const near=it=>S.items.filter(o=>{if(o===it||ITEM[o.k].seats)return false;const e=effP(o);return cellsOf(it).some(([x,y])=>Math.abs(e.x-x)<=1&&Math.abs(e.y-y)<=1)});
+const near=it=>S.items.filter(o=>{if(o===it||ITEM[o.k].seats)return false;return cellsOf(it).some(([x,y])=>inAura(o,x,y))});
 const seatNear=it=>near(it).reduce((a,o)=>a+decorAp(o),0)+S.items.reduce((a,o)=>a+(o!==it&&!ITEM[o.k].wall&&cellsOf(it).some(([x,y])=>inAura(o,x,y))?nearMood(o):0),0);
 const seatAp=it=>seatNear(it)+decoAp()/6;
 const seatTip=it=>near(it).reduce((a,o)=>a+(ITEM[o.k].tip||0)*(1+.2*(o.l-1)),0);
@@ -2019,7 +2021,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/28 00:59';
+const GAMEV='v238',BUILD='12/28 01:06';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4480,17 +4482,19 @@ const GIFT=(()=>{const A=(n,a,b,c,d)=>[n,{1:a,3:b,5:c,7:d}],e=(n,...p)=>A(n,p,p,
  bonsai:e('bonsai',31,54),pine:A('bonsaip',[27,53],[32,52],[32,52],[30,52]),sakurab:e('bonsais',31,53),maple:A('bonsaim',[29,54],[31,54],[31,54],[32,54]),
  bamboo:A('bamboo',[31,56],[31,54],[31,56],[30,55]),gbamboo:A('gbamboo',[31,56],[31,56],[31,55],[30,56]),
  lantern:e('lampr',31,56),wlantern:e('lamp',31,56),glantern:A('lampg',[31,56],[31,55],[31,55],[31,56]),
- barrel:e('barrel',31,48),stonelamp:e('stonelamp',31,51),snowlamp:A('snowlamp',[30,53],[30,52],[31,51],[33,53]),koi:e('koi',33,20),goldkoi:e('goldkoi',33,20),
- screen:e('screen',17,49),wscreen:e('wscreen',17,48),gscreen:e('gscreen',15,47),aquarium:t('aqua'),tropical:t('tropical'),
- ufish:['fish',{1:[32,51],3:[32,50],5:[31,51],7:[32,51]}],udaruma:['daruma',{1:[31,46],3:[31,45],5:[32,46],7:[31,45]}],ushell:['shell',{1:[31,50],3:[30,49],5:[31,49],7:[30,50]}]}})();
+ barrel:e('barrel',31,48),stonelamp:e('stonelamp',31,51),snowlamp:A('snowlamp',[30,53],[30,52],[31,51],[33,53]),koi:e('koi',33,20),goldkoi:e('goldkoi',50,36),
+ screen:e('screen',17,49),wscreen:e('wscreen',17,48),gscreen:e('gscreen',15,47),aquarium:t('aqua'),tropical:e('tropical',39,68),
+ ufish:['fish',{1:[32,51],3:[32,50],5:[31,51],7:[32,51]}],udaruma:['daruma',{1:[31,46],3:[31,45],5:[32,46],7:[31,45]}],bdaruma:['darumab',{1:[31,46],3:[31,45],5:[32,46],7:[31,45]}],ushell:['shell',{1:[31,50],3:[30,49],5:[31,49],7:[30,50]}]}})();
 // koi: each one is a short chain of whole pixels that follows its own oval, so it bends as it turns. X,Y = middle of the pond
-function pondKoi(g,X,Y,gold,tm){const W=[1,2,3,3,3,2,2,1,1,3];for(let f=0;f<4;f++){const R=f%2?[18,7]:[10,4],dir=f%2?1:-1,a0=dir*tm*(f%2?.32:.45)+f*Math.PI/2*(f%2?1:1)+(f>1?.5:0),st=1.25/((R[0]+R[1]*1.4)/2),wob=Math.sin(tm*4+f)*.5,P0=[];
-  for(let s=0;s<W.length;s++){const a=a0-dir*s*st;P0.push([X+Math.cos(a)*R[0],Y+Math.sin(a)*R[1]+(s>6?wob:0),Math.atan2(Math.cos(a)*R[1]*dir,-Math.sin(a)*R[0]*dir)])}
-  g.fillStyle=gold?'#123a48':'#1b6fa6';for(const [x,y] of P0)g.fillRect(Math.round(x)-1,Math.round(y)+2,2,1);
+function pondKoi(g,X,Y,gold,tm,ax){const W=[1,2,3,3,3,2,2,1,1,3];for(let f=0;f<4;f++){const R=gold?f%2?[.64,.2]:[.4,.1]:f%2?[18,7]:[10,4],dir=f%2?1:-1,P0=[],
+  at=a=>{if(!gold)return[X+Math.cos(a)*R[0],Y+Math.sin(a)*R[1]];const u=Math.cos(a)*R[0],v=Math.sin(a)*R[1],p=ax?u:v,q=ax?v:u;return[X+(p-q)*32,Y+(p+q)*16]};
+  let a=dir*tm*(f%2?.32:.45)*(gold?.7:1)+f*Math.PI/2+(f>1?.5:0);const wob=Math.sin(tm*4+f)*.5;
+  for(let s=0;s<W.length;s++){const p=at(a),q=at(a+dir*.02),dx=q[0]-p[0],dy=q[1]-p[1];P0.push([p[0],p[1]+(s>6?wob:0),Math.atan2(dy,dx)]);a-=dir*.02*1.25/Math.max(.08,Math.hypot(dx,dy*1.2))}
+  g.fillStyle=gold?'#14566c':'#1b6fa6';for(const [x,y] of P0)g.fillRect(Math.round(x)-1,Math.round(y)+2,2,1);
   for(let s=W.length-1;s>=0;s--){const [x,y,h]=P0[s],w=W[s],up=Math.abs(Math.cos(h))>.62;const red=(s+f)%5<2&&s>0&&s<8;g.fillStyle=gold?(s===9?'#e09a20':red?'#fff0b0':'#ffc93a'):(s===9?'#f2e9e2':red?'#e8492a':'#ffffff');const x0=Math.round(x),y0=Math.round(y),m=w>>1;up?g.fillRect(x0-1,y0-m,2,w):g.fillRect(x0-m,y0-1,w,2)}}}
 // little fish that swim along the two glass sides of a tank, drawn in whole pixels. X,Y = the near bottom corner of the tank
 const FISH=[['...oo....','..oooo..r','.oOOooorr','oKOOooorr','.ooooo.rr','..rr....r'],['..oo...','.oooo.r','oKOOorr','.oooo.r','..oo...']],FCOL={g:['#f07a24','#ffb655','#c8401a'],y:['#ffd23a','#fff0a0','#e09a10'],b:['#2a5cf0','#7ea6ff','#1a3aa8'],w:['#f08028','#ffffff','#b84c12'],p:['#8a4ae0','#c79aff','#5a2aa0']};
-function tankFish(g,X,Y,uL,trop,tm,z0){const L=uL?[27,21]:[21,27],F=trop?[[0,'y',1,17,1.1,0],[1,'b',1,14,.9,2],[uL?0:1,'w',1,9,.7,4],[uL?1:0,'p',1,18,.8,1]]:[[uL?0:1,'g',0,16,.8,0],[uL?1:0,'g',1,12,.7,2.4],[uL?0:1,'g',1,8,.6,4]];
+function tankFish(g,X,Y,uL,trop,tm,z0){const n=trop?56:27,L=uL?[n,21]:[21,n],lo=uL?0:1,F=trop?[[lo,'w',0,17,.5,0],[lo,'y',1,20,.62,2],[lo,'b',1,12,.7,4],[1-lo,'p',1,17,.8,1],[lo,'p',1,15,.45,5.2],[1-lo,'y',1,12,.6,3]]:[[uL?0:1,'g',0,16,.8,0],[uL?1:0,'g',1,12,.7,2.4],[uL?0:1,'g',1,8,.6,4]];
  for(const [sd,c,m,h,sp,ph] of F){const M=FISH[m],w=M[0].length,len=L[sd],a=tm*sp+ph,room=len-w-5,t=3+Math.round((Math.sin(a)+1)/2*room),fwd=Math.cos(a)>0,right=sd?fwd:!fwd,z=z0+h+Math.round(Math.sin(a*1.7+ph)*1.5),C=FCOL[c],
    x0=sd?X+t:X-1-t-w,mid=t+(w>>1),y0=Y-(mid>>1)-z;
   for(let j=0;j<M.length;j++)for(let i=0;i<w;i++){const ch=M[j][right?w-1-i:i];if(ch==='.')continue;g.fillStyle=ch==='K'?'#140e10':ch==='O'?C[1]:ch==='r'?C[2]:C[0];g.fillRect(x0+i,y0+j,1,1)}}
@@ -4628,9 +4632,7 @@ function itemParts(g,it,tm){
  if(isTb(k)||isCh(k)){furnParts(g,it,add,b,c);return out}
  if(V.seats){seatParts(g,it,add);return out}
  const shadow=(rx=22,ry=10)=>ell(g,c.x,c.y,rx,ry,'rgba(0,0,0,.16)');
- if(k==='crate')add(b,()=>{shadow(16,8);box(g,x+.22,y+.22,.56,.56,0,18,'#b08850');const A=P(x+.22,y+.78),B=P(x+.78,y+.78);for(const z of [6,12])line(g,[[A.x,A.y-z],[B.x,B.y-z]],'rgba(60,35,10,.5)',1);line(g,[[A.x,A.y-2],[B.x,B.y-16]],'rgba(60,35,10,.5)',1.4);
-  const t=P(x+.5,y+.5);ell(g,t.x-4,t.y-19,3,1.5,'#7a9a4a');ell(g,t.x+3,t.y-20,2.5,1.3,'#e04545')});
- else if(k==='toilet'){const F=[[1,0],[0,1],[-1,0],[0,-1]][r],tx=x+.5-F[0]*.28,ty=y+.5-F[1]*.28,bq=P(x+.5+F[0]*.1,y+.5+F[1]*.1),dirty=(it.uses||0)>=looCap(it),tc=V.c1||'#f4f6f7';
+ if(k==='toilet'){const F=[[1,0],[0,1],[-1,0],[0,-1]][r],tx=x+.5-F[0]*.28,ty=y+.5-F[1]*.28,bq=P(x+.5+F[0]*.1,y+.5+F[1]*.1),dirty=(it.uses||0)>=looCap(it),tc=V.c1||'#f4f6f7';
   add(b,()=>{if(it.k==='toilet'){const K=SPR_DIR[r%4],c=P(x+.5-DV[r%4][0]*.13,y+.5-DV[r%4][1]*.13),s=spr('furn_toilet_'+K,FWC_ANC[K]);ell(g,c.x,c.y,14,6,'rgba(0,0,0,.16)');if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(c.x-s.cx*FWC_S),Math.round(c.y-s.by*FWC_S),Math.round(s.im.width*FWC_S),Math.round(s.im.height*FWC_S));g.restore()}}else{shadow(16,7);kitDraw(g,it)}});
   if(dirty)add(b+.5,()=>{const bx=c.x,by=c.y-58+Math.sin(tm*4)*2;ell(g,bx,by,13,13,'#fff',1.5);poly(g,[[bx-4,by+11],[bx+4,by+11],[bx,by+17]],'#fff');line(g,[[bx,by-9],[bx,by+3]],'#8a5a34',2.6);poly(g,[[bx-7,by+8],[bx+7,by+8],[bx+5,by+2],[bx-5,by+2]],'#d62828',1)})}
  else if(k==='sink'){add(b,()=>{if(it.k!=='sink'){kitDraw(g,it);return}
@@ -4657,9 +4659,9 @@ function itemParts(g,it,tm){
    else{if(A[2])draw(1,0,.5);if(A[3])draw(0,0,.5);if(A[0])draw(1,.5,1);if(A[1])draw(0,.5,1)}})}
  else if(k==='magstand')add(b,()=>{shadow(14,7);const x=c.x,y=c.y;rr(g,x-14,y-42,3,42,1,'#5a3a22',1);rr(g,x+11,y-42,3,42,1,'#5a3a22',1);rr(g,x-13,y-44,26,5,2,'#8a5a2b',1);
   for(const [yy,cs] of [[-38,['#e0457b','#3fa3d8','#ffd65a']],[-25,['#54c04a','#f26b2a','#8e5ad0']],[-12,['#3fa3d8','#e0457b','#f2f2f2']]]){cs.forEach((col,i)=>{rr(g,x-11+i*7.6,y+yy,6.6,9,1,col,.8);g.fillStyle='#fff';g.fillRect(x-9.6+i*7.6,y+yy+2,3.8,1.6)});rr(g,x-13,y+yy+8,26,3.4,1,'#a0703c',.9)}})
- else if(GIFT[it.k]||GIFT[k]){const K=SPR_DIR[r%4],[n,A]=GIFT[it.k]||GIFT[k],pw=k==='cat'&&K!==3?[0,0,1,2,2,1][Math.floor(tm*3.2)%6]:0,s0=spr('furn_'+n+'_'+K,A[K]),s1=pw?spr('furn_'+n+'_'+K+'_'+pw,A[K]):s0,s=s1.ok?s1:s0;/* the cats beckon with their paw */add(k==='koi'?b-.45:b,()=>{const X=Math.round(c.x),Y=Math.round(c.y),x0=X-A[K][0],y0=Y-A[K][1];
+ else if(GIFT[it.k]||GIFT[k]){const K=SPR_DIR[r%4],[n,A]=GIFT[it.k]||GIFT[k],pw=k==='cat'&&K!==3?[0,0,1,2,2,1][Math.floor(tm*3.2)%6]:0,s0=spr('furn_'+n+'_'+K,A[K]),s1=pw?spr('furn_'+n+'_'+K+'_'+pw,A[K]):s0,s=s1.ok?s1:s0;/* the cats beckon with their paw */add(k==='koi'?b-.45:b,()=>{const md=midOf(it),pc=isWide(it.k)?P(md.x-(k==='koi'?0:DV[r][0]*.13),md.y-(k==='koi'?0:DV[r][1]*.13)):c,X=Math.round(pc.x),Y=Math.round(pc.y),x0=X-A[K][0],y0=Y-A[K][1];
   if(k==='koi'){}
-  else if(k==='aquarium'){g.fillStyle='rgba(0,0,0,.16)';tilePath(g,x,y,.08);g.fill()}
+  else if(k==='aquarium'){g.fillStyle='rgba(0,0,0,.16)';for(const [a,q] of cellsOf(it)){tilePath(g,a,q,isWide(it.k)?0:.08);g.fill()}}
   else if(k==='screen'){const m=K===7||K===3?1:-1;g.strokeStyle='rgba(0,0,0,.16)';g.lineWidth=6;g.beginPath();g.moveTo(X-17,Y-8*m);g.lineTo(X+17,Y+8*m);g.stroke()}
   else shadow(...(k==='udaruma'||k==='stonelamp'?[17,8]:k==='lantern'?[12,6]:k==='bonsai'?[13,6]:[15,7]));
   // the shell's soft light, slowly breathing
@@ -4668,8 +4670,8 @@ function itemParts(g,it,tm){
   if(!s.ok)return;g.save();g.imageSmoothingEnabled=false;
   g.drawImage(s.im,x0,y0);
   g.restore();
-  if(k==='koi')pondKoi(g,X,Y,it.k==='goldkoi',tm);
-  if(k==='aquarium'){const uL=K===7||K===3;tankFish(g,x0+(uL?28:22),y0+72,uL,it.k==='tropical',tm,17)}
+  if(k==='koi'){pondKoi(g,X,Y,it.k==='goldkoi',tm,r%2);if(it.k==='goldkoi'){const br=spr('furn_goldbridge_'+K,A[K]);if(br.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(br.im,x0,y0);g.restore()}}}
+  if(k==='aquarium'){const uL=K===7||K===3,big=it.k==='tropical';tankFish(g,x0+(uL?big?57:28:22),y0+(big?87:72),uL,big,tm,17)}
   if(k==='ushell'&&r<2)glow(x0+(r?29:33),y0+36,13,.3+.14*w)})}
  return out;
 }
@@ -5025,7 +5027,7 @@ function draw(){
 
  const sel2=moving||sel;
  // the 3x3 area that the piece in hand (or the selected one) works on
- const auIt=auraItem();if(auIt&&!ITEM[auIt.k].seats){const e=effP(auIt),x0=Math.max(0,e.x-1),y0=Math.max(0,e.y-1),x1=Math.min(COLS(),e.x+2),y1=Math.min(ROWS(),e.y+2),a=P(x0,y0),b2=P(x1,y0),c2=P(x1,y1),d2=P(x0,y1);
+ const auIt=auraItem();if(auIt&&!ITEM[auIt.k].seats){const Q=auSq(auIt),e=Q[0],e2=Q[Q.length-1],x0=Math.max(0,e.x-1),y0=Math.max(0,e.y-1),x1=Math.min(COLS(),e2.x+2),y1=Math.min(ROWS(),e2.y+2),a=P(x0,y0),b2=P(x1,y0),c2=P(x1,y1),d2=P(x0,y1);
   poly(g,[[a.x,a.y],[b2.x,b2.y],[c2.x,c2.y],[d2.x,d2.y]],'rgba(255,214,90,.26)');g.setLineDash([5,4]);g.strokeStyle='#e0a020';g.lineWidth=2;g.stroke();g.setLineDash([])}
  // food scraps on the floor: dropped sashimi, shiso leaf, chopsticks, rice, lemon slice
  if(S.trash)for(const t0 of S.trash){const q=P(t0.x,t0.y);trashPx(g,Math.round(q.x),Math.round(q.y),t0.k%4)}
@@ -5265,7 +5267,7 @@ function firstSpot(){for(const r of [1,0,2,3])for(let y=0;y<ROWS();y++)for(let x
 function ghostCheck(){placeMsg='';if(ghost&&!canPlace(ghost.x,ghost.y,moving))whyNot(ghost.x,ghost.y,moving);else render()}
 function whyNot(x,y,mv){const key=(mv&&mv.k)||placing,D=DOOR();placeMsg='';if(!key||ITEM[key].wall||!inRoom(x,y))return;const cs=isWide(key)?cellsOf({k:key,x,y,r:isKC(key)||!mv?placeRot:rot(mv)}):[[x,y]],it=cs.map(([a,b])=>itemAt(a,b)).find(o=>o&&o!==mv);
  if(it&&it!==mv)placeMsg=T('這個格子已經有傢俬。','There is already furniture on this square.');
- else if(cs.some(([a,b])=>!inRoom(a,b)))placeMsg=T('這張枱佔兩格，這裏放不下。請按「轉向」或另選格子。','This counter takes two squares and does not fit here. Tap "Turn" or pick another square.');
+ else if(cs.some(([a,b])=>!inRoom(a,b)))placeMsg=T('這件傢俬佔兩格，這裏放不下。請按「轉向」或另選格子。','This piece takes two squares and does not fit here. Tap "Turn" or pick another square.');
  else if(cs.some(([a,b])=>a===D.x&&b===D.y))placeMsg=T('這裏是門口，要留空讓客人出入。','This is the door. Keep it clear so guests can come in.');
  else{const s=seals(x,y,key,mv),o=s.filter(i=>S.items.includes(i)&&i!==mv);if(!s.length)return;
   const ch=o.find(i=>isKC(i.k)&&standsOf(i).some(([a,b])=>a===x&&b===y));
