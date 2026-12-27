@@ -2014,7 +2014,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/26 17:37';
+const GAMEV='v238',BUILD='12/27 10:20';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3141,6 +3141,42 @@ function ivDuoPaint(){const pg=document.querySelector('.ivpg');if(!pg)return;con
  if(!ok)setTimeout(()=>{if(document.querySelector('.ivpg'))ivDuoPaint()},400)}
 // the place behind the people of a comic is the player's own shop: a corner built with the wall and the floor in use, and one of each piece of kitchen furniture and wall decoration bought, along the two back walls.
 // It is drawn once at the game's own size (one pixel = one pixel of a person) and kept
+// a corner of a room (two walls, floor, furniture) painted at the game's own size; S is already the borrowed state of that room
+function roomDraw(g,c,x0,y0,N,fl,set,wallFx){withOrigin(0,0,()=>{g.setTransform(1,0,0,1,-x0,-y0);
+   for(const up of wallFx?[268,201,134,67,0]:[134,67,0])withOrigin(0,-up,()=>{for(const sd of['L','R'])wallSpace(g,sd,len=>{const k=sd==='L'?1:0;wallPaint(g,S.wall,len,k);if(wallFx){g.save();g.beginPath();g.rect(0,0,len,9);g.clip();g.translate(0,-14);wallPaint(g,S.wall,len,k);g.restore()}})});// the wall is carried on upwards (each copy hides the skirting of the one above), so a tall panel never shows the outside
+   if(wallFx)wallFx(g);
+   for(let y=0;y<N;y++)for(let x=0;x<N;x++)floorTile(g,x,y,fl);
+   const im=g.getImageData(0,0,c.width,c.height),a=im.data;for(let i=0;i<a.length;i+=4){a[i+3]=a[i+3]>110?255:0;for(let k=0;k<3;k++)a[i+k]=Math.min(255,Math.round(a[i+k]/14)*14)}g.putImageData(im,0,0);
+   const parts=[];for(const it of set)parts.push(...itemParts(g,it,0));parts.sort((p,q)=>p.d-q.d).forEach(p=>p.f())})}
+// the places of the opening story: the old shop the game starts in, the same shop in the parents' good days, and the mother's room. Every one has a window in the right-hand wall
+const STW=[40,32,46,40];// the window: start along the wall, height from the top of the wall, width, height
+const STROOM={shop:{f:'concrete',w:'shabby',it:[['kcounter',0,1,1],['otable',3,2,0],['wchair',3,3,3]]},
+ happy:{f:'wood',w:'wood',it:[['kcounter',0,1,1],['kcounter',0,2,1],['wnoren',0,1,0],['wclock',3,0,1],['otable',3,2,0],['wchair',3,3,3]]},
+ bed:{f:'tatami',w:'wood',it:[['wclock',0,2,0],['bonsai',0,3,0]]}};
+const stPic={};
+function stRoom(k,sky){const id=k+sky,now=performance.now(),old=stPic[id];if(old&&(old.n>8||now-old.at<350))return old;// pictures may still be loading, so it is drawn a few more times at first
+ const D=STROOM[k],N=9,x0=-N*HW-8,y0=-WALL*3,c=document.createElement('canvas');c.width=N*HW*2+16;c.height=WALL*3+N*HH*2+8;const g=c.getContext('2d'),S0=S;
+ try{const set=D.it.map((a,i)=>({id:-1-i,k:a[0],x:a[1],y:a[2],r:a[3],l:1,dirty:0,leak:0,uses:0}));S={...S0,items:set,cells:{},floor:D.f,wall:D.w,gC:0,gD:0};S.gC=N-COLS();S.gD=N-ROWS();
+  roomDraw(g,c,x0,y0,N,D.f,set,g=>wallSpace(g,'R',()=>{const [u,v,w,h]=STW,R=(a,b,p,q,col)=>{g.fillStyle=col;g.fillRect(a,b,p,q)},P2={night:['#141c3a','#1d2850','#2a386a'],grey:['#7f94b0','#9db0c8','#b9c8da'],dawn:['#f6b765','#ffd98a','#fff0bd'],day:['#7cc4ea','#a5daf4','#d3f0fb']}[sky];
+   R(u-5,v-5,w+10,h+10,'#1f1512');R(u-4,v-4,w+8,h+8,'#6e4a30');R(u-4,v-4,w+8,2,'#99683f');R(u,v,w,h,'#1f1512');R(u+1,v+1,w-2,h-2,P2[0]);R(u+1,v+h*.35,w-2,h*.65-1,P2[1]);R(u+1,v+h*.65,w-2,h*.35-1,P2[2]);
+   if(sky==='night'){R(u+30,v+5,6,6,'#f3ecc8');R(u+29,v+6,8,4,'#f3ecc8')}
+   const far=sky==='night'?'#0d1228':sky==='grey'?'#6b7c96':sky==='dawn'?'#c98348':'#6fae6a';for(let i=0;i<6;i++)R(u+1+i*7.4,v+h-9-(i*5%7),7.4,8+(i*5%7),far);
+   R(u+w/2-1,v,2,h,'#6e4a30');R(u,v+h/2-1,w,2,'#6e4a30');R(u-8,v+h+4,w+16,5,'#1f1512');R(u-7,v+h+4,w+14,3,'#8a5c38')}))
+ }finally{S=S0}
+ c.at=now;c.n=old?old.n+1:0;c.x0=x0;c.y0=y0;return stPic[id]=c}
+// put that room behind a panel: the square (tx,ty) lands on the point (fx,fy), q times enlarged. Gives back a function that turns a spot of the window (0-1, 0-1) into panel points
+function stBack(g,w,h,k,sky,fx,fy,q,tx,ty){const c=stRoom(k,sky),px=(tx-ty)*HW,py=(tx+ty)*HH;fx=Math.round(fx);fy=Math.round(fy);g.fillStyle='#1a120c';g.fillRect(0,0,w,h);g.imageSmoothingEnabled=false;g.drawImage(c,fx+(c.x0-px)*q,fy+(c.y0-py)*q,c.width*q,c.height*q);
+ return(a,b)=>{const u=STW[0]+STW[2]*a,v=STW[1]+STW[3]*b;return[fx+(u-px)*q,fy+(u*.5-WALL+v-py)*q]}}
+// the road of the accident: the game's own street, with houses, pavement, trees and lane marks. The middle of the road (its square 1.5, 0) is where the father stands
+let stRoadC=null;
+function stRoad(){if(stRoadC)return stRoadC;const X0=-8,X1=11,Y0=-12,Y1=12,x0=-420,y0=-420,c=document.createElement('canvas');c.width=900;c.height=900;const g0=c.getContext('2d'),L0=LG;LG=null;
+ try{withOrigin(0,0,()=>{g0.setTransform(1,0,0,1,-x0,-y0);const g=hardCtx(g0);
+  for(let y=Y0;y<Y1;y++)for(let x=X0;x<X1;x++){const n=hash(x,y);tilePath(g,x,y);if(x>=0&&x<3){g.fillStyle=`hsl(220,6%,${27+n*3}%)`;g.fill()}else{g.fillStyle=`hsl(35,8%,${66+Math.floor(n*3)*2}%)`;g.fill();g.strokeStyle='rgba(0,0,0,.14)';g.lineWidth=1;g.stroke()}}
+  for(let y=Y0;y<Y1;y++){const p=P(1.5,y+.2),q=P(1.5,y+.7);line(g,[[p.x,p.y],[q.x,q.y]],'#e9e3c8',2)}
+  for(const x of[0,3]){const p=P(x,Y0),q=P(x,Y1);line(g,[[p.x,p.y],[q.x,q.y]],'#c9c3b5',3)}
+  for(const b of[[-7,-12,-1.6,-6.2,240,'#8c9bab','#71808f','#59636e'],[-7,-6,-1.6,-1.2,150,'#b98f6a','#9a7454','#6e5848'],[-7,-1,-1.6,4,190,'#a9b59a','#8b977c','#6b745f'],[-7,4.2,-1.6,10,130,'#c8a27a','#a78560','#7a6650']])bldg(g,b[0],b[1],b[2],b[3],b[4],b[5],b[6],b[7],'#ffd98a');
+  for(const t of[[-.7,-3.3],[-.7,3.2]])tree(g,g0,t[0],t[1])})}finally{LG=L0}
+ c.x0=x0;c.y0=y0;return stRoadC=c}
 let ivSet=null;
 function ivShop(){
  const cnt={};for(let y=0;y<ROWS();y++)for(let x=0;x<COLS();x++){const f=floorAt(x,y);cnt[f]=(cnt[f]||0)+1}
@@ -3151,11 +3187,7 @@ function ivShop(){
   const set=[],used=new Set();S={...S0,items:set,cells:{},floor:fl,gC:0,gD:0};S.gC=N-COLS();S.gD=N-ROWS();
   const lay=(it,side,from)=>{for(let p=from;p<N;p++){const o={...it,id:-1-set.length,x:side?0:p,y:side?p:0,r:side?0:1,dirty:0,leak:0,uses:0},cs=ITEM[it.k].wall?[[o.x,o.y]]:cellsOf(o);if(cs.some(q=>(side?q[0]:q[1])!==0||used.has(q+'')))continue;cs.forEach(q=>used.add(q+''));set.push(o);return}};
   own.filter(i=>!ITEM[i.k].wall).sort((a,b)=>(ITEM[b.k].cost||0)-(ITEM[a.k].cost||0)).slice(0,8).forEach((i,n)=>lay(i,n%2,1));own.filter(i=>ITEM[i.k].wall).slice(0,6).forEach((i,n)=>lay(i,n%2,1));
-  withOrigin(0,0,()=>{g.setTransform(1,0,0,1,-x0,-y0);
-   for(const up of[134,67,0])withOrigin(0,-up,()=>{wallSpace(g,'L',len=>wallPaint(g,S.wall,len,1));wallSpace(g,'R',len=>wallPaint(g,S.wall,len,0))});// the wall is carried on upwards (each copy hides the skirting of the one above), so a tall panel never shows the outside
-   for(let y=0;y<N;y++)for(let x=0;x<N;x++)floorTile(g,x,y,fl);
-   const im=g.getImageData(0,0,c.width,c.height),a=im.data;for(let i=0;i<a.length;i+=4){a[i+3]=a[i+3]>110?255:0;for(let k=0;k<3;k++)a[i+k]=Math.min(255,Math.round(a[i+k]/14)*14)}g.putImageData(im,0,0);
-   const parts=[];for(const it of set)parts.push(...itemParts(g,it,0));parts.sort((p,q)=>p.d-q.d).forEach(p=>p.f())})
+  roomDraw(g,c,x0,y0,N,fl,set)
  }finally{S=S0}
  c.key=key;c.at=now;c.n=ivSet&&ivSet.key===key?ivSet.n+1:0;c.x0=x0;c.y0=y0;return ivSet=c}
 // put the square (tx,ty) of that corner at the point (fx,fy) of the panel, enlarged q times like the people in it
@@ -6082,25 +6114,25 @@ function storyScene(btns){if(document.getElementById('cs'))return;csStyle();
  const O=T('店主','Owner'),BT=[
   {pg:0,k:'dark',x:T('夜深了，街角的小店靜得只剩下雨聲。','Late at night, the little shop on the corner is so quiet that all I can hear is the rain.')},
   {pg:0,k:'lone',x:T('店裏只剩下我一個人。','I am the only one left in the shop.')},
-  {pg:0,k:'mem',x:T('爸爸媽媽為街角這間壽司小店簽下新租約時，笑着說要再做很多很多年。','When my parents signed a new lease on this little sushi shop on the corner, they laughed and said they would run it for many, many more years.')},
-  {pg:1,k:'car',x:T('可是那天傍晚，爸爸在回家的路上，被一輛貨車撞倒了。','But that evening, on his way home, my father was hit by a truck.')},
-  {pg:2,k:'sick',x:T('媽媽傷心欲絕，身體一天比一天虛弱，終日臥病在床。','My mother was heartbroken. She grew weaker every day, and could no longer leave her bed.')},
-  {pg:2,k:'sleep',x:T('在一個靜靜的夜裏，她在睡夢中離開了。','Then one quiet night, she slipped away in her sleep.')},
-  {pg:3,k:'sad',x:T('短短半年，我便失去了他們兩個。','In only six months, I had lost them both.')},
-  {pg:3,k:'paper',x:T('留給我的，只有這間殘舊的小店，和一份還未到期的租約。','All they left me is this shabby little shop and a lease that still has time to run.')},
-  {pg:4,k:'coin',x:T('還有 ¥800 積蓄。','And ¥800 in savings.')},
-  {pg:4,k:'dawn',x:T('可是第二天清晨，陽光還是照進了小店。','But the next morning, the sun still came through the shop window.')},
-  {pg:5,k:'vow',w:1,x:T('他們未做完的，就由我做下去。總有一天，我要把它變成全城最好的壽司店！','What they could not finish, I will carry on. One day it will be the best sushi shop in town!')},
-  {pg:5,k:'ask',w:1,x:T('可是……究竟應該從哪裏開始呢？','But... where do I even start?')},
-  {pg:6,k:'meet',x:T('就在這時，一位老師傅笑着推門走了進來，向我揮手。','Just then, an old master pushed the door open with a smile and waved at me.')},
-  {pg:6,k:'om',w:1,nm:T('老師傅','Old Master'),x:T('年輕人，你一個人站在這裏發呆，是遇上難題了嗎？','Young man, you are standing here all alone, lost in thought. Is something troubling you?')},
-  {pg:6,k:'rep',w:1,x:T('老師傅……我想把這間店繼續開下去，可是我什麼都不懂。','Master... I want to keep this shop going, but I do not know anything at all.')},
-  {pg:7,k:'om',w:1,nm:T('老師傅','Old Master'),x:T('我看見了你的熱情與抱負。我有五十多年的經驗，你的故事也深深打動了我。','I can see your passion and your ambition. I have more than fifty years of experience, and your story has moved me deeply.')},
-  {pg:7,k:'omg',w:1,nm:T('老師傅','Old Master'),x:T('我願意用餘下的人生指引你，把壽司的精神傳承給你，助你建立屬於你的壽司帝國。','I will spend the rest of my life guiding you and passing the spirit of sushi on to you, to help you build your own sushi empire.')}];
+  {pg:1,k:'mem',x:T('爸爸媽媽為街角這間壽司小店簽下新租約時，笑着說要再做很多很多年。','When my parents signed a new lease on this little sushi shop on the corner, they laughed and said they would run it for many, many more years.')},
+  {pg:2,k:'car',x:T('可是那天傍晚，爸爸在回家的路上，被一輛貨車撞倒了。','But that evening, on his way home, my father was hit by a truck.')},
+  {pg:3,k:'sick',x:T('媽媽傷心欲絕，身體一天比一天虛弱，終日臥病在床。','My mother was heartbroken. She grew weaker every day, and could no longer leave her bed.')},
+  {pg:3,k:'sleep',x:T('在一個靜靜的夜裏，她在睡夢中離開了。','Then one quiet night, she slipped away in her sleep.')},
+  {pg:4,k:'sad',x:T('短短半年，我便失去了他們兩個。','In only six months, I had lost them both.')},
+  {pg:4,k:'paper',x:T('留給我的，只有這間殘舊的小店，和一份還未到期的租約。','All they left me is this shabby little shop and a lease that still has time to run.')},
+  {pg:5,k:'coin',x:T('還有 ¥800 積蓄。','And ¥800 in savings.')},
+  {pg:5,k:'dawn',x:T('可是第二天清晨，陽光還是照進了小店。','But the next morning, the sun still came through the shop window.')},
+  {pg:6,k:'vow',w:1,x:T('他們未做完的，就由我做下去。總有一天，我要把它變成全城最好的壽司店！','What they could not finish, I will carry on. One day it will be the best sushi shop in town!')},
+  {pg:6,k:'ask',w:1,x:T('可是……究竟應該從哪裏開始呢？','But... where do I even start?')},
+  {pg:7,k:'meet',x:T('就在這時，一位老師傅笑着推門走了進來，向我揮手。','Just then, an old master pushed the door open with a smile and waved at me.')},
+  {pg:7,k:'om',w:1,nm:T('老師傅','Old Master'),x:T('年輕人，你一個人站在這裏發呆，是遇上難題了嗎？','Young man, you are standing here all alone, lost in thought. Is something troubling you?')},
+  {pg:8,k:'rep',w:1,x:T('老師傅……我想把這間店繼續開下去，可是我什麼都不懂。','Master... I want to keep this shop going, but I do not know anything at all.')},
+  {pg:8,k:'om',w:1,nm:T('老師傅','Old Master'),x:T('我看見了你的熱情與抱負。我有五十多年的經驗，你的故事也深深打動了我。','I can see your passion and your ambition. I have more than fifty years of experience, and your story has moved me deeply.')},
+  {pg:9,k:'omg',w:1,nm:T('老師傅','Old Master'),x:T('我願意用餘下的人生指引你，把壽司的精神傳承給你，助你建立屬於你的壽司帝國。','I will spend the rest of my life guiding you and passing the spirit of sushi on to you, to help you build your own sushi empire.')}];
  const root=document.createElement('div');root.id='cs';root.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#0c0702;opacity:0;transition:opacity .6s;color:#111';
  root.innerHTML='<div class="cs-win"><div class="pgs" style="flex:1;position:relative;min-height:0;margin:10px 10px 0"></div><div class="csb" style="display:flex;flex-direction:column;gap:8px;padding:10px 12px 16px;min-height:44px"><div class="csh" style="text-align:center;font-size:12px;font-weight:700;color:#6b5a3e">'+T('輕觸畫面，顯示下一格','Tap for the next panel')+'</div></div></div>';
  document.body.appendChild(root);setTimeout(()=>root.style.opacity=1,30);
- const pgs=root.querySelector('.pgs'),$b=root.querySelector('.csb'),G=['1.3fr 1fr 1fr','1fr','1.2fr 1fr','1fr 1fr','1fr 1fr','1.2fr 1fr','1.3fr 1fr 1fr','1fr 1fr'],PG=[];
+ const pgs=root.querySelector('.pgs'),$b=root.querySelector('.csb'),G=['1fr 1fr','1fr','1fr','1.1fr 1fr','1fr 1fr','1fr 1fr','1.1fr 1fr','1.1fr 1fr','1fr 1fr','1fr'],PG=[];
  for(let p=0;p<G.length;p++){const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;display:'+(p?'none':'grid')+';gap:8px;grid-template-columns:1fr;grid-template-rows:'+G[p];pgs.appendChild(d);PG.push(d)}
  for(const b of BT){const e=document.createElement('div');e.className='cs-pn';e.innerHTML='<canvas></canvas>'+(b.w?'<div class="cs-bub"></div><div class="cs-nm">'+(b.nm||O)+'</div>':'<div class="cs-cap"></div>');PG[b.pg].appendChild(e);b.el=e;b.cv=e.querySelector('canvas');b.bb=e.querySelector('.cs-bub,.cs-cap')}
  let T0=Date.now(),bi=-1,lt=0,done=0,alive=1,pgNow=0,wallC=null,wallW=0;window.csHold=1;
@@ -6110,10 +6142,18 @@ function storyScene(btns){if(document.getElementById('cs'))return;csStyle();
  root.onclick=()=>{if(!done)next()};setTimeout(next,700);
  const dr=(g,s,x,y)=>{if(s&&s.ok){g.save();g.translate(Math.round(x),Math.round(y));g.drawImage(s.im,-s.cx,-s.by);g.restore()}};
  const rays=(g,cw,ch,c1,c2)=>{g.fillStyle=c1;g.fillRect(0,0,cw,ch);g.fillStyle=c2;const cx=cw/2,cy=ch*.55,R=Math.hypot(cw,ch);for(let i=0;i<22;i++){const a=i/22*Math.PI*2,b=a+Math.PI/22;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);g.lineTo(cx+Math.cos(b)*R,cy+Math.sin(b)*R);g.closePath();g.fill()}};
- const shop=(g,cw,ch)=>{const sc=Math.max(2,Math.min(Math.floor(cw/215),Math.floor(ch/100))),lw=Math.ceil(cw/sc),lh=ch/sc;g.setTransform(sc,0,0,sc,0,0);g.imageSmoothingEnabled=false;g.fillStyle='#120c08';g.fillRect(0,0,lw,lh);const fy=Math.round(Math.min(lh*.62,WALL+lh*.1));
-  if(!wallC||wallW!==lw){wallC=document.createElement('canvas');wallC.width=lw;wallC.height=WALL;wallPaint(wallC.getContext('2d'),'shabby',lw,0);wallW=lw}
-  g.drawImage(wallC,0,fy-WALL);for(let y=fy,i=0;y<lh;y+=8,i++){let x=-((i*37)%29);while(x<lw){const w=26+((x*7+i*13)%22),h=(x*31+i*17)%5;g.fillStyle=['#7a5632','#6b4a2a','#835d37','#5f4126','#74502d'][h];g.fillRect(x,y,w,7);g.fillStyle='#3d2817';g.fillRect(x,y,w,1);g.fillRect(x+w-1,y,1,7);x+=w}}
-  g.fillStyle='#3a2a1c';g.fillRect(0,fy,lw,2);const lx=lw*.5,ly=fy+(lh-fy)*.62;dr(g,spr('leo_idle_7_'+(Math.floor(Date.now()/140)%8),LIDL[7]),lx,ly);g.setTransform(1,0,0,1,0,0);return{x:lx*sc,y:ly*sc,sc}};
+ // one light for every hour of the story, laid over the room and coming in through its window
+ const LIT={night:['rgba(8,12,44,.60)','150,180,255',.16],grey:['rgba(52,68,104,.34)','200,220,255',.16],dawn:['rgba(120,60,10,.10)','255,206,120',.34],day:['rgba(0,0,0,0)','255,240,200',.16]};
+ const light=(g,cw,ch,sky,W,now,q)=>{const L=LIT[sky];g.fillStyle=L[0];g.fillRect(0,0,cw,ch);
+  const pg=(pts,c)=>{g.fillStyle=c;g.beginPath();pts.forEach((p,i)=>g[i?'lineTo':'moveTo'](p[0],p[1]));g.closePath();g.fill()},c=[W(0,0),W(1,0),W(1,1),W(0,1)];
+  g.save();g.globalCompositeOperation='lighter';pg(c,'rgba('+L[1]+','+L[2]*.9+')');const d=[-70*q,95*q];pg([c[0],c[1],[c[2][0]+d[0],c[2][1]+d[1]],[c[3][0]+d[0],c[3][1]+d[1]]],'rgba('+L[1]+','+L[2]*.6+')');g.restore();
+  // dust turning in the light of the morning, rain behind the glass at night
+  if(sky==='dawn'||sky==='day')for(let k=0;k<9;k++){const t=(now*.07+k*.117)%1,a=W((k*.37)%1,.4);g.fillStyle='rgba(255,246,214,'+(.75*Math.sin(t*3.14))+')';g.fillRect(Math.round(a[0]+d[0]*t),Math.round(a[1]+d[1]*t),q,q)}
+  if(sky==='night'){g.save();g.beginPath();c.forEach((p,i)=>g[i?'lineTo':'moveTo'](p[0],p[1]));g.clip();g.fillStyle='rgba(190,215,250,.75)';for(let k=0;k<22;k++){const a=(k*.381)%1,b=(now*1.5+k*.217)%1.2-.1,p=W(a,b);g.fillRect(Math.round(p[0]),Math.round(p[1]),Math.max(1,q-1),4*q)}g.restore()}};
+ // the whole owner standing in his shop
+ const shop=(g,cw,ch,sky,now,tp)=>{const sc=Math.max(1,Math.min(Math.floor(cw/100),Math.floor((ch-tp)/69))),x=Math.round(cw*.46),y=Math.round(ch-6*sc),W=stBack(g,cw,ch,'shop',sky,x,y,sc,1.55,1.55);light(g,cw,ch,sky,W,now,sc);g.setTransform(sc,0,0,sc,0,0);ell(g,x/sc,y/sc,11,4.5,'rgba(0,0,0,.28)');dr(g,spr('leo_idle_7_'+(Math.floor(Date.now()/140)%8),LIDL[7]),x/sc,y/sc);g.setTransform(1,0,0,1,0,0);return{x,y,sc,W}};
+ // the room behind a face: drawn a little smaller than the person, so more of the place shows
+ const face=(g,cw,ch,k,sky,s,side,now)=>{const q=Math.max(2,Math.round(s*.6)),W=stBack(g,cw,ch,k,sky,cw/2,ch+22*q,q,side?1.9:.9,side?.9:2.1);light(g,cw,ch,sky,W,now,q)};
  const drs=(g,s,x,y,k)=>{if(s&&s.ok){g.save();g.translate(Math.round(x),Math.round(y));g.scale(k,k);g.drawImage(s.im,-s.cx,-s.by);g.restore()}};
  // memory look: pale dreamy light, drifting specks, soft dark edges, and one gentle bloom when the panel first appears
  const memBg=(g,cw,ch,e,tint)=>{const gr=g.createRadialGradient(cw/2,ch*.5,ch*.1,cw/2,ch*.5,Math.max(cw,ch)*.75);gr.addColorStop(0,'#fdfbf4');gr.addColorStop(1,tint||'#aebbd0');g.fillStyle=gr;g.fillRect(0,0,cw,ch);for(let k=0;k<14;k++){const q=(e*.12+k*.137)%1;g.fillStyle='rgba(255,255,255,'+(.7*Math.sin(q*3.14))+')';g.fillRect(Math.round((k*71%100)/100*cw),Math.round(ch*(1-q)),3,3)}};
@@ -6123,36 +6163,26 @@ function storyScene(btns){if(document.getElementById('cs'))return;csStyle();
  // a parent drawn as a simple warm silhouette
  const parent=(g,x,by,s,hat,bun)=>{const c='#6a4326';g.fillStyle=c;g.fillRect(Math.round(x-5*s),Math.round(by-16*s),Math.round(4*s),Math.round(16*s));g.fillRect(Math.round(x+1*s),Math.round(by-16*s),Math.round(4*s),Math.round(16*s));g.beginPath();g.moveTo(x-8*s,by-14*s);g.lineTo(x-6*s,by-27*s);g.lineTo(x+6*s,by-27*s);g.lineTo(x+8*s,by-14*s);g.closePath();g.fill();g.fillRect(Math.round(x-3*s),Math.round(by-30*s),Math.round(6*s),Math.round(4*s));g.beginPath();g.arc(x,by-35*s,6*s,0,7);g.fill();if(hat){g.fillStyle='#fff';g.fillRect(Math.round(x-6*s),Math.round(by-42*s),Math.round(12*s),Math.round(6*s));g.fillRect(Math.round(x-4*s),Math.round(by-46*s),Math.round(8*s),Math.round(5*s));g.strokeStyle=c;g.lineWidth=2;g.strokeRect(Math.round(x-6*s),Math.round(by-42*s),Math.round(12*s),Math.round(6*s))}else{g.beginPath();g.arc(x,by-43*s,3.5*s,0,7);g.fill()}}
  function frame(){if(!alive)return;const now=(Date.now()-T0)/1000;
-  BT.forEach((b,i)=>{if(i>bi||b.pg!==pgNow)return;const cur=i===bi,n=cur?Math.min(b.x.length,Math.floor((Date.now()-lt)/38)):b.x.length,txt=b.x.slice(0,n);if(b.bb.textContent!==txt)b.bb.textContent=txt;
+  BT.forEach((b,i)=>{if(i>bi||b.pg!==pgNow)return;const cur=i===bi,n=cur?Math.min(b.x.length,Math.floor((Date.now()-lt)/38)):b.x.length,txt=b.x.slice(0,n);if(b.hw!==b.cv.clientWidth){b.hw=b.cv.clientWidth;b.bb.textContent=b.x;b.tp=b.bb.offsetTop+b.bb.offsetHeight+6}if(b.bb.textContent!==txt)b.bb.textContent=txt;const tp=b.tp||0;// how far down the finished text reaches: people are drawn small enough to stay below it
    const cw=b.cv.clientWidth,ch=b.cv.clientHeight;if(!cw||!ch)return;if(b.cv.width!==cw||b.cv.height!==ch){b.cv.width=cw;b.cv.height=ch}const g=b.cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;
-   if(b.k==='dark'||b.k==='dawn'||b.k==='meet'){const p=shop(g,cw,ch);
+   if(b.k==='dark'||b.k==='dawn'||b.k==='meet'){const sky=b.k==='dark'?'night':'dawn',p=shop(g,cw,ch,sky,now,tp);
     if(b.k==='meet'){const e=(Date.now()-lt)/1000,u=cur?Math.min(1,e/3):1,fx=p.x/p.sc-34,fy=p.y/p.sc,q=u<1?spr('oldm_walk_3_'+(Math.floor(e*10)%8),[51.5,80.5]):spr('oldm_wave_3_'+(Math.floor(Date.now()/120)%8),[57,86]);g.setTransform(p.sc,0,0,p.sc,0,0);g.imageSmoothingEnabled=false;dr(g,q,fx-80*(1-u),fy+40*(1-u));g.setTransform(1,0,0,1,0,0)}
-    if(b.k==='dark'){g.fillStyle='rgba(4,6,18,.78)';g.fillRect(0,0,cw,ch);glow(g,cw,ch,p.x,p.y-ch*.35,Math.min(cw,ch)*.75,.30+Math.sin(now*3)*.03,'255,190,100');
-     g.strokeStyle='rgba(170,200,235,.45)';g.lineWidth=1.5;g.beginPath();for(let k=0;k<26;k++){const rx=((k*97+now*260)%(cw+60))-30,ry=((k*53+now*520)%(ch+40))-20;g.moveTo(rx,ry);g.lineTo(rx-6,ry+14)}g.stroke()}
-    else{g.save();g.globalCompositeOperation='lighter';g.fillStyle='rgba(255,214,120,.2)';g.beginPath();g.moveTo(cw*.05,0);g.lineTo(cw*.3,0);g.lineTo(cw*.72,ch);g.lineTo(cw*.3,ch);g.closePath();g.fill();g.restore();glow(g,cw,ch,cw*.12,ch*.1,Math.min(cw,ch)*.9,.35,'255,200,110')}}
-   else if(b.k==='car'){const e=cur?(Date.now()-lt)/1000:99,s=Math.max(2,Math.min(Math.floor(ch/75),Math.floor(cw/125))),up=x=>ch*(.51-.28*x/cw),lo=x=>ch*(.97-.33*x/cw),ce=x=>(up(x)+lo(x))/2,poly=(c,p)=>{g.fillStyle=c;g.beginPath();g.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)g.lineTo(p[i][0],p[i][1]);g.closePath();g.fill()};
-    memBg(g,cw,ch,e);
-    // the street: buildings behind the pavement, the road as a diagonal band, a lamp post and a lane line
-    for(const q of [[0,.3,.21,'#9aa6bd'],[.3,.63,0,'#8793ad'],[.63,1,.12,'#a9b3c8']]){const x0=Math.round(q[0]*cw),x1=Math.round(q[1]*cw),y0=Math.round(q[2]*ch),ww=Math.round(cw*.06),wh=Math.round(ch*.045);g.fillStyle=q[3];g.fillRect(x0,y0,x1-x0,ch);g.fillStyle='rgba(0,0,0,.12)';g.fillRect(x1-Math.round(cw*.02),y0,Math.round(cw*.02),ch);g.fillStyle='rgba(255,255,255,.28)';g.fillRect(x0,y0,x1-x0,Math.max(2,Math.round(ch*.008)));
-     for(let yy=y0+wh;yy<ch*.46;yy+=wh*2.2)for(let xx=x0+ww*.8;xx<x1-ww*1.5;xx+=ww*1.9){g.fillStyle=((Math.floor(xx)*7+Math.floor(yy)*3)%5)<2?'#ffe9a8':'#dfe6f2';g.fillRect(Math.round(xx),Math.round(yy),ww,wh)}}
-    poly('#c9ced9',[[0,up(0)-ch*.07],[cw,up(cw)-ch*.07],[cw,up(cw)],[0,up(0)]]);poly('#8a91a6',[[0,up(0)],[cw,up(cw)],[cw,lo(cw)],[0,lo(0)]]);poly('#a7aebf',[[0,lo(0)],[cw,lo(cw)],[cw,ch],[0,ch]]);
-    g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.moveTo(0,up(0));g.lineTo(cw,up(cw));g.lineTo(cw,up(cw)+3);g.lineTo(0,up(0)+3);g.fill();
-    g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=3;g.setLineDash([22,26]);g.lineDashOffset=0;g.beginPath();g.moveTo(0,ce(0));g.lineTo(cw,ce(cw));g.stroke();g.setLineDash([]);
-    const lx=cw*.16,ly=up(lx)-ch*.01;g.fillStyle='#4a5160';g.fillRect(Math.round(lx),Math.round(ly-ch*.3),Math.max(3,s),Math.round(ch*.3));g.fillRect(Math.round(lx),Math.round(ly-ch*.3),Math.round(cw*.05),Math.max(3,s));glow(g,cw,ch,lx+cw*.05,ly-ch*.29,cw*.28,.35,'255,226,150');
-    const th=1.9,u=Math.min(1,e/th),dx=cw*.66,dy=ce(dx)+2.2*s,ex=dx-38*s,ey=ce(ex)+4.4*s,k=.305*ch/cw,tx=ex-(1-u)*90*s,ty=ey+(1-u)*90*s*k,tf=e<th?0:Math.min(8,1+Math.floor((e-th)/.13)),df=e<th?Math.floor(e*3)%2:Math.min(8,2+Math.floor((e-th)/.2));
+    if(sky==='night'){g.fillStyle='rgba(8,12,44,.2)';g.fillRect(0,0,cw,ch);glow(g,cw,ch,p.x,p.y-ch*.3,Math.min(cw,ch)*.7,.2+Math.sin(now*3)*.02,'255,190,100')}}
+   else if(b.k==='car'){const e=cur?(Date.now()-lt)/1000:99,s=Math.max(2,Math.min(Math.floor(ch/75),Math.floor(cw/125))),R=stRoad(),rx=Math.round(cw*.66),ry=Math.round(ch*.56),ce=x=>ry+(rx-x)*.5;g.fillStyle='#3a414c';g.fillRect(0,0,cw,ch);{const px=1.5*HW,py=1.5*HH;g.drawImage(R,rx+(R.x0-px)*s,ry+(R.y0-py)*s,R.width*s,R.height*s)}g.fillStyle='rgba(74,56,110,.34)';g.fillRect(0,0,cw,ch);
+    const th=1.9,u=Math.min(1,e/th),dx=rx,dy=ce(dx)+2.2*s,ex=dx-38*s,ey=ce(ex)+4.4*s,k=.5,tx=ex-(1-u)*90*s,ty=ey+(1-u)*90*s*k,tf=e<th?0:Math.min(8,1+Math.floor((e-th)/.13)),df=e<th?Math.floor(e*3)%2:Math.min(8,2+Math.floor((e-th)/.2));
     drs(g,spr('mem_dad_'+df,[56,84]),dx,dy,s*.7);drs(g,spr('mem_truck_'+tf,[50,87]),tx,ty,s);memFx(g,cw,ch,e,0)}
-   else if(b.k==='sick'||b.k==='sleep'){const e=cur?(Date.now()-lt)/1000:99,sl=b.k==='sleep',s=Math.max(2,Math.floor(ch*.8/90)),bx=cw/2,by=ch*.9;memBg(g,cw,ch,e,sl?'#7f8fb2':'#b4bfd2');
+   else if(b.k==='sick'||b.k==='sleep'){const e=cur?(Date.now()-lt)/1000:99,sl=b.k==='sleep',s=Math.max(2,Math.floor(Math.min(ch*.8/72,(ch-tp)/74,cw/110))),bx=cw/2,by=ch*.9,W=stBack(g,cw,ch,'bed',sl?'night':'grey',bx,by-14*s,s,1.9,1.9);light(g,cw,ch,sl?'night':'grey',W,now,s);
     if(sl)drs(g,spr('mem_bed2_'+Math.min(16,Math.floor(e/.1)),[50,88]),bx,by,s);else drs(g,spr('mem_bed_1',[50,90]),bx,by,s);
-    memFx(g,cw,ch,e,sl?.2:.05)}
-   else if(b.k==='omg'){rays(g,cw,ch,'#e8dcc4','#d9c9a8');const sp=spr('oldm_pledge_'+(Math.floor(Date.now()/200)%15));if(sp.ok){const s=Math.max(2,Math.floor(ch*.62/46)),ox=Math.round((cw-62*s)/2);g.drawImage(sp.im,25,24,62,46,ox,Math.round(ch-46*s),62*s,46*s)}}
-   else if(b.k==='om'){rays(g,cw,ch,'#e8dcc4','#d9c9a8');const sp=spr('oldm_front_0');if(sp.ok){const s=Math.max(2,Math.floor(Math.min(cw/40,ch*.78/40))),ox=Math.round((cw-40*s)/2),oy=ch-40*s;g.drawImage(sp.im,30,19,40,40,ox,oy,40*s,40*s)}}
-   else if(b.k==='mem'){rays(g,cw,ch,'#ffe9c4','#ffd9a0');const s=Math.max(2,Math.floor(ch*.84/62)),by=ch-4;drs(g,spr('par_dad',[55.5,86]),cw*.38,by,s);drs(g,spr('par_mom',[50,81]),cw*.62,by,s);glow(g,cw,ch,cw/2,ch*.5,cw*.6,.25,'255,230,160');for(let k=0;k<7;k++){const t=(now*.5+k*.37)%1;g.fillStyle='rgba(255,255,255,'+(1-t)+')';g.fillRect(Math.round(cw*(.2+k*.1)),Math.round(ch*(.7-t*.55)),4,4)}}
-   else if(b.k==='paper'){px(g,0,0,cw,ch,'#6b4a2a');for(let y=0;y<ch;y+=16)px(g,0,y,cw,2,'#5a3d22');const pw=Math.min(cw*.5,ch*1.1),ph=ch*.78,x0=(cw-pw)/2,y0=ch*.14;g.save();g.translate(cw/2,ch*.55);g.rotate(-.04);g.translate(-cw/2,-ch*.55);px(g,x0+4,y0+4,pw,ph,'rgba(0,0,0,.3)');px(g,x0,y0,pw,ph,'#f7f1df');px(g,x0,y0,pw,3,'#111');g.fillStyle='#111';g.font='900 '+Math.round(ph*.14)+'px "Noto Sans HK",sans-serif';g.textAlign='center';g.textBaseline='top';g.fillText(T('租約','LEASE'),cw/2,y0+ph*.08);for(let k=0;k<5;k++)px(g,x0+pw*.1,y0+ph*(.38+k*.11),pw*(k===4?.5:.8),2,'#8a8a8a');g.strokeStyle='#c4452f';g.lineWidth=3;const sx=x0+pw*.78,sy=y0+ph*.8,sr=ph*.1;g.beginPath();g.arc(sx,sy,sr,0,7);g.stroke();px(g,sx-sr*.5,sy-2,sr,4,'#c4452f');g.restore()}
-   else if(b.k==='coin'){rays(g,cw,ch,'#ffe9a8','#ffd86b');const r=Math.min(cw*.16,ch*.25),cx=cw/2,cy=ch*.68+Math.sin(now*2)*3;g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(cx,cy+r+6,r*.9,r*.18,0,0,7);g.fill();g.fillStyle='#111';g.beginPath();g.arc(cx,cy,r+4,0,7);g.fill();g.fillStyle='#f2b33d';g.beginPath();g.arc(cx,cy,r,0,7);g.fill();g.strokeStyle='#b8801f';g.lineWidth=4;g.beginPath();g.arc(cx,cy,r*.78,0,7);g.stroke();g.fillStyle='#111';g.font='900 '+Math.round(r*.62)+'px "Noto Sans HK",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('¥800',cx,cy+2)}
-   else{const sp=spr('leo_front'),pal={rep:['#e8dcc4','#d9c9a8'],lone:['#3a465e','#2f3a50'],sad:['#9fb4c4','#86a0b3'],vow:['#ffd37a','#f7b955'],ask:['#e8dcc4','#d9c9a8']}[b.k];rays(g,cw,ch,pal[0],pal[1]);
-    if(sp.ok){const s=Math.max(2,Math.floor(Math.min(cw/40,ch*.78/40))),ox=Math.round((cw-40*s)/2),oy=ch-40*s;g.drawImage(sp.im,30,16,40,40,ox,oy,40*s,40*s);
+    memFx(g,cw,ch,e,sl?-.1:-.15)}
+   else if(b.k==='omg'){face(g,cw,ch,'shop','dawn',Math.max(2,Math.floor(Math.min((ch-tp)/46,cw/66))),1,now);const sp=spr('oldm_pledge_'+(Math.floor(Date.now()/200)%15));if(sp.ok){const s=Math.max(2,Math.floor(Math.min((ch-tp)/46,cw/66))),ox=Math.round((cw-62*s)/2);g.drawImage(sp.im,25,24,62,46,ox,Math.round(ch-46*s),62*s,46*s)}}
+   else if(b.k==='om'){face(g,cw,ch,'shop','dawn',Math.max(2,Math.floor(Math.min(cw/48,(ch-tp)/40))),0,now);const sp=spr('oldm_front_0');if(sp.ok){const s=Math.max(2,Math.floor(Math.min(cw/48,(ch-tp)/40))),ox=Math.round((cw-40*s)/2),oy=ch-40*s;g.drawImage(sp.im,30,19,40,40,ox,oy,40*s,40*s)}}
+   else if(b.k==='mem'){const s=Math.max(2,Math.floor(Math.min((ch-tp)/64,cw/82))),by=ch-4,W=stBack(g,cw,ch,'happy','day',cw/2,by-2*s,s,1.8,1.15);light(g,cw,ch,'day',W,now,s);drs(g,spr('par_dad',[55.5,86]),cw/2-19*s,by,s);drs(g,spr('par_mom',[50,81]),cw/2+19*s,by,s);glow(g,cw,ch,cw/2,ch*.5,cw*.6,.25,'255,230,160');for(let k=0;k<7;k++){const t=(now*.5+k*.37)%1;g.fillStyle='rgba(255,255,255,'+(1-t)+')';g.fillRect(Math.round(cw*(.2+k*.1)),Math.round(ch*(.7-t*.55)),4,4)}}
+   else if(b.k==='paper'){px(g,0,0,cw,ch,'#6b4a2a');for(let y=0;y<ch;y+=16)px(g,0,y,cw,2,'#5a3d22');const y0=Math.max(ch*.12,tp+8),ph=ch-y0-10,pw=Math.min(cw*.5,ph*1.15),x0=(cw-pw)/2;g.save();g.translate(cw/2,ch*.55);g.rotate(-.04);g.translate(-cw/2,-ch*.55);px(g,x0+4,y0+4,pw,ph,'rgba(0,0,0,.3)');px(g,x0,y0,pw,ph,'#f7f1df');px(g,x0,y0,pw,3,'#111');g.fillStyle='#111';g.font='900 '+Math.round(ph*.14)+'px "Noto Sans HK",sans-serif';g.textAlign='center';g.textBaseline='top';g.fillText(T('租約','LEASE'),cw/2,y0+ph*.08);for(let k=0;k<5;k++)px(g,x0+pw*.1,y0+ph*(.38+k*.11),pw*(k===4?.5:.8),2,'#8a8a8a');g.strokeStyle='#c4452f';g.lineWidth=3;const sx=x0+pw*.78,sy=y0+ph*.8,sr=ph*.1;g.beginPath();g.arc(sx,sy,sr,0,7);g.stroke();px(g,sx-sr*.5,sy-2,sr,4,'#c4452f');g.restore()}
+   else if(b.k==='coin'){const q=Math.max(2,Math.floor(ch/84));light(g,cw,ch,'night',stBack(g,cw,ch,'shop','night',cw*.5,ch*1.05,q,1.9,.9),now,q);const ty=Math.round(ch*.66);px(g,0,ty-q,cw,q,'#1f1512');px(g,0,ty,cw,ch,'#6b4a2a');px(g,0,ty,cw,q*2,'#8d6539');for(let y=ty+q*9;y<ch;y+=q*9)px(g,0,y,cw,q,'#4d341d');glow(g,cw,ch,cw/2,ch*.6,cw*.5,.3,'255,200,110');const r=Math.min(cw*.15,ch*.24,(ch-tp)*.36),cx=cw/2,cy=ch*.62;g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(cx,cy+r+6,r*.9,r*.18,0,0,7);g.fill();g.fillStyle='#111';g.beginPath();g.arc(cx,cy,r+4,0,7);g.fill();g.fillStyle='#f2b33d';g.beginPath();g.arc(cx,cy,r,0,7);g.fill();g.strokeStyle='#b8801f';g.lineWidth=4;g.beginPath();g.arc(cx,cy,r*.78,0,7);g.stroke();g.fillStyle='#111';g.font='900 '+Math.round(r*.62)+'px "Noto Sans HK",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('¥800',cx,cy+2)}
+   else{const sp=spr('leo_front');face(g,cw,ch,'shop',{lone:'night',sad:'grey'}[b.k]||'dawn',Math.max(2,Math.floor(Math.min(cw/48,(ch-tp)/40))),b.k==='ask'?0:1,now);
+    if(sp.ok){const s=Math.max(2,Math.floor(Math.min(cw/48,(ch-tp)/40))),ox=Math.round((cw-40*s)/2),oy=ch-40*s;g.drawImage(sp.im,30,16,40,40,ox,oy,40*s,40*s);
      if(b.k==='sad'||b.k==='lone'){const q=(x,y,c)=>{g.fillStyle=c;g.fillRect(ox+(x-30)*s,oy+(y-16)*s,s,s)},ty=Math.floor((now%2.4)/2.4*6);if(ty<5){q(43,40+ty,'#bfe6ff');q(43,39+ty,'#fff')}}
-     if(b.k==='lone'){g.fillStyle='rgba(4,6,18,.45)';g.fillRect(0,0,cw,ch)}}}});
+     if(b.k==='lone'){g.fillStyle='rgba(8,12,44,.28)';g.fillRect(0,0,cw,ch)}}}});
   requestAnimationFrame(frame)}
  frame()}
 function maryStory(force){if(!force&&(S.mary||S.maryAsk||S.maryLeft||!(S.year>1||S.month>=2)||quiet()||(S.maryT&&gDay()<S.maryT)))return;S.maryAsk=1;
