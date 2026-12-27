@@ -421,8 +421,8 @@ tr.me td{font-weight:900;color:var(--salmon)}
 <script src="assets/pack/s1.js?v=0e38d96b"></script>
 <script src="assets/pack/s2.js?v=5cfd4c2d"></script>
 <script src="assets/pack/s3.js?v=006c58f0"></script>
-<script src="assets/pack/s4.js?v=8f602023"></script>
-<script src="assets/pack/s5.js?v=3d8b4fdd"></script>
+<script src="assets/pack/s4.js?v=2f13f8d0"></script>
+<script src="assets/pack/s5.js?v=b00e6aa7"></script>
 <script src="assets/pack/s6.js?v=5341c3d5"></script>
 <script>document.getElementById('boot').remove()</script>
 <!-- /packs -->
@@ -2019,7 +2019,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/27 23:25';
+const GAMEV='v238',BUILD='12/28 00:35';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4473,7 +4473,11 @@ function seatBack(g,it){
  if(wd)line(g,[L(.06,z+h+1),L(.94,z+h+1)],'rgba(255,255,255,.35)',1);
 }
 // how many facings each item has (round decor has none)
-const ROTATES={dfridge:4,dcounter:4,kcounter:4,freezer:4,fridge:4,prep:4,cabinet:4,ksink:4,stool:4,pstool:4,table:4,booth:2,cat:2,screen:2,aquarium:2,toilet:4,sink:4,part:2,chair:4,wchair:4,nchair:4,pchair:4,mchair:4,echair:4,wtable:4,otable:4,ptable:4,etable:4};
+// one-of-a-kind gifts: picture name and where each facing touches the floor
+const GIFT={ufish:['fish',{1:[32,51],3:[32,50],5:[31,51],7:[32,51]}],udaruma:['daruma',{1:[31,46],3:[31,45],5:[32,46],7:[31,45]}],ushell:['shell',{1:[31,50],3:[30,49],5:[31,49],7:[30,50]}]};
+// a picture leaning n pixels at its top, row by row, kept for the next frame
+function leanPic(s,n,by){const L=s.lean=s.lean||{};if(L[n])return L[n];const c=document.createElement('canvas');c.width=68;c.height=64;const g=c.getContext('2d');for(let y=0;y<64;y++)g.drawImage(s.im,0,y,64,1,2+Math.round(n*clamp((by-y)/36,0,1)),y,64,1);return L[n]=c}
+const ROTATES={ufish:4,udaruma:4,ushell:4,dfridge:4,dcounter:4,kcounter:4,freezer:4,fridge:4,prep:4,cabinet:4,ksink:4,stool:4,pstool:4,table:4,booth:2,cat:2,screen:2,aquarium:2,toilet:4,sink:4,part:2,chair:4,wchair:4,nchair:4,pchair:4,mchair:4,echair:4,wtable:4,otable:4,ptable:4,etable:4};
 // upgrade looks, Lv1..Lv5: seat fabric, wood and plastic colours; decor gets a nicer mat; Lv5 sparkles
 const TIER={pad:['#b23a3a','#3b5b8f','#2f7a55','#7a3d8a','#d4a537'],wood:['#c8743e','#b8673a','#8a4f2a','#5b3420','#2a1d14'],
  table:['#9b6338','#a8703f','#7a4a28','#5b3420','#2a1d14'],plastic:['#e04545','#f08a3c','#2a9d8f','#3b5b8f','#d4a537'],
@@ -4645,15 +4649,17 @@ function itemParts(g,it,tm){
  else if(k==='bamboo')add(b,()=>{shadow(14,7);cyl(g,c.x,c.y,10,0,12,'#4a3424','#8b5a2b',1.2);
   [[-5,48],[0,58],[5,44],[2,36]].forEach(([dx,h],i)=>{rr(g,c.x+dx-1.8,c.y-12-h,3.6,h,1.5,i%2?V.c1||'#7cb342':V.c2||'#5a9a32',1);for(let n=1;n<4;n++)line(g,[[c.x+dx-2,c.y-12-h*n/4],[c.x+dx+2,c.y-12-h*n/4]],'#3e6b22',1);
    g.save();g.translate(c.x+dx,c.y-12-h+4);g.rotate((i%2?.6:-.6)+Math.sin(tm*1.5+i)*.08);ell(g,6,0,7,2,'#6fb35f',.8);g.restore()})});
- else if(k==='udaruma')add(b,()=>{shadow(17,8);const q=Math.sin(tm*1.6)*.05;g.save();g.translate(c.x,c.y);g.rotate(q);ell(g,0,-16,16,17,'#cf2a2a',1.4);ell(g,-6,-25,5,4,'rgba(255,255,255,.28)');ell(g,0,-20,11,8.5,'#fbe3c0',1.2);
-  ell(g,-4.5,-20,3.6,3.8,'#fff',1);ell(g,4.5,-20,3.6,3.8,'#fff',1);ell(g,-4.2,-19.8,1.7,1.9,'#1a1208');ell(g,4.2,-19.8,1.7,1.9,'#1a1208');line(g,[[-9,-25.5],[-3,-24.5]],'#1a1208',2.2);line(g,[[9,-25.5],[3,-24.5]],'#1a1208',2.2);line(g,[[-3,-14],[0,-15],[3,-14]],'#8a2a1a',1.4);
-  g.fillStyle='#ffd75a';g.font='900 9px "Noto Sans HK",sans-serif';g.textAlign='center';g.fillText('福',0,-3.500);line(g,[[-13,-9],[-8,-4]],'#ffd75a',1.6);line(g,[[13,-9],[8,-4]],'#ffd75a',1.6);g.restore()});
- else if(k==='ufish')add(b,()=>{shadow(19,8);box(g,x+.2,y+.3,.6,.4,0,7,'#5b3a1e');const fy=c.y-25;line(g,[[c.x,c.y-8],[c.x,fy+6]],'#5b3a1e',4);
-  poly(g,[[c.x-13,fy],[c.x-25,fy-10],[c.x-22,fy],[c.x-25,fy+10]],'#a8582e',1.3);poly(g,[[c.x-6,fy-9],[c.x+2,fy-18],[c.x+9,fy-8]],'#a8582e',1.2);ell(g,c.x,fy,17,10.5,'#cf7c48',1.4);ell(g,c.x+1,fy+4,12,5,'#e6a878');
-  g.strokeStyle='rgba(90,40,15,.55)';g.lineWidth=1.1;for(const [u,v] of [[-8,-2],[-3,-4],[-3,2],[2,-1],[-8,3]]){g.beginPath();g.arc(c.x+u,fy+v,2.8,-1.2,1.2);g.stroke()}g.beginPath();g.arc(c.x+4,fy,8,-1,1);g.stroke();ell(g,c.x+11,fy-3,2.3,2.3,'#fff',.8);ell(g,c.x+11.4,fy-3,1.1,1.1,'#1a1208')});
- else if(k==='ushell')add(b,()=>{shadow(17,8);const p=.55+.25*Math.sin(tm*1.8),gl=g.createRadialGradient(c.x,c.y-20,3,c.x,c.y-20,42);gl.addColorStop(0,`rgba(140,240,255,${p})`);gl.addColorStop(1,'rgba(140,240,255,0)');g.fillStyle=gl;g.fillRect(c.x-42,c.y-62,84,84);
-  box(g,x+.28,y+.28,.44,.44,0,6,'#3a5a7a');const o=[c.x,c.y-12],arc=[];for(let a=-1.25;a<=1.26;a+=.25)arc.push([c.x+19*Math.sin(a),c.y-13-21*Math.cos(a)]);poly(g,[o,...arc],'#bfe6f2',1.4);arc.forEach(q=>line(g,[o,q],'#6fb0cc',1));
-  poly(g,[[c.x-15,c.y-12],[c.x+15,c.y-12],[c.x+9,c.y-5],[c.x-9,c.y-5]],'#8fcbe0',1.3);ell(g,c.x,c.y-15,5.5,5.5,'#fffdf8',1.1);ell(g,c.x-1.8,c.y-16.8,1.6,1.4,'#fff')});
+ else if(GIFT[k]){const K=SPR_DIR[r%4],[n,A]=GIFT[k],s=spr('furn_'+n+'_'+K,A[K]);add(b,()=>{const X=Math.round(c.x),Y=Math.round(c.y),x0=X-A[K][0],y0=Y-A[K][1];
+  shadow(...(k==='udaruma'?[17,8]:[15,7]));
+  // the shell's soft light, slowly breathing
+  const glow=(gx,gy,R,p)=>{const gl=g.createRadialGradient(gx,gy,2,gx,gy,R);gl.addColorStop(0,`rgba(150,235,255,${p})`);gl.addColorStop(1,'rgba(150,235,255,0)');g.fillStyle=gl;g.fillRect(gx-R,gy-R,R*2,R*2)},w=Math.sin(tm*1.6);
+  if(k==='ushell')glow(X,Y-20,40,.42+.12*w);
+  if(!s.ok)return;g.save();g.imageSmoothingEnabled=false;
+  // the daruma rocks gently: rows slide by whole pixels, so its edges stay sharp
+  if(k==='udaruma')g.drawImage(leanPic(s,Math.round(w*2),A[K][1]),x0-2,y0);
+  else g.drawImage(s.im,x0,y0);
+  g.restore();
+  if(k==='ushell'&&r<2)glow(x0+(r?29:33),y0+36,13,.3+.14*w)})}
  else if(k==='cat')add(b,()=>{shadow(14,7);box(g,x+.28,y+.28,.44,.44,0,8,'#7a4a28');g.save();g.translate(c.x,c.y-14);if(r===1||r===2)g.scale(-1,1);const w=Math.sin(tm*4)*2;
   const cb=V.c1||'#fff';ell(g,0,0,10,9,cb,1.2);ell(g,10,-15+w,3.8,5.5,cb,1.2);poly(g,[[-8,-17],[-6,-28],[-1,-22]],cb,1.2);poly(g,[[8,-17],[6,-28],[1,-22]],cb,1.2);
   ell(g,0,-15,9.5,8.5,cb,1.2);ell(g,4,-19,3.5,2.5,'#f08a3c');ell(g,-5,-18,2.5,2,'#2a1d14');poly(g,[[-7,-7],[7,-7],[0,-2]],'#d62828',1);ell(g,0,2,4,5,'#e9b44c',1);
