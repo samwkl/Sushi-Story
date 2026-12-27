@@ -223,7 +223,7 @@ h3{margin:16px 0 4px;font-size:17px}
 .spk{width:56px;height:56px;flex:none;border-radius:50%;background:radial-gradient(circle at 50% 38%,#fff6e4,#e6cfa6);border:2px solid #c9a46e}
 .tn{font-weight:900;font-size:13px;color:#8a5a2b}.tn span{color:#2a1d14;font-weight:700;margin-left:4px}
 .bub{background:#fff;color:#2a1d14;border:1.5px solid #e2cfa9;border-radius:10px;padding:5px 9px;margin-top:3px}
-.spkm{display:flex;flex-direction:column;align-items:center;gap:4px}.spkm .spk{width:88px;height:88px}.spkm b{font-size:14px}
+.spkm{display:flex;flex-direction:column;align-items:center;gap:4px}.spkm .spk{width:88px;height:88px}.spkm .spkf{width:140px;height:154px;border-radius:16px;background:radial-gradient(circle at 50% 40%,#fff6e4,#e6cfa6);border:2px solid #c9a46e}.spkm b{font-size:14px}
 #mbox .bub{font-size:15px;line-height:1.6;padding:8px 11px}
 .ivbar{height:16px;border-radius:9px;background:rgba(128,128,128,.3);overflow:hidden;margin:6px 0 12px}.ivbar i{display:block;height:100%;background:#e0652a;border-radius:9px;transition:width .7s ease}
 .hshop{cursor:pointer}
@@ -419,7 +419,7 @@ tr.me td{font-weight:900;color:var(--salmon)}
 <div id="boot" style="position:fixed;inset:0;z-index:99999;background:#1c1412;color:#fff6e2;display:flex;align-items:center;justify-content:center;font:16px sans-serif">&#36617;&#20837;&#20013;&#8230; Loading</div>
 <script src="assets/pack/s0.js?v=2579a3bb"></script>
 <script src="assets/pack/s1.js?v=0e38d96b"></script>
-<script src="assets/pack/s2.js?v=5cfd4c2d"></script>
+<script src="assets/pack/s2.js?v=9c7b1a88"></script>
 <script src="assets/pack/s3.js?v=006c58f0"></script>
 <script src="assets/pack/s4.js?v=e3dbebd1"></script>
 <script src="assets/pack/s5.js?v=a1f8b8eb"></script>
@@ -588,7 +588,7 @@ Object.assign(ITEM,{
 Object.assign(ITEM,{
  magstand:{n:'雜誌架',e:'Magazine Stand',uq:1,cost:3000,ap:12,tip:.08,ms:0,d:'報館送的禮物。放着刊登過你店舖的雜誌，附近客人多付 8%',de:'A gift from the media company, holding the magazines that wrote about you. Nearby guests pay 8% more.'},
  udaruma:{n:'百年達摩',e:'Century Daruma',uq:1,cost:3000,ap:10,tip:.12,ms:0,d:'獨一無二的禮物。福氣滿滿，附近客人多付 12%',de:'A one-of-a-kind gift full of luck. Nearby guests pay 12% more.'},
- ufish:{n:'木雕鯛魚',e:'Carved Sea Bream',uq:1,cost:3000,ap:14,ms:0,d:'獨一無二的禮物。老漁夫親手雕刻，十分有氣氛',de:'A one-of-a-kind gift, carved by an old fisherman. Very atmospheric.'},
+ ufish:{n:'木雕鯛魚',e:'Carved Sea Bream',uq:1,cost:3000,ap:14,ms:0,d:'獨一無二的禮物。漁夫羅伊親手雕刻，十分有氣氛',de:'A one-of-a-kind gift, carved by Roy the fisherman. Very atmospheric.'},
  ushell:{n:'夜光寶貝',e:'Glowing Pearl Shell',uq:1,cost:3000,ap:16,ms:0,d:'獨一無二的禮物。來自深海，晚上會發出柔和的光',de:'A one-of-a-kind gift from the deep sea that glows softly.'},
  usign:{n:'巨星簽名板',e:'Superstar Autograph',uq:1,cost:3000,ap:10,tip:.1,ms:0,wall:1,tab:'deco',d:'獨一無二的禮物，掛在牆上。附近客人多付 10%',de:'A one-of-a-kind gift for the wall. Nearby guests pay 10% more.'}});
 // better kitchen styles unlock with research as the shop grows; each also upgrades to Lv5 like other furniture
@@ -1430,6 +1430,8 @@ function aucTip(A){if(!maryStaff())return'';const live=A.rv.filter(r=>!r.out).le
 const CHI_L={ch:13,body:'#3a4250',pants:'#22303a',hair:'#9a9a9a',skin:'#d9a077'},AUC_CHI=['蒼海水產 阿志','Chi of Blue Sea','#1f3f7a','chi'];
 // Hiro, boss of White Wave Fisheries: the second fisher
 const HIRO_L={ch:14,body:'#2f4a42',pants:'#22303a',hair:'#1e1610',skin:'#e8b990'};
+// Roy, the fisherman who brings the shop a crate of his catch; shown whole, because he is holding it
+const ROY_L={ch:25,full:1,body:'#f4c020',pants:'#f4c020',hair:'#2a2a2a',skin:'#dfa47c'};
 // suppliers with a boss of their own: who speaks for the company
 const BOSS={deep:{l:CHI_L,c:'志',col:'#1f3f7a',n:['蒼海水產老闆 阿志','Chi, boss of Blue Sea Marine']},kingf:{l:HIRO_L,c:'宏',col:'#2f4a42',n:['白浪漁業老闆 阿宏','Hiro, boss of White Wave Fisheries']}};
 const bossURL={};
@@ -1775,7 +1777,7 @@ function staffLook(st,cnd){const h=HAIR[(st.c||0)%6],P0=st.pi!=null&&staffPool()
  const me=st.owner;return{art:P0&&P0.art,kind:st.r==='clean'?'cleaner':st.r==='bar'?'bar':st.r==='waiter'?'waiter':'chef',body:me?'#5f7588':'#f8f9fa',pants:me?'#465868':'#dde2e6',cap:st.mgr?'#d8352f':me?'#4f6578':'#ffffff',hair:h,hs:me?0:hs,mary:st.mary?1:0}}
 const SPKL={};let spkN=0;
 function spkCv(l){const id=++spkN;SPKL[id]=l;delete SPKL[id-60];return`<canvas class="spk" width="168" height="168" data-spk="${id}"></canvas>`}
-const spkBlock=w=>`<div class="spkm">${spkCv(w.l)}<b>${w.n}</b></div>`;
+const spkBlock=w=>`<div class="spkm">${w.l.full?spkCv(w.l).replace('class="spk" width="168" height="168"','class="spkf" width="320" height="352" data-full="1"'):spkCv(w.l)}<b>${w.n}</b></div>`;
 // every small portrait is a zoomed-in front view of the face and hair only, no clothes
 // the picture is made exactly as big as it is shown, and every sprite pixel is a whole number of screen pixels, so the pixels stay square and crisp
 const FACE_W=32,FACE_Y=14;
@@ -2021,7 +2023,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/28 01:06';
+const GAMEV='v238',BUILD='12/28 09:52';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3474,7 +3476,7 @@ const HAPS=[
  {k:'wallet',g:1,t:['失主的謝禮','A grateful owner'],run:()=>({w:{n:T('富商','Wealthy businessman'),l:{body:'#1f2430',pants:'#151820',hair:'#5a5a5a',hs:3,glasses:1}},b:T('上星期我在這裏遺失了錢包，你們原封不動地送還給我，連一張鈔票都沒有少。現在這樣誠實的店真難得，這是我的一點心意。','Last week I lost my wallet here, and you returned it with every note still inside. Honest shops like this are rare. Please accept this token of thanks.'),f:[hapGain(.15),hapFame(5+S.shop*4)]})},
  {k:'notes',g:1,t:['退休名廚的筆記','A retired chef\'s notebook'],run:()=>{const p=20+S.shop*25;S.rp+=p;return{w:{n:T('退休名廚','Retired master chef'),l:{kind:'chef',body:'#f7f7f7',hair:'#c8c8c8'}},b:T('年輕人，你握壽司的手勢，令我想起年輕時的自己。這本筆記寫滿了我四十年的心得，我已經用不着了，就傳給你吧。','Young one, the way you shape sushi reminds me of myself. This notebook holds forty years of what I learned. I no longer need it, so it is yours.'),f:[T(`研究點 +${p}`,`Research points +${p}`)]}}},
  {k:'wedding',g:1,t:['婚宴大訂單','A wedding order'],run:()=>({w:{n:T('準新娘','Bride-to-be'),l:{body:'#fff5f8',pants:'#f2d6de',hair:'#3a2a1a',hs:4,skirt:1}},b:T('我們第一次約會就是在這裏！下個月結婚，想請你為婚宴準備壽司，全部賓客都要吃到。這是全數費用，拜託你了！','Our first date was right here! We are getting married and want your sushi at the wedding, enough for every guest. Here is the full payment. We are counting on you!'),f:[hapGain(.2),hapFame(8+S.shop*6)]})},
- {k:'catch',g:1,t:['漁夫的大豐收','The fisherman\'s big catch'],ok:()=>!limOn()&&aucLots().length>0,run:()=>{const L=aucLots(),i=pick(L.length?L:['salmon']);S.lim={i,d:gDay()+6};return{w:{n:T('老漁夫','Old fisherman'),l:{body:'#2f5d8a',pants:'#3a3a3a',hair:'#b8b8b8',hs:0}},b:T(`老闆，今天出海滿載而歸！這箱極上${ingName(i)}我自己吃不完，送給你吧。平時你總是請我喝熱茶，這次輪到我了。`,`Boss, what a haul today! I could never finish this crate of prime ${ingName(i)}, so take it. You always give me hot tea. Now it is my turn.`),f:[T(`得到極上${ingName(i)}，可以賣 6 日`,`Prime ${ingName(i)} to sell for 6 days`)]}}},
+ {k:'catch',g:1,t:['漁夫的大豐收','The fisherman\'s big catch'],ok:()=>!limOn()&&aucLots().length>0,run:()=>{const L=aucLots(),i=pick(L.length?L:['salmon']);S.lim={i,d:gDay()+6};return{w:{n:T('漁夫羅伊','Roy the fisherman'),l:ROY_L},b:T(`老闆，今天出海滿載而歸！這箱極上${ingName(i)}我自己吃不完，送給你吧。平時你總是請我喝熱茶，這次輪到我了。`,`Boss, what a haul today! I could never finish this crate of prime ${ingName(i)}, so take it. You always give me hot tea. Now it is my turn.`),f:[T(`得到極上${ingName(i)}，可以賣 6 日`,`Prime ${ingName(i)} to sell for 6 days`)]}}},
  {k:'cat',g:1,t:['招財小貓','A lucky stray cat'],run:()=>{hapSet(7,1.35,['小貓駐店中','A cat is visiting'],{v:'cat'});return{w:hapCrew(),b:T('老闆，你看！有隻流浪小貓走了進來，賴着不肯走。客人都搶着和牠拍照，連路過的人也忍不住進來看看呢！','Boss, look! A stray kitten walked in and will not leave. Guests are queuing for photos, and passers-by keep coming in to see it!'),f:[T('小貓會在店裏逗留 7 日','The kitten stays for 7 days'),T('客人會比平時多','More guests than usual')]}}},
  {k:'prize',g:1,t:['員工比賽得獎','A prize-winning worker'],run:()=>{const s=aucCrew()||S.staff.find(x=>x.owner)||S.staff[0],own=s.owner;ROLES[s.r][3].forEach(a=>grow(s,a,8));s.md=95;return{w:own?who('community'):{n:sName(s),l:staffLook(s)},b:own?T('恭喜老闆！你在社區廚藝比賽中奪得冠軍，評判都讚不絕口，獎盃就擺在社區中心的大堂！','Congratulations! You won the neighbourhood cooking contest. The judges could not stop praising you, and the trophy is on show in the hall!'):T('老闆！我偷偷報名參加了全城餐飲比賽，竟然拿了冠軍！上台領獎時，我第一個感謝的就是你！','Boss! I secretly entered the city catering contest, and I won! You were the first person I thanked on stage!'),f:[T(`${sName(s)}的主要能力提升`,`Job skills up: ${sName(s)}`),hapFame(8+S.shop*5)]}}},
  {k:'rent',g:1,t:['業主免租','A rent-free month'],run:()=>{const n=rentNow();S.money+=n;return{w:{n:T('業主太太','Landlady'),l:{body:'#8a3a6a',pants:'#3a2a3a',hair:'#6a6a6a',hs:4,skirt:1,glasses:1}},b:T('我孫兒平時甚麼都不肯吃，唯獨你做的壽司，他一口氣吃了八件！我高興得睡不着。這個月的租金，我退回給你！','My grandson refuses to eat anything, yet he finished eight pieces of your sushi! I was too happy to sleep. I am giving you this month\'s rent back!'),f:[T(`退回租金 ¥${fmt(n)}`,`Rent returned: ¥${fmt(n)}`)]}}},
@@ -4213,7 +4215,7 @@ const LIDL={1:[55.5,86],3:[56,86],5:[56,86],7:[56.5,86]},LIDN={1:8,3:10,5:10,7:8
 const MIDL={1:[54.5,86],3:[53,87],5:[59,87],7:[57.5,86]};
 const GUEST_CH=[1,2,3,5,6,7,8,9,10,11,17,18,19,20,21,22,23];
 // characters with their own front-facing picture, used for portraits (look number -> sprite)
-const FRONT_ART={leo:'leo_front',1:'char2_front',2:'char3_front',3:'char4_front',4:'char5_front',5:'char6_front',6:'char7_front',7:'char8_front',8:'char9_front',9:'char10_front',10:'char11_front',11:'char12_front',12:'char13_front',13:'char14_front',14:'char15_front',15:'char16_front',16:'char17_front',17:'char18_front',18:'char19_front',19:'char20_front',20:'char21_front',21:'char22_front',22:'char23_front',23:'char24_front'};
+const FRONT_ART={leo:'leo_front',1:'char2_front',2:'char3_front',3:'char4_front',4:'char5_front',5:'char6_front',6:'char7_front',7:'char8_front',8:'char9_front',9:'char10_front',10:'char11_front',11:'char12_front',12:'char13_front',13:'char14_front',14:'char15_front',15:'char16_front',16:'char17_front',17:'char18_front',18:'char19_front',19:'char20_front',20:'char21_front',21:'char22_front',22:'char23_front',23:'char24_front',25:'char26_front'};
 let sprT=0;
 function spr(n,fix){let s=SPR[n];if(s)return s;const im=new Image();s=SPR[n]={im,ok:0,cx:0,by:0};
  im.onload=()=>{const w=im.width,h=im.height,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,w,h).data;let x0=w,x1=-1,y1=-1;
