@@ -1609,6 +1609,9 @@ function limWinPop(o){const nm=ingName(o.i),c=aucCrew(),rv=o.rv.map(aucN).join('
 const aucFlow=()=>limOn()&&S.lim.w?1.1:S.limL&&gDay()<S.limL.d?.9:1;
 // the arrival picture: a crate on ice at the harbour at dawn, with gold twinkles, redrawn while it is on screen
 function limArt(c,A){const g=c.getContext('2d'),W=c.width,H=c.height,i=A.i,col=(ING[i]||[])[2]||'#9fb0c0',t0=performance.now();
+ // the lot is drawn on its own sheet, measured, then fitted above the name board so it never covers the seller's name
+ const oc=document.createElement('canvas');oc.width=800;oc.height=700;const og=oc.getContext('2d',{willReadFrequently:true});let bb=null,nx=0;
+ const meas=()=>{og.setTransform(1,0,0,1,0,0);og.clearRect(0,0,800,700);og.translate(400,350);limCreature(og,i,col);const d=og.getImageData(0,0,800,700).data;let a=800,b=700,x1=-1,y1=-1;for(let y=0;y<700;y+=2)for(let x=0;x<800;x+=2)if(d[(y*800+x)*4+3]>20){if(x<a)a=x;if(x>x1)x1=x;if(y<b)b=y;if(y>y1)y1=y}bb=x1<0?null:[a,b,x1-a+2,y1-b+2]};
  (function fr(now){if(!c.isConnected)return;const t=(now-t0)/1000;g.setTransform(1,0,0,1,0,0);
   let gr=g.createLinearGradient(0,0,0,H*.55);gr.addColorStop(0,'#26335a');gr.addColorStop(.7,'#e08a5c');gr.addColorStop(1,'#f7c98a');g.fillStyle=gr;g.fillRect(0,0,W,H*.55);
   gr=g.createRadialGradient(W*.82,H*.55,0,W*.82,H*.55,H*.4);gr.addColorStop(0,'rgba(255,236,170,.95)');gr.addColorStop(.3,'rgba(255,220,140,.5)');gr.addColorStop(1,'rgba(255,220,140,0)');g.fillStyle=gr;g.fillRect(0,0,W,H*.55);
@@ -1616,12 +1619,12 @@ function limArt(c,A){const g=c.getContext('2d'),W=c.width,H=c.height,i=A.i,col=(
   g.fillStyle='#7a5434';g.fillRect(0,H*.7,W,H*.3);g.strokeStyle='rgba(0,0,0,.25)';g.lineWidth=2;for(let k=0;k<5;k++){g.beginPath();g.moveTo(0,H*.7+k*H*.065);g.lineTo(W,H*.7+k*H*.065);g.stroke()}
   // crate
   const cx=W*.5,bw=W*.62,bh=H*.36,bx=cx-bw/2,by=H*.5;g.fillStyle='#b9824e';g.fillRect(bx,by,bw,bh);g.fillStyle='#d39b62';g.fillRect(bx,by,bw,bh*.16);g.strokeStyle='#7a5030';g.lineWidth=3;g.strokeRect(bx,by,bw,bh);for(let k=1;k<3;k++){g.beginPath();g.moveTo(bx,by+bh*k/3);g.lineTo(bx+bw,by+bh*k/3);g.stroke()}
-  g.fillStyle='#fff7e6';g.fillRect(cx-bw*.22,by+bh*.42,bw*.44,bh*.34);g.strokeStyle='#7a5030';g.lineWidth=2;g.strokeRect(cx-bw*.22,by+bh*.42,bw*.44,bh*.34);g.fillStyle='#3a2a1a';g.font=`bold ${Math.round(bh*.15)}px sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(aucN(A.co),cx,by+bh*.59);
+  g.fillStyle='#fff7e6';g.textAlign='center';g.textBaseline='middle';g.font='900 24px "Noto Sans HK",sans-serif';{const nw=Math.min(bw-24,g.measureText(aucN(A.co)).width+36);g.fillRect(cx-nw/2,by+bh*.56,nw,40);g.strokeStyle='#7a5030';g.lineWidth=3;g.strokeRect(cx-nw/2,by+bh*.56,nw,40);g.fillStyle='#3a2a1a';g.fillText(aucN(A.co),cx,by+bh*.56+21,nw-20)}
   // ice
   for(let k=0;k<14;k++){const x=bx+12+k*(bw-24)/13,y=by-6+Math.sin(k*2.3)*5;g.fillStyle=k%2?'#e6f4fb':'#cfe8f5';g.beginPath();g.ellipse(x,y,22,12,0,0,7);g.fill()}
-  g.save();g.translate(cx,by-28+Math.sin(t*2)*2);g.scale(1.25,1.25);limCreature(g,i,col);g.restore();
+  if(!bb||(t<4&&t>nx)){nx=t+.4;meas()}if(bb){const z=Math.min(300/bb[2],192/bb[3]),w=bb[2]*z,h=bb[3]*z;g.imageSmoothingEnabled=false;g.drawImage(oc,bb[0],bb[1],bb[2],bb[3],cx-w/2,by+bh*.56-10-h+Math.sin(t*2)*2,w,h)}
   // stamp
-  g.save();g.translate(W*.86,H*.2);g.rotate(-.2);g.strokeStyle='#c0392b';g.lineWidth=5;g.beginPath();g.arc(0,0,40,0,7);g.stroke();g.fillStyle='#c0392b';g.font='900 26px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(T('極上','PRIME'),0,1);g.restore();
+  g.save();g.translate(W*.86,H*.2);g.rotate(-.2);g.fillStyle='#fff7e6';g.strokeStyle='#c0392b';g.lineWidth=5;g.beginPath();g.arc(0,0,42,0,7);g.fill();g.stroke();g.fillStyle='#c0392b';g.font=T('900 26px sans-serif','900 19px sans-serif');g.textAlign='center';g.textBaseline='middle';g.fillText(T('極上','PRIME'),0,1);g.restore();
   const keep=clock;clock=t;primeSpark(g,cx-bw*.3,by-50,26);primeSpark(g,cx+bw*.32,by-34,22);primeSpark(g,cx,by-80,18);clock=keep;
   requestAnimationFrame(fr)})(t0)}
 // a simple picture of each lot, centred on 0,0 and about 260 wide
@@ -2014,7 +2017,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/27 13:28';
+const GAMEV='v238',BUILD='12/27 22:05';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
