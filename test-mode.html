@@ -2027,7 +2027,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/28 11:29';
+const GAMEV='v238',BUILD='12/28 13:24';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2668,7 +2668,7 @@ for(const [id,ch,zh,en,age,lk,why,dream] of [
 {const [n,ne]=CHN[12];Object.assign(CASTS.home[17],{ch:12,u:'v',n,ne,full:n,fe:ne,nick:0,kz:0,zh:'報館記者',en:'Newspaper reporter',age:27,lk:['f'],why:['訪問那天嘗過以後，一直忘不了這裏的味道','they have not forgotten the taste since the day of the interview'],dream:['寫一本關於街頭美食的書','write a book about street food']})}
 {const [n,ne]=CHN[16];Object.assign(CASTS.home.find(r=>r.zh==='新晉偶像'),{ch:16,n,ne,full:n,fe:ne,nick:0,kz:0,age:20,lk:['f'],dream:['舉行第一場個人演唱會','hold their first solo concert']})}
 // when each regular turns up: a few at the opening, more after every two extensions (by look.ch)
-[[11,3,26,8,1],[2,5,27,12,16],[9,7,17,29],[6,28,32,31],[10,33,34,30]].forEach((l,st)=>l.forEach(ch=>CASTS.home.find(r=>r.ch===ch).st=st));
+[[11,3,26,8,1],[2,5,27,12],[9,7,17,29],[6,28,32,31,16],[10,33,34,30]].forEach((l,st)=>l.forEach(ch=>CASTS.home.find(r=>r.ch===ch).st=st));
 const artReg=ch=>CASTS.home.find(r=>r.ch===ch);
 const noArt=o=>!o.art&&!o.mary&&!o.kind&&!o.staff&&o.body!=='#5f7588'&&(o.ch==null||o.ch<0);
 function blankIc(g,w,h){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,h);const u=Math.min(w,h),x=w/2,y=(h-u)/2;g.fillStyle='#bdb5a4';g.beginPath();g.arc(x,y+u*.38,u*.22,0,7);g.fill();g.beginPath();g.ellipse(x,y+u,u*.38,u*.36,0,Math.PI,0);g.fill();g.fillStyle='#fff';g.font='900 '+Math.round(u*.28)+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('?',x,y+u*.39);g.restore()}
