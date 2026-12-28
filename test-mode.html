@@ -423,9 +423,9 @@ tr.me td{font-weight:900;color:var(--salmon)}
 <script src="assets/pack/s2.js?v=66b8960e"></script>
 <script src="assets/pack/s3.js?v=dbecc4da"></script>
 <script src="assets/pack/s4.js?v=6eda7448"></script>
-<script src="assets/pack/s5.js?v=6ad390c7"></script>
-<script src="assets/pack/s6.js?v=27f605f4"></script>
-<script src="assets/pack/s7.js?v=b06c0cb8"></script>
+<script src="assets/pack/s5.js?v=729c1006"></script>
+<script src="assets/pack/s6.js?v=c01b9d7a"></script>
+<script src="assets/pack/s7.js?v=50bd90a6"></script>
 <script>document.getElementById('boot').remove()</script>
 <!-- /packs -->
 <script>
@@ -542,15 +542,18 @@ Object.assign(ITEM,{
  btoilet:{n:'普通座廁（黑色）',e:'Regular Toilet (black)',v:'toilet',art:'wc2b',of:'etoilet',clr:'#3a3b45',fac:'toilet',cost:4500,ms:1,mo:6,cap:28,d:'乾淨的陶瓷座廁，較耐用',de:'A clean ceramic toilet that lasts longer.'},
  rtoilet:{n:'普通座廁（紅色）',e:'Regular Toilet (red)',v:'toilet',art:'wc2r',of:'etoilet',clr:'#c0282c',fac:'toilet',cost:4500,ms:1,mo:6,cap:28,d:'乾淨的陶瓷座廁，較耐用',de:'A clean ceramic toilet that lasts longer.'},
  ytoilet:{n:'普通座廁（灰色）',e:'Regular Toilet (grey)',v:'toilet',art:'wc2y',of:'etoilet',clr:'#969ba4',fac:'toilet',cost:4500,ms:1,mo:6,cap:28,d:'乾淨的陶瓷座廁，較耐用',de:'A clean ceramic toilet that lasts longer.'},
- wtoilet:{n:'陶瓷座廁',e:'Ceramic Toilet',v:'toilet',fac:'toilet',cost:7000,ms:2,mo:12,cap:32,ap:2,c1:'#f2ead8',c2:'#3a5a8a',d:'青花陶瓷座廁，好看又耐用',de:'A blue-and-white ceramic toilet. Pretty and tough.'},
  stoilet:{n:'高級日式座廁',e:'Premium Japanese Toilet',v:'toilet',art:'wclux',fac:'toilet',cost:12000,ms:2,mo:18,cap:45,ap:3,d:'鑲金邊的日式座廁，十分耐用',de:'A Japanese toilet with gold trim. Very hard-wearing.'},
- gtoilet:{n:'黃金座廁',e:'Golden Toilet',v:'toilet',fac:'toilet',cost:40000,ms:4,mo:30,cap:60,ap:8,c1:'#e8c25a',c2:'#a8740c',d:'金光閃閃，客人都想用',de:'Shiny gold. Every guest wants a go.'},
+ gtoilet:{n:'至尊皇室座廁（黑色）',e:'Supreme Royal Toilet (black)',v:'toilet',art:'wcroy',gn:['至尊皇室座廁','Supreme Royal Toilet'],clr:'#2c2c2f',fac:'toilet',cost:40000,ms:4,mo:30,cap:60,ap:8,d:'金紋雲石配鍍金座圈，客人都想用',de:'Gold-veined marble with a gilded seat. Every guest wants a go.'},
+ wgtoilet:{n:'至尊皇室座廁（白色）',e:'Supreme Royal Toilet (white)',v:'toilet',art:'wcroyw',of:'gtoilet',clr:'#f4efec',fac:'toilet',cost:40000,ms:4,mo:30,cap:60,ap:8,d:'金紋雲石配鍍金座圈，客人都想用',de:'Gold-veined marble with a gilded seat. Every guest wants a go.'},
+ ygtoilet:{n:'至尊皇室座廁（灰色）',e:'Supreme Royal Toilet (grey)',v:'toilet',art:'wcroyy',of:'gtoilet',clr:'#969ba4',fac:'toilet',cost:40000,ms:4,mo:30,cap:60,ap:8,d:'金紋雲石配鍍金座圈，客人都想用',de:'Gold-veined marble with a gilded seat. Every guest wants a go.'},
  ssink:{n:'普通洗手盆（白色）',e:'Regular Hand Sink (white)',v:'sink',art:'bsink',gn:['普通洗手盆','Regular Hand Sink'],clr:'#f4efec',fac:'sink',cost:3000,ms:1,mo:8,ap:2,d:'乾淨的陶瓷洗手盆',de:'A clean ceramic hand sink.'},
  bsink2:{n:'普通洗手盆（黑色）',e:'Regular Hand Sink (black)',v:'sink',art:'bsinkb',of:'ssink',clr:'#3a3b45',fac:'sink',cost:3000,ms:1,mo:8,ap:2,d:'乾淨的陶瓷洗手盆',de:'A clean ceramic hand sink.'},
  rsink2:{n:'普通洗手盆（紅色）',e:'Regular Hand Sink (red)',v:'sink',art:'bsinkr',of:'ssink',clr:'#c0282c',fac:'sink',cost:3000,ms:1,mo:8,ap:2,d:'乾淨的陶瓷洗手盆',de:'A clean ceramic hand sink.'},
  ysink2:{n:'普通洗手盆（灰色）',e:'Regular Hand Sink (grey)',v:'sink',art:'bsinky',of:'ssink',clr:'#969ba4',fac:'sink',cost:3000,ms:1,mo:8,ap:2,d:'乾淨的陶瓷洗手盆',de:'A clean ceramic hand sink.'},
- asink:{n:'感應洗手盆',e:'Sensor Sink',v:'sink',sk:'a',fac:'sink',cost:5000,ms:2,mo:14,ap:3,c1:'#ffffff',c2:'#c8d0d6',c3:'#3fa3d8',d:'伸手即有水，衞生方便',de:'Water flows when you reach out. Clean and handy.'},
  csink:{n:'高級雲石洗手盆',e:'Premium Marble Sink',v:'sink',art:'sinklux',fac:'sink',cost:9000,ms:2,mo:18,ap:5,d:'胡桃木盆櫃配雲石枱面和金色水龍頭',de:'A walnut cabinet with a marble top and a gold tap.'},
+ rysink:{n:'至尊皇室洗手盆（黑色）',e:'Supreme Royal Sink (black)',v:'sink',art:'sinkroy',gn:['至尊皇室洗手盆','Supreme Royal Sink'],clr:'#2c2c2f',fac:'sink',cost:28000,ms:4,mo:30,ap:8,d:'金紋雲石盆櫃配純金色水盆',de:'A gold-veined marble cabinet with a golden basin.'},
+ wrysink:{n:'至尊皇室洗手盆（白色）',e:'Supreme Royal Sink (white)',v:'sink',art:'sinkroyw',of:'rysink',clr:'#f4efec',fac:'sink',cost:28000,ms:4,mo:30,ap:8,d:'金紋雲石盆櫃配純金色水盆',de:'A gold-veined marble cabinet with a golden basin.'},
+ yrysink:{n:'至尊皇室洗手盆（灰色）',e:'Supreme Royal Sink (grey)',v:'sink',art:'sinkroyy',of:'rysink',clr:'#969ba4',fac:'sink',cost:28000,ms:4,mo:30,ap:8,d:'金紋雲石盆櫃配純金色水盆',de:'A gold-veined marble cabinet with a golden basin.'},
  barrel:{n:'清酒樽',e:'Sake Barrel',v:'barrel',cost:600,ap:2,ms:0,mo:3,c1:'#c9a46e',d:'草繩捆綁的清酒樽',de:'A rope-bound sake barrel.'},
  wlantern:{n:'白紙燈籠',e:'White Lantern',v:'lantern',cost:700,ap:3,ms:0,mo:4,c1:'#f4efe0',c2:'#c62828',d:'素雅的白紙燈籠',de:'A plain white paper lantern.'},
  pine:{n:'松樹盆栽',e:'Pine Bonsai',v:'bonsai',cost:2000,ap:5,ms:1,mo:7,c1:'#2f5d32',c2:'#7a4a28',c3:'#4f8a4a',d:'蒼勁的松樹盆栽',de:'A rugged pine bonsai.'},
@@ -729,7 +732,8 @@ Object.entries({oshinko:6,natto:10,prawn:15,tai:24,iwashi:28,aji:36,kanpachi:48,
 // every item you can build has its own research, and only items you can build can be researched
 for(const k in ITEM){if(BASE_ITEMS.includes(k)||ITEM[k].uq||ITEM[k].old||ITEM[k].of||RES.some(r=>r.k==='i_'+k))continue;RES.push({k:'i_'+k,n:ITEM[k].n,c:Math.max(3,Math.round(ITEM[k].cost/12))})}
 RES.forEach(r=>{if(r.k.startsWith('i_'))r.ms=ITEM[r.k.slice(2)].ms});
-{const r=RES.find(r=>r.k==='i_etoilet');r.n='普通座廁（四色）';r.en=['Regular Toilet (4 colours)','Unlocks the regular toilet in white, black, red and grey'];const q=RES.find(r=>r.k==='i_ssink');q.n='普通洗手盆（四色）';q.en=['Regular Hand Sink (4 colours)','Unlocks the regular hand sink in white, black, red and grey']}
+{const r=RES.find(r=>r.k==='i_etoilet');r.n='普通座廁（四色）';r.en=['Regular Toilet (4 colours)','Unlocks the regular toilet in white, black, red and grey'];const q=RES.find(r=>r.k==='i_ssink');q.n='普通洗手盆（四色）';q.en=['Regular Hand Sink (4 colours)','Unlocks the regular hand sink in white, black, red and grey'];
+ for(const [k,n,e] of [['gtoilet','至尊皇室座廁（三色）','Supreme Royal Toilet'],['rysink','至尊皇室洗手盆（三色）','Supreme Royal Sink']]){const r=RES.find(r=>r.k==='i_'+k);r.n=n;r.en=[e+' (3 colours)','Unlocks the '+e+' in black, white and grey']}}
 const DXE={tea:2,oolong:3,hojicha:3,soda:4,barley:4,lactic:5,peach:5,yuzu:5,genmai:6,apple:6,beer:6,matcha:7,melon:7,sake:7,coffee:8,highball:8,ume:8,ysour:9,shochu:9,sakura:9,kan:10};DRINK.forEach(d=>{d.xe=DXE[d.k]||10});
 DRINK.forEach(d=>RES.push({k:'b_'+d.k,n:d.n,c:d.rc,ms:d.ms,xe:d.xe,d:d.b==='f'?'放在飲品雪櫃，由員工遞上':'在飲品櫃檯由飲品員調製，再由員工遞上',en:[d.e,d.b==='f'?'Kept in the drinks fridge; staff bring it over':'Made by drinks staff at the drinks counter']}));
 // one more staff slot for Every extension (counted across all your shops)
@@ -1085,7 +1089,9 @@ const isDuo=k=>k==='kcounter4'||k==='kcounter6'||k==='kcounter7';
 const isWide=k=>BK(k)==='dcounter'||k==='fridge4'||k==='tropical'||k==='goldkoi'||isDuo(k),midOf=i=>{const L=isWide(i.k)?cellsOf(i):[[i.x,i.y]];return{x:L.reduce((a,c)=>a+c[0],0)/L.length+.5,y:L.reduce((a,c)=>a+c[1],0)/L.length+.5}};
 // one-off: stations placed while they took one square. Turn or slide them to fit; with no room they go to storage
 function ebonyMig(){const all=[S,...Object.values((S.chain&&S.chain.shops)||{})].flatMap(o=>o.items||[]).concat(S.store||[]).filter(i=>i.k==='kcounter5');if(!all.length)return;all.forEach(i=>i.k='kcounter3');S.money+=34000*all.length}
-function barFit(){ebonyMig();if(!S.mbar){S.mbar=1;wideFit(i=>BK(i.k)==='dcounter')}if(!S.mkc4){S.mkc4=1;wideFit(i=>i.k==='kcounter4')}if(!S.mfr4){S.mfr4=1;wideFit(i=>i.k==='fridge4')}if(!S.mtk2){S.mtk2=1;wideFit(i=>i.k==='tropical'||i.k==='goldkoi')}}
+// two models are gone: anyone who had them gets the regular one and the difference back
+function bathMig(){const M={wtoilet:['etoilet',2500],asink:['ssink',2000]};for(const i of [S,...Object.values((S.chain&&S.chain.shops)||{})].flatMap(o=>o.items||[]).concat(S.store||[]))if(M[i.k]){S.money+=M[i.k][1];i.k=M[i.k][0]}}
+function barFit(){ebonyMig();bathMig();if(!S.mbar){S.mbar=1;wideFit(i=>BK(i.k)==='dcounter')}if(!S.mkc4){S.mkc4=1;wideFit(i=>i.k==='kcounter4')}if(!S.mfr4){S.mfr4=1;wideFit(i=>i.k==='fridge4')}if(!S.mtk2){S.mtk2=1;wideFit(i=>i.k==='tropical'||i.k==='goldkoi')}}
 function wideFit(pick){for(const it of S.items.filter(pick)){S.items.splice(S.items.indexOf(it),1);const x=it.x,y=it.y,r0=rot(it);let ok=false;
   for(let k=0;k<4&&!ok;k++){const r=(r0+k)%4,o=r%2?[1,0]:[0,1];for(const s of [0,1])if(!ok&&canPlace(x-s*o[0],y-s*o[1],null,it.k,r)){it.x=x-s*o[0];it.y=y-s*o[1];it.r=r;S.items.push(it);ok=true}}
   if(!ok){const e={...it};delete e.x;delete e.y;delete e.id;(S.store=S.store||[]).push(e)}}}
@@ -1897,7 +1903,7 @@ function seatDefs(it){if(isCh(it.k)){const f=chairDir(it);if(f<0)return[];const 
  for(const [a,f] of [[ends[0],ay?1:0],[ends[1],ay?3:2]])for(const w of ws)L.push(ay?{dx:w+ox,dy:a+oy,f,z}:{dx:a+ox,dy:w+oy,f,z});
  return L}
 // the wooden set drawn from sprites: a chair faces the table it touches (the first one found, starting from the way it was turned)
-const FSC=.72,FSCC=.9,FT_H=22,CH_BACK=40,CH_X={3:[0,35],5:[30,34]},CH_POST={3:[29,7],5:[28,7]},CH_POST_Y=53,CH_SIDE={3:[35,7],5:[22,7]},FNS={1:.67,7:.67,5:.57,3:.57},FWT=.62,FN_KEEP=31,FN_KEEP5=25,FN_POST=[23,31],FN_PY=22,FN_ANC={1:[28,46],7:[28,46],5:[28,46],3:[28,46]},FF1_ANC={1:[22,80],7:[22,80],5:[22,80],3:[22,80]},DC_ANC={1:[48,90],7:[48,90],5:[48,90],3:[48,90]},DC_S=1,FF5_ANC={1:[22,80],7:[22,80],5:[22,80],3:[22,80]},FF4_ANC=[42,90],FSK_S=1,FSK_ANC={1:[32,53],7:[31,53],5:[30,52],3:[32,52]},FSK_W=[31,53],FSK_TAP={7:[29,19],5:[31,18],3:[30,18]},FWC_S=1,FW2_ANC={1:[31,51],7:[33,51],5:[31,50],3:[29,50]},FWL_ANC={1:[31,51],7:[32,51],5:[31,51],3:[32,51]},FSL_ANC={1:[34,51],7:[33,51],5:[33,51],3:[34,51]},FBS_ANC={1:[34,56],7:[34,56],5:[34,54],3:[34,54]},FBW_ANC={1:[34,56],7:[33,56],5:[34,54],3:[33,54]},FWC_ANC={1:[31,52],7:[32,52],5:[32,48],3:[31,48]},FKC_S=1,FKC_ANC={1:[34,50],7:[35,50],5:[35,50],3:[34,50]},FKC2_ANC={1:[32,44],7:[32,44],5:[32,44],3:[32,44]},FKC3_ANC={1:[32.5,46],7:[31.5,46],5:[32,46],3:[32,46]},FKC4_ANC={1:[64,73],7:[62,73],5:[62.5,74],3:[64,74]},FKC6_ANC={1:[63.5,80],7:[64.5,80],5:[63.5,80],3:[64.5,80]},SEAT_PZ=-3,FPS=.72,FP_ANC={1:[31.5,47],7:[31.5,47],5:[31.5,47],3:[31.5,47]},MC_ANC={1:[31.5,44],7:[31,44],5:[30.5,44],3:[32,44]},FQ_ANC={1:[32,45],7:[31,45],5:[30.5,45],3:[32,45]},FO_H=19,FO_ANC={1:[32,46],7:[31,46],5:[31,46],3:[31,46]},FT_ANC={1:[34,52],7:[34,52],5:[34,50],3:[34,50]},FC_ANC={1:[33,45],7:[30,45],5:[30,45],3:[32,45]};
+const FSC=.72,FSCC=.9,FT_H=22,CH_BACK=40,CH_X={3:[0,35],5:[30,34]},CH_POST={3:[29,7],5:[28,7]},CH_POST_Y=53,CH_SIDE={3:[35,7],5:[22,7]},FNS={1:.67,7:.67,5:.57,3:.57},FWT=.62,FN_KEEP=31,FN_KEEP5=25,FN_POST=[23,31],FN_PY=22,FN_ANC={1:[28,46],7:[28,46],5:[28,46],3:[28,46]},FF1_ANC={1:[22,80],7:[22,80],5:[22,80],3:[22,80]},DC_ANC={1:[48,90],7:[48,90],5:[48,90],3:[48,90]},DC_S=1,FF5_ANC={1:[22,80],7:[22,80],5:[22,80],3:[22,80]},FF4_ANC=[42,90],FSK_S=1,FSK_ANC={1:[32,53],7:[31,53],5:[30,52],3:[32,52]},FSK_TAP={1:[33,19],7:[29,19],5:[31,18],3:[30,18]},FWC_S=1,FW2_ANC={1:[31,51],7:[33,51],5:[31,50],3:[29,50]},FWL_ANC={1:[31,51],7:[32,51],5:[31,51],3:[32,51]},FSL_ANC={1:[34,51],7:[33,51],5:[33,51],3:[34,51]},FBS_ANC={1:[34,56],7:[34,56],5:[34,54],3:[34,54]},FWR_ANC={1:[33,53],7:[30,53],5:[30,52],3:[32,52]},FSR_ANC={1:[32,48],7:[31,48],5:[31,48],3:[32,48]},BATH={wclux:FWL_ANC,wcroy:FWR_ANC,wcroyw:FWR_ANC,wcroyy:FWR_ANC,sinklux:FSL_ANC,sinkroy:FSR_ANC,sinkroyw:FSR_ANC,sinkroyy:FSR_ANC},FWC_ANC={1:[31,52],7:[32,52],5:[32,48],3:[31,48]},FKC_S=1,FKC_ANC={1:[34,50],7:[35,50],5:[35,50],3:[34,50]},FKC2_ANC={1:[32,44],7:[32,44],5:[32,44],3:[32,44]},FKC3_ANC={1:[32.5,46],7:[31.5,46],5:[32,46],3:[32,46]},FKC4_ANC={1:[64,73],7:[62,73],5:[62.5,74],3:[64,74]},FKC6_ANC={1:[63.5,80],7:[64.5,80],5:[63.5,80],3:[64.5,80]},SEAT_PZ=-3,FPS=.72,FP_ANC={1:[31.5,47],7:[31.5,47],5:[31.5,47],3:[31.5,47]},MC_ANC={1:[31.5,44],7:[31,44],5:[30.5,44],3:[32,44]},FQ_ANC={1:[32,45],7:[31,45],5:[30.5,45],3:[32,45]},FO_H=19,FO_ANC={1:[32,46],7:[31,46],5:[31,46],3:[31,46]},FT_ANC={1:[34,52],7:[34,52],5:[34,50],3:[34,50]},FC_ANC={1:[33,45],7:[30,45],5:[30,45],3:[32,45]};
 // a chair turned by the player (tn) keeps that direction; otherwise it faces whichever table is beside it
 const chairFace=it=>{const f=chairDir(it);return f<0?rot(it):f};
 function chairDir(it){const r=rot(it);for(let n=0;n<(it.tn?1:4);n++){const f=(r+n)%4,t=itemAt(it.x+DV4[f][0],it.y+DV4[f][1]);if(t&&isTb(t.k)&&t!==it)return f}return-1}
@@ -2036,7 +2042,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/28 13:44';
+const GAMEV='v238',BUILD='12/28 13:49';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3702,7 +3708,7 @@ function salesChart(small,hh){const h=hh||S.hist||[];if(!h.length)return`<p clas
 // ---- the accounts: what each bill is made of. Kept for the last 10 months, and worked out live for the month in progress ----
 // names are not stored as text, so old months still read correctly after changing the language
 // only things that really run on electricity add to the power bill (¥ a month each); cushions, tables and counters do not
-const PWR={fridge:30,freezer:40,dfridge:25,aquarium:15,tropical:18,koi:10,goldkoi:12,stoilet:12,gtoilet:12,asink:5,lantern:5,wlantern:5,glantern:6};
+const PWR={fridge:30,freezer:40,dfridge:25,aquarium:15,tropical:18,koi:10,goldkoi:12,stoilet:12,gtoilet:12,lantern:5,wlantern:5,glantern:6};
 const pwrOf=k=>PWR[k]??PWR[BK(k)]??0;
 function bookNow(){const r=Math.round,sv=S.monthServed||0,inc=Math.floor(S.monthRev||0),div=r((S.branches||[]).reduce((a,b)=>a+b.div,0)),rt=rentNow(),b0=RENT[S.shop],x0=r(b0*.15*(S.ext||0)),it={};
  for(const i of S.items)it[i.k]=(it[i.k]||0)+1;
@@ -4384,7 +4390,7 @@ function chefSpr(o,k,sx,sy,hold){const K=SPR_DIR[o.dir??1];
  if(k)k._sl=!o.moving&&o.cook!=null?{t,K,x:Math.round(sx),y:Math.round(sy)}:null;// remembered so the overlay can draw the fish under the chef's arms and knife
  if(!t.ok)return;gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(t.im,-t.cx,-t.by);gx.restore()}
 for(const k of[1,7,5,3])for(let i=1;i<4;i++)spr('furn_fridgeo_'+k+'_'+i,[54,80]);
-for(let i=0;i<8;i++)spr('char_idle_dir'+i);for(const k of SPR_DIR){for(let i=0;i<8;i++){spr('char_walk_'+k+'_'+i,WALK_ANC[k]);spr('char_chefwalk_'+k+'_'+i,CHEF_ANC[k])}spr('char_ws_'+k+'_8',EAT_ANC[k]);for(let i=0;i<8;i++)spr('char2_walk_'+k+'_'+i,CH_WALK[k]);spr('char2_ws_'+k+'_8',CH_EAT[k]);spr('char3_ws_'+k+'_8',HG_EAT[k]);spr('char4_ws_'+k+'_8',EM_EAT[k]);spr('char5_ws_'+k+'_8',HG_EAT[k]);spr('char5_stand_'+k,RG_STAND[k]);for(let i=0;i<8;i++)spr('char5_walk_'+k+'_'+i,RG_WALK[k]);for(let i=0;i<9;i++){spr('char5_eat_'+k+'_'+i,HG_EAT[k]);spr('char5_chew_'+k+'_'+i,HG_EAT[k])}for(let i=0;i<8;i++)spr('char4_walk_'+k+'_'+i,EM_WALK[k]);for(let i=0;i<9;i++){spr('char4_eat_'+k+'_'+i,EM_EAT[k]);spr('char4_chew_'+k+'_'+i,EM_EAT[k])}for(let i=0;i<8;i++)spr('char3_walk_'+k+'_'+i,HG_WALK[k]);for(let i=0;i<9;i++){spr('char3_eat_'+k+'_'+i,HG_EAT[k]);spr('char3_chew_'+k+'_'+i,HG_EAT[k])}for(let i=0;i<9;i++){spr('char2_eat_'+k+'_'+i,CH_EAT[k]);spr('char2_chew_'+k+'_'+i,CH_EAT[k])}}for(const k of SPR_DIR){for(let i=0;i<(k===1||k===7?11:9);i++)spr('char_eat_'+k+'_'+i,EAT_ANC[k]);for(let i=0;i<9;i++)spr('char_chew_'+k+'_'+i,EAT_ANC[k])}for(const k of SPR_DIR){for(let i=0;i<9;i++)spr('char_make_'+k+'_'+i,[50,80]);for(let i=0;i<9;i++)spr('char_slice_'+k+'_'+i,CHEF_ANC2[k]);for(let i=0;i<9;i++)spr('char_hold_'+k+'_'+i,CHEF_ANC2[k])}for(const k of SPR_DIR){spr('furn_otable_'+k,FO_ANC[k]);spr('furn_ptable_'+k,FP_ANC[k]);spr('furn_pchair_'+k,FQ_ANC[k]);spr('furn_mchair_'+k,MC_ANC[k]);spr('furn_echair_'+k,MC_ANC[k]);spr('furn_etable_'+k,FP_ANC[k]);spr('furn_kc_'+k,FKC_ANC[k]);spr('furn_kc2_'+k,FKC2_ANC[k]);spr('furn_kc3_'+k,FKC3_ANC[k]);spr('furn_kc4_'+k,FKC4_ANC[k]);spr('furn_kc6_'+k,FKC6_ANC[k]);if(k===5||k===3)spr('furn_kc6g_'+k,FKC6_ANC[k]);spr('furn_toilet_'+k,FWC_ANC[k]);for(const q of ['wc2','wc2b','wc2r','wc2y'])spr('furn_'+q+'_'+k,FW2_ANC[k]);spr('furn_wclux_'+k,FWL_ANC[k]);for(const q of ['bsink','bsinkb','bsinkr','bsinky','sinklux']){const L=q==='sinklux';spr('furn_'+q+'_'+k,(L?FSL_ANC:FBS_ANC)[k]);for(let i=3;i<8;i++)spr('furn_'+q+'w_'+k+'_'+i,(L?FSL_ANC:FBW_ANC)[k])}spr('furn_sink_'+k,FSK_ANC[k]);spr('furn_fridge4_'+k,FF4_ANC);spr('furn_fridge_'+k,FF1_ANC[k]);spr('furn_dcounter_'+k,DC_ANC[k]);spr('furn_fridge5_'+k,FF5_ANC[k]);spr('furn_nchair_'+k,FN_ANC[k]);spr('furn_table_'+k,FT_ANC[k]);spr('furn_chair_'+k,FC_ANC[k])}
+for(let i=0;i<8;i++)spr('char_idle_dir'+i);for(const k of SPR_DIR){for(let i=0;i<8;i++){spr('char_walk_'+k+'_'+i,WALK_ANC[k]);spr('char_chefwalk_'+k+'_'+i,CHEF_ANC[k])}spr('char_ws_'+k+'_8',EAT_ANC[k]);for(let i=0;i<8;i++)spr('char2_walk_'+k+'_'+i,CH_WALK[k]);spr('char2_ws_'+k+'_8',CH_EAT[k]);spr('char3_ws_'+k+'_8',HG_EAT[k]);spr('char4_ws_'+k+'_8',EM_EAT[k]);spr('char5_ws_'+k+'_8',HG_EAT[k]);spr('char5_stand_'+k,RG_STAND[k]);for(let i=0;i<8;i++)spr('char5_walk_'+k+'_'+i,RG_WALK[k]);for(let i=0;i<9;i++){spr('char5_eat_'+k+'_'+i,HG_EAT[k]);spr('char5_chew_'+k+'_'+i,HG_EAT[k])}for(let i=0;i<8;i++)spr('char4_walk_'+k+'_'+i,EM_WALK[k]);for(let i=0;i<9;i++){spr('char4_eat_'+k+'_'+i,EM_EAT[k]);spr('char4_chew_'+k+'_'+i,EM_EAT[k])}for(let i=0;i<8;i++)spr('char3_walk_'+k+'_'+i,HG_WALK[k]);for(let i=0;i<9;i++){spr('char3_eat_'+k+'_'+i,HG_EAT[k]);spr('char3_chew_'+k+'_'+i,HG_EAT[k])}for(let i=0;i<9;i++){spr('char2_eat_'+k+'_'+i,CH_EAT[k]);spr('char2_chew_'+k+'_'+i,CH_EAT[k])}}for(const k of SPR_DIR){for(let i=0;i<(k===1||k===7?11:9);i++)spr('char_eat_'+k+'_'+i,EAT_ANC[k]);for(let i=0;i<9;i++)spr('char_chew_'+k+'_'+i,EAT_ANC[k])}for(const k of SPR_DIR){for(let i=0;i<9;i++)spr('char_make_'+k+'_'+i,[50,80]);for(let i=0;i<9;i++)spr('char_slice_'+k+'_'+i,CHEF_ANC2[k]);for(let i=0;i<9;i++)spr('char_hold_'+k+'_'+i,CHEF_ANC2[k])}for(const k of SPR_DIR){spr('furn_otable_'+k,FO_ANC[k]);spr('furn_ptable_'+k,FP_ANC[k]);spr('furn_pchair_'+k,FQ_ANC[k]);spr('furn_mchair_'+k,MC_ANC[k]);spr('furn_echair_'+k,MC_ANC[k]);spr('furn_etable_'+k,FP_ANC[k]);spr('furn_kc_'+k,FKC_ANC[k]);spr('furn_kc2_'+k,FKC2_ANC[k]);spr('furn_kc3_'+k,FKC3_ANC[k]);spr('furn_kc4_'+k,FKC4_ANC[k]);spr('furn_kc6_'+k,FKC6_ANC[k]);if(k===5||k===3)spr('furn_kc6g_'+k,FKC6_ANC[k]);spr('furn_toilet_'+k,FWC_ANC[k]);for(const q of ['wc2','wc2b','wc2r','wc2y'])spr('furn_'+q+'_'+k,FW2_ANC[k]);for(const q of ['wclux','wcroy','wcroyw','wcroyy'])spr('furn_'+q+'_'+k,BATH[q][k]);for(const q of ['bsink','bsinkb','bsinkr','bsinky','sinklux','sinkroy','sinkroyw','sinkroyy']){const A=(BATH[q]||FBS_ANC)[k];spr('furn_'+q+'_'+k,A);for(let i=3;i<8;i++)spr('furn_'+q+'w_'+k+'_'+i,A)}spr('furn_sink_'+k,FSK_ANC[k]);spr('furn_fridge4_'+k,FF4_ANC);spr('furn_fridge_'+k,FF1_ANC[k]);spr('furn_dcounter_'+k,DC_ANC[k]);spr('furn_fridge5_'+k,FF5_ANC[k]);spr('furn_nchair_'+k,FN_ANC[k]);spr('furn_table_'+k,FT_ANC[k]);spr('furn_chair_'+k,FC_ANC[k])}
 // hand washing: bending at the sink, nine frames per direction. Roger has no front-facing portrait yet
 // Mary as a chef (her own nine-frame make, slice and plate-carrying sets and an eight-frame walk): feet anchor per direction
 const MARY_ANC={make:{1:[48.4,80],7:[51.6,80],5:[51.4,80],3:[48.6,80]},hold:{1:[49.8,80],7:[50.2,80],5:[51,81],3:[46.9,80]},slice:{1:[49.4,80],7:[50.6,80],5:[51.9,80],3:[48.1,80]},walk:{1:[48.9,81],7:[51.1,81],5:[51.8,80],3:[48.2,80]},mop:{1:[57.6,90.5],7:[54.4,90.5],5:[51.4,85.5],3:[60.5,85.5]}};
@@ -4644,58 +4650,6 @@ function kitDraw(g,it){const {x,y}=it,k=BK(it.k),V=ITEM[it.k],r=rot(it),fr=r<2;
    g.fillStyle='rgba(0,0,0,.16)';g.beginPath();[[-.97,-.5],[.97,-.5],[.97,.2],[-.97,.2]].forEach((c,i)=>{const p=e(...c);g[i?'lineTo':'moveTo'](p.x,p.y)});g.closePath();g.fill();if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx),Math.round(cc.y-s.by));g.restore()}return}{// the French-door fridge
   const cc=wallAt(16),s=spr((it.k==='fridge6'?'furn_prem_':'furn_french_')+r%4,[24,81]);boxShade(.94,.62);if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx),Math.round(cc.y-s.by));g.restore()}}}
  else if(it.k==='cabinet'){const q=Q(.5,12/64),t=spr('furn_cab_'+r%4,CAB_ANC[r%4]);ell(g,q[0],q[1],13,6,'rgba(0,0,0,.16)');if(t.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(t.im,Math.round(q[0]-t.cx),Math.round(q[1]-t.by));g.restore()}}
- else if(k==='toilet'){// a cistern against the wall, a rounded bowl on a pedestal, the lid up, a roll of paper at the side; each model has its own colours and details
-  const T5={toilet:'b',etoilet:'e',wtoilet:'w',stoilet:'s',gtoilet:'g'}[it.k]||'b',c1=V.c1||'#f7f9fa',cab={b:'#cfe2ea',e:'#d3e6d3',w:'#ece2cc',s:'#e4ebef',g:'#6b4430'}[T5],
-   seat={b:'#ffffff',e:'#f3f7f3',w:'#f6efe0',s:'#ffffff',g:'#a8740c'}[T5],acc=V.c2||'#9aa6ae',tm=clock+(x*1.7+y*2.3),dirty=(it.uses||0)>=looCap(it);
-  const cistern=()=>{B(.2,.03,.6,.2,0,29,cab,shade(cab,-.1),shade(cab,-.22),1);B(.18,.01,.64,.24,29,2.5,T5==='g'?'#e8c25a':shade(cab,.08),shade(cab,-.05),shade(cab,-.18),1);
-   if(fr){const F=(u,z)=>Q(u,.23,z);
-    if(T5==='e'){for(const u of [.44,.56]){const p=F(u,21);ell(g,p[0],p[1],2.4,1.6,u<.5?'#6fbf6a':'#bfe3b8',.7)}const p=F(.32,12);ell(g,p[0],p[1],2.2,1.3,'#6fbf6a');line(g,[[p[0]-2,p[1]+1],[p[0]+2,p[1]-1]],'#3f8f3a',.7)}
-    else if(T5==='w'){line(g,[F(.22,8),F(.78,8)],acc,1.4);line(g,[F(.22,25),F(.78,25)],acc,1.4);for(const u of [.35,.5,.65]){const p=F(u,16.5);ell(g,p[0],p[1],2.2,2.2,'rgba(0,0,0,0)',.9);g.strokeStyle=acc;g.lineWidth=1;g.beginPath();g.ellipse(p[0],p[1],2.2,2.2,0,0,7);g.stroke()}const p=F(.5,21);ell(g,p[0],p[1],1.8,1.4,'#c9d0d6',.6)}
-    else if(T5==='s'){const p=F(.5,22);rr(g,p[0]-5,p[1]-2,10,4,1.5,'#2a3a4a',.6);ell(g,p[0]-2,p[1],1,1,acc);ell(g,p[0]+2,p[1],1,1,'#6fe38a')}
-    else if(T5==='g'){line(g,[F(.2,28),F(.8,28)],'#e8c25a',1.6);line(g,[F(.2,1.5),F(.8,1.5)],'#e8c25a',1.6);const p=F(.5,21);ell(g,p[0],p[1],2.2,1.6,'#e8c25a',.7)}
-    else{const p=F(.5,21);ell(g,p[0],p[1],2.2,1.6,'#c9d0d6',.7)}}};
-  // ovals lying flat (bowl) or standing against the cistern (lid), in the item's own frame so they turn with it
-  const EH=(cu,cv,ru,rv,z,n=20)=>Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2;return Q(cu+ru*Math.cos(a),cv+rv*Math.sin(a),z)}),
-   EV=(cu,v,ru,z0,rz,n=20)=>Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2;return Q(cu+ru*Math.cos(a),v,z0+rz*Math.sin(a))});
-  const lid=()=>{poly(g,EV(.5,.255,.19,20,9),seat,1);poly(g,EV(.5,.26,.13,20,6.2),shade(seat,-.07),0);if(T5==='g')poly(g,EV(.5,.26,.13,20,6.2),'#c8962a',0);if(T5==='w')line(g,[Q(.44,.26,20),Q(.56,.26,20)],acc,1.2)};
-  const bowl=()=>{B(.42,.4,.16,.24,0,5,c1,shade(c1,-.1),shade(c1,-.22),1);
-   const R=EH(.5,.58,.21,.27,12.5),D=EH(.5,.56,.13,.17,4.5),sd=shade(c1,-.14),ord=R.map((p,i)=>i).sort((a,b)=>R[a][1]-R[b][1]);
-   poly(g,D,sd,.9);for(const i of ord){const j=(i+1)%R.length;poly(g,[R[i],R[j],D[j],D[i]],i>R.length/2?shade(c1,-.04):sd,0)}
-   for(let i=0;i<=R.length/2;i++){const j=(i+1)%R.length;line(g,[R[i],D[i]],sd,0)}line(g,[R[0],D[0]],OL,.9);line(g,[R[R.length/2],D[R.length/2]],OL,.9);
-   if(T5==='w')line(g,EH(.5,.58,.18,.235,8.5,20).slice(0,11),acc,1.2);if(T5==='g')line(g,EH(.5,.58,.18,.235,8.5,20).slice(0,11),'#fff2b0',1);
-   poly(g,R,seat,1.1);poly(g,EH(.5,.6,.14,.18,12.6),dirty?'#9a8a4a':'#bcdbe9',.6);if(!dirty){const a=Q(.42,.62,12.7),b2=Q(.5,.68,12.7);line(g,[a,b2],'rgba(255,255,255,.8)',1)}
-   if(T5==='s'){const s=Q(.82,.5,12);rr(g,s[0]-2.2,s[1]-3,4.4,4,1,'#ffffff',.7);ell(g,s[0],s[1]-1,.9,.9,acc)}
-   if(T5==='g'){for(let i=0;i<2;i++){const t=(tm*.7+i*.5)%1,a=Math.sin(t*Math.PI);if(a>.3){const q=Q(.3+i*.4,.45+i*.1,10+i*8);g.globalAlpha*=a;line(g,[[q[0]-2.5,q[1]],[q[0]+2.5,q[1]]],'#fff6c8',1);line(g,[[q[0],q[1]-2.5],[q[0],q[1]+2.5]],'#fff6c8',1);g.globalAlpha/=a}}}
-   if(dirty){const o=Q(.5,.6,12);ell(g,o[0]-3,o[1]+4,2.5,1.5,'#7a5a2a');for(let i=0;i<3;i++)ell(g,o[0]+Math.sin(tm*7+i*2)*9,o[1]-12+Math.cos(tm*9+i)*4,1.2,1.2,'#111')}};
-  const paper=()=>{const p=Q(.9,.4,14);line(g,[[p[0],p[1]+1],[p[0],p[1]-5]],T5==='g'?'#c8962a':'#9aa6ae',1.4);cyl(g,p[0]+1,p[1]+2,3,0,4,'#ffffff','#eef1f3',.7)};
-  if(fr){cistern();lid();bowl();paper()}else{paper();bowl();lid();cistern()}}
- else if(k==='sink'){// a vanity with a round basin, a curved tap and a mirror; water runs while a guest washes, and a drop falls now and then
-  const M=V.sk||'w',c1=V.c1||'#f7f9fa',bd={w:'#cfe2ea',s:'#8f8a80',a:'#e4ebef',c:'#6b4430'}[M],mt=V.c3||(M==='s'?'#6f7a82':'#aab4bb'),fm={w:'#8fb3c2',s:'#6b5a48',a:'#b8c6ce',c:'#b8863a'}[M],H=21;
-  const us=cust.some(a=>a.st==='wash'&&a.washIt===it),tm=clock+(x*1.7+y*2.3);
-  const mirror=()=>{const F=(u,z)=>Q(u,.05,z);for(const u of [.24,.76])line(g,[F(u,H),F(u,34)],shade(fm,-.2),2);
-   poly(g,[F(.16,32),F(.84,32),F(.84,55),F(.16,55)],fm,1);
-   if(fr){poly(g,[F(.21,34.5),F(.79,34.5),F(.79,52.5),F(.21,52.5)],'#cfeaf5',.6);poly(g,[F(.3,34.5),F(.42,34.5),F(.62,52.5),F(.5,52.5)],'rgba(255,255,255,.6)',0);if(M==='a')line(g,[F(.24,54),F(.76,54)],'#8fe3ff',1.6)}
-   else{line(g,[F(.2,36),F(.8,36)],'rgba(0,0,0,.14)',1);line(g,[F(.2,51),F(.8,51)],'rgba(0,0,0,.14)',1)}};
-  if(fr)mirror();
-  B(.17,.1,.66,.4,0,2.5,'#4a4f55','#3e4247','#33363a',1);B(.14,.06,.72,.46,2.5,15.5,bd,shade(bd,-.1),shade(bd,-.22),1);
-  if(fr){const F=(u,z)=>Q(u,.52,z);line(g,[F(.5,4),F(.5,16)],'rgba(0,0,0,.25)',1);for(const u of [.44,.56])line(g,[F(u,9),F(u,13)],M==='c'?'#d4a537':'#7a868e',1.6);
-   if(M==='s')for(const [a,z] of [[.22,6],[.36,12],[.66,7],[.76,13]])line(g,[F(a,z),F(a+.07,z)],'rgba(255,255,255,.25)',1);
-   poly(g,[F(.64,17),F(.78,17),F(.78,7),F(.64,7)],M==='c'?'#f3ead6':'#f2a0a0',.8);line(g,[F(.64,9.5),F(.78,9.5)],'rgba(255,255,255,.8)',1.2)}
-  else{const f=sides(.14,.06,.72,.46)[r===3?0:1];line(g,[f(.12,6),f(.88,6)],'rgba(0,0,0,.12)',1);line(g,[f(.12,14),f(.88,14)],'rgba(0,0,0,.12)',1)}
-  const top=M==='c'?'#8a5a34':M==='s'?'#b9b3a7':'#ffffff';B(.09,.01,.82,.57,18,3,top,shade(top,-.12),shade(top,-.24),1);
-  const q=Q(.5,.32,H),wc='#8fd0ee';ell(g,q[0],q[1]-1,11.5,6.2,c1,1.1);ell(g,q[0],q[1]-1,9,4.6,shade(c1,M==='c'?-.3:-.16),.5);ell(g,q[0],q[1]-.2,7.2,3.4,wc);
-  if(us)for(let i=0;i<2;i++){const t=(tm*1.6+i/2)%1;g.globalAlpha*=1-t;g.beginPath();g.ellipse(q[0],q[1]-.2,1.5+t*5.5,.7+t*2.6,0,0,7);g.strokeStyle='#fff';g.lineWidth=1;g.stroke();g.globalAlpha/=1-t||1}
-  else{const s=Math.sin(tm*1.8);line(g,[[q[0]-3+s,q[1]+.6],[q[0]+1+s,q[1]+.6]],'rgba(255,255,255,.75)',1)}
-  // tap: rises behind the basin and bends over it
-  const t0=Q(.5,.11,H),e=Q(.5,.27,H+8.5);
-  if(us){const n=tm*14%4;line(g,[[e[0],e[1]],[e[0],q[1]-.5]],'#7cc9f0',2.6);line(g,[[e[0]-.4,e[1]+n],[e[0]-.4,Math.min(q[1]-1,e[1]+n+3)]],'#fff',1.1);
-   for(let i=0;i<4;i++){const t=(tm*2+i/4)%1,d=(i%2?1:-1)*(2+i);ell(g,q[0]+d*t*1.6,q[1]-2-Math.sin(t*Math.PI)*5,1.1,1.1,'#bfe8fb')}
-   for(let i=0;i<3;i++)ell(g,q[0]-4+i*4,q[1]-.5+Math.sin(tm*5+i*2)*.6,1.7,1.4,'rgba(255,255,255,.92)')}
-  else{const t=tm*.45%1;if(t<.22){const p=t/.22;ell(g,e[0],e[1]+1+(q[1]-e[1]-1)*p*p,1.1,1.6,'#7cc9f0')}else if(t<.4){const p=(t-.22)/.18;g.beginPath();g.ellipse(q[0],q[1]-.2,1+p*4,.5+p*1.9,0,0,7);g.strokeStyle=`rgba(255,255,255,${1-p})`;g.lineWidth=1;g.stroke()}}
-  g.lineCap='round';line(g,[t0,[t0[0],t0[1]-11],[(t0[0]+e[0])/2,(t0[1]-11+e[1])/2-2.5],e],shade(mt,-.45),4);line(g,[t0,[t0[0],t0[1]-11],[(t0[0]+e[0])/2,(t0[1]-11+e[1])/2-2.5],e],mt,2.4);g.lineCap='butt';
-  if(M==='a')ell(g,t0[0],t0[1]-6,1.3,1.3,us?'#6fe38a':'#3fb4ff');else for(const u of [.36,.64]){const p=Q(u,.11,H);ell(g,p[0],p[1]-1.5,2,1.6,mt,.7)}
-  {const p=Q(.8,.16,H);rr(g,p[0]-2.4,p[1]-7,4.8,7,1.4,M==='s'?'#7a9a5a':M==='c'?'#e8d9b0':'#f5b8c8',.8);rr(g,p[0]-.8,p[1]-10,1.6,3,.4,'#fff',.5)}
-  if(!fr)mirror()}
  else if(k==='ksink'){const s=it.k==='ksink3'?2:it.k==='ksink2'?1:0,a=SINK_ANC[s][r%4],q=Q(.5,18/64),t=spr('furn_sink'+(s+1)+'_'+r%4,a);ell(g,q[0],q[1],[13,19,21][s],[5,8,9][s],'rgba(0,0,0,.16)');if(t.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(t.im,Math.round(q[0]-t.cx),Math.round(q[1]-t.by));g.restore()}}
 }
 // partitions join up by themselves: which of the four sides (DV order: +x, +y, -x, -y) this piece reaches.
@@ -4757,13 +4711,13 @@ function itemParts(g,it,tm){
  if(V.seats){seatParts(g,it,add);return out}
  const shadow=(rx=22,ry=10)=>ell(g,c.x,c.y,rx,ry,'rgba(0,0,0,.16)');
  if(k==='toilet'){const F=[[1,0],[0,1],[-1,0],[0,-1]][r],tx=x+.5-F[0]*.28,ty=y+.5-F[1]*.28,bq=P(x+.5+F[0]*.1,y+.5+F[1]*.1),dirty=(it.uses||0)>=looCap(it),tc=V.c1||'#f4f6f7';
-  add(b,()=>{if(it.k==='toilet'||V.art){const K=SPR_DIR[r%4],c=P(x+.5-DV[r%4][0]*.13,y+.5-DV[r%4][1]*.13),s=V.art?spr('furn_'+V.art+'_'+K,(V.art==='wclux'?FWL_ANC:FW2_ANC)[K]):spr('furn_toilet_'+K,FWC_ANC[K]);ell(g,c.x,c.y,14,6,'rgba(0,0,0,.16)');if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(c.x-s.cx*FWC_S),Math.round(c.y-s.by*FWC_S),Math.round(s.im.width*FWC_S),Math.round(s.im.height*FWC_S));g.restore()}}else{shadow(16,7);kitDraw(g,it)}});
+  add(b,()=>{{const K=SPR_DIR[r%4],c=P(x+.5-DV[r%4][0]*.13,y+.5-DV[r%4][1]*.13),s=V.art?spr('furn_'+V.art+'_'+K,(BATH[V.art]||FW2_ANC)[K]):spr('furn_toilet_'+K,FWC_ANC[K]);ell(g,c.x,c.y,14,6,'rgba(0,0,0,.16)');if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(c.x-s.cx*FWC_S),Math.round(c.y-s.by*FWC_S),Math.round(s.im.width*FWC_S),Math.round(s.im.height*FWC_S));g.restore()}}});
   if(dirty)add(b+.5,()=>{const bx=c.x,by=c.y-58+Math.sin(tm*4)*2;ell(g,bx,by,13,13,'#fff',1.5);poly(g,[[bx-4,by+11],[bx+4,by+11],[bx,by+17]],'#fff');line(g,[[bx,by-9],[bx,by+3]],'#8a5a34',2.6);poly(g,[[bx-7,by+8],[bx+7,by+8],[bx+5,by+2],[bx-5,by+2]],'#d62828',1)})}
- else if(k==='sink'){add(b,()=>{if(it.k!=='sink'&&!V.art){kitDraw(g,it);return}
+ else if(k==='sink'){add(b,()=>{
    // pixel basin; while a guest washes the tap runs (the supplied animation faces one way, so the other ways get a drawn stream)
-   const K=SPR_DIR[r%4],c=P(x+.5-DV[r%4][0]*.13,y+.5-DV[r%4][1]*.13),us=cust.some(a=>a.st==='wash'&&a.washIt===it),nw=!!V.art,wf=us&&nw?3+Math.floor(clock*8)%5:us&&K===1?Math.floor(clock*8)%12:-1,s=nw?spr(wf>=0?'furn_'+V.art+'w_'+K+'_'+wf:'furn_'+V.art+'_'+K,(V.art==='sinklux'?FSL_ANC:wf>=0?FBW_ANC:FBS_ANC)[K]):spr(wf>=0?'furn_sinkw_1_'+wf:'furn_sink_'+K,wf>=0?FSK_W:FSK_ANC[K]);ell(g,c.x,c.y,13,5.5,'rgba(0,0,0,.16)');
+   const K=SPR_DIR[r%4],c=P(x+.5-DV[r%4][0]*.13,y+.5-DV[r%4][1]*.13),us=cust.some(a=>a.st==='wash'&&a.washIt===it),nw=!!V.art,wf=us&&nw?3+Math.floor(clock*8)%5:-1,s=nw?spr(wf>=0?'furn_'+V.art+'w_'+K+'_'+wf:'furn_'+V.art+'_'+K,(BATH[V.art]||FBS_ANC)[K]):spr('furn_sink_'+K,FSK_ANC[K]);ell(g,c.x,c.y,13,5.5,'rgba(0,0,0,.16)');
    if(s.ok){g.save();g.imageSmoothingEnabled=false;const ox=Math.round(c.x-s.cx*FSK_S),oy=Math.round(c.y-s.by*FSK_S);g.drawImage(s.im,ox,oy,Math.round(s.im.width*FSK_S),Math.round(s.im.height*FSK_S));
-    if(us&&K!==1&&!nw){const p=FSK_TAP[K],x0=Math.round(ox+p[0]*FSK_S),y0=Math.round(oy+p[1]*FSK_S),len=3+Math.floor((clock*10)%3);g.fillStyle='#39b8e6';g.fillRect(x0,y0,2,len+4);g.fillStyle='#bff0ff';g.fillRect(x0,y0,1,len+4)}
+    if(us&&!nw){const p=FSK_TAP[K],x0=Math.round(ox+p[0]*FSK_S),y0=Math.round(oy+p[1]*FSK_S),len=3+Math.floor((clock*10)%3);g.fillStyle='#39b8e6';g.fillRect(x0,y0,2,len+4);g.fillStyle='#bff0ff';g.fillRect(x0,y0,1,len+4)}
     g.restore()}})}
  else if(k==='part'){const A=partArms(it),real=it.id!=null||it.pv,J=A.map((v,d)=>v&&real&&S.items.some(o=>o!==it&&o!==moving&&o.x===it.x+DV[d][0]&&o.y===it.y+DV[d][1]&&BK(o.k)==='part')?1:0);
   add(b,()=>{const p=P(x+.5,y+.5);g.save();g.imageSmoothingEnabled=false;g.drawImage(partIm(V.pat||'plain',A,J),Math.round(p.x)-24,Math.round(p.y)-70);g.restore()})}
