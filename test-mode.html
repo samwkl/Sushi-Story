@@ -424,9 +424,9 @@ tr.me td{font-weight:900;color:var(--salmon)}
 <script src="assets/pack/s3.js?v=dbecc4da"></script>
 <script src="assets/pack/s4.js?v=6eda7448"></script>
 <script src="assets/pack/s5.js?v=8f1129a0"></script>
-<script src="assets/pack/s6.js?v=3c345629"></script>
-<script src="assets/pack/s7.js?v=09703964"></script>
-<script src="assets/pack/s8.js?v=83fa0ad7"></script>
+<script src="assets/pack/s6.js?v=6988eba0"></script>
+<script src="assets/pack/s7.js?v=98b19df5"></script>
+<script src="assets/pack/s8.js?v=faaa5c51"></script>
 <script>document.getElementById('boot').remove()</script>
 <!-- /packs -->
 <script>
@@ -1330,7 +1330,7 @@ const WAGE=[.8,3,6,10,12];
 const salary=s=>s.owner?0:Math.round((400+absum(s)*1.8)*WAGE[Math.min(4,S.shop||0)]*(s.mgr?1.5:1)*(s.g!=null?GRW[s.g]:s.el?2.5:1)*(s.wm||1)/10)*10;
 // job ranks follow skill alone (the older wage scale), so a big extension does not promote everyone at once
 const rankPay=s=>Math.round((100+absum(s)*1.5)*(s.mgr?1.5:1)*(s.g!=null?GRK[s.g]:s.el?2.5:1)*(s.wm||1));
-const CHANNEL={news:['📰','報紙招聘','Newspaper ad',200,[2,3],[0,0],'E、D 級','E, D grade'],web:['💻','網上招聘','Online job post',600,[2,3],[0,0],'D、C 級','D, C grade'],hunt:['🕵️','獵頭公司','Headhunter',2500,[2,3],[0,0],'C 至 A 級','C to A grade'],star:['⭐','星級人才中介','Star talent agency',6000,[1,2],[0,0],'A 至 SS 級','A to SS grade']};
+const CHANNEL={news:['📰','報紙招聘','Newspaper ad',200,[2,3],[0,0],'E、D 級','E, D grade'],web:['💻','網上招聘','Online job post',600,[2,3],[0,0],'D、C 級','D, C grade'],hunt:['🕵️','獵頭公司','Headhunter',2500,[2,3],[0,0],'C–A 級','C to A grade'],star:['⭐','星級人才中介','Star talent agency',6000,[1,2],[0,0],'A–SS 級','A to SS grade']};
 const chanCost=k=>CHANNEL[k][3]*(1+S.shop);
 // a manager needs the abilities and a full year in the shop
 const promoAb=s=>!s.owner&&!s.mgr&&absum(s)>=400&&ab(s,'mgmt')>=60,workM=s=>Math.max(0,monthsNow()-(s.jn??monthsNow())),promoOk=s=>promoAb(s)&&workM(s)>=12;
@@ -2060,7 +2060,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/28 17:46';
+const GAMEV='v238',BUILD='12/28 23:21';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4296,8 +4296,10 @@ function pxStop(g,x,y){pxo(g,x,y,'stop',20,20,t=>{ell(t,0,0,8,8,'#d63a3a');t.fil
 function pxBar(g,x,y,f){const n=Math.max(0,Math.min(26,Math.round(26*f)));g.fillStyle='#2a1a14';g.fillRect(Math.round(x)-14,Math.round(y),28,6);g.fillStyle='#6a5a50';g.fillRect(Math.round(x)-13,Math.round(y)+1,26,4);g.fillStyle='#6fd36a';g.fillRect(Math.round(x)-13,Math.round(y)+1,n,4);g.fillStyle='#b8f0a8';g.fillRect(Math.round(x)-13,Math.round(y)+1,n,1)}
 function pxPill(g,x,y,w,h,col){w=Math.ceil(w/2)*2;g.fillStyle=col;const X=Math.round(x-w/2),Y=Math.round(y);g.fillRect(X+2,Y,w-4,h);g.fillRect(X+1,Y+1,w-2,h-2);g.fillRect(X,Y+2,w,h-4)}
 // a plate of three pieces, the same look wherever it is held or put down (x,y is the plate centre)
-// every sushi has one sheet: eight directions across (S, SE, E ... SW), one row for each number of pieces left (full first), then a single piece without its board
+// every sushi has one sheet: eight directions across (S, SE, E ... SW), one row for each number of pieces left (full first), then a single piece
 const suN=d=>d.roll&&d.k!=='futo'?4:2;
+// a white plate carries the sushi from the kitchen to the guest; on the table the sushi stands by itself
+function pxPlate(g,x,y,wide){const c=wide?pixelArt('plate2',30,16,t=>{ell(t,0,0,10.6,5,'#e6dccb',1);ell(t,0,-.6,9.4,4,'#fffaf0');ell(t,0,-.5,7,2.8,'#f1eadb')}):pixelArt('plate3',26,14,t=>{ell(t,0,0,8.6,4.2,'#e6dccb',1);ell(t,0,-.5,7.5,3.3,'#fffaf0');ell(t,0,-.4,5.4,2.2,'#f1eadb')});g.save();g.imageSmoothingEnabled=false;g.drawImage(c,Math.round(x-(wide?15:13)),Math.round(y-(wide?8:7)));g.restore()}
 function suDraw(g,x,y,d,K=1,left=9){const t=spr('su_'+d.k,[8,11]);if(!t.ok)return;const N=suN(d),row=left<0?N+1:N-Math.min(N,left);g.save();g.imageSmoothingEnabled=false;g.drawImage(t.im,K*16,row*16,16,16,Math.round(x)-8,Math.round(y)-11,16,16);g.restore()}
 // the larger picture is only for the order bubble; in the shop a piece of sushi stays smaller than a hand
 // where the eating hand is in each picture from picking up to the mouth: [first picture, x,y, x,y ...]; the other two directions are mirror images
@@ -4695,7 +4697,7 @@ function kitDraw(g,it){const {x,y}=it,k=BK(it.k),V=ITEM[it.k],r=rot(it),fr=r<2;
   {const T2=(u,v)=>Q(u,v,h+.5);poly(g,[T2(.12,.32),T2(.62,.32),T2(.62,.72),T2(.12,.72)],'#f6ead0',.8);line(g,[T2(.7,.42),T2(.86,.66)],'#c9d0d6',2);line(g,[T2(.7,.42),T2(.74,.48)],'#4a3424',2.4)}}
   if(V.trim)for(const f of sides(0,.12,1,.76))line(g,[f(0,h),f(1,h)],V.trim,1.6);
   if(chefs.some(a=>a.H&&a.H.kc&&a.H.kc.x===x&&a.H.kc.y===y&&a.st!=='deliver'&&a.st!=='return'))return
-  const un=DISH.filter(d=>S.dl[d.k]),d=un.length?un[Math.abs(x)%un.length]:null,q=it.k==='kcounter'?Q(.5,.5,30):it.k==='kcounter2'?Q(.5,.5,31):it.k==='kcounter3'?Q(.5,.5,27):Q(.5,.3,h+5);if(d&&!isDuo(it.k))suDraw(g,q[0],q[1]+3,d,SPR_DIR[(rot(it)+2)%4]);
+  const un=DISH.filter(d=>S.dl[d.k]),d=un.length?un[Math.abs(x)%un.length]:null,q=it.k==='kcounter'?Q(.5,.5,30):it.k==='kcounter2'?Q(.5,.5,31):it.k==='kcounter3'?Q(.5,.5,27):Q(.5,.3,h+5);if(d&&!isDuo(it.k))pxPlate(g,q[0],q[1]+2),suDraw(g,q[0],q[1]+3,d,SPR_DIR[(rot(it)+2)%4]);
   if(V.glass)B(0,.14,1,.3,24,11,'rgba(225,245,255,.3)','rgba(205,235,255,.38)','rgba(185,220,245,.38)',.6)}
  else if(k==='dfridge'){// the glass-door drinks fridge
   const K=SPR_DIR[r%4],cc=wallAt(16),op=dfDoor(it),so=op?spr('furn_fridgeo_'+K+'_'+op,[54,80]):null,s=so&&so.ok?so:spr('furn_fridge_'+K,FF1_ANC[K]);boxShade(.86,.62);if(op){poly(g,[Q(.2,.5),Q(.8,.5),Q(.8+op*.03,.55+op*.13),Q(.2-op*.03,.55+op*.13)],'rgba(214,240,255,.3)')}if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx),Math.round(cc.y-s.by));g.restore()}}
@@ -5200,7 +5202,7 @@ function draw(){
  for(const a of chefs){parts.push({d:a.x+a.y+.005,f:()=>{const q=P(a.x,a.y),mv=a.path.length>0,cooking=a.st==='cook';
    personW(g,q.x,q.y,{key:a,...staffLook(a.s),eye:EYES[(a.s.c+2)%6],dir:a.dir,moving:mv,ph:clock*12,cook:cooking?1-a.t/a.T:null,dish:a.o&&a.o.d,carry:a.st==='deliver'||dkCarry(a)});if(dkCarry(a))dkHand(g,a,q);
    if(a.noK){const by=q.y-58+Math.sin(clock*3)*1.5,bx=q.x+15;pxAsk(g,bx,by+8)}
-   if(a.st==='deliver'){const fx=(a.dir===1||a.dir===2)?-13:13;const px=USE_SPRITES&&a._hx!=null?a._hx:q.x+fx,py=USE_SPRITES&&a._hy!=null?a._hy+2:q.y-23;suDraw(g,px,py+1,a.o.d,SPR_DIR[a.dir]);if(primeD(a.o.d))primeSpark(g,px,py-5,11)}
+   if(a.st==='deliver'){const fx=(a.dir===1||a.dir===2)?-13:13;const px=USE_SPRITES&&a._hx!=null?a._hx:q.x+fx,py=USE_SPRITES&&a._hy!=null?a._hy+2:q.y-23;pxPlate(g,px,py,USE_SPRITES&&a._hx!=null&&a._hw);suDraw(g,px,py+1,a.o.d,SPR_DIR[a.dir]);if(primeD(a.o.d))primeSpark(g,px,py-5,11)}
    if(cooking){pxBar(g,q.x,q.y-76,1-a.t/a.T)}
    if(tags)nameTag(g,q.x,q.y-80-(cooking?8:0),sName(a.s))}});
   if(a.st==='cook')parts.push({d:(a.H?a.H.kd:Math.floor(a.x)+1)+1.03,f:()=>cookOverlay(g,a)});}
@@ -5208,9 +5210,9 @@ function draw(){
  for(const it of S.items)if(isDuo(it.k)&&it!==moving&&rot(it)<2&&chefs.some(a=>a.st==='cook'&&a.H&&a.H.kc===it))parts.push({d:it.x+it.y+3.06,f:()=>kc4Glass(g,it)});
  // a dish stays on the counter until the waiter who is coming for it has really picked it up
  for(const o of [...ready,...waiters.flatMap(w=>w.st==='pick'&&w.o?[w.o,...(w.q||[])]:[])])if(!o.c.gone){const top=glassTop(o.gc),kc=top&&o.gc.kc;// on the two-chef counter a finished dish waits on top of the glass case
-  parts.push({d:top?(rot(kc)<2&&chefs.some(a=>a.st==='cook'&&a.H&&a.H.kc===kc)?kc.x+kc.y+3.07:kc.x+kc.y+1.52):(o.kd??Math.floor(o.x)+1)+(o.fr?1.04:1.01),f:()=>{const q=top||P(o.x,o.y??1.66),y=top?q.y:q.y-24;suDraw(g,q.x,y+2,o.d,SPR_DIR[top?(rot(kc)+2)%4:0]);if(primeD(o.d))primeSpark(g,q.x,y-5,12)}})}
+  parts.push({d:top?(rot(kc)<2&&chefs.some(a=>a.st==='cook'&&a.H&&a.H.kc===kc)?kc.x+kc.y+3.07:kc.x+kc.y+1.52):(o.kd??Math.floor(o.x)+1)+(o.fr?1.04:1.01),f:()=>{const q=top||P(o.x,o.y??1.66),y=top?q.y:q.y-24;pxPlate(g,q.x,y+1);suDraw(g,q.x,y+2,o.d,SPR_DIR[top?(rot(kc)+2)%4:0]);if(primeD(o.d))primeSpark(g,q.x,y-5,12)}})}
  for(const c of cust){if(c.st==='eat'){const it=c.seat.it,F=DV4[c.seat.f],px=c.seat.x+F[0]*(isCh(it.k)?(isPT((tableOf(it)||{}).k)?((tableOf(it)||{}).k==='ptable'?.76:.78):.86):seatKind(it.k)===3?.66:.8),py=c.seat.y+F[1]*(isCh(it.k)?(isPT((tableOf(it)||{}).k)?((tableOf(it)||{}).k==='ptable'?.76:.78):.86):seatKind(it.k)===3?.66:.8),hh=isCh(it.k)&&isPT((tableOf(it)||{}).k)?((tableOf(it)||{}).k==='ptable'?17:16):isCh(it.k)&&(tableOf(it)||{}).k==='otable'?FO_H:isCh(it.k)&&(tableOf(it)||{}).k==='wtable'?Math.round(FT_H*FWT):tblH(it.k),d=c.dish,left=biteOf(c).left;
-  parts.push({d:seatKind(it.k)===3?it.x+it.y+2.01:Math.floor(px)+Math.floor(py)+1.01,f:()=>{const m=P(px,py);suDraw(g,m.x,m.y-hh+2,d,SPR_DIR[(c.seat.f+2)%4],left);if(primeD(d))primeSpark(g,m.x,m.y-hh-3,9)}})}
+  parts.push({d:seatKind(it.k)===3?it.x+it.y+2.01:Math.floor(px)+Math.floor(py)+1.01,f:()=>{const m=P(px,py);suDraw(g,m.x,m.y-hh+4,d,SPR_DIR[(c.seat.f+2)%4],left);if(primeD(d))primeSpark(g,m.x,m.y-hh-3,9)}})}
   if(c.st==='inLoo'){parts.push({d:c.x+c.y+.02,f:()=>looPerson(g,c)});continue}
   const seated=seatedSt(c);
 
@@ -5221,8 +5223,8 @@ function draw(){
  for(const w of waiters)parts.push({d:w.x+w.y+.005,f:()=>{const q=P(w.x,w.y),cr=w.o&&w.st==='go',mv=w.path.length>0;
   personW(g,q.x,q.y,{key:w,...staffLook(w.s),eye:EYES[(w.s.c+4)%6],dir:w.dir,moving:mv,ph:clock*12,carry:cr||dkCarry(w)});if(dkCarry(w))dkHand(g,w,q);
   if(cr){const mh=USE_SPRITES&&w._hx!=null,fx=mh?w._hx-q.x:(w.dir===1||w.dir===2)?-13:13,fy=mh?w._hy+2-q.y:-23;// one plate, or a long tray with everything for this trip side by side
-   const L=[w.o,...(w.q||[])],n=L.length-1,sd=fx<0?-1:1;if(n)ell(g,q.x+fx+sd*n*6,q.y+fy+1,8+n*6,4+n*.4,'#b5713d',1);
-   L.forEach((o,i)=>{suDraw(g,q.x+fx+sd*i*12,q.y+fy+1,o.d,SPR_DIR[w.dir])});if(primeD(w.o.d))primeSpark(g,q.x+fx,q.y+fy-5,11)}
+   const L=[w.o,...(w.q||[])],n=L.length-1,sd=fx<0?-1:1;if(n)ell(g,q.x+fx+sd*n*9,q.y+fy+1,11+n*9,5.6+n*.4,'#b5713d',1);
+   L.forEach((o,i)=>{pxPlate(g,q.x+fx+sd*i*18,q.y+fy,!n&&mh&&w._hw);suDraw(g,q.x+fx+sd*i*18,q.y+fy+1,o.d,SPR_DIR[w.dir])});if(primeD(w.o.d))primeSpark(g,q.x+fx,q.y+fy-5,11)}
   if(tags)nameTag(g,q.x,q.y-64,sName(w.s))}});
  for(const w of cleaners)parts.push({d:w.x+w.y+.005,f:()=>{const q=P(w.x,w.y),mv=w.path.length>0;
   personW(g,q.x,q.y,{key:w,...staffLook(w.s),eye:EYES[(w.s.c+1)%6],dir:w.dir,moving:mv,ph:clock*12});
@@ -5978,7 +5980,7 @@ const HELP=[
  ['員工','Staff',[
   ['🔪','員工職位','Roles',['開業時只有你一個人，另有一個員工名額。廚師做壽司，侍應送餐，清潔員清理垃圾和洗手間，飲品員在飲品櫃檯調製飲品。','每位廚師需要一張廚師枱。擴建 2 次後需要一位清潔員（設有清潔專位），擴建 4 次後可以聘請飲品員（設有飲品專位）。','轉職時，如果該職位已經有人，可以與對方交換職位。'],['You start alone, with one staff slot. Chefs make sushi, waiters serve, cleaners pick up scraps and clean the toilets, and drinks staff make drinks at the drinks counter.','Every chef needs a chef counter. From 2 extensions you need a cleaner (there is a cleaner slot), and from 10 you can hire drinks staff (there is a drinks slot).','When changing jobs, if someone already does that job, you can swap the two of them.']],
   ['⭐','等級與員工卡','Grades and staff cards',['每位員工有五項能力：廚藝、服務、速度、清潔和管理。','員工分為 E、D、C、B、A、S、SS 七個等級。等級越高，能力和潛能越高，月薪亦越貴；越高級的人才越難遇上。','員工越做越好，月薪亦會上升；月薪每比入職時高一截，就會晉升職位等級，由見習一路升到傳奇。','點擊員工頭像可以打開員工卡，查看性別、年齡、志願、簡介、對你的印象和現在的心情，亦可以隨時改名。'],['Each staff member has five abilities: cooking, service, speed, cleaning and management.','Staff are graded E, D, C, B, A, S or SS. Higher grades start stronger, can grow further and cost more, and the best are hard to come by.','As staff improve their wage rises, and every so often that earns them a promotion, from trainee all the way to legendary.','Tap a portrait to open the staff card: gender, age, aspiration, a short bio, what they think of you and their mood. You can rename them any time.']],
-  ['📰','招聘','Hiring',['在「員工」選擇招聘渠道：報紙招聘只有 E、D 級新手；擴建 2 次後開放網上招聘（D、C 級為主），4 次後開放獵頭公司（C 至 A 級），6 次後開放星級人才中介（A、S 級，偶爾有 SS 級）。刊登招聘後，大約一天就會收到求職申請。按「聘請」要向對方提出 Offer：出價越高越容易成功，但總有機會被拒絕；對方拒絕的話會直接離開。','員工名額：每完成一次擴建，可以在「研究」的「營運」學習「員工名額」多聘請一人。第一次請人時，老師傅會回來教你。'],['Pick a channel in "Staff": newspaper ads only bring E and D grade beginners. At 2 extensions online posts open (mostly D and C), at 4 headhunters (C to A), and at 15 the star talent agency (A and S, now and then SS). Applications come in about a day after you post. Tapping "Hire" means making an offer: the higher it is, the likelier they accept, but they can always say no, and then they leave.','Staff slots: Every extension you can research "Staff Slot" in "Lab" to hire one more person. The old master comes back to help with your first hire.']],
+  ['📰','招聘','Hiring',['在「員工」選擇招聘渠道：報紙招聘只有 E、D 級新手；擴建 2 次後開放網上招聘（D、C 級為主），4 次後開放獵頭公司（C–A 級），6 次後開放星級人才中介（A、S 級，偶爾有 SS 級）。刊登招聘後，大約一天就會收到求職申請。按「聘請」要向對方提出 Offer：出價越高越容易成功，但總有機會被拒絕；對方拒絕的話會直接離開。','員工名額：每完成一次擴建，可以在「研究」的「營運」學習「員工名額」多聘請一人。第一次請人時，老師傅會回來教你。'],['Pick a channel in "Staff": newspaper ads only bring E and D grade beginners. At 2 extensions online posts open (mostly D and C), at 4 headhunters (C to A), and at 15 the star talent agency (A and S, now and then SS). Applications come in about a day after you post. Tapping "Hire" means making an offer: the higher it is, the likelier they accept, but they can always say no, and then they leave.','Staff slots: Every extension you can research "Staff Slot" in "Lab" to hire one more person. The old master comes back to help with your first hire.']],
   ['💡','培訓','Training',['在「員工」按「培訓」報讀課程，培訓甚麼能力，就會提升甚麼能力，上完課不用休息。','課程頁有五角形能力圖：黃色是職位需要的能力，綠色是員工現在的能力。','每項能力都有看不見的極限。當培訓再也沒有任何進步，就代表到了盡頭，該項能力會顯示「Max」。極限要靠你自己發掘。'],['Tap "Train" in "Staff" to pick a course. A course raises the ability it trains, and no rest is needed.','The course page shows a pentagon chart: yellow is what the job needs, green is what the person has now.','Every ability has a hidden limit. When a course brings no gain at all, that ability has peaked and shows "Max". Finding the limits is up to you.']],
   ['🧹','清潔','Cleanliness',['客人吃完會留下食物殘渣，清潔度下降會令客人不滿。清潔員會自動清理，你亦可以點擊垃圾親手清理。'],['Guests leave scraps, and low cleanliness upsets guests. Cleaners tidy up automatically, or tap rubbish to pick it up yourself.']],
   ['⭐','店長','Manager',['能力總和達 400、管理達 60，並且在職滿一年的員工可以升為店長。店長令收入增加。','店長無論做哪個職位都戴紅色帽。'],['A worker with 400+ total ability, 60+ management and a full year in the job can be promoted to manager. A manager raises income.','A manager wears a red hat whatever job they do.']]]],
