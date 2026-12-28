@@ -422,8 +422,8 @@ tr.me td{font-weight:900;color:var(--salmon)}
 <script src="assets/pack/s2.js?v=66b8960e"></script>
 <script src="assets/pack/s3.js?v=dbecc4da"></script>
 <script src="assets/pack/s4.js?v=6eda7448"></script>
-<script src="assets/pack/s5.js?v=d118c395"></script>
-<script src="assets/pack/s6.js?v=cd010b23"></script>
+<script src="assets/pack/s5.js?v=7e38a7d7"></script>
+<script src="assets/pack/s6.js?v=4e988a45"></script>
 <script src="assets/pack/s7.js?v=40c3e0f8"></script>
 <script>document.getElementById('boot').remove()</script>
 <!-- /packs -->
@@ -537,11 +537,14 @@ Object.assign(ITEM,{
  vbooth:{n:'天鵝絨卡位',e:'Velvet Booth',v:'booth',cost:14000,seats:4,cm:9,ms:3,mo:24,pad:'#6a1a3a',tb:'#2a1d14',d:'酒紅色天鵝絨卡位',de:'A wine-red velvet booth.'},
  ebony:{n:'黑檀枱',e:'Ebony Table',v:'table',cost:15000,seats:2,cm:8,ms:3,mo:26,tb:'#1e1612',pad:'#d4a537',d:'名貴黑檀木二人枱',de:'A precious ebony table for two.'},
  gbooth:{n:'金箔卡位',e:'Gold Leaf Booth',v:'booth',cost:30000,seats:4,cm:12,ms:4,mo:30,pad:'#d4a537',tb:'#1e1612',d:'貼滿金箔的頂級卡位',de:'The finest booth, covered in gold leaf.'},
- etoilet:{n:'節水座廁',e:'Eco Toilet',v:'toilet',fac:'toilet',cost:4500,ms:1,mo:6,cap:28,c1:'#e8f0f0',d:'節水設計，較耐用',de:'Water-saving and longer lasting.'},
+ etoilet:{n:'普通座廁（白色）',e:'Regular Toilet (white)',v:'toilet',art:'wc2',fac:'toilet',cost:4500,ms:1,mo:6,cap:28,d:'乾淨的陶瓷座廁，較耐用',de:'A clean ceramic toilet that lasts longer.'},
+ btoilet:{n:'普通座廁（黑色）',e:'Regular Toilet (black)',v:'toilet',art:'wc2b',of:'etoilet',fac:'toilet',cost:4500,ms:1,mo:6,cap:28,d:'黑色陶瓷座廁，較耐用',de:'A black ceramic toilet that lasts longer.'},
+ rtoilet:{n:'普通座廁（紅色）',e:'Regular Toilet (red)',v:'toilet',art:'wc2r',of:'etoilet',fac:'toilet',cost:4500,ms:1,mo:6,cap:28,d:'紅色陶瓷座廁，較耐用',de:'A red ceramic toilet that lasts longer.'},
+ ytoilet:{n:'普通座廁（灰色）',e:'Regular Toilet (grey)',v:'toilet',art:'wc2y',of:'etoilet',fac:'toilet',cost:4500,ms:1,mo:6,cap:28,d:'灰色陶瓷座廁，較耐用',de:'A grey ceramic toilet that lasts longer.'},
  wtoilet:{n:'陶瓷座廁',e:'Ceramic Toilet',v:'toilet',fac:'toilet',cost:7000,ms:2,mo:12,cap:32,ap:2,c1:'#f2ead8',c2:'#3a5a8a',d:'青花陶瓷座廁，好看又耐用',de:'A blue-and-white ceramic toilet. Pretty and tough.'},
  stoilet:{n:'智能座廁',e:'Smart Toilet',v:'toilet',fac:'toilet',cost:12000,ms:2,mo:18,cap:45,ap:3,c1:'#ffffff',c2:'#3fa3d8',d:'會自動清潔的智能座廁',de:'A smart toilet that partly cleans itself.'},
  gtoilet:{n:'黃金座廁',e:'Golden Toilet',v:'toilet',fac:'toilet',cost:40000,ms:4,mo:30,cap:60,ap:8,c1:'#e8c25a',c2:'#a8740c',d:'金光閃閃，客人都想用',de:'Shiny gold. Every guest wants a go.'},
- ssink:{n:'石砌洗手盆',e:'Stone Sink',v:'sink',sk:'s',fac:'sink',cost:3000,ms:1,mo:8,ap:2,c1:'#a19c92',c2:'#8f8a80',d:'天然石材洗手盆',de:'A natural stone sink.'},
+ ssink:{n:'普通洗手盆',e:'Regular Hand Sink',v:'sink',art:'bsink',fac:'sink',cost:3000,ms:1,mo:8,ap:2,d:'乾淨的白瓷洗手盆',de:'A clean white ceramic hand sink.'},
  asink:{n:'感應洗手盆',e:'Sensor Sink',v:'sink',sk:'a',fac:'sink',cost:5000,ms:2,mo:14,ap:3,c1:'#ffffff',c2:'#c8d0d6',c3:'#3fa3d8',d:'伸手即有水，衞生方便',de:'Water flows when you reach out. Clean and handy.'},
  csink:{n:'銅製洗手盆',e:'Copper Sink',v:'sink',sk:'c',fac:'sink',cost:9000,ms:3,mo:22,ap:5,c1:'#c87a3e',c2:'#8a4f2a',c3:'#d4a537',d:'古典銅製洗手盆',de:'A classic copper sink.'},
  barrel:{n:'清酒樽',e:'Sake Barrel',v:'barrel',cost:600,ap:2,ms:0,mo:3,c1:'#c9a46e',d:'草繩捆綁的清酒樽',de:'A rope-bound sake barrel.'},
@@ -719,8 +722,9 @@ RES.push({k:'d_inari',n:'豆皮壽司',c:8},{k:'d_kani',n:'蟹柳壽司',c:12},{
 RES.push({k:'d_tamago',n:'玉子壽司',c:0},{k:'d_hamachi',n:'油甘魚壽司',c:45},{k:'d_avoroll',n:'牛油果三文魚卷',c:100},{k:'d_ikura',n:'三文魚籽軍艦',c:1400});
 Object.entries({oshinko:6,natto:10,prawn:15,tai:24,iwashi:28,aji:36,kanpachi:48,ume:60,tobiko:66,hokki:74,katsuo:85,tsubu:105,futo:120,botan:200,akagai:280,anago:380,zuwai:1200,kazu:1600,kinme:2300,awabi:4500}).forEach(([k,c])=>RES.push({k:'d_'+k,n:DISH.find(d=>d.k===k).n,c}));
 // every item you can build has its own research, and only items you can build can be researched
-for(const k in ITEM){if(BASE_ITEMS.includes(k)||ITEM[k].uq||ITEM[k].old||RES.some(r=>r.k==='i_'+k))continue;RES.push({k:'i_'+k,n:ITEM[k].n,c:Math.max(3,Math.round(ITEM[k].cost/12))})}
+for(const k in ITEM){if(BASE_ITEMS.includes(k)||ITEM[k].uq||ITEM[k].old||ITEM[k].of||RES.some(r=>r.k==='i_'+k))continue;RES.push({k:'i_'+k,n:ITEM[k].n,c:Math.max(3,Math.round(ITEM[k].cost/12))})}
 RES.forEach(r=>{if(r.k.startsWith('i_'))r.ms=ITEM[r.k.slice(2)].ms});
+{const r=RES.find(r=>r.k==='i_etoilet');r.n='普通座廁（四色）';r.en=['Regular Toilet (4 colours)','Unlocks the regular toilet in white, black, red and grey']}
 const DXE={tea:2,oolong:3,hojicha:3,soda:4,barley:4,lactic:5,peach:5,yuzu:5,genmai:6,apple:6,beer:6,matcha:7,melon:7,sake:7,coffee:8,highball:8,ume:8,ysour:9,shochu:9,sakura:9,kan:10};DRINK.forEach(d=>{d.xe=DXE[d.k]||10});
 DRINK.forEach(d=>RES.push({k:'b_'+d.k,n:d.n,c:d.rc,ms:d.ms,xe:d.xe,d:d.b==='f'?'放在飲品雪櫃，由員工遞上':'在飲品櫃檯由飲品員調製，再由員工遞上',en:[d.e,d.b==='f'?'Kept in the drinks fridge; staff bring it over':'Made by drinks staff at the drinks counter']}));
 // one more staff slot for Every extension (counted across all your shops)
@@ -1200,7 +1204,7 @@ for(const k in SEAT_TB)if(ITEM[k]&&!ITEM[k].tb)ITEM[k].tb=SEAT_TB[k];
 for(const k in SEAT_XT)if(ITEM[k]){ITEM[k].xt=SEAT_XT[k];ITEM[k].ms=Math.floor(SEAT_XT[k]/4)}
 function seatNews(){const n=extTot()*2;if(S.seatX==null||n<S.seatX){S.seatX=n;return}if(n===S.seatX||$('#modal').classList.contains('on'))return;
  const nw=Object.keys(ITEM).filter(k=>ITEM[k].seats&&!ITEM[k].old&&ITEM[k].xt>S.seatX&&ITEM[k].xt<=n);S.seatX=n;if(nw.length&&!quiet())toast('',T('傢俬店新貨','New furniture'),T(`老闆，店舖大了，傢俬店有更講究的枱凳：${nw.map(k=>ITEM[k].n).join('、')}。可以到「建設」看看！`,`Boss, now that the shop is bigger there are finer seats: ${nw.map(k=>NM(ITEM[k])).join(', ')}. Have a look in "Shop"!`),'',who('builder'))}
-const itemOk=k=>{const d=ITEM[k];if(d.seats&&d.xt!=null)return extTot()*2>=d.xt||!!S.unAll||has('i_'+k);return S.shop>=d.ms&&(BASE_ITEMS.includes(k)||S.unAll||has('i_'+k))};
+const itemOk=k=>{const d=ITEM[k];if(d.seats&&d.xt!=null)return extTot()*2>=d.xt||!!S.unAll||has('i_'+k);return S.shop>=d.ms&&(BASE_ITEMS.includes(k)||S.unAll||has('i_'+(d.of||k)))};
 
 
 // the roadside-stall bonus and the guest multiplier are gone: see wantSeats
@@ -1888,7 +1892,7 @@ function seatDefs(it){if(isCh(it.k)){const f=chairDir(it);if(f<0)return[];const 
  for(const [a,f] of [[ends[0],ay?1:0],[ends[1],ay?3:2]])for(const w of ws)L.push(ay?{dx:w+ox,dy:a+oy,f,z}:{dx:a+ox,dy:w+oy,f,z});
  return L}
 // the wooden set drawn from sprites: a chair faces the table it touches (the first one found, starting from the way it was turned)
-const FSC=.72,FSCC=.9,FT_H=22,CH_BACK=40,CH_X={3:[0,35],5:[30,34]},CH_POST={3:[29,7],5:[28,7]},CH_POST_Y=53,CH_SIDE={3:[35,7],5:[22,7]},FNS={1:.67,7:.67,5:.57,3:.57},FWT=.62,FN_KEEP=31,FN_KEEP5=25,FN_POST=[23,31],FN_PY=22,FN_ANC={1:[28,46],7:[28,46],5:[28,46],3:[28,46]},FF1_ANC={1:[22,80],7:[22,80],5:[22,80],3:[22,80]},DC_ANC={1:[48,90],7:[48,90],5:[48,90],3:[48,90]},DC_S=1,FF5_ANC={1:[22,80],7:[22,80],5:[22,80],3:[22,80]},FF4_ANC=[42,90],FSK_S=1,FSK_ANC={1:[32,53],7:[31,53],5:[30,52],3:[32,52]},FSK_W=[31,53],FSK_TAP={7:[29,19],5:[31,18],3:[30,18]},FWC_S=1,FWC_ANC={1:[31,52],7:[32,52],5:[32,48],3:[31,48]},FKC_S=1,FKC_ANC={1:[34,50],7:[35,50],5:[35,50],3:[34,50]},FKC2_ANC={1:[32,44],7:[32,44],5:[32,44],3:[32,44]},FKC3_ANC={1:[32.5,46],7:[31.5,46],5:[32,46],3:[32,46]},FKC4_ANC={1:[64,73],7:[62,73],5:[62.5,74],3:[64,74]},FKC6_ANC={1:[63.5,80],7:[64.5,80],5:[63.5,80],3:[64.5,80]},SEAT_PZ=-3,FPS=.72,FP_ANC={1:[31.5,47],7:[31.5,47],5:[31.5,47],3:[31.5,47]},MC_ANC={1:[31.5,44],7:[31,44],5:[30.5,44],3:[32,44]},FQ_ANC={1:[32,45],7:[31,45],5:[30.5,45],3:[32,45]},FO_H=19,FO_ANC={1:[32,46],7:[31,46],5:[31,46],3:[31,46]},FT_ANC={1:[34,52],7:[34,52],5:[34,50],3:[34,50]},FC_ANC={1:[33,45],7:[30,45],5:[30,45],3:[32,45]};
+const FSC=.72,FSCC=.9,FT_H=22,CH_BACK=40,CH_X={3:[0,35],5:[30,34]},CH_POST={3:[29,7],5:[28,7]},CH_POST_Y=53,CH_SIDE={3:[35,7],5:[22,7]},FNS={1:.67,7:.67,5:.57,3:.57},FWT=.62,FN_KEEP=31,FN_KEEP5=25,FN_POST=[23,31],FN_PY=22,FN_ANC={1:[28,46],7:[28,46],5:[28,46],3:[28,46]},FF1_ANC={1:[22,80],7:[22,80],5:[22,80],3:[22,80]},DC_ANC={1:[48,90],7:[48,90],5:[48,90],3:[48,90]},DC_S=1,FF5_ANC={1:[22,80],7:[22,80],5:[22,80],3:[22,80]},FF4_ANC=[42,90],FSK_S=1,FSK_ANC={1:[32,53],7:[31,53],5:[30,52],3:[32,52]},FSK_W=[31,53],FSK_TAP={7:[29,19],5:[31,18],3:[30,18]},FWC_S=1,FW2_ANC={1:[31,51],7:[33,51],5:[31,50],3:[29,50]},FBS_ANC={1:[34,56],7:[34,56],5:[34,54],3:[34,54]},FBW_ANC={1:[34,56],7:[33,56],5:[34,54],3:[33,54]},FWC_ANC={1:[31,52],7:[32,52],5:[32,48],3:[31,48]},FKC_S=1,FKC_ANC={1:[34,50],7:[35,50],5:[35,50],3:[34,50]},FKC2_ANC={1:[32,44],7:[32,44],5:[32,44],3:[32,44]},FKC3_ANC={1:[32.5,46],7:[31.5,46],5:[32,46],3:[32,46]},FKC4_ANC={1:[64,73],7:[62,73],5:[62.5,74],3:[64,74]},FKC6_ANC={1:[63.5,80],7:[64.5,80],5:[63.5,80],3:[64.5,80]},SEAT_PZ=-3,FPS=.72,FP_ANC={1:[31.5,47],7:[31.5,47],5:[31.5,47],3:[31.5,47]},MC_ANC={1:[31.5,44],7:[31,44],5:[30.5,44],3:[32,44]},FQ_ANC={1:[32,45],7:[31,45],5:[30.5,45],3:[32,45]},FO_H=19,FO_ANC={1:[32,46],7:[31,46],5:[31,46],3:[31,46]},FT_ANC={1:[34,52],7:[34,52],5:[34,50],3:[34,50]},FC_ANC={1:[33,45],7:[30,45],5:[30,45],3:[32,45]};
 // a chair turned by the player (tn) keeps that direction; otherwise it faces whichever table is beside it
 const chairFace=it=>{const f=chairDir(it);return f<0?rot(it):f};
 function chairDir(it){const r=rot(it);for(let n=0;n<(it.tn?1:4);n++){const f=(r+n)%4,t=itemAt(it.x+DV4[f][0],it.y+DV4[f][1]);if(t&&isTb(t.k)&&t!==it)return f}return-1}
@@ -2027,7 +2031,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/28 13:24';
+const GAMEV='v238',BUILD='12/28 13:40';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3337,7 +3341,7 @@ function laraBlogChat(){S.laraAsk=0;
   [{t:T('太好了，謝謝你','Wonderful, thank you'),fn:()=>render()}])}
 function camPic(g,x,y){pxo(g,x,y-30,'cam',20,20,t=>{t.fillStyle='#3a3a42';t.fillRect(-7,-4,14,10);t.fillRect(-3,-7,6,3);ell(t,0,1,3.4,3.4,'#9fdcf5')})}
 function ivSeat(free,opt){const p=opt.iv==='cam'?opt.near:(chefs.find(a=>a.s&&a.s.owner)||chefs[0]||{x:0,y:0});return free.slice().sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0]}
-function looPerson(g,c){const t=c.looIt;if(!t)return;const bk=t.k==='toilet'?.13:0,f0=DV[rot(t)%4],q=P(t.x+.5-f0[0]*bk,t.y+.5-f0[1]*bk),lg=looC.getContext('2d'),sg=looS.getContext('2d');lg.setTransform(1,0,0,1,0,0);lg.clearRect(0,0,100,110);
+function looPerson(g,c){const t=c.looIt;if(!t)return;const bk=t.k==='toilet'||ITEM[t.k].art?.13:0,f0=DV[rot(t)%4],q=P(t.x+.5-f0[0]*bk,t.y+.5-f0[1]*bk),lg=looC.getContext('2d'),sg=looS.getContext('2d');lg.setTransform(1,0,0,1,0,0);lg.clearRect(0,0,100,110);
  personW(lg,50,94,{key:c,...c.look,dir:rot(t)%4,sit:true,low:false,z:0,tbl:true,moving:false,eat:null});sg.clearRect(0,0,20,22);sg.imageSmoothingEnabled=true;sg.drawImage(looC,0,0,20,22);
  g.save();g.imageSmoothingEnabled=true;g.drawImage(looS,q.x-50,q.y-90,100,110);g.restore();
  rr(g,q.x-17,q.y-50,34,46,6,'rgba(232,240,246,.42)');g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=1.5;g.beginPath();g.roundRect(q.x-17,q.y-50,34,46,6);g.stroke()}
@@ -4375,7 +4379,7 @@ function chefSpr(o,k,sx,sy,hold){const K=SPR_DIR[o.dir??1];
  if(k)k._sl=!o.moving&&o.cook!=null?{t,K,x:Math.round(sx),y:Math.round(sy)}:null;// remembered so the overlay can draw the fish under the chef's arms and knife
  if(!t.ok)return;gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(t.im,-t.cx,-t.by);gx.restore()}
 for(const k of[1,7,5,3])for(let i=1;i<4;i++)spr('furn_fridgeo_'+k+'_'+i,[54,80]);
-for(let i=0;i<8;i++)spr('char_idle_dir'+i);for(const k of SPR_DIR){for(let i=0;i<8;i++){spr('char_walk_'+k+'_'+i,WALK_ANC[k]);spr('char_chefwalk_'+k+'_'+i,CHEF_ANC[k])}spr('char_ws_'+k+'_8',EAT_ANC[k]);for(let i=0;i<8;i++)spr('char2_walk_'+k+'_'+i,CH_WALK[k]);spr('char2_ws_'+k+'_8',CH_EAT[k]);spr('char3_ws_'+k+'_8',HG_EAT[k]);spr('char4_ws_'+k+'_8',EM_EAT[k]);spr('char5_ws_'+k+'_8',HG_EAT[k]);spr('char5_stand_'+k,RG_STAND[k]);for(let i=0;i<8;i++)spr('char5_walk_'+k+'_'+i,RG_WALK[k]);for(let i=0;i<9;i++){spr('char5_eat_'+k+'_'+i,HG_EAT[k]);spr('char5_chew_'+k+'_'+i,HG_EAT[k])}for(let i=0;i<8;i++)spr('char4_walk_'+k+'_'+i,EM_WALK[k]);for(let i=0;i<9;i++){spr('char4_eat_'+k+'_'+i,EM_EAT[k]);spr('char4_chew_'+k+'_'+i,EM_EAT[k])}for(let i=0;i<8;i++)spr('char3_walk_'+k+'_'+i,HG_WALK[k]);for(let i=0;i<9;i++){spr('char3_eat_'+k+'_'+i,HG_EAT[k]);spr('char3_chew_'+k+'_'+i,HG_EAT[k])}for(let i=0;i<9;i++){spr('char2_eat_'+k+'_'+i,CH_EAT[k]);spr('char2_chew_'+k+'_'+i,CH_EAT[k])}}for(const k of SPR_DIR){for(let i=0;i<(k===1||k===7?11:9);i++)spr('char_eat_'+k+'_'+i,EAT_ANC[k]);for(let i=0;i<9;i++)spr('char_chew_'+k+'_'+i,EAT_ANC[k])}for(const k of SPR_DIR){for(let i=0;i<9;i++)spr('char_make_'+k+'_'+i,[50,80]);for(let i=0;i<9;i++)spr('char_slice_'+k+'_'+i,CHEF_ANC2[k]);for(let i=0;i<9;i++)spr('char_hold_'+k+'_'+i,CHEF_ANC2[k])}for(const k of SPR_DIR){spr('furn_otable_'+k,FO_ANC[k]);spr('furn_ptable_'+k,FP_ANC[k]);spr('furn_pchair_'+k,FQ_ANC[k]);spr('furn_mchair_'+k,MC_ANC[k]);spr('furn_echair_'+k,MC_ANC[k]);spr('furn_etable_'+k,FP_ANC[k]);spr('furn_kc_'+k,FKC_ANC[k]);spr('furn_kc2_'+k,FKC2_ANC[k]);spr('furn_kc3_'+k,FKC3_ANC[k]);spr('furn_kc4_'+k,FKC4_ANC[k]);spr('furn_kc6_'+k,FKC6_ANC[k]);if(k===5||k===3)spr('furn_kc6g_'+k,FKC6_ANC[k]);spr('furn_toilet_'+k,FWC_ANC[k]);spr('furn_sink_'+k,FSK_ANC[k]);spr('furn_fridge4_'+k,FF4_ANC);spr('furn_fridge_'+k,FF1_ANC[k]);spr('furn_dcounter_'+k,DC_ANC[k]);spr('furn_fridge5_'+k,FF5_ANC[k]);spr('furn_nchair_'+k,FN_ANC[k]);spr('furn_table_'+k,FT_ANC[k]);spr('furn_chair_'+k,FC_ANC[k])}
+for(let i=0;i<8;i++)spr('char_idle_dir'+i);for(const k of SPR_DIR){for(let i=0;i<8;i++){spr('char_walk_'+k+'_'+i,WALK_ANC[k]);spr('char_chefwalk_'+k+'_'+i,CHEF_ANC[k])}spr('char_ws_'+k+'_8',EAT_ANC[k]);for(let i=0;i<8;i++)spr('char2_walk_'+k+'_'+i,CH_WALK[k]);spr('char2_ws_'+k+'_8',CH_EAT[k]);spr('char3_ws_'+k+'_8',HG_EAT[k]);spr('char4_ws_'+k+'_8',EM_EAT[k]);spr('char5_ws_'+k+'_8',HG_EAT[k]);spr('char5_stand_'+k,RG_STAND[k]);for(let i=0;i<8;i++)spr('char5_walk_'+k+'_'+i,RG_WALK[k]);for(let i=0;i<9;i++){spr('char5_eat_'+k+'_'+i,HG_EAT[k]);spr('char5_chew_'+k+'_'+i,HG_EAT[k])}for(let i=0;i<8;i++)spr('char4_walk_'+k+'_'+i,EM_WALK[k]);for(let i=0;i<9;i++){spr('char4_eat_'+k+'_'+i,EM_EAT[k]);spr('char4_chew_'+k+'_'+i,EM_EAT[k])}for(let i=0;i<8;i++)spr('char3_walk_'+k+'_'+i,HG_WALK[k]);for(let i=0;i<9;i++){spr('char3_eat_'+k+'_'+i,HG_EAT[k]);spr('char3_chew_'+k+'_'+i,HG_EAT[k])}for(let i=0;i<9;i++){spr('char2_eat_'+k+'_'+i,CH_EAT[k]);spr('char2_chew_'+k+'_'+i,CH_EAT[k])}}for(const k of SPR_DIR){for(let i=0;i<(k===1||k===7?11:9);i++)spr('char_eat_'+k+'_'+i,EAT_ANC[k]);for(let i=0;i<9;i++)spr('char_chew_'+k+'_'+i,EAT_ANC[k])}for(const k of SPR_DIR){for(let i=0;i<9;i++)spr('char_make_'+k+'_'+i,[50,80]);for(let i=0;i<9;i++)spr('char_slice_'+k+'_'+i,CHEF_ANC2[k]);for(let i=0;i<9;i++)spr('char_hold_'+k+'_'+i,CHEF_ANC2[k])}for(const k of SPR_DIR){spr('furn_otable_'+k,FO_ANC[k]);spr('furn_ptable_'+k,FP_ANC[k]);spr('furn_pchair_'+k,FQ_ANC[k]);spr('furn_mchair_'+k,MC_ANC[k]);spr('furn_echair_'+k,MC_ANC[k]);spr('furn_etable_'+k,FP_ANC[k]);spr('furn_kc_'+k,FKC_ANC[k]);spr('furn_kc2_'+k,FKC2_ANC[k]);spr('furn_kc3_'+k,FKC3_ANC[k]);spr('furn_kc4_'+k,FKC4_ANC[k]);spr('furn_kc6_'+k,FKC6_ANC[k]);if(k===5||k===3)spr('furn_kc6g_'+k,FKC6_ANC[k]);spr('furn_toilet_'+k,FWC_ANC[k]);for(const q of ['wc2','wc2b','wc2r','wc2y'])spr('furn_'+q+'_'+k,FW2_ANC[k]);spr('furn_bsink_'+k,FBS_ANC[k]);for(let i=3;i<8;i++)spr('furn_bsinkw_'+k+'_'+i,FBW_ANC[k]);spr('furn_sink_'+k,FSK_ANC[k]);spr('furn_fridge4_'+k,FF4_ANC);spr('furn_fridge_'+k,FF1_ANC[k]);spr('furn_dcounter_'+k,DC_ANC[k]);spr('furn_fridge5_'+k,FF5_ANC[k]);spr('furn_nchair_'+k,FN_ANC[k]);spr('furn_table_'+k,FT_ANC[k]);spr('furn_chair_'+k,FC_ANC[k])}
 // hand washing: bending at the sink, nine frames per direction. Roger has no front-facing portrait yet
 // Mary as a chef (her own nine-frame make, slice and plate-carrying sets and an eight-frame walk): feet anchor per direction
 const MARY_ANC={make:{1:[48.4,80],7:[51.6,80],5:[51.4,80],3:[48.6,80]},hold:{1:[49.8,80],7:[50.2,80],5:[51,81],3:[46.9,80]},slice:{1:[49.4,80],7:[50.6,80],5:[51.9,80],3:[48.1,80]},walk:{1:[48.9,81],7:[51.1,81],5:[51.8,80],3:[48.2,80]},mop:{1:[57.6,90.5],7:[54.4,90.5],5:[51.4,85.5],3:[60.5,85.5]}};
@@ -4697,6 +4701,34 @@ function partArms(it){const r=rot(it)%2,own=r?[0,2]:[1,3],cr=r?[1,3]:[0,2],A=[0,
  if(n){const j=own.filter(at);if(j.length===1)A[own.find(d=>d!==j[0])]=0}
  return A}
 
+// partitions in whole pixels: 6 px thick blocks along the 2:1 floor lines with a lit top, a patterned face and a dark outline.
+// col(u,z) gives the face colour, u 0-31 along the square, z 0-53 up from the floor; so every pattern runs on into the next square
+const PWH=54,PWP={
+ plain:{top:['#a87648','#8a5a34'],end:'#6b4426',col(u,z){if(z>47)return z===53?'#a87648':z===48?'#5b3a1e':'#8a5a34';if(z<7)return z===6?'#a87648':z<1?'#5b3a1e':'#8a5a34';if(z===47)return'#c9b48e';if(u<2||u>29)return u===0||u===30?'#a87648':'#7a4e2c';if(z===24)return'#d6c7a4';if(z===23)return'#f6eed8';const n=hash((u>>1)*5+1,(z>>1)*3+2);return n>.96?'#f1e7ce':n<.05?'#e0d4b6':'#e9dec2'}},
+ bamboo:{top:['#d9cd84','#a8994c'],end:'#8f8340',col(u,z){const i=u>>2,p=u&3;for(const a of [11,40])if(z>=a&&z<a+4)return p===3?'#2e2012':z===a+3?'#7a5a3a':z===a?'#3a2818':(p===1&&z===a+1)?'#8f6c48':'#553c26';if(p===3)return'#6a5f2c';const k=(z+(i*7)%19)%19;if(k===0)return'#7d7236';if(k===1)return'#ece3a6';return[['#dccf86','#c6b768','#a3954a'],['#d2c678','#b9aa5c','#978a42'],['#e2d592','#cdbd72','#aa9c50']][i%3][p]}},
+ grid:{top:['#a87648','#8a5a34'],end:'#6b4426',col(u,z){if(z>49||z<4||u<2||u>29)return z===53||u===0||u===30?'#a87648':z===0||z===50||u===1||u===31?'#6b4426':'#8a5a34';if(z<15)return z===14?'#a87648':z===4?'#5b3a1e':u%7===2?'#6b4426':'#94633a';if((u-2)%7===6)return'#8a5a34';const r=(z-15)%9;if(r===8)return'#8a5a34';if(r===7||(u-2)%7===0)return'#d9cfb2';return hash(u,z)>.94?'#fffaf0':'#f4ecd6'}},
+ brick:{top:['#cfc0a8','#b3a189'],end:'#7c3a2e',col(u,z){if(z>49)return z===53?'#ddd0ba':z===50?'#8c7a64':(u%16===15?'#a08e76':'#c4b49b');const r=Math.floor(z/5),q=z%5,s=(u+(r%2)*4)%32,i=s>>3;if(q===4||s%8===7)return'#b9a48c';const n=hash(i+r*3,r+7);if(q===3)return'#c97a60';if(q===0)return'#7a3a2c';return n>.75?'#b5604a':n>.35?'#a4523f':n>.12?'#934636':'#7c3a2e'}},
+ lattice:{top:['#8f6238','#6b4426'],end:'#3f2816',col(u,z){if(z>48||z<6||u<2||u>29)return z===53||z===5||u===0||u===30?'#8f6238':z===0||z===49||u===1||u===31?'#3f2816':'#6b4426';const v=u-2,w=z-6,a=(v+w)%14,b=((v-w)%14+14)%14;if(a<3)return['#b98552','#9a683c','#7d5230'][a];if(b<3)return['#9a683c','#85583a','#6b4426'][b];return'rgba(38,22,14,.42)'}},
+ glass:{top:['#dfe6ea','#aab4bc'],end:'#7d8890',col(u,z){if(z>49||z<5||u<2||u>29)return z===53||z===4||u===0||u===30?'#dfe6ea':z===0||z===50||u===1||u===31?'#7d8890':'#aab4bc';const d=(u+z)%64;if((d>40&&d<46)||d===48)return'rgba(255,255,255,.8)';if(z>16&&z<34)return(u+z)%2?'rgba(226,242,248,.78)':'rgba(206,230,240,.7)';return'rgba(178,220,236,.45)'}}};
+// A: which sides this piece reaches; J: on which of them the next piece carries on (no end line there)
+function partIm(pat,A,J){const key='pw|'+pat+'|'+A.join('')+'|'+J.join('');if(PXC[key])return PXC[key];
+ const c=document.createElement('canvas'),W=48,H=88,ox=24,oy=70;c.width=W;c.height=H;const g=c.getContext('2d'),S=PWP[pat],set=(m,x,y,q)=>{const X=ox+(m?-1-x:x),Y=oy+y;g.clearRect(X,Y,1,1);g.fillStyle=q;g.fillRect(X,Y,1,1)};
+ // one block from u0 to u1; m mirrors the x axis run into the y axis run
+ const block=(m,u0,u1,end)=>{
+  for(let x=u0-3;x<u1+3;x++){const f=Math.floor(x/2)+3;
+   for(let y=Math.max(f-6,-x+2*u0<0?-99:Math.ceil(u0-x/2-.5));y<f;y++){const u=x/2+y;if(u<u0-.5||u>=u1+.5)continue;set(m,x,y-PWH,y===f-1?S.top[0]:y<=f-6?S.top[0]:S.top[1])}}
+  for(let x=u0-3;x<u1-3;x++){const u=x+3,f=Math.floor(x/2)+3;for(let z=0;z<PWH;z++){const q=end&&pat!=='brick'&&u>=u1-2?S.col(u===u1-2?30:31,z):S.col(u+16,z);set(m,x,f-1-z,q)}}
+  if(end)for(let x=u1-3;x<u1+3;x++){const f=Math.floor((u1-3)/2)+3-Math.floor((x-u1+3)/2);for(let z=0;z<PWH;z++)set(m,x,f-1-z,pat==='brick'&&z%5===4&&z<50?'#97846e':z>PWH-2?S.top[0]:S.end)}};
+ const X=A[0]||A[2],Y=A[1]||A[3];
+ if(X){if(A[3])block(1,-16,-3,0);block(0,A[2]?-16:-3,A[0]?16:3,!(A[0]&&J[0]));if(A[1])block(1,3,16,!J[1])}
+ else if(Y)block(1,A[3]?-16:-3,A[1]?16:3,!(A[1]&&J[1]));
+ // outline
+ const im=g.getImageData(0,0,W,H),a=im.data,o=new Uint8ClampedArray(a),on=(i,j)=>i>=0&&j>=0&&i<W&&j<H&&o[(j*W+i)*4+3]>0;
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){if(on(i,j)||!(on(i-1,j)||on(i+1,j)||on(i,j-1)||on(i,j+1)))continue;
+  const x=i-ox+.5,y=j-oy+.5,cut=(x,b,f)=>{const u=x/2+y+PWH;return b&&(x<-19||x<-12&&u<-15.5)||f&&(x>19||x>12&&u>16)};
+  if(cut(x,J[2],J[0])||cut(-x,J[3],J[1]))continue;const k=(j*W+i)*4;a[k]=42;a[k+1]=26;a[k+2]=20;a[k+3]=255}
+ g.putImageData(im,0,0);return PXC[key]=c}
+
 function itemParts(g,it,tm){
  const {x,y}=it,k=BK(it.k),V=ITEM[it.k],r=rot(it),ax=r%2,l=Math.min(5,it.l||1),c=P(x+.5,y+.5),b=x+y+1+(isWide(it.k)?.5:0),out=[];
  const add=(d,f)=>out.push({d,f});
@@ -4720,30 +4752,16 @@ function itemParts(g,it,tm){
  if(V.seats){seatParts(g,it,add);return out}
  const shadow=(rx=22,ry=10)=>ell(g,c.x,c.y,rx,ry,'rgba(0,0,0,.16)');
  if(k==='toilet'){const F=[[1,0],[0,1],[-1,0],[0,-1]][r],tx=x+.5-F[0]*.28,ty=y+.5-F[1]*.28,bq=P(x+.5+F[0]*.1,y+.5+F[1]*.1),dirty=(it.uses||0)>=looCap(it),tc=V.c1||'#f4f6f7';
-  add(b,()=>{if(it.k==='toilet'){const K=SPR_DIR[r%4],c=P(x+.5-DV[r%4][0]*.13,y+.5-DV[r%4][1]*.13),s=spr('furn_toilet_'+K,FWC_ANC[K]);ell(g,c.x,c.y,14,6,'rgba(0,0,0,.16)');if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(c.x-s.cx*FWC_S),Math.round(c.y-s.by*FWC_S),Math.round(s.im.width*FWC_S),Math.round(s.im.height*FWC_S));g.restore()}}else{shadow(16,7);kitDraw(g,it)}});
+  add(b,()=>{if(it.k==='toilet'||V.art){const K=SPR_DIR[r%4],c=P(x+.5-DV[r%4][0]*.13,y+.5-DV[r%4][1]*.13),s=V.art?spr('furn_'+V.art+'_'+K,FW2_ANC[K]):spr('furn_toilet_'+K,FWC_ANC[K]);ell(g,c.x,c.y,14,6,'rgba(0,0,0,.16)');if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(c.x-s.cx*FWC_S),Math.round(c.y-s.by*FWC_S),Math.round(s.im.width*FWC_S),Math.round(s.im.height*FWC_S));g.restore()}}else{shadow(16,7);kitDraw(g,it)}});
   if(dirty)add(b+.5,()=>{const bx=c.x,by=c.y-58+Math.sin(tm*4)*2;ell(g,bx,by,13,13,'#fff',1.5);poly(g,[[bx-4,by+11],[bx+4,by+11],[bx,by+17]],'#fff');line(g,[[bx,by-9],[bx,by+3]],'#8a5a34',2.6);poly(g,[[bx-7,by+8],[bx+7,by+8],[bx+5,by+2],[bx-5,by+2]],'#d62828',1)})}
- else if(k==='sink'){add(b,()=>{if(it.k!=='sink'){kitDraw(g,it);return}
+ else if(k==='sink'){add(b,()=>{if(it.k!=='sink'&&!V.art){kitDraw(g,it);return}
    // pixel basin; while a guest washes the tap runs (the supplied animation faces one way, so the other ways get a drawn stream)
-   const K=SPR_DIR[r%4],c=P(x+.5-DV[r%4][0]*.13,y+.5-DV[r%4][1]*.13),us=cust.some(a=>a.st==='wash'&&a.washIt===it),wf=us&&K===1?Math.floor(clock*8)%12:-1,s=spr(wf>=0?'furn_sinkw_1_'+wf:'furn_sink_'+K,wf>=0?FSK_W:FSK_ANC[K]);ell(g,c.x,c.y,13,5.5,'rgba(0,0,0,.16)');
+   const K=SPR_DIR[r%4],c=P(x+.5-DV[r%4][0]*.13,y+.5-DV[r%4][1]*.13),us=cust.some(a=>a.st==='wash'&&a.washIt===it),nw=!!V.art,wf=us&&nw?3+Math.floor(clock*8)%5:us&&K===1?Math.floor(clock*8)%12:-1,s=nw?spr(wf>=0?'furn_bsinkw_'+K+'_'+wf:'furn_bsink_'+K,(wf>=0?FBW_ANC:FBS_ANC)[K]):spr(wf>=0?'furn_sinkw_1_'+wf:'furn_sink_'+K,wf>=0?FSK_W:FSK_ANC[K]);ell(g,c.x,c.y,13,5.5,'rgba(0,0,0,.16)');
    if(s.ok){g.save();g.imageSmoothingEnabled=false;const ox=Math.round(c.x-s.cx*FSK_S),oy=Math.round(c.y-s.by*FSK_S);g.drawImage(s.im,ox,oy,Math.round(s.im.width*FSK_S),Math.round(s.im.height*FSK_S));
-    if(us&&K!==1){const p=FSK_TAP[K],x0=Math.round(ox+p[0]*FSK_S),y0=Math.round(oy+p[1]*FSK_S),len=3+Math.floor((clock*10)%3);g.fillStyle='#39b8e6';g.fillRect(x0,y0,2,len+4);g.fillStyle='#bff0ff';g.fillRect(x0,y0,1,len+4)}
+    if(us&&K!==1&&!nw){const p=FSK_TAP[K],x0=Math.round(ox+p[0]*FSK_S),y0=Math.round(oy+p[1]*FSK_S),len=3+Math.floor((clock*10)%3);g.fillStyle='#39b8e6';g.fillRect(x0,y0,2,len+4);g.fillStyle='#bff0ff';g.fillRect(x0,y0,1,len+4)}
     g.restore()}})}
- else if(k==='part'){const A=partArms(it),draw=(ax,t0,t1)=>{const hh=54,[a,bb]=ax?[P(x,y+.5),P(x+1,y+.5)]:[P(x+.5,y),P(x+.5,y+1)];
-  // half a panel: cut the full one at the middle of the square and close it with a post
-  if(t1-t0<1){const e0=t0?.5:-.1,e1=t1<1?.5:1.1,C=(t,z)=>[a.x+(bb.x-a.x)*t,a.y+(bb.y-a.y)*t-z];g.save();poly(g,[C(e0,-4),C(e1,-4),C(e1,hh+4),C(e0,hh+4)]);g.clip()}
-  poly(g,[[a.x,a.y],[bb.x,bb.y],[bb.x,bb.y-hh],[a.x,a.y-hh]],V.c1||'#ece0c6',1.2);
-  const L=(t,z)=>[a.x+(bb.x-a.x)*t,a.y+(bb.y-a.y)*t-z],pc=V.c2;
-  if(V.pat==='bamboo')for(let i=1;i<8;i++)line(g,[L(i/8,6),L(i/8,hh-5)],pc,1.4);
-  else if(V.pat==='grid'){for(let i=1;i<4;i++)line(g,[L(i/4,6),L(i/4,hh-5)],pc,1.2);for(let z=16;z<hh-5;z+=10)line(g,[L(0,z),L(1,z)],pc,1.2)}
-  else if(V.pat==='brick'){for(let z=12,j=0;z<hh-5;z+=7,j++){line(g,[L(0,z),L(1,z)],pc,1);for(let i=j%2?.125:.25;i<1;i+=.25)line(g,[L(i,z),L(i,z+7)],pc,1)}}
-  else if(V.pat==='lattice'){for(let i=0;i<=6;i++){line(g,[L(i/6,6),L(Math.min(1,i/6+.35),hh-5)],pc,1.3);line(g,[L(i/6,6),L(Math.max(0,i/6-.35),hh-5)],pc,1.3)}}
-  else if(V.pat==='glass')line(g,[L(.2,hh-12),L(.35,hh-30)],'rgba(255,255,255,.7)',2);
-  poly(g,[[a.x,a.y-hh],[bb.x,bb.y-hh],[bb.x,bb.y-hh+5],[a.x,a.y-hh+5]],V.c2||'#5b3a1e');poly(g,[[a.x,a.y],[bb.x,bb.y],[bb.x,bb.y-6],[a.x,a.y-6]],V.c3||'#8a5a34');
-  if(t1-t0<1){g.restore();line(g,[L(.5,0),L(.5,hh)],OL,1.2)}};
-  add(b,()=>{const X=A[0]&&A[2],Y=A[1]&&A[3];
-   if(X&&!Y){if(A[3])draw(0,0,.5);draw(1,0,1);if(A[1])draw(0,.5,1)}
-   else if(Y&&!X){if(A[2])draw(1,0,.5);draw(0,0,1);if(A[0])draw(1,.5,1)}
-   else{if(A[2])draw(1,0,.5);if(A[3])draw(0,0,.5);if(A[0])draw(1,.5,1);if(A[1])draw(0,.5,1)}})}
+ else if(k==='part'){const A=partArms(it),real=it.id!=null||it.pv,J=A.map((v,d)=>v&&real&&S.items.some(o=>o!==it&&o!==moving&&o.x===it.x+DV[d][0]&&o.y===it.y+DV[d][1]&&BK(o.k)==='part')?1:0);
+  add(b,()=>{const p=P(x+.5,y+.5);g.save();g.imageSmoothingEnabled=false;g.drawImage(partIm(V.pat||'plain',A,J),Math.round(p.x)-24,Math.round(p.y)-70);g.restore()})}
  else if(k==='magstand')add(b,()=>{shadow(14,7);const x=c.x,y=c.y;rr(g,x-14,y-42,3,42,1,'#5a3a22',1);rr(g,x+11,y-42,3,42,1,'#5a3a22',1);rr(g,x-13,y-44,26,5,2,'#8a5a2b',1);
   for(const [yy,cs] of [[-38,['#e0457b','#3fa3d8','#ffd65a']],[-25,['#54c04a','#f26b2a','#8e5ad0']],[-12,['#3fa3d8','#e0457b','#f2f2f2']]]){cs.forEach((col,i)=>{rr(g,x-11+i*7.6,y+yy,6.6,9,1,col,.8);g.fillStyle='#fff';g.fillRect(x-9.6+i*7.6,y+yy+2,3.8,1.6)});rr(g,x-13,y+yy+8,26,3.4,1,'#a0703c',.9)}})
  else if(GIFT[it.k]||GIFT[k]){const K=SPR_DIR[r%4],[n,A]=GIFT[it.k]||GIFT[k],pw=k==='cat'&&K!==3?[0,0,1,2,2,1][Math.floor(tm*3.2)%6]:0,s0=spr('furn_'+n+'_'+K,A[K]),s1=pw?spr('furn_'+n+'_'+K+'_'+pw,A[K]):s0,s=s1.ok?s1:s0;/* the cats beckon with their paw */add(k==='koi'?b-.45:b,()=>{const md=midOf(it),pc=isWide(it.k)?P(md.x-(k==='koi'?0:DV[r][0]*.13),md.y-(k==='koi'?0:DV[r][1]*.13)):c,X=Math.round(pc.x),Y=Math.round(pc.y),x0=X-A[K][0],y0=Y-A[K][1];
@@ -5605,7 +5623,7 @@ function render(){
   if(bcat!=='ext'&&bcat!=='floor'&&bcat!=='wallp')h+=`<div class="ds">${{kit:`<b>${T(`廚師位 ${kPlaces()}／${kitMax()}　雪櫃 ${kCount('fridge')}／${kitMax()}`,`Chef places ${kPlaces()}/${kitMax()} · Fridges ${kCount('fridge')}/${kitMax()}`)}</b>`,seat:T('座位越舒適，客人越滿意，付錢越多。','Comfier seats, happier guests, more money.'),hyg:T('越好的座廁越耐用，洗手盆可增加氣氛。','Better toilets stay clean longer. Sinks add mood.'),deco:T('為附近 3×3 格的座位增加氣氛。','Adds mood to seats within 3×3 squares.'),wall:T('掛在牆上，為附近 3×3 格的座位增加氣氛。','Wall decor. Adds mood within 3×3 squares.'),part:T('分隔地方，例如圍起洗手間。','Divides the floor, for example around the toilet.')}[bcat]}</div>`;
   const eff=d=>[d.seats?T(`座位 ${d.seats}`,`Seats ${d.seats}`):'',d.cm?T(`滿意度 ${d.cm>0?'+':''}${d.cm}`,`satisfaction ${d.cm>0?'+':''}${d.cm}`):'',d.cap?T(`每 ${d.cap} 人次後要清潔`,`needs cleaning every ${d.cap} uses`):''].filter(Boolean).join(T('｜',' · '));
   const SC=[],grp=k=>({kcounter:0,prep:1,cabinet:1,ksink:1,fridge:2,freezer:2,dfridge:3,dcounter:3})[BK(k)]??1;// seating and the kitchen are slim lists, one group under each heading
-  for(const k of Object.keys(ITEM).sort((a,b)=>ITEM[a].cost-ITEM[b].cost)){if(catOf(k)!==bcat||ITEM[k].uq||ITEM[k].old||(isDk(k)&&!dkOpen()))continue;const d=ITEM[k],ok=itemOk(k),rs=RES.find(r=>r.k==='i_'+k);if(!ok&&d.seats&&d.xt>Math.min(...Object.values(ITEM).filter(x=>x.seats&&x.xt>extTot()).map(x=>x.xt)))continue;const why=!ok&&d.seats?`<span class="unl">🔒 ${T(`再擴建 ${d.xt-extTot()} 次後有售`,`On sale after ${d.xt-extTot()} more extension(s)`)}</span>`:S.shop<d.ms?need(SHOP[d.ms]):`<span class="unl">🔒 ${T(`在「研究」學習「${rs?rs.n:d.n}」後解鎖`,`Unlocks after researching "${rs?rs.e:d.e}" in "Lab"`)}</span>`,full=kFull(k);
+  for(const k of Object.keys(ITEM).sort((a,b)=>ITEM[a].cost-ITEM[b].cost)){if(catOf(k)!==bcat||ITEM[k].uq||ITEM[k].old||(isDk(k)&&!dkOpen()))continue;const d=ITEM[k],ok=itemOk(k),rs=RES.find(r=>r.k==='i_'+(d.of||k));if(!ok&&d.seats&&d.xt>Math.min(...Object.values(ITEM).filter(x=>x.seats&&x.xt>extTot()).map(x=>x.xt)))continue;const why=!ok&&d.seats?`<span class="unl">🔒 ${T(`再擴建 ${d.xt-extTot()} 次後有售`,`On sale after ${d.xt-extTot()} more extension(s)`)}</span>`:S.shop<d.ms?need(SHOP[d.ms]):`<span class="unl">🔒 ${T(`在「研究」學習「${rs?rs.n:d.n}」後解鎖`,`Unlocks after researching "${rs?rs.e:d.e}" in "Lab"`)}</span>`,full=kFull(k);
    if(bcat==='seat'||bcat==='kit'){const b=BK(k),g=bcat==='seat'?(d.seats?1:0):grp(k),tag=bcat==='seat'?(d.seats?(d.cm?T(`滿意度 +${d.cm}`,`Satisfaction +${d.cm}`):T('基本款','Basic')):isPT(k)?T('2 位客人','2 guests'):T('1 位客人','1 guest')):AURA[k]?auTxt(auraOf({k,l:1})):d.ksp?(kSize(k)>1?T('2 位廚師・','2 chefs · '):'')+T(`製作速度 +${Math.round(d.ksp*100)}%`,`Making speed +${Math.round(d.ksp*100)}%`):b==='kcounter'?T('每位廚師一張','One per chef'):b==='dfridge'?T('存放飲品','Keeps drinks'):b==='dcounter'?T('飲品員使用','For drinks staff'):'';
     (SC[g]=SC[g]||[]).push(`<div class="scard ${ok?'':'lock'}">${icon('item',k)}<div class="nm">${NM(d)}</div><div class="stag">${ok?tag:why}</div>${ok?(full?`<span class="done">${T('已達上限','At limit')}</span>`:btn('place','¥'+fmt(d.cost),d.cost,`data-k="${k}"`)):''}</div>`);continue}
    h+=`<div class="row ${ok?'':'lock'}">${icon('item',k)}<div><div class="nm">${NM(d)}</div><div class="ds">${DS(d)}</div><div class="ds"><b>${[eff(d),auraTxt({k,l:1})].filter(Boolean).join('<br>')}</b></div>${ok?'':why}</div>${ok?(full?`<span class="done">${T('已達上限','At limit')}</span>`:btn('place','¥'+fmt(d.cost),d.cost,`data-k="${k}"`)):''}</div>`}
