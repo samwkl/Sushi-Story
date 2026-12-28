@@ -2027,7 +2027,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/28 11:26';
+const GAMEV='v238',BUILD='12/28 11:29';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2177,17 +2177,19 @@ const inRt=c=>{const D=doorOut();return outsideRoom(c)?[{x:D.x,y:D.y},...route(D
 const roadEnd=(far,sg=Math.random()<.5?-1:1)=>{const d=DOOR(),L=far||6;return d.s?{x:COLS()+.8,y:d.y+.5+sg*L}:{x:d.x+.5+sg*L,y:ROWS()+.8}};
 let peds=[],pedAcc=0;
 // every guest character is one person: never two on screen. Guests in the shop, guests still walking away and people passing in the street all count
-const chUsed=()=>new Set([...cust.filter(x=>x.look).map(x=>x.look.ch),...peds.map(p=>p.look.ch)]),chFree=()=>{const u=chUsed();return GUEST_CH.filter(k=>!u.has(k))};
-function pedStep(dt){if(layM)return;const d=DOOR();pedAcc+=dt;if(pedAcc>3.2+Math.random()*4&&peds.length<3&&chFree().length){pedAcc=0;const sg=Math.random()<.5?-1:1,ln=1.6+Math.random()*.5,L=d.s?ROWS()+7:COLS()+7,a=d.s?{x:COLS()+ln,y:sg>0?-6:ROWS()+6}:{x:sg>0?-6:COLS()+6,y:ROWS()+ln},b=d.s?{x:a.x,y:sg>0?ROWS()+6:-6}:{x:sg>0?COLS()+6:-6,y:a.y};
+// a regular first shows up, inside or on the street, once the shop has been extended often enough; anyone already befriended may always come
+const chOpen=k=>{const r=artReg(k);if(!r||r.st<=S.shop)return true;const e=S.reg[r.id];return!!e&&(!!e.u||e.a>0)},guestCh=()=>GUEST_CH.filter(chOpen);
+const chUsed=()=>new Set([...cust.filter(x=>x.look).map(x=>x.look.ch),...peds.map(p=>p.look.ch)]),chFree=()=>{const u=chUsed();return guestCh().filter(k=>!u.has(k))};
+function pedStep(dt){if(layM)return;const d=DOOR();pedAcc+=dt;if(pedAcc>3.2+Math.random()*4&&peds.length<3&&chFree().length>3){pedAcc=0;const sg=Math.random()<.5?-1:1,ln=1.6+Math.random()*.5,L=d.s?ROWS()+7:COLS()+7,a=d.s?{x:COLS()+ln,y:sg>0?-6:ROWS()+6}:{x:sg>0?-6:COLS()+6,y:ROWS()+ln},b=d.s?{x:a.x,y:sg>0?ROWS()+6:-6}:{x:sg>0?COLS()+6:-6,y:a.y};
   peds.push({x:a.x,y:a.y,path:[b],dir:0,seed:Math.random(),spd:1.2+Math.random()*.5,look:{body:pick(BODY),pants:pick(PANTS),hair:pick(HAIR),hs:Math.floor(Math.random()*5),skin:pick(SKIN),skirt:Math.random()<.35,eye:pick(EYES),ch:pick(chFree())}})}
  for(const p of peds)move(p,p.spd,dt);peds=peds.filter(p=>p.path.length)}
 function spawn(opt={}){
  if(!opt.iv&&!DISH.some(d=>S.dl[d.k]))return;
  const free=useSeats().filter(s=>!occ[s.id]&&!s.it.dirty);if(!free.length&&!opt.seat)return;
  // each guest character can be in the shop only once: a new guest must look different from everyone still on screen
- const usedCh=chUsed(),freeCh=(S.mary?GUEST_CH:[0,...GUEST_CH]).filter(k=>!usedCh.has(k));if(!freeCh.length&&opt.star==null&&!opt.iv&&!opt.lara&&!opt.judge)return;
+ const usedCh=chUsed(),freeCh=(S.mary?guestCh():[0,...guestCh()]).filter(k=>!usedCh.has(k));if(!freeCh.length&&opt.star==null&&!opt.iv&&!opt.lara&&!opt.judge)return;
  const D=doorOut(),s=opt.seat||(opt.iv?ivSeat(free,opt):pick(free)),R0=roadEnd(4+Math.random()*3),c={x:R0.x,y:R0.y,path:[{x:D.x,y:D.y},...route(D.x,D.y,s.x,s.y)],st:'in',seat:s,dir:3,seed:Math.random(),
-  pen:0,needLoo:Math.random()<.3,wash:Math.random()<.7,look:{body:pick(BODY),pants:pick(PANTS),hair:pick(HAIR),hs:Math.floor(Math.random()*5),skin:pick(SKIN),skirt:Math.random()<.35,eye:pick(EYES),ch:freeCh.length?freeCh[Math.floor(Math.random()*freeCh.length)]:pick(GUEST_CH)},wait:0,critic};
+  pen:0,needLoo:Math.random()<.3,wash:Math.random()<.7,look:{body:pick(BODY),pants:pick(PANTS),hair:pick(HAIR),hs:Math.floor(Math.random()*5),skin:pick(SKIN),skirt:Math.random()<.35,eye:pick(EYES),ch:freeCh.length?freeCh[Math.floor(Math.random()*freeCh.length)]:pick(guestCh())},wait:0,critic};
  if(c.critic&&usedCh.has(4))c.critic=false;/* the critic has Roger's face: they wait until Roger is off the screen */
  if(critic&&!usedCh.has(4)&&!opt.star&&!S.tour&&!opt.iv&&!opt.lara&&!opt.judge){critic=false;c.critic=true;c.look={body:'#222',pants:'#222',hair:'#9a9a9a',hs:0,skin:SKIN[0],glasses:1,ch:4};log(T('食評家來了！要好好招待。','A food critic walked in! Treat them well.'))}
  if(opt.star!=null){const r=REG[opt.star];c.reg=r.id;c.star=1;c.look=regLook(r);regSt(r).seen=1;
@@ -2754,7 +2756,7 @@ function pickReg(){const busy=new Set(cust.filter(x=>x.reg!=null).map(x=>x.reg))
  const un=REG.filter(r=>r.ch>=0&&regSt(r).u&&!busy.has(r.id));// nobody without their own pixel art walks in
  const pool=REG.filter(r=>r.ch>=0&&(r.u==='v'||r.u==='c')&&r.st<=S.shop&&!regSt(r).u).sort((a,b)=>((b.ch!=null)-(a.ch!=null))||((b.st===S.shop)-(a.st===S.shop))||((regSt(b).v||0)-(regSt(a).v||0))||a.id-b.id).slice(0,3).concat(REG.filter(r=>r.ch>=0&&r.st>S.shop&&regSt(r).a>0&&!regSt(r).u)).filter(r=>!busy.has(r.id));
  const w=[...un.map(r=>[r,r.st===S.shop?2:.8]),...pool.map(r=>[r,r.st===S.shop?2.5:1.5])];
- const la=S.laraHappy&&REG.find(r=>r.ch===12);if(la&&!regSt(la).u&&!busy.has(la.id)&&!pool.includes(la))w.push([la,3]);if(!w.length)return null;
+ const la=S.laraHappy&&REG.find(r=>r.ch===12);if(la&&la.st<=S.shop&&!regSt(la).u&&!busy.has(la.id)&&!pool.includes(la))w.push([la,3]);if(!w.length)return null;
  let x=Math.random()*w.reduce((a,b)=>a+b[1],0);for(const [r,v] of w)if((x-=v)<=0)return r;return w[w.length-1][0]}
 function lockedReg(type){const l=REG.filter(r=>r.ch>=0&&r.u===type&&r.st<=S.shop&&!regSt(r).u);return l.length?pick(l):null}
 // visits are counted quietly; no pop-up until the story
@@ -3047,7 +3049,7 @@ function codexHtml(){const l=curLoc(),REG=regList().filter(regArt),SH=S.shop||0,
  let h=`<div class="card"><div class="nm">${emo('👤')} ${T('熟客圖鑑','Regulars book')}：${n}/${REG.length}</div></div>`;
  const hint={v:()=>T('經常光顧，或會發生一段小故事','Visits often; a small story may happen'),m:()=>T('接受雜誌採訪後或會成為熟客','May become a regular after a magazine interview'),s:()=>T('接受明星包場後成為熟客','Becomes a regular after a celebrity buy-out'),c:()=>T('經常光顧，似乎對某位員工有好感……','Visits often; seems to like one of your staff…')};
  for(let s=0;s<5;s++){const L=REG.filter(r=>r.st===s);if(!L.length)continue;h+=`<h3>${s?STG(s):T('開業初期','From the start')}（${L.filter(r=>regSt(r).u).length}/${L.length}）</h3>`;
-  if(SH<s&&!L.some(r=>regSt(r).u||regSt(r).a>0)){h+=`<div class="ds">${T(`擴建 ${s*2} 次後，這 ${L.length} 位客人才有機會成為熟客。`,`These ${L.length} guests can become regulars after ${s*2} extensions.`)}</div>`;continue}
+  if(SH<s&&!L.some(r=>regSt(r).u||regSt(r).a>0)){h+=`<div class="ds">${T(`擴建 ${s*2} 次後，這 ${L.length} 位客人才會出現。`,`These ${L.length} guests first appear after ${s*2} extensions.`)}</div>`;continue}
   h+='<div class="codex">';for(const r of L){const st=regSt(r),k=st.u?'u':st.seen?'s':'l';
    h+=`<div class="cx ${k}" ${st.u?`data-act="regP" data-k="${l}:${r.id}" role="button" tabindex="0"`:''}>${icon('reg',l+':'+r.id)}<div class="nm">${k==='l'?'？？？':regName(r)}</div><div class="ds">${k==='l'?T('尚未光臨','Not seen yet'):regJob(r)}</div>${k==='s'&&st.a?`<span class="cxb"><i style="width:${st.a}%;background:${rgCol(st.a)}"></i></span><div class="ds">${T('好感度','Affection')}</div>`:''}${st.u?`<div class="ds">${T('點擊查看資料卡','Tap for profile')}</div>`:''}</div>`}
   h+='</div>'}
@@ -5174,7 +5176,7 @@ function draw(){
   if(c.st==='inLoo'){parts.push({d:c.x+c.y+.02,f:()=>looPerson(g,c)});continue}
   const seated=seatedSt(c);
 
-  if(S.mary&&c.look&&!c.look.ch&&!c.look.kind&&!c.look.mary&&c.iv!=='own')c.look.ch=pick(chFree().length?chFree():GUEST_CH);// once Mary is staff, the guest version of her never visits again
+  if(S.mary&&c.look&&!c.look.ch&&!c.look.kind&&!c.look.mary&&c.iv!=='own')c.look.ch=pick(chFree().length?chFree():guestCh());// once Mary is staff, the guest version of her never visits again
   parts.push({d:c.x+c.y+.005,f:()=>{const q=P(c.x,c.y),zz=seated?c.seat.z:0,gl=c.reg!=null&&(c.star||regSt(REG[c.reg]).u);if(gl)regGlow(g,q.x,q.y-zz,c);
   const who=()=>personW(g,q.x,q.y-(seated&&isCh(c.seat.it.k)&&(c.seat.f===2||c.seat.f===3)?0:zz),{key:c,...c.look,dir:seated?c.seat.f:c.dir,sit:seated,low:zz<8,z:zz,tbl:seated,moving:!seated&&c.st!=='wash'&&c.st!=='ivCam',carry:c.st==='wash',ph:clock*12,sip:c.st==='drink'&&c.dk?{up:Math.max(0,Math.sin(c.dt*2.6)),d:c.dk}:null,eat:c.st==='eat'?{p:1-c.eatT/c.eatMax,dish:c.dish,seed:c.seed}:null});const si=seated&&c.seat.it;if(si&&isCh(si.k)&&(c.seat.f===2||c.seat.f===3))sitOnChair(g,si,c.seat.f,q,who,c.look&&c.look.ch===11);else who();if(c.iv==='cam'&&c.look.ch!==15)camPic(g,q.x,q.y-zz);if(gl)regStar(g,q.x,q.y-zz,c);}})}
  if(!layM)for(const p of peds)parts.push({d:p.x+p.y+.005,f:()=>{const q=P(p.x,p.y);personW(g,q.x,q.y,{key:p,...p.look,dir:p.dir,moving:true,ph:clock*12})}});
@@ -6323,7 +6325,7 @@ function mPoster(s,role,need){
  modal('<div class="np"><div class="np-rb">'+T('歡迎新同事加入','WELCOME ABOARD')+'<small>'+T('鮨屋人生 · 員工公告','Sushiya Life · Staff Notice')+'</small></div><div class="np-fig"><canvas id="npf" width="168" height="188"></canvas><div class="np-tag">'+T('正式<br>上班','NOW<br>HIRED')+'</div></div><div class="np-nm">'+nm+'</div><div class="np-rl">'+rl+'</div><div class="np-q">'+T('「太好了！我一定會努力學習，不會讓你失望。」','"Wonderful! I will study hard and I will not let you down."')+'</div><div class="np-st">'+bars+'</div><div class="np-ft">'+T('瑪麗成為了店裏的員工，從今天起不會再以客人身分光臨。','Mary is now on the staff and will no longer visit as a guest.')+(need?'<br><b style="color:#c4452f">'+T('要再添置一張廚師枱，她才可以開工。','Add another chef counter so she can start work.')+'</b>':'')+'</div></div>');
  setTimeout(()=>{const c=document.getElementById('npf');if(!c)return;const g=c.getContext('2d'),t=spr('mary_make_1_0',MARY_ANC.make[1]);g.imageSmoothingEnabled=false;if(t.ok){g.save();g.translate(84,184);g.scale(3,3);g.drawImage(t.im,-t.cx,-t.by);g.restore()}},40)}
 function maryJoin(role){role=role||'chef';const s={id:S.nid++,r:role,n:'瑪麗',mary:1,g:1,c:0,l:1,md:92,ab:{cook:30,serve:role==='waiter'?38:26,speed:28,clean:role==='clean'?36:18,mgmt:10},pt:{cook:95,serve:80,speed:95,clean:70,mgmt:60}};
- S.staff.push(s);s.sb=salary(s);s.rk=0;S.mary=1;S.maryAsk=0;S.tabs.staff=1;for(const c of cust)if(c.look&&!c.look.ch&&!c.look.staff)c.look.ch=pick(chFree().length?chFree():GUEST_CH);if(applyTabs())fitView();syncStaff();save();log(role==='clean'?T('瑪麗加入成為清潔員！','Mary joined as a cleaner!'):role==='waiter'?T('瑪麗加入成為侍應！','Mary joined as a waiter!'):T('瑪麗加入成為廚師！','Mary joined as a chef!'));
+ S.staff.push(s);s.sb=salary(s);s.rk=0;S.mary=1;S.maryAsk=0;S.tabs.staff=1;for(const c of cust)if(c.look&&!c.look.ch&&!c.look.staff)c.look.ch=pick(chFree().length?chFree():guestCh());if(applyTabs())fitView();syncStaff();save();log(role==='clean'?T('瑪麗加入成為清潔員！','Mary joined as a cleaner!'):role==='waiter'?T('瑪麗加入成為侍應！','Mary joined as a waiter!'):T('瑪麗加入成為廚師！','Mary joined as a chef!'));
  const need=role==='chef'&&roleCount('chef')>kPlaces();mPoster(s,role,need);return;
  modal(`${spkBlock({n:T('瑪麗','Mary'),l:{body:'#8a6a4a',pants:'#3a3a4a',hair:'#3a2a20',hs:1,ch:0}})}<p class="ds">${T('太好了！我一定會努力學習，不會讓你失望。','Wonderful! I will study hard and I will not let you down.')}</p><p class="ds">${role==='clean'?T('瑪麗成為了清潔員，從今天起不會再以客人身分光臨。','Mary is now a cleaner and will no longer visit as a guest.'):role==='waiter'?T('瑪麗成為了侍應，從今天起不會再以客人身分光臨。','Mary is now a waiter and will no longer visit as a guest.'):T('瑪麗成為了廚師，從今天起不會再以客人身分光臨。','Mary is now a chef and will no longer visit as a guest.')}${need?T('<br><b>要再添置一張廚師枱，她才可以開工。</b>','<br><b>Add another chef counter so she can start work.</b>'):''}</p>`)}
 function hireRole(s){if(!S.cands.includes(s))return;const fee=salary(s),open=openRoles();if(!open.length){noSlots();return}
