@@ -208,7 +208,7 @@ h3{margin:16px 0 4px;font-size:17px}
 .extbar{height:8px;border-radius:4px;background:rgba(0,0,0,.25);margin:4px 0 2px;overflow:hidden}.extbar i{display:block;height:100%;background:linear-gradient(90deg,#6ecf6e,#f2c14e)}
 .slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:8px 0 4px}.sl{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 6px;text-align:center}.sl b{display:block;font-size:24px;line-height:1.2;color:#f2c14e}.sl span{font-size:13px;opacity:.85}
 .mgrn{color:#f2c14e}.lpic{width:100%;display:block;border-radius:12px;margin:8px 0}.lty{display:inline-block;color:#fff;border-radius:8px;padding:1px 8px;margin-right:4px}.lfs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}.lfs>div{background:rgba(255,255,255,.06);border-radius:10px;padding:7px 6px;text-align:center}.lfs small{display:block;font-size:12px;opacity:.8;line-height:1.35}.lfs b{display:block;margin:2px 0}.lh{font-weight:700;margin:8px 0 4px}.lbar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px}.lbar i{display:block}.lleg{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:13px;margin-top:5px}.lleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}.lel{display:flex;flex-wrap:wrap;gap:6px}.lel span{background:rgba(255,255,255,.1);border-radius:14px;padding:3px 10px;font-size:14px}.cmap{width:100%;display:block;margin:8px 0;border-radius:12px}.cmap .pin .pulse{animation:mpul 1.4s ease-out infinite;transform-origin:center}@keyframes mpul{from{opacity:1;r:16}to{opacity:0;r:26}}
-.maprow{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid rgba(255,255,255,.08)}.maprow>i{width:12px;height:12px;border-radius:50%}.maprow b{display:block}.maprow small{opacity:.75;font-size:12px}.maprow .btn{min-height:36px}
+
 .upbtn{animation:upbtn .4s cubic-bezier(.3,1.6,.5,1)}@keyframes upbtn{0%{transform:scale(.85)}50%{transform:scale(1.12);box-shadow:0 0 0 5px rgba(255,215,90,.55)}100%{transform:scale(1)}}
 @keyframes bst{to{transform:translate(var(--x),var(--y)) rotate(200deg) scale(.4);opacity:0}}
 .popb{animation:popb .45s ease-out}@keyframes popb{40%{transform:scale(1.15);box-shadow:0 0 0 6px rgba(242,193,78,.5)}}
@@ -396,7 +396,7 @@ tr.me td{font-weight:900;color:var(--salmon)}
   <canvas id="cv"></canvas>
   <header class="hud">
     <div class="hcard"><div class="hdate" id="hDate">第1年 1月 1日</div><div class="hrow"><span class="hshop" id="shopname"></span></div><div class="hsmall"><span id="hWx"></span></div></div>
-    <div class="hcard hcash"><div class="hmoney" id="hMoney">¥0</div><div class="hsmall hrp"><span id="hFame">人氣 0</span><span id="hRp">研究點 0</span><span id="hPlates">金盤 0</span></div><div class="heat" id="hHeat" hidden></div></div>
+    <div class="hcard hcash"><div class="hmoney" id="hMoney">¥0</div><div class="hsmall hrp"><span id="hFame">人氣 0</span><span id="hRp">研究點 0</span></div><div class="heat" id="hHeat" hidden></div></div>
   </header>
   <div class="tools" id="tools">
     <div class="lt"><div class="grp" id="speed"><button class="ib" id="playBtn" aria-label="暫停">■</button></div><button class="limst" id="limSt"></button><div class="savest" id="saveSt"></div></div>
@@ -407,7 +407,7 @@ tr.me td{font-weight:900;color:var(--salmon)}
   <div class="coach" id="coach" role="status"></div>
   <footer class="bottom" id="bottom">
     <div class="ticker"><span class="ev" id="ev"></span><span class="msg" id="log"></span><span class="today" id="today">今日 ¥0</span></div>
-    <nav class="bar tabs" id="tabs"><button data-t="build">建設</button><button data-t="deco">裝修</button><button data-t="menu">餐牌</button><button data-t="mkt">市場</button><button data-t="staff">員工</button><button data-t="res">研究</button><button data-t="goal">營運</button><button data-t="fr">連鎖</button><button data-t="reg">熟客</button><button data-t="ad">廣告</button><button data-t="ach">成就</button><button data-t="ana">市場分析</button><button data-t="comp">大賽</button><button data-t="rv">評論</button></nav>
+    <nav class="bar tabs" id="tabs"><button data-t="build">建設</button><button data-t="deco">裝修</button><button data-t="menu">餐牌</button><button data-t="mkt">市場</button><button data-t="staff">員工</button><button data-t="res">研究</button><button data-t="goal">營運</button><button data-t="reg">熟客</button><button data-t="ad">廣告</button><button data-t="ach">成就</button><button data-t="ana">市場分析</button><button data-t="comp">大賽</button><button data-t="rv">評論</button></nav>
   </footer>
   <section class="sheet" id="sheet" aria-label="選單">
     <div class="shead"><span class="stitle" id="sheetTitle"></span><button class="x" id="sheetX" aria-label="關閉"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
@@ -914,12 +914,12 @@ const EN_TXT={
  floor:{concrete:'Worn Wood Floor',wood:'Wood Floor',tatami:'Tatami',stone:'Flagstone',ebony:'Ebony',check:'Checkered Tile',terra:'Terracotta Tile',bamboo:'Bamboo Floor',parquet:'Woven Parquet',terrazzo:'Terrazzo',porcelain:'Blue Porcelain Tile',slate:'Black Slate',marble:'Gold-lined Marble'},
  wall:{shabby:'Shabby Plaster',wood:'Wood Wall',shoji:'Shoji Lattice',indigo:'Indigo Waves',gold:'Gold Leaf',plaster:'White Plaster and Posts',brick:'Red Brick',bamboo:'Bamboo Wall',matcha:'Matcha Clay Wall',namako:'Namako Tile Wall',asanoha:'Hemp-leaf Lattice',sakura:'Cherry Blossom Mural',urushi:'Black Lacquer, Gold Clouds',pine:'Old Pine on Gold'},
  res:{d_kappa:['Cucumber Roll Recipe'],kit1:['Kitchen Expansion I','Chef counter limit +1'],kit2:['Kitchen Expansion II','Chef counter limit +1'],kit3:['Kitchen Expansion III','Chef counter limit +1'],rice:['Secret Sushi Rice','All sushi quality +5'],knife:['Master Knives','Sushi speed +20%'],ice:['Flash Freezing','Sushi speed +25%'],master:['Way of the Master','All sushi quality +12']},
- ach:{sv1:['Local Favourite','Serve 200 guests'],sv2:['Endless Queue','Serve 1,000 guests'],sv3:['Known to All','Serve 5,000 guests'],sv4:['Legendary Shop','Serve 20,000 guests'],gv1:['First Praise','Get 10 good reviews from guests'],gv2:['Rave Reviews','Get 50 good reviews from guests'],gv3:['Word of Mouth','Get 200 good reviews from guests'],gv4:['Five-star House','Get 1,000 good reviews from guests'],mn1:['First Pot of Gold','Earn ¥50K in total'],mn2:['Booming Business','Earn ¥500K in total'],mn3:['Money Rolling In','Earn ¥5M in total'],mn4:['Sushi Empire','Earn ¥200M in total'],fm1:['Getting Known','Reach 500 fame'],fm2:['Talk of the Town','Reach 2,500 fame'],fm3:['Star of Food','Reach 9,000 fame'],fm4:['Adored by All','Reach 20,000 fame'],ex2:['Goodbye Stall','Complete 2 extensions'],ex5:['Growing Fast','Complete 5 extensions'],ex8:['Another Level','Complete 8 extensions'],ex10:['Known Far and Wide','Complete all 10 extensions'],l10:['Practice Makes Perfect','Any sushi to Lv10'],l25:['Pure Mastery','Any sushi to Lv20 (max)'],l50:['God of Sushi','Every sushi to Lv20 (max)'],rg1:['First Regular','Have 1 regular'],rg10:['First Regulars','Have 5 regulars'],rg30:['Well Liked','Have 12 regulars'],rg60:['Friends Everywhere','Know every regular'],y2:['One Year In','Run the shop for 1 year'],y5:['Five-Year Shop','Run the shop for 5 years'],st6:['Big Family','Have 6 staff at once'],deco:['Interior Designer','Use a floor and wall other than wood'],all:['Full Menu','Unlock every sushi'],fr1:['First Branch','Open your first branch']},
+ ach:{sv1:['Local Favourite','Serve 200 guests'],sv2:['Endless Queue','Serve 1,000 guests'],sv3:['Known to All','Serve 5,000 guests'],sv4:['Legendary Shop','Serve 20,000 guests'],gv1:['First Praise','Get 10 good reviews from guests'],gv2:['Rave Reviews','Get 50 good reviews from guests'],gv3:['Word of Mouth','Get 200 good reviews from guests'],gv4:['Five-star House','Get 1,000 good reviews from guests'],mn1:['First Pot of Gold','Earn ¥50K in total'],mn2:['Booming Business','Earn ¥500K in total'],mn3:['Money Rolling In','Earn ¥5M in total'],mn4:['Sushi Empire','Earn ¥200M in total'],fm1:['Getting Known','Reach 500 fame'],fm2:['Talk of the Town','Reach 2,500 fame'],fm3:['Star of Food','Reach 9,000 fame'],fm4:['Adored by All','Reach 20,000 fame'],ex2:['Goodbye Stall','Complete 2 extensions'],ex5:['Growing Fast','Complete 5 extensions'],ex8:['Another Level','Complete 8 extensions'],ex10:['Known Far and Wide','Complete all 10 extensions'],l10:['Practice Makes Perfect','Any sushi to Lv10'],l25:['Pure Mastery','Any sushi to Lv20 (max)'],l50:['God of Sushi','Every sushi to Lv20 (max)'],rg1:['First Regular','Have 1 regular'],rg10:['First Regulars','Have 5 regulars'],rg30:['Well Liked','Have 12 regulars'],rg60:['Friends Everywhere','Know every regular'],y2:['One Year In','Run the shop for 1 year'],y5:['Five-Year Shop','Run the shop for 5 years'],st6:['Big Family','Have 6 staff at once'],deco:['Interior Designer','Use a floor and wall other than wood'],all:['Full Menu','Unlock every sushi']},
  rival:['Sushi Taisho','Kaisen Maru','Uogashi','Kaiten Ichiban'],
  names:['Ben Harding','Amy Foster','Jack Winslow','Katie Walsh','David Porter','Grace Ellis','Ryan Bramwell','Lily Marsh','Tom Barlow','Megan Reed','Ethan Brooks','Alice Dawson','Sam Griffin','Chloe Webb','Peter Lawson','Hannah Doyle','Luke Palmer','Sarah Quinn'],
  ev:{festival:['夏日祭典！客人 x2（2 日）','Summer festival! Guests x2 (2 days)'],rain:['大雨，客人減少（1 日）','Heavy rain, fewer guests (1 day)'],tv:['電視台前來採訪！人氣 +5%，客人增加（2 日）','A TV crew visits! Fame +5%, more guests (2 days)'],critic:['聽說今天會有食評家光臨……','Word is a food critic is coming today…'],market:['魚市場特價！壽司升級 7 折（1 日）','Fish market sale! Sushi upgrades 30% off (1 day)']},
  mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
- tabs:{ad:['廣告','Ads'],build:['建設','Shop'],deco:['裝修','Decor'],menu:['餐牌','Menu'],mkt:['市場','Market'],staff:['員工','Staff'],res:['研究','Lab'],goal:['營運','Biz'],fr:['連鎖','Chain'],reg:['熟客','Regulars'],ach:['成就','Awards'],ana:['市場分析','Analysis'],comp:['大賽','Contest'],rv:['評論','Reviews']}
+ tabs:{ad:['廣告','Ads'],build:['建設','Shop'],deco:['裝修','Decor'],menu:['餐牌','Menu'],mkt:['市場','Market'],staff:['員工','Staff'],res:['研究','Lab'],goal:['營運','Biz'],reg:['熟客','Regulars'],ach:['成就','Awards'],ana:['市場分析','Analysis'],comp:['大賽','Contest'],rv:['評論','Reviews']}
 };
 SHOP.forEach((s,i)=>{s.e=EN_TXT.shop[i][0];s.de=EN_TXT.shop[i][1]});
 Object.assign(EN_TXT.dish,{inari:'Inari Sushi',kani:'Crab Stick Nigiri',saba:'Mackerel Nigiri',cali:'California Roll',ika:'Squid Nigiri',tekka:'Tuna Roll',tako:'Octopus Nigiri',hotate:'Scallop Nigiri',oshinko:'Pickled Radish Roll',natto:'Natto Roll',prawn:'Prawn Nigiri',tai:'Sea Bream Nigiri',iwashi:'Sardine Nigiri',aji:'Horse Mackerel Nigiri',kanpachi:'Amberjack Nigiri',ume:'Plum and Shiso Roll',tobiko:'Flying Fish Roe Gunkan',hokki:'Surf Clam Nigiri',katsuo:'Bonito Nigiri',tsubu:'Whelk Nigiri',futo:'Thick Roll',botan:'Botan Shrimp Nigiri',akagai:'Ark Shell Nigiri',anago:'Conger Eel Nigiri',zuwai:'Snow Crab Nigiri',kazu:'Herring Roe Nigiri',kinme:'Alfonsino Nigiri',awabi:'Abalone Nigiri'});
@@ -930,38 +930,20 @@ const LOC={
  home:{n:['舊城區（總店）','Old town (main shop)'],s:['舊城區','Old town'],ty:['商住混合區','Mixed shops and homes'],x:184,y:158,rent:1,col:'#c8423a',fm:1,fl:['中等','Average'],
   d:['舊式樓房林立的老街，樓下是小店，樓上是住家。街坊和上班族都會經過，早午晚的人流十分平均。','Old streets of low buildings, with small shops below and homes above. Neighbours and office workers both pass by, so the crowd is steady all day.'],
   mix:[30,45,10,15],pk:['全日平均','Steady all day'],el:[['老字號小店','Long-running shops'],['露天市集','Open-air market'],['老商店街','Old shopping arcade'],['街坊情','Close neighbours'],['小學和補習班','Schools and tutors']],
-  hr:[1,1,1,1],pay:1,like:[],deco:['lantern','wood'],hap:['lotto','drunk'],ev:[]},
- biz:{n:['金融寫字樓區','Office district'],s:['金融區','Offices'],ty:['商業區','Business district'],x:160,y:212,rent:1.6,col:'#3a6ea5',fm:1.15,fl:['偏貴','Dear'],
-  d:['高樓大廈密集，平日午飯時間人潮洶湧，入夜後街上變得冷清。','Packed with towers. Crowds pour out at lunchtime, and the streets go quiet after dark.'],
-  mix:[70,8,17,5],pk:['中午最多人','Busiest at noon'],el:[['速食文化','Fast lunches'],['見客咖啡','Coffee with clients'],['人流車多','Heavy traffic'],['加班夜歸','Late nights at work'],['名店商場','Luxury malls']],
-  hr:[1.1,1.65,.9,.8],pay:1.12,like:['tekka','cali','avoroll','dragon','kappa','katsuo','ume'],deco:['aquarium','wclock','wpaint','stone','ebony','gold'],hap:['road','fake','dark'],ev:['tv','critic']},
- sub:{n:['郊野小鎮','Countryside town'],s:['郊野小鎮','Countryside'],ty:['郊區','Countryside'],x:74,y:74,rent:.6,col:'#4f9a3e',fm:.94,fl:['中下','Below average'],
-  d:['山邊的寧靜小鎮，農舍和農田相間。平日以村民為主，白天有行山客經過，晚上很早便休息。','A quiet town by the hills, with village houses between the fields. Mostly locals, with hikers by day, and everyone sleeps early.'],
-  mix:[8,57,28,7],pk:['早上至中午較多人','Busier from morning to noon'],el:[['新鮮農產','Fresh farm produce'],['行山單車','Hiking and cycling'],['慢活步調','Slow living'],['豐收祭','Harvest festival'],['蟲鳴鳥叫','Birds and crickets']],
-  hr:[1.1,1.1,.95,.7],pay:.92,like:['inari','kappa','tamago','unagi','saba','oshinko','natto','iwashi'],deco:['bonsai','bamboo','stonelamp','wood','tatami'],hap:['storm','pipe','gift'],ev:['festival']},
- res:{n:['新興住宅區','New residential district'],s:['住宅區','Residential'],ty:['住宅區','Residential area'],x:138,y:110,rent:.9,col:'#d9a020',fm:1.05,fl:['中上','Above average'],
-  d:['新建的大型住宅區，一家大小住在附近。放學和放工後最熱鬧，假日常有家庭聚餐。','A big new housing area full of families. It comes alive after school and work, and families gather here for meals.'],
-  mix:[12,60,3,25],pk:['傍晚最多人','Busiest in the evening'],el:[['家庭聚餐','Family dinners'],['學生放學','After-school crowds'],['社區市場','Neighbourhood market'],['精打細算','Careful spenders'],['公園晨運','Morning exercise']],
-  hr:[.9,.9,1.1,1.25],pay:.96,like:['tamago','kani','salmon','cali','inari','prawn','tobiko','futo'],deco:['cat','booth','screen','shoji'],hap:['chop','poop','rat'],ev:['market']},
- sea:{n:['海濱旅遊區','Harbourfront'],s:['海濱','Harbour'],ty:['旅遊區','Tourist area'],x:272,y:116,rent:1.3,col:'#c0392b',fm:.85,fl:['比較便宜','Cheaper'],
-  d:['依山傍海的碼頭，遊客絡繹不絕。黃昏和夜晚最熱鬧，夏天是旺季，冬天海風大，遊人較少。','A pier between hills and sea with a stream of visitors. Liveliest at dusk and after dark. Summer is high season; winter winds keep people away.'],
-  mix:[8,17,65,10],pk:['黃昏至夜晚最多人','Busiest from dusk'],el:[['漁船鮮貨','Fresh off the boats'],['遊客打卡','Photo spots'],['海旁夜景','Harbour night view'],['街頭表演','Street performers'],['夏天旺季','Summer high season']],
-  hr:[.8,1.05,1.15,1.3],pay:1.08,like:['ebi','uni','ikura','hotate','ika','tako','hokki','tsubu','akagai'],deco:['aquarium','koi','wfan','indigo'],hap:['storm','chop','fake'],ev:['festival','rain'],sea:[.85,.85,.9,1,1.05,1.2,1.25,1.2,1.05,1,.95,.9]}};
-function locF(){return LOC[(S&&S.chain&&S.chain.cur)||'home']||LOC.home}
+  hr:[1,1,1,1],pay:1,like:[],deco:['lantern','wood'],hap:['lotto','drunk'],ev:[]}};
+function locF(){return LOC.home}
 const locHr=()=>{const p=S.t/DAY,L=locF();return L.hr[p<.2?0:p<.45?1:p<.6?2:3]*(L.sea?L.sea[S.month-1]:1)};
 const locLike=k=>locF().like.includes(k),locDeco=k=>locF().deco.includes(BK(k))||locF().deco.includes(k);
 // v118: the branch specials are gone. Give back what was spent on them, in every shop, once; and start counting how long everyone has worked here
 const OLDFZ={tomroll:[30,130],pestoebi:[70,180],cheeseroll:[140,230],carpaccio:[280,320],chukagun:[25,110],charsiu:[60,150],malaika:[120,190],gooseroll:[250,280],currygun:[25,100],cocosal:[60,160],curryebi:[130,210],tandoori:[240,260],gochuika:[30,120],kimroll:[65,160],chickroll:[140,220],hanwoo:[300,340]},
  OLDFS={z_tomato:2000,z_cheese:4000,z_pesto:6000,z_beef:12000,z_chuka:1500,z_charsiu:3000,z_mala:5000,z_goose:9000,z_curry:1500,z_coconut:3500,z_panko:5000,z_tandoori:9000,z_gochu:2000,z_kimchi:3500,z_friedchk:6000,z_hanwoo:14000};
 function dropFz(){const now=(S.year-1)*12+S.month-1;let m=0,rp=0;
- for(const o of [S,...Object.values((S.chain&&S.chain.shops)||{})]){if(o.m118)continue;o.m118=1;
+ for(const o of [S]){if(o.m118)continue;o.m118=1;
   for(const s of o.staff||[])s.jn??=Math.max(0,now-12);
   for(const k in OLDFZ)if(o.dl&&o.dl[k]){rp+=OLDFZ[k][0];for(let l=1;l<Math.min(20,o.dl[k]);l++)m+=Math.round(OLDFZ[k][1]*6*1.17**(l-1));delete o.dl[k]}
   for(const k in OLDFS){if(o.sup&&o.sup[k])m+=OLDFS[k];for(const f of ['sup','supSeen','supD','dlr'])if(o[f])delete o[f][k]}}
  for(const k in OLDFZ)if(S.res)delete S.res['d_'+k];
  if(m||rp){S.money+=m;S.rp+=rp;S.fzR=[m,rp]}}
-// the basic sushi a new branch can serve from day one, if you know it
-const BASEDISH=['tamago','kappa','inari','kani','salmon','maguro','tekka','ebi','ika','cali'];
 // the branch specials were dropped in v118; their ingredient names stay so that old monthly reports can still be read
 Object.assign(ING,{tomato:['番茄','Tomatoes','#e04a3a'],cheese:['芝士','Cheese','#f3d36b'],pesto:['青醬','Pesto','#5a9a3a'],beef:['生牛肉','Raw beef','#b8323a'],
  chuka:['中華沙律','Chuka salad','#8cc04a'],charsiu:['叉燒','Char siu','#b8402a'],mala:['麻辣醬','Mala sauce','#c0281a'],goose:['燒鵝','Roast goose','#8a4a1a'],
@@ -1031,7 +1013,6 @@ const ACH=[
  ['st6','大家庭','同時擁有 6 名員工',()=>S.staff.length>=6,[60,5000]],
  ['deco','室內設計師','換上木以外的地板和牆身',()=>(!['concrete','wood'].includes(S.floor)||Object.values(S.cells||{}).some(f=>!['concrete','wood'].includes(f)))&&!['shabby','wood'].includes(S.wall),[30,3000]],
  ['all','全餐牌','解鎖所有壽司',()=>DISH.every(d=>S.dl[d.k]),[400,30000]],
- ['fr1','第一間分店','首次開設連鎖分店',()=>S.fr>=1,[500,50000]],
 ];
 // second number: size against the biggest rival. RIVTOP is what the biggest one takes in a full year; from the fifth year it grows 3% a year
 const RIVALS=[['鮨大將',1],['海鮮丸',.72],['魚河岸',.45],['迴轉一番',.25]],RIVTOP=[2200000,3800000,4200000,4400000],rivalYr=(i,y)=>RIVALS[i][1]*(y<=4?RIVTOP[y-1]:RIVTOP[3]*1.03**(y-4));
@@ -1046,17 +1027,28 @@ const PANTS=['#3a3a4a','#2f4a6e','#5a4a3a','#4a3a5a','#2a2a2a','#7a3b3b'];
 const HAIR=['#2b2118','#5a3b22','#1b1b1b','#8c5a2b','#c49a6c','#3b3b5a'];
 const SKIN=['#f7d4ae','#f1c08f','#e2a97a','#c98d5e'];
 
-const fresh=(keep={})=>({v:2,m201:1,m205:1,m118:1,fg:{s125:1},shop:0,money:800+(keep.plates||0)*1000,fame:0,rp:0,day:1,month:1,year:1,t:0,runEarned:0,yearRev:0,monthRev:0,
+const fresh=(keep={})=>({v:2,m201:1,m205:1,m118:1,fg:{s125:1},shop:0,money:800,fame:0,rp:0,day:1,month:1,year:1,t:0,runEarned:0,yearRev:0,monthRev:0,
  res:{},dl:{},nid:10,ext:0,trash:[],hist:[],newsCd:0,sup:{grocer:1},supSeen:{grocer:1,veg:1},mktIdx:1,
  items:[{id:1,k:'otable',x:2,y:2,l:1},{id:2,k:'wchair',x:2,y:3,l:1,r:3},{id:3,k:'kcounter',x:0,y:1,l:1,r:1}],
- staff:[{id:5,r:'chef',n:'你（店主）',l:1,c:0,owner:1,ab:{cook:25,serve:20,speed:20,clean:15,mgmt:20},pt:{cook:150,serve:140,speed:140,clean:120,mgmt:150}}],cands:[],doorX:1,clean:100,branches:keep.branches||[],
+ staff:[{id:5,r:'chef',n:'你（店主）',l:1,c:0,owner:1,ab:{cook:25,serve:20,speed:20,clean:15,mgmt:20},pt:{cook:150,serve:140,speed:140,clean:120,mgmt:150}}],cands:[],doorX:1,clean:100,
  floor:'concrete',wall:'shabby',ownF:{concrete:1},ownW:{shabby:1},
- plates:keep.plates||0,fr:keep.fr||0,ach:keep.ach||{},reg:keep.reg||{},life:keep.life||{served:0,earned:0},rate:0,trend:100,m172:1,ev:null,speed:1,saved:Date.now(),seen:keep.seen||0,acc:keep.acc||0,pix:keep.pix||0,tabs:keep.tabs||{build:1,menu:1,mkt:1,res:1},sname:'',
+ ach:keep.ach||{},reg:keep.reg||{},life:keep.life||{served:0,earned:0},rate:0,trend:100,m172:1,ev:null,speed:1,saved:Date.now(),seen:keep.seen||0,acc:keep.acc||0,pix:keep.pix||0,tabs:keep.tabs||{build:1,menu:1,mkt:1,res:1},sname:'',
  lang:keep.lang||(/^zh/i.test(navigator.language||'')?'zh':'en')});
+// branches were removed: an old save comes home, is paid what its branches held, and gets their furniture in storage
+function noChain(){const C=S.chain,had=(C&&Object.keys(C.shops||{}).length)||S.plates>0||(S.branches||[]).length;
+ if(had){try{localStorage.setItem(KEY+'-branches',JSON.stringify(S))}catch(e){}
+  let pay=(S.plates||0)*50000+(S.branches||[]).reduce((a,b)=>a+(b.div||0)*12,0);const sh=(C&&C.shops)||{},put=o=>{for(const i of o.items||[]){const e={...i};delete e.x;delete e.y;delete e.id;(S.store=S.store||[]).push(e)}};
+  if(C&&C.cur!=='home'&&sh.home){const all=new Set('seatX,crv,crNext,crSaid,mdays,v,fg,fgInit,money,fame,rp,day,month,year,t,res,nid,ach,life,speed,saved,seen,acc,pix,tabs,lang,achR,tut,tutEnd,htut,hired,tutTr,gOn,yearRev,runEarned,newsCd,mktIdx,satTut,hap,uq,dname,aucM,aucMs,aucP,messTold,ev,store'.split(',')),ow=(S.staff||[]).find(s=>s.owner);
+   put(S);for(const k of Object.keys(S))if(!all.has(k))delete S[k];pay+=sh.home.bank||0;Object.assign(S,sh.home);if(ow&&!(S.staff||[]).some(s=>s.owner))S.staff=[ow,...(S.staff||[])];delete sh.home}
+  for(const k in sh){pay+=sh[k].bank||0;put(sh[k])}
+  S.money+=pay=Math.round(pay);S.brGone=pay}
+ for(const e of S.hist||[])if(e.div){e.inc+=e.div;delete e.div;delete e.dn}
+ for(const k of ['chain','branches','plates','fr','bank','base'])delete S[k];if(S.tabs)delete S.tabs.fr;if(S.fg)delete S.fg.fr;if(S.ach)delete S.ach.fr1;if(S.achR)delete S.achR.fr1;
+ S.lull=Math.min(S.lull||0,10)}// guests never stay away longer than this
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 const localTs=S&&S.v===2?S.saved||0:0;
-const fgOld=!!(S&&S.v===2&&!S.fg);S=S&&S.v===2?Object.assign(fresh(),{lang:'zh'},S):fresh(TEST?{lang:(()=>{try{return JSON.parse(localStorage.getItem('sushi-ya-v2')).lang||'zh'}catch(e){return 'zh'}})()}:undefined);migrateSup();migrateStaff();for(const k in S.dl)S.dl[k]=Math.min(20,S.dl[k]);if(fgOld)S.fgInit=1;
+const fgOld=!!(S&&S.v===2&&!S.fg);S=S&&S.v===2?Object.assign(fresh(),{lang:'zh'},S):fresh(TEST?{lang:(()=>{try{return JSON.parse(localStorage.getItem('sushi-ya-v2')).lang||'zh'}catch(e){return 'zh'}})()}:undefined);noChain();migrateSup();migrateStaff();for(const k in S.dl)S.dl[k]=Math.min(20,S.dl[k]);if(fgOld)S.fgInit=1;
 
 let dord=[],dup=[],cleaners=[],bars=[],cust=[],chefs=[],waiters=[],orders=[],ready=[],floats=[],occ={},logs=[];
 let regPend=false,regT=0,codex=true,doorMove=false,doorSel=false,placing=null,placeRot=1,moving=null,sel=null,hover=null,tab='build',spawnAcc=0,secAcc=0,incSec=0,critic=false,clock=0,dirty=1;
@@ -1087,7 +1079,7 @@ function extReq(){const x=extInfo(),gone=mIdx()-(S.extAt??-99),sv=S.life.served-
   {ok:sv>=needSv,t:T(`上次工程後招待 ${needSv} 位客人（現在 ${Math.min(sv,needSv)}）`,`Serve ${needSv} guests since the last works (now ${Math.min(sv,needSv)})`)},
   {ok:seat>=needSeat,t:T(`店內有 ${needSeat} 個可用座位（現在 ${seat}）`,`Have ${needSeat} usable seats (now ${seat})`)}]}let extFx=null;// new tiles flash after an extension
 const cashReq=c=>({ok:S.money>=c,t:T(`工程費 ¥${fmt(c)}（現有 ¥${fmt(Math.max(0,S.money))}）`,`Cost ¥${fmt(c)} (you have ¥${fmt(Math.max(0,S.money))})`)});
-const curLoc=()=>(S&&S.chain&&S.chain.cur)||'home';
+const curLoc=()=>'home';
 const rentNow=()=>Math.round(RENT[S.shop]*(1+.2*(S.ext||0))*(LOC[curLoc()]||LOC.home).rent);
 // the door sits on the front row (side 0) or the right-hand column (side 1)
 const DOOR=()=>(S.doorSide?{x:COLS()-1,y:clamp(S.doorY??ROWS()-1,0,ROWS()-1),s:1}:{x:clamp(S.doorX??1,0,COLS()-1),y:ROWS()-1,s:0});
@@ -1114,9 +1106,9 @@ const axisY=i=>BK(i.k)==='booth'?!(rot(i)%2):!!(rot(i)%2);
 const isDuo=k=>k==='kcounter4'||k==='kcounter6'||k==='kcounter7';
 const isWide=k=>BK(k)==='dcounter'||k==='fridge4'||k==='tropical'||k==='goldkoi'||isDuo(k),midOf=i=>{const L=isWide(i.k)?cellsOf(i):[[i.x,i.y]];return{x:L.reduce((a,c)=>a+c[0],0)/L.length+.5,y:L.reduce((a,c)=>a+c[1],0)/L.length+.5}};
 // one-off: stations placed while they took one square. Turn or slide them to fit; with no room they go to storage
-function ebonyMig(){const all=[S,...Object.values((S.chain&&S.chain.shops)||{})].flatMap(o=>o.items||[]).concat(S.store||[]).filter(i=>i.k==='kcounter5');if(!all.length)return;all.forEach(i=>i.k='kcounter3');S.money+=34000*all.length}
+function ebonyMig(){const all=[S].flatMap(o=>o.items||[]).concat(S.store||[]).filter(i=>i.k==='kcounter5');if(!all.length)return;all.forEach(i=>i.k='kcounter3');S.money+=34000*all.length}
 // two models are gone: anyone who had them gets the regular one and the difference back
-function bathMig(){const M={wtoilet:['etoilet',2500],asink:['ssink',500]};for(const i of [S,...Object.values((S.chain&&S.chain.shops)||{})].flatMap(o=>o.items||[]).concat(S.store||[]))if(M[i.k]){S.money+=M[i.k][1];i.k=M[i.k][0]}}
+function bathMig(){const M={wtoilet:['etoilet',2500],asink:['ssink',500]};for(const i of [S].flatMap(o=>o.items||[]).concat(S.store||[]))if(M[i.k]){S.money+=M[i.k][1];i.k=M[i.k][0]}}
 function barFit(){ebonyMig();bathMig();if(!S.mbar){S.mbar=1;wideFit(i=>BK(i.k)==='dcounter')}if(!S.mkc4){S.mkc4=1;wideFit(i=>i.k==='kcounter4')}if(!S.mfr4){S.mfr4=1;wideFit(i=>i.k==='fridge4')}if(!S.mtk2){S.mtk2=1;wideFit(i=>i.k==='tropical'||i.k==='goldkoi')}}
 function wideFit(pick){for(const it of S.items.filter(pick)){S.items.splice(S.items.indexOf(it),1);const x=it.x,y=it.y,r0=rot(it);let ok=false;
   for(let k=0;k<4&&!ok;k++){const r=(r0+k)%4,o=r%2?[1,0]:[0,1];for(const s of [0,1])if(!ok&&canPlace(x-s*o[0],y-s*o[1],null,it.k,r)){it.x=x-s*o[0];it.y=y-s*o[1];it.r=r;S.items.push(it);ok=true}}
@@ -1268,13 +1260,13 @@ function adBuy(k){const a=ADS.find(x=>x.k===k);if(!a||!adOk(a)||adOn(k)||adWait(
 const kitQ=()=>Math.min(20,S.items.reduce((t,i)=>t+(ITEM[i.k].kq||0)*(1+.25*((i.l||1)-1)),0));
 const qBonus=()=>(has('rice')?5:0)+(has('master')?12:0)+kitQ();
 const cookMult=()=>1+(has('knife')?.2:0)+(has('ice')?.25:0);
-const incMult=()=>{const m=S.staff.find(s=>s.mgr);return(1+S.plates*.1)*(m?1.05+ab(m,'mgmt')/1500:1)};
+const incMult=()=>{const m=S.staff.find(s=>s.mgr);return(m?1.05+ab(m,'mgmt')/1500:1)};
 // heat (fire) is the share of seats the shop keeps filled: the seats are the ceiling, and too few chefs and waiters cut it
 const HEAT_MIN=30,HEAT_LOW=80,HEAT_DAY=2;
 function flowNow(){const heat=Math.round(S.trend||0),need=Math.max(2,Math.ceil(seats().length/4)),have=S.staff.filter(s=>s.r==='chef'||s.r==='waiter').length;
  return{heat,need,have,staffF:.4+.6*Math.min(1,have/need)}}
 // how many seats should be taken right now
-const wantSeats=()=>{const n=seats().length;return Math.min(n,Math.max(1,Math.round(n*flowNow().heat/100*flowNow().staffF*(1+S.plates*.05)*evMult()*aucFlow()*hapFlow()*locHr()*(1-.3*looDirty()))))};
+const wantSeats=()=>{const n=seats().length;return Math.min(n,Math.max(1,Math.round(n*flowNow().heat/100*flowNow().staffF*evMult()*aucFlow()*hapFlow()*locHr()*(1-.3*looDirty()))))};
 // fame and the shop's mood no longer bring guests; they make each of them tip a little (at most 10% each)
 const fameTip=()=>.1*Math.min(1,Math.sqrt(S.fame/5000)),moodTip=()=>.1*Math.min(1,totalAp()/200);
 const evMult=()=>S.ev?({festival:2,rain:.6,tv:1.4}[S.ev.k]||1):1;
@@ -1706,7 +1698,7 @@ function staffCard(s){if(!s)return;const P0=s.pi!=null?staffPool()[s.pi]:null,md
  const dream=s.owner?T('做出全城最好吃的壽司','Make the best sushi in town'):P0?L(ASP[P0.asp]):m?L(m.dream):'';
  const sk=s.sk&&SKL[s.sk]&&skFit(s,s.sk)?SKL[s.sk]:null;
  // the road to manager only shows once that feature has opened
- const road=!s.owner&&!s.mgr&&S.staff.includes(s)&&((S.fg&&S.fg.promo)||S.tabs.fr||S.staff.some(x=>x.mgr)),step=(ok,t)=>`<li class="${ok?'ok':''}">${ok?'✓':'○'} ${t}</li>`;
+ const road=!s.owner&&!s.mgr&&S.staff.includes(s)&&((S.fg&&S.fg.promo)||S.staff.some(x=>x.mgr)),step=(ok,t)=>`<li class="${ok?'ok':''}">${ok?'✓':'○'} ${t}</li>`;
  const think=P0?[L(IMP[P0.imp]),L(ATT[P0.att])]:m?[L(m.imp),L(m.att)]:null;
  modal(`<h2>${T('員工履歷','Staff profile')}</h2><div class="cv">
  <div class="cvtop">${spkCv(staffLook(s))}<div class="cvid"><div class="cvn">${sName(s)}</div><span class="cvj">${ROLES[s.r][2]} ${job}</span><div class="cvg">${s.owner?'':`${T('等級','Grade')} ${grTag(s)||'—'}`}</div></div></div>
@@ -1733,16 +1725,14 @@ function migWood(){if(S.mWood)return;S.mWood=1;let back=0,n=0;const old=k=>ITEM[
  if(n){S.money+=back;setTimeout(()=>toast('',T('換上新的枱椅','New tables and chairs'),T(`店裏舊的枱凳都已收走，退回 ¥${fmt(back)}。請到「建設」買木枱和木椅，把木椅放在木枱的上下左右，就湊成餐枱。`,`The old seating is gone and ¥${fmt(back)} was refunded. Buy wooden tables and chairs under Shop, and put a chair beside a table to make a dining set.`)),2500)}}
 // the stoves, the lacquer cabinet and the three plain fridges and freezers were taken out of the game: whoever owns one gets the price back (runs before anything looks the items up)
 function goneMig(){const GONE={crate:50,stove:2500,stove2:9000,cabinet2:5000,fridge:1200,fridge2:4000,freezer2:3500},drop=a=>a&&a.filter(i=>{if(!GONE[i.k])return true;S.money+=GONE[i.k];return false});
- S.items=drop(S.items);S.store=drop(S.store);for(const o of Object.values((S.chain&&S.chain.shops)||{}))o.items=drop(o.items)}
+ S.items=drop(S.items);S.store=drop(S.store);}
 function migrate2(){goneMig();migWood();mdayMig();{const keep=s=>s.owner||s.mary||s.pi==null||!(staffPool()[s.pi]||{gone:1}).gone;S.staff=S.staff.filter(keep);S.cands=(S.cands||[]).filter(keep)}/* people from the retired pool leave */if(S.trash&&S.trash.length){const old=S.trash.slice(0,TRASH_MAX);S.trash=[];for(const t of old){if(!blockedT(Math.floor(t.x),Math.floor(t.y)))S.trash.push(t);else{const p=trashSpot(t.x,t.y);if(p)S.trash.push({...t,...p})}}}regMig();treeRefund();if(!S.m172){S.m172=1;S.trend=100}seatAnchor();seatFit();barFit();
  // v127: take the v126 origins out of the quotes again (a signed price only ever goes down)
  if(!ORG_ON)for(const k in S.dlr||{}){const L=S.dlr[k],s=SUP.find(s=>s.k===k);if(!L.some(d=>d.o!=null))continue;if(!(S.sup&&S.sup[k])||!s){delete S.dlr[k];continue}
   for(const d of L){const O=ORG[orgI(s)],m=O&&d.o!=null?Math.max(1,ORGT[O[d.o%O.length].t].q):1;for(const f of ['q','q0','fl','oq','sq'])if(d[f])d[f]/=m;delete d.o}}
- // v127: the chain opens once the first shop is finished; a tab that opened earlier closes again unless a branch was already opened
- if(S.tabs.fr&&!TABOK.fr()){delete S.tabs.fr;if(S.fg)delete S.fg.fr}
  // v125: the suppliers you already work with sell more than before
  if(S.fg&&!S.fg.s125){S.fg.s125=1;if(S.sup&&Object.keys(S.sup).length>1)setTimeout(()=>toast('🏪',T('供應商有新貨','Suppliers have new goods'),T('老闆，我們多了新食材！和你合作中的供應商，現在每間供應兩至三種食材。到「研究」看看，可以學習新的壽司了。','Boss, we have new ingredients! The suppliers you work with now sell two or three each. Have a look in the "Lab": there is new sushi to learn.')),1500)}for(const k in TABOK)if(!S.tabs[k]&&TABOK[k]())S.tabs[k]=1;
- if(S.fzR){const [m,rp]=S.fzR;delete S.fzR;setTimeout(()=>toast('',T('分店菜單更新','Branch menus have changed'),T(`老闆，分店的特色 fusion 菜式已經取消，各區改為供應正宗壽司。之前花在這些菜式上的 ¥${fmt(m)} 和 ${rp} 研究點已經全數退回。`,`Boss, the fusion specials at the branches are gone and every district now serves proper sushi. The ¥${fmt(m)} and ${rp} research points you spent on them have been returned in full.`),'','accountant'),2500)}
+ delete S.fzR;if(S.brGone!=null){const m=S.brGone;delete S.brGone;setTimeout(()=>toast('',T('分店已經取消','Branches are gone'),T(`老闆，分店已經結束，傢俬全部送回倉庫${m?`，並已退回 ¥${fmt(m)}`:''}。`,`Boss, the branches have closed. Their furniture is in storage${m?`, and ¥${fmt(m)} came back`:''}.`),'','accountant'),2500)}
  // older versions could auction curry and the like: swap such a lot for seafood already on the menu, keeping its days
  for(const k of ['lim','limL'])if(S[k]&&!SEAFOOD.includes(S[k].i)){const L=aucLots();if(L.length)S[k].i=pick(L);else S[k]=null}
  if(S.tut==null){S.tut=S.life.served>0?99:0;if(S.tut)S.tutEnd=-99}
@@ -1777,7 +1767,7 @@ function migrate2(){goneMig();migWood();mdayMig();{const keep=s=>s.owner||s.mary
 // ---- tabs open one by one as the shop grows; someone comes to tell you ----
 // no shop administration (accounts, market analysis, awards, the month-end report) until Mary has been hired
 const maryIn=()=>!!(S.mary||S.maryLeft);
-const TABOK={ad:()=>!!S.ivEver,mkt:()=>true,deco:()=>S.shop>=1||(S.ext||0)>=1||S.items.filter(i=>!ITEM[i.k].wall).length>=9||(S.store||[]).length>0,goal:()=>maryIn()&&(S.hist||[]).length>=1,ach:()=>maryIn()&&(S.hist||[]).length>=1,ana:()=>maryIn()&&(S.hist||[]).length>=1,comp:()=>maryIn()&&(S.hist||[]).length>=1,fr:()=>(S.shop>=4&&(S.ext||0)>=4)||S.plates>0||S.fr>0,reg:()=>REG.some(r=>regSt(r).u)};
+const TABOK={ad:()=>!!S.ivEver,mkt:()=>true,deco:()=>S.shop>=1||(S.ext||0)>=1||S.items.filter(i=>!ITEM[i.k].wall).length>=9||(S.store||[]).length>0,goal:()=>maryIn()&&(S.hist||[]).length>=1,ach:()=>maryIn()&&(S.hist||[]).length>=1,ana:()=>maryIn()&&(S.hist||[]).length>=1,comp:()=>maryIn()&&(S.hist||[]).length>=1,reg:()=>REG.some(r=>regSt(r).u)};
 function applyTabs(){let ch=0;if(S.tabs.ad&&!S.ivEver)S.tabs.ad=0;if(!maryIn()&&!S.unAdm){if(S.tabs.goal)S.acc=0;S.tabs.goal=S.tabs.ach=S.tabs.ana=S.tabs.comp=0}document.querySelectorAll('#tabs button').forEach(b=>{const h=!S.tabs[b.dataset.t];if(b.hidden!==h){b.hidden=h;ch=1}});return ch}
 // the accountant only explains the first month report once; after that the report just pops up
 function checkTabs(){if(S.tut<99)return;let n=0;for(const k in TABOK)if(!S.tabs[k]&&TABOK[k]()){S.tabs[k]=1;n=1;if(k==='ach'||k==='ana'||k==='comp'||k==='goal'&&S.acc)continue;if(k==='goal')S.acc=1;tabNews(k)}if(applyTabs()||n)fitView()}
@@ -1785,7 +1775,6 @@ function tabNews(k){const tn=T(...EN_TXT.tabs[k]),M={
  mkt:[who('supplier',{n:T('菜攤婆婆','Grandma from the veg stall'),l:{body:'#8a6a9a',pants:'#4a3a3a',hair:'#c8c8c8',hs:4,skirt:1}}),T('年輕人，你的小攤生意不錯啊！我在附近開菜攤，青瓜很新鮮。想合作的話，就到「市場」找我吧。','Young one, your stall is doing well! I run the veg stall nearby, and my cucumbers are lovely and fresh. Come and find me at the "Market" if you want to work together.')],
  deco:[who('builder'),T('老闆，想重新擺放傢俬，就到「裝修」用「佈置模式」吧！時間會暫停，客人和員工都不會阻住你，排好再按「儲存」。收起的傢俬亦在那裏的倉庫。','Boss, to rearrange your furniture, use "Layout mode" in "Decor"! Time stops and nobody gets in your way; press "Save" when you are done. Stored furniture is kept there too.')],
  goal:[who('accountant'),T('老闆，第一個月的帳目已經整理好了。每月收支放在「營運」頁，與其他壽司店的營業額比較放在「市場分析」頁，成就在「成就」頁。另外，「研究」的「營運」可以學習廚藝技術。','Boss, your first month of accounts is ready. Monthly accounts are in "Biz", the comparison with other sushi shops is in "Analysis", and your achievements are in "Awards". Also, "Business" in the "Lab" teaches kitchen skills.')],
- fr:[who('consultant'),T('恭喜！由一個路邊小攤，做到全城最大的壽司店，你做到了！不過，故事還未完結。只要有一位能幹的店長，就可以開設連鎖分店，詳情請看「連鎖」頁。','Congratulations! From a roadside stall to the biggest sushi house in town: you made it! But the story is not over. With a capable manager you can open branches. See "Chain" for details.')],
  ad:[who('helper'),T('老闆，店舖開張滿一個月了！可以在新的「廣告」頁安排宣傳活動：派傳單、派試食、登報紙、發社交媒體貼文、請記者訪問，甚至租大型廣告牌。每個活動都會維持一段日子，期間客人會多一點。','Boss, the shop has been open a whole month! You can now run campaigns in the new "Ads" tab: flyers, free tastings, newspaper ads, social media posts, press interviews, even a big billboard. Each one lasts a while and brings in more guests.')],
  reg:[who('helper'),T('老闆，我們終於有第一位熟客了！熟客的資料我都記在「熟客」頁。','Boss, we finally have our first regular! I have written everything about them in "Regulars".')]}[k];
  celebrate('',T(`新分頁：${tn}`,`New tab: ${tn}`),M[1],null,M[0])}
@@ -1805,11 +1794,10 @@ const SPK={
  supplier:{n:['供應商','Supplier'],l:{body:'#6a8a4a',pants:'#3a3a3a',hair:'#5a5a5a',hs:0}},
  recruiter:{n:['招聘顧問','Recruiter'],l:{body:'#3a5a8a',pants:'#2a2a3a',hair:'#2b2118',hs:1,skirt:1}},
  builder:{n:['裝修師傅','Contractor'],l:{body:'#d98a3a',pants:'#4a4a4a',hair:'#2b2118',hs:0}},
- accountant:{n:['會計師','Accountant'],l:{body:'#6a6a7a',pants:'#3a3a4a',hair:'#1a1410',hs:2,glasses:1}},
- consultant:{n:['商業顧問','Business adviser'],l:{body:'#3a3a5a',pants:'#22222a',hair:'#4a3a2a',hs:3}}};
+ accountant:{n:['會計師','Accountant'],l:{body:'#6a6a7a',pants:'#3a3a4a',hair:'#1a1410',hs:2,glasses:1}}};
 const ICOSPK={'📰':'reporter','🗞️':'reporter','📺':'tv','📱':'influencer','🎆':'community','💡':'teacher','🍣':'charity','🚚':'tour','⭐':'agent','🧐':'critic','💬':'guest','😠':'guest','⚠️':'helper','🏪':'supplier','👤':'guest'};
 function who(k,o){o=o||{};const d=SPK[k]||SPK.neighbour;let l=o.l||d.l,n=o.n||T(...d.n);
- const m=maryStaff();if(m&&!o.l&&['helper','accountant','consultant','builder'].includes(k))return{n:sName(m),l:staffLook(m)};
+ const m=maryStaff();if(m&&!o.l&&['helper','accountant','builder'].includes(k))return{n:sName(m),l:staffLook(m)};
  if(!o.l&&(k==='accountant'||k==='builder'))return{n:o.n||T('瑪麗','Mary'),l:{kind:'chef',mary:1,body:'#f8f9fa',pants:'#dde2e6',cap:'#ffffff',hair:'#3a2a1a',hs:4}};
  if(k==='helper'&&!o.l){const s=S.staff.find(s=>!s.owner);if(s){l=staffLook(s);n=o.n||sName(s)}else{l=SPK.neighbour.l;n=o.n||T('隔壁攤主','Stall neighbour')}}
  if(k==='guest'&&!o.l)l={body:pick(BODY),pants:pick(PANTS),hair:pick(HAIR),hs:Math.floor(Math.random()*5),skin:pick(SKIN)};
@@ -1838,7 +1826,7 @@ function paintSpk(c){const l=SPKL[c.dataset.spk];if(!l)return;const g=c.getConte
  if(l.oldm){const sp=spr('oldm_front_0');if(!sp.ok){setTimeout(()=>c.isConnected&&paintSpk(c),250);return}const w=Math.round(c.clientWidth*(window.devicePixelRatio||1));if(w>8&&c.width!==w)c.width=c.height=w;c.style.imageRendering='pixelated';g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.imageSmoothingEnabled=false;g.drawImage(sp.im,50-FACE_W/2,FACE_Y,FACE_W,FACE_W,0,0,c.width,c.width);return}
  if(l.judge&&!c.dataset.full){const sp=spr('judge_front');if(!sp.ok){setTimeout(()=>c.isConnected&&paintSpk(c),250);return}const w=Math.round(c.clientWidth*(window.devicePixelRatio||1));if(w>8&&c.width!==w)c.width=c.height=w;c.style.imageRendering='pixelated';g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.imageSmoothingEnabled=false;g.drawImage(sp.im,1,0,30,30,0,0,c.width,c.width);return}
  if(c.dataset.full){if(USE_SPRITES&&noArt(l)){blankIc(g,c.width,c.height);return}const tall=l.ch===11?6:0,k=c.height/(74+tall);g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(k,0,0,k,0,0);personP(g,c.width/k/2+1,68+tall,{...l,dir:1});return}g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);faceIc(g,c.width,l,0,c)}
-function migrateStaff(){dropLv();S.cands=S.cands||[];if(S.clean==null)S.clean=100;S.branches=S.branches||[];
+function migrateStaff(){dropLv();S.cands=S.cands||[];if(S.clean==null)S.clean=100;
  for(const s of S.staff)if(s.ab&&s.ab.mgmt==null){s.ab.mgmt=Math.round((s.ab.bar||10)*.8)+(s.owner?15:0);delete s.ab.bar}
  for(const s of S.cands)if(s.ab&&s.ab.mgmt==null){s.ab.mgmt=Math.round((s.ab.bar||10)*.8);delete s.ab.bar}
  for(const s of S.staff)if(!s.ab){const b=15+((s.l||1)-1)*8;s.ab=s.owner?{cook:25+b-15,serve:20,speed:20,clean:15,mgmt:20}:{cook:s.r==='chef'?b:10,serve:s.r==='waiter'?b:12,speed:Math.round(b*.8),clean:10,mgmt:8}}}
@@ -2066,13 +2054,13 @@ const busy=it=>!!ITEM[it.k].seats&&Object.keys(occ).some(id=>id.split(':')[0]==i
 // guests get pickier with fame, but ever more slowly, and no further past 12,000: there is no fame limit after the last extension
 const expect=()=>{const f=Math.min(S.fame,12000);return 35+Math.sqrt(f>3900?2400+(f-3900)*.25:f>900?900+(f-900)*.5:f)*1.6};
 
-// every mention of money, fame, research points, trend or gold plates gets the same icon as the top bar
-function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,IC.star+'人氣').replace(/研究點/g,IC.bulb+'研究點').replace(/熱度/g,IC.flame+'熱度').replace(/金盤/g,IC.plate+'金盤');
- s=emo(s);return s.replace(/\b(fame)\b/gi,IC.star+'$1').replace(/\b(research (?:points?|pts))\b/gi,IC.bulb+'$1').replace(/\b(trend)\b/gi,IC.flame+'$1').replace(/\b(gold plates?)\b/gi,IC.plate+'$1')}
+// every mention of money, fame, research points or trend gets the same icon as the top bar
+function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,IC.star+'人氣').replace(/研究點/g,IC.bulb+'研究點').replace(/熱度/g,IC.flame+'熱度');
+ s=emo(s);return s.replace(/\b(fame)\b/gi,IC.star+'$1').replace(/\b(research (?:points?|pts))\b/gi,IC.bulb+'$1').replace(/\b(trend)\b/gi,IC.flame+'$1')}
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/28 15:02';
+const GAMEV='v238',BUILD='12/28 17:01';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2721,7 +2709,7 @@ const regList=()=>CASTS.home;// one book of regulars, the same people wherever t
 // only people with their own pixel art count as regulars; the rest of the cast list just keeps the numbering
 const regArt=r=>r.ch>=0,regN=()=>REG.filter(r=>regArt(r)&&(S.reg[r.id]||{}).u).length,regAllN=()=>REG.filter(regArt).length;
 // one-off: drop the old regulars without art from a save (people with newer art took over old numbers, so whoever was there before goes too)
-function regMig(){for(const [l,o] of [[curLoc(),S],...Object.entries((S.chain&&S.chain.shops)||{})]){if(o.mra)continue;o.mra=1;const C=CASTS.home;
+function regMig(){for(const [l,o] of [['home',S]]){if(o.mra)continue;o.mra=1;const C=CASTS.home;
  for(const id in o.reg||{}){const e=o.reg[id];if(l!=='home'||e.o||!C[id]||!regArt(C[id])||C[id].ch>16)delete o.reg[id]}
  if(o.buyout&&!(C[o.buyout.reg]&&regArt(C[o.buyout.reg])))o.buyout=null}
  applyLoc()}
@@ -3088,8 +3076,7 @@ async function lilyStart(){if(lilyRun)return;const r=REG.find(LILY_NEED);if(!r){
   ivFull(head(T(`第 ${n+1}／${Q.length} 題`,`Question ${n+1} of ${Q.length}`)),ivScene(n,q,{P,li,nm}),order.map(i=>({t:a[i],ghost:1,fn:()=>{const ok=i===0;if(ok)right++;
    ivFull(head(ok?T('答對了！','Correct!'):T('答錯了……','Not quite…')),ivScene(n,ok?T('沒錯！你有用心留意我呢。','Yes! You have been paying attention.'):T(`嗯……不太對啊。應該是「${a[0]}」。`,`Hmm, not really. It is: ${a[0]}.`),{P:['bossa','lily*'],ans:a[i],nm}),[{t:T('繼續','Next'),fn:()=>ask(n+1)}],2)}})),3)};
  ivFull(head(T('莉莉想考考你','Lily has a test for you')),ivScene(0,T('老闆，十款壽司我都嘗過了，真的很好吃。不過想讓我成為熟客，要先看看你有多了解我。我有五條問題！','Ten kinds of sushi, all delicious. But before I become a regular, let me see how well you understand me. I have five questions!'),{P:['lilyeat','boss','lily*'],li:1,nm}),[{t:T('好，請問吧','Go ahead'),fn:()=>ask(0)}],3)}
-// the book has one chapter per district; a district without a shop of yours only shows shadows
-const cxShop=l=>l===curLoc()?S:chainOf().shops[l];
+const cxShop=()=>S;
 function codexHtml(){const l=curLoc(),REG=regList().filter(regArt),SH=S.shop||0,n=REG.filter(r=>regSt(r).u).length;
  let h=`<div class="card"><div class="nm">${emo('👤')} ${T('熟客圖鑑','Regulars book')}：${n}/${REG.length}</div></div>`;
  const hint={v:()=>T('經常光顧，或會發生一段小故事','Visits often; a small story may happen'),m:()=>T('接受雜誌採訪後或會成為熟客','May become a regular after a magazine interview'),s:()=>T('接受明星包場後成為熟客','Becomes a regular after a celebrity buy-out'),c:()=>T('經常光顧，似乎對某位員工有好感……','Visits often; seems to like one of your staff…')};
@@ -3738,7 +3725,7 @@ function salesChart(small,hh){const h=hh||S.hist||[];if(!h.length)return`<p clas
 // only things that really run on electricity add to the power bill (¥ a month each); cushions, tables and counters do not
 const PWR={fridge:30,freezer:40,dfridge:25,aquarium:15,tropical:18,koi:10,goldkoi:12,stoilet:12,gtoilet:12,lantern:5,wlantern:5,glantern:6};
 const pwrOf=k=>PWR[(ITEM[k]||{}).of||k]??PWR[BK(k)]??0;
-function bookNow(){const r=Math.round,sv=S.monthServed||0,inc=Math.floor(S.monthRev||0),div=r((S.branches||[]).reduce((a,b)=>a+b.div,0)),rt=rentNow(),b0=RENT[S.shop],x0=r(b0*.15*(S.ext||0)),it={};
+function bookNow(){const r=Math.round,sv=S.monthServed||0,inc=Math.floor(S.monthRev||0),rt=rentNow(),b0=RENT[S.shop],x0=r(b0*.15*(S.ext||0)),it={};
  for(const i of S.items)it[i.k]=(it[i.k]||0)+1;
  const ing=r(S.monthIng||0),L=Object.entries(S.ingM||{}).map(([k,e])=>({k,n:e.n,b:+e.b.toFixed(2),p:e.b?r(e.c/e.b):0,q:e.b?r(e.o/e.b):0,v:r(e.c),o:r(e.o)})).sort((a,b)=>b.v-a.v),gap=ing-L.reduce((a,e)=>a+e.v,0);
  // rounding goes to the biggest line; a larger gap is food used before this book existed
@@ -3748,7 +3735,7 @@ function bookNow(){const r=Math.round,sv=S.monthServed||0,inc=Math.floor(S.month
   pow:[{k:'base',v:POWER[S.shop]},...Object.entries(it).filter(([k])=>pwrOf(k)).map(([k,n])=>({k,n,p:pwrOf(k),v:n*pwrOf(k)})).sort((a,b)=>b.v-a.v)],
   wat:[{k:'base',v:WATER[S.shop]},...(sv?[{k:'use',n:sv,v:r(WATER[S.shop]+sv*.5)-WATER[S.shop]}]:[])]};
  const tt={};for(const k in bd)tt[k]=bd[k].reduce((a,e)=>a+e.v,0);
- return{y:S.year,m:S.month,vis:S.monthVis||0,inc,div,dn:(S.branches||[]).length,sv,cost:Object.values(tt).reduce((a,b)=>a+b,0),tt,bd}}
+ return{y:S.year,m:S.month,vis:S.monthVis||0,inc,sv,cost:Object.values(tt).reduce((a,b)=>a+b,0),tt,bd}}
 const BK_N={sal:['員工薪金','Staff wages'],ing:['食材','Groceries'],rent:['舖租','Rent'],pow:['電費','Electricity'],wat:['水費及煤氣','Water and gas']};
 const bkMon=h=>T(`${h.m}月`,EN_TXT.mon[h.m-1]);
 const bkSaved=h=>h.bd?h.bd.ing.reduce((a,e)=>a+Math.max(0,e.o-e.v),0):0;
@@ -3777,9 +3764,9 @@ const bkLines=(k,h)=>h.bd&&h.bd[k].length?h.bd[k].map(e=>{const[a,b,v]=bkLine(k,
 // the month report: looks like a plain list, and each bill opens when tapped
 const bkOpen={};
 document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.bk;if(k)bkOpen[k]=e.target.open},true);
-function bookTable(h,pop){const net=h.inc+(h.div||0)-h.cost,n={sal:h.bd&&T(`（${h.bd.sal.length} 人）`,` (${h.bd.sal.length})`),ing:T(`（${h.sv} 份）`,` (${h.sv} servings)`)},sv=bkSaved(h);
+function bookTable(h,pop){const net=h.inc-h.cost,n={sal:h.bd&&T(`（${h.bd.sal.length} 人）`,` (${h.bd.sal.length})`),ing:T(`（${h.sv} 份）`,` (${h.sv} servings)`)},sv=bkSaved(h);
  const row=(a,v,c,i='')=>`<div class="bk">${i}<span>${a}</span><span class="${c||(v<0?'cost':'inc')}">${v<0?'−':'+'}¥${fmt(Math.abs(v))}</span></div>`;
- return`<div class="bkt">${h.vis!=null?`<div class="bk">${BK_I.use}<span>${T('本月到訪客人','Guests this month')}</span><span>${T(`${fmt(h.vis)} 位`,fmt(h.vis))}</span></div>`:''}${row(`<b>${T('本月收入','Income this month')}</b>`,h.inc,'',BK_I.inc)}${h.div?row(T(`分店分紅（${h.dn} 間）`,`Branch dividends (${h.dn})`),h.div,'',BK_I.base):''}
+ return`<div class="bkt">${h.vis!=null?`<div class="bk">${BK_I.use}<span>${T('本月到訪客人','Guests this month')}</span><span>${T(`${fmt(h.vis)} 位`,fmt(h.vis))}</span></div>`:''}${row(`<b>${T('本月收入','Income this month')}</b>`,h.inc,'',BK_I.inc)}
  ${h.bd?Object.keys(BK_N).map(k=>`<details ${pop?'':`data-bk="${k}" ${bkOpen[k]?'open':''}`}><summary class="bk">${bkCat(k)}<span>${T(...BK_N[k])}${n[k]||''}</span><span class="cost">−¥${fmt(h.tt[k])}</span></summary><div class="bls">${bkLines(k,h)}</div></details>`).join(''):row(T('總開支','Total costs'),-h.cost,'',BK_I.base)}
  ${row(`<b>${T('本月盈虧','Profit this month')}</b>`,net,'',bkCat('rep'))}</div>${sv>0?`<div class="ds">${T('講價為你節省了食材費','Bargaining saved on groceries:')} <b class="inc">¥${fmt(sv)}</b></div>`:''}`}
 // five days before the bills: what is coming, so the money is not all spent by then. Groceries are the part still growing
@@ -3795,7 +3782,7 @@ function endMonth(){
   ${salesChart(1)}
   <p>${T(`已從戶口扣除 ¥${fmt(total)}。戶口結餘：¥${fmt(S.money)}`,`¥${fmt(total)} was paid from your account. Balance: ¥${fmt(S.money)}`)}</p>
   ${S.money<0?`<p style="color:#c0392b"><b>${T('戶口透支！請盡快賺回資金。','Your account is overdrawn! Earn it back fast.')}</b></p>`:''}`);
- paintIcons();S.monthRev=0;S.monthIng=0;S.monthServed=0;S.monthVis=0;S.ingM={};gm=0;chainMonth();
+ paintIcons();S.monthRev=0;S.monthIng=0;S.monthServed=0;S.monthVis=0;S.ingM={};gm=0;
 }
 // market analysis: this shop's takings against the other sushi shops, what it takes to move up, and the year-end prizes
 const YREW=[[.08,80],[.05,40],[.03,20]];
@@ -5368,7 +5355,7 @@ function nameTag(g,x,y,t){g.font='700 6px "Noto Sans HK",sans-serif';const w=g.m
 // every floor square of the shop, kitchen included
 const inRoom=(x,y)=>y>=0&&y<ROWS()&&x>=0&&x<COLS();
 // why a free-looking square is refused; also flashes the furniture that would be cut off
-// ---- storage: furniture put away keeps its level; one storage serves every branch. takeOut = the pile in hand while placing ----
+// ---- storage: furniture put away keeps its level; takeOut = the pile in hand while placing ----
 let takeOut=null;
 const BOXSVG='<svg viewBox="0 0 40 36" width="34" height="31" aria-hidden="true"><g stroke="#4a2e14" stroke-width="2" stroke-linejoin="round"><path d="M20 2 37 10 20 18 3 10z" fill="#f3cf93"/><path d="M3 10 20 18V34L3 26z" fill="#d79a52"/><path d="M37 10 20 18V34L37 26z" fill="#b97a38"/><path d="M11.5 6 28.5 14V20L24.500 22V16L7.500 8z" fill="#fff3d6"/></g></svg>';
 const stoPile=(k,l)=>(S.store||[]).filter(e=>e.k===k&&e.l===l),outN=()=>takeOut?stoPile(takeOut.k,takeOut.l).length:0;
@@ -5534,7 +5521,7 @@ function pixGrid(src,n,m){const c=document.createElement('canvas');c.width=n;c.h
  for(let i=0;i<d.length;i+=4){if(d[i+3]>=100){for(let j=0;j<3;j++)d[i+j]=Math.min(255,Math.round(d[i+j]/24)*24);d[i+3]=255}else d[i+3]=0}g.putImageData(im,0,0);return c}
 function pixCanvas(cv,n=36){const c=pixGrid(cv,n,Math.max(1,Math.round(n*cv.height/cv.width))),g=cv.getContext('2d');g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.imageSmoothingEnabled=false;g.drawImage(c,0,0,cv.width,cv.height);g.restore()}
 function pixSvg(el){
- if(el.dataset.px||el.classList.contains('radar')||el.classList.contains('cmap')||el.classList.contains('lpic'))return;
+ if(el.dataset.px||el.classList.contains('radar'))return;
  const vb=(el.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);if(vb.length!==4||!(vb[2]>0&&vb[2]<=64&&vb[3]<=64))return;
  const w=el.getBoundingClientRect().width;if(w>72)return;el.dataset.px='1';
  const cs=getComputedStyle(el),n=Math.max(14,Math.min(30,Math.round((w||20)/1.3))),m=Math.max(1,Math.round(n*vb[3]/vb[2])),color=cs.color;
@@ -5569,7 +5556,7 @@ const ACH_PIX={man:['..###..','..###..','...#...','.#####.','#######','#######',
  heart:['.##.##.','#######','#######','#######','.#####.','..###..','...#...'],
  flag:['######.','######.','######.','#......','#......','#......','#......']};
 const ACH_GRP=[['man','服務客人','Guests',['sv1','sv2','sv3','sv4']],['star','食客好評','Good reviews',['gv1','gv2','gv3','gv4']],['yen','累積收入','Income',['mn1','mn2','mn3','mn4']],['star','人氣','Fame',['fm1','fm2','fm3','fm4']],
- ['house','擴建店舖','Extensions',['ex2','ex5','ex8','ex10']],['sushi','壽司手藝','Sushi craft',['l10','l25','l50','all']],['heart','熟客','Regulars',['rg1','rg10','rg30','rg60']],['flag','店舖故事','Shop story',['y2','y5','st6','deco','fr1']]];
+ ['house','擴建店舖','Extensions',['ex2','ex5','ex8','ex10']],['sushi','壽司手藝','Sushi craft',['l10','l25','l50','all']],['heart','熟客','Regulars',['rg1','rg10','rg30','rg60']],['flag','店舖故事','Shop story',['y2','y5','st6','deco']]];
 const achProg=k=>{const L=S.life,rg=regN,top=()=>Math.max(0,...Object.values(S.dl));
  const P={sv1:[L.served,200],sv2:[L.served,1000],sv3:[L.served,5000],sv4:[L.served,2e4],gv1:[L.good||0,10],gv2:[L.good||0,50],gv3:[L.good||0,200],gv4:[L.good||0,1000],mn1:[L.earned,5e4],mn2:[L.earned,5e5],mn3:[L.earned,5e6],mn4:[L.earned,2e8],
   fm1:[S.fame,500],fm2:[S.fame,2500],fm3:[S.fame,9000],fm4:[S.fame,2e4],ex2:[extTot(),2],ex5:[extTot(),5],ex8:[extTot(),8],ex10:[extTot(),10],l10:[top(),10],l25:[top(),20],
@@ -5600,7 +5587,7 @@ const TVMED=['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEoAAABbCAYAAADUWhNP
 const FVMED=['data:image/png;base64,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','data:image/png;base64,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','data:image/png;base64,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','data:image/png;base64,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'];
 // the drawn medal that belongs to an award
 function achSrc(k){const g=ACH_GRP.find(x=>x[3].includes(k));return{sv1:SVMED,gv1:GVMED,l10:KVMED,ex2:HVMED,mn1:MVMED,rg1:RVMED,y2:TVMED,fm1:FVMED}[g[3][0]][Math.min(3,g[3].indexOf(k))]}
-function achHtml(){const list=ACH.filter(a=>a[0]!=='fr1'||S.tabs.fr),got=list.filter(a=>S.ach[a[0]]).length;
+function achHtml(){const list=ACH,got=list.filter(a=>S.ach[a[0]]).length;
  let h=`<div class="achtop">${achMedal('star',2,true)}<div><div class="nm">${T('獎章收藏','Medal collection')}　<b>${got}</b> / ${list.length}</div><div class="abar"><i style="width:${got/list.length*100}%"></i></div></div></div>`;
  for(const g of ACH_GRP){const ks=g[3].filter(k=>list.some(a=>a[0]===k));
   h+=`<h3 class="achh"><b>${T(g[1],g[2])}</b><span>${ks.filter(k=>S.ach[k]).length}/${ks.length}</span></h3><div class="achg">`;
@@ -5612,7 +5599,7 @@ function achHtml(){const list=ACH.filter(a=>a[0]!=='fr1'||S.tabs.fr),got=list.fi
      :(p&&p[1]>1?`<div class="abar"><i style="width:${p[0]/p[1]*100}%"></i></div><div class="ap">${achNum(p[0])} / ${achNum(p[1])}</div>`:'')+rw)
     +(it?`<div class="ait">${T('送擺設：','Gift: ')}${NM(ITEM[it])}</div>`:'')+`</div>`});
   h+=`</div>`}
- h+=`<h3>${T('總紀錄','All-time records')}</h3><div class="slots"><div class="sl"><b>${achNum(S.life.served)}</b><span>${T('服務客人','Guests')}</span></div><div class="sl"><b>¥${achNum(Math.round(S.life.earned))}</b><span>${T('總收入','Income')}</span></div>${S.tabs.fr?`<div class="sl"><b>${S.fr}</b><span>${T('開設分店','Branches')}</span></div>`:''}</div>`;
+ h+=`<h3>${T('總紀錄','All-time records')}</h3><div class="slots"><div class="sl"><b>${achNum(S.life.served)}</b><span>${T('服務客人','Guests')}</span></div><div class="sl"><b>¥${achNum(Math.round(S.life.earned))}</b><span>${T('總收入','Income')}</span></div></div>`;
  return h}
 
 function render(){
@@ -5732,14 +5719,6 @@ function render(){
  else if(tab==='comp')h+=compHtml();
  else if(tab==='rv'){h+=crHtml()}
  else if(tab==='ach')h+=achHtml();
- if(tab==='fr'){const C=chainOf(),n=1+Object.keys(C.shops).length,rq=brReq();
-  h+=`<div class="slots"><div class="sl"><b>${n}</b><span>${T('店舖數目','Shops')}</span></div><div class="sl"><b>${S.plates}</b><span>${T('金盤','Gold plates')}</span></div><div class="sl"><b>¥${fmt(Math.round(Object.values(C.shops).reduce((a,o)=>a+(o.bank||0),0)))}</b><span>${T('各店未取收入','Uncollected')}</span></div></div>
-  <div class="ds">${T(`每個金盤永久令收入 +10%、客人 +5%（現在收入 +${S.plates*10}%）。`,`Each gold plate gives income +10% and guests +5% forever (now income +${S.plates*10}%).`)}</div>
-  <button class="btn shine" data-act="map" style="width:100%;margin:8px 0">${T('打開分店地圖','Open the branch map')}</button>
-  
-  ${n<Object.keys(LOC).length?`<h3>${T('開設下一間分店的條件','To open the next branch')}</h3>${reqH(rq)}<div class="ds">${T('開分店不會扣除這筆現金，只需要手上有足夠資金。','The cash is not taken away: you only need to have it in hand.')}</div>`:`<div class="ds">${T('所有地區都已經有你的店舖。','You have a shop in every district.')}</div>`}`;
-  if(S.branches.length)h+=`<h3>${T('舊分店分紅','Older branch dividends')}</h3>`+S.branches.map(b=>`<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><div><div class="nm">${b.shop}</div><div class="ds">${T('店長：','Manager: ')}${b.n}</div></div><span class="inc">+¥${fmt(b.div)}${T('/月','/mo')}</span></div>`).join('');
- }
  // only rebuild when something changed, so a tap is never lost to a redraw
  const ph=deco(h),pc=deco(card);if(ph!==paneH){paneH=ph;$('#pane').innerHTML=ph;paintIcons();SPKL.lara={...SPK.reporter.l,mic:0};document.querySelectorAll('#pane canvas[data-spk="lara"]').forEach(paintSpk)}if(pc!==barH){barH=pc;$('#placeBar').innerHTML=pc;paintIcons()}$('#placeBar').classList.toggle('on',!!card);refresh();
  if(window.tutR&&S.tut<99)tutTick();
@@ -5749,7 +5728,7 @@ function refresh(){
  document.querySelectorAll('#pane [data-rp]').forEach(b=>b.disabled=S.rp<+b.dataset.rp);
  document.querySelectorAll('#pane [data-rp]').forEach(b=>b.disabled=S.rp<+b.dataset.rp);
 }
-// small status icons: coin = money, star = fame, bulb = research points, gold plate = franchise plates
+// small status icons: coin = money, star = fame, bulb = research points
 const IC={
  coin:'<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="#f2c14e" stroke="#8a5a14" stroke-width="1.6"/><circle cx="10" cy="10" r="5.4" fill="none" stroke="#c9902a" stroke-width="1.2"/><path d="M7.4 6.6 10 10l2.6-3.4M10 10v4M7.8 10.6h4.4M7.8 12.6h4.4" stroke="#7a4a0c" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>',
  star:'<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8 4.9 17.5l1-5.7-4.1-4 5.7-.8z" fill="#ffcf4a" stroke="#a8740c" stroke-width="1.3" stroke-linejoin="round"/></svg>',
@@ -5758,7 +5737,7 @@ const IC={
  plate:'<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="11" rx="8.6" ry="5.6" fill="#e9b44c" stroke="#8a5a14" stroke-width="1.4"/><ellipse cx="10" cy="10.2" rx="5" ry="3" fill="#f8d985"/></svg>'};
 function hud(){
  $('#hMoney').innerHTML=IC.coin+fmt(S.money);$('#hMoney').classList.toggle('neg',S.money<0);
- $('#hFame').innerHTML=IC.star+fmtC(S.fame);$('#hRp').innerHTML=IC.bulb+fmtC(S.rp);$('#hPlates').innerHTML=IC.plate+S.plates;$('#hPlates').hidden=!S.tabs.fr&&!S.plates;$('#hPlates').parentNode.classList.toggle('t3',!$('#hPlates').hidden);wxShow();heatBar();$('#today').innerHTML=T('今日 ','Today ')+`<span class="inc">${IC.coin}+${fmt(S.dayRev||0)}</span>`;
+ $('#hFame').innerHTML=IC.star+fmtC(S.fame);$('#hRp').innerHTML=IC.bulb+fmtC(S.rp);wxShow();heatBar();$('#today').innerHTML=T('今日 ','Today ')+`<span class="inc">${IC.coin}+${fmt(S.dayRev||0)}</span>`;
  $('#hDate').textContent=dateT();
  {const e=$('#limSt'),lw=limOn(),ll=!lw&&S.limL&&gDay()<S.limL.d,h=lw?`<b>${T(`極上${ingName(S.lim.i)}活動`,`Prime ${ingName(S.lim.i)} event`)}</b>${S.lim.d!=null?`<i>${T(`剩 ${S.lim.d-gDay()} 日`,`${S.lim.d-gDay()} days left`)}</i>`:''}`:ll?`<b>${T(`客人流向${T(...S.limL.r)}`,`Guests going to ${T(...S.limL.r)}`)}</b><i>${T(`剩 ${S.limL.d-gDay()} 日`,`${S.limL.d-gDay()} days left`)}</i>`:'';if(e._h!==h){e._h=h;e.innerHTML=h;e.className='limst'+(ll?' bad':'')}}
  $('#ev').innerHTML=S.ev?deco(evT(S.ev)):(S.speed?hapFx()?T(...hapFx().t):'':T('暫停中','Paused'));
@@ -5889,9 +5868,6 @@ const GUIDES=[
  {k:'reg',ok:()=>!!S.tabs.reg,s:[
   {t:TG('有熟客了！「熟客」頁記下每位熟客的喜好。','You have a regular! The "Regulars" tab notes what each one likes.'),lb:['點擊「熟客」','Tap "Regulars"'],sel:[TT('reg')],ok:()=>shOpen('reg')},
   {t:TG('招呼好熟客，他們會越來越常來，還會介紹朋友。','Treat regulars well and they will come more often and bring friends.'),btn:GOT,end:1}]},
- {k:'fr',ok:()=>!!S.tabs.fr,s:[
-  {t:TG('「連鎖」頁開放了，這裏可以開設分店。','The "Chain" tab is open: this is where you open branches.'),lb:['點擊「連鎖」','Tap "Chain"'],sel:[TT('fr')],ok:()=>shOpen('fr')},
-  {t:TG('先把一位能幹的員工升為店長，分店就由店長接手，每月為你帶來分紅。','First promote a capable staff member to manager. A manager takes over the shop when you branch out and sends you a share each month.'),btn:GOT,end:1}]},
  {k:'promo',ok:()=>S.staff.some(promoOk),s:[
   {t:TG('老闆，有員工的能力已經足夠當店長了！','Boss, one of your staff is now good enough to be manager!'),btn:TEACH},
   {t:TG('先到「員工」。','First, go to "Staff".'),lb:['點擊「員工」','Tap "Staff"'],sel:[TT('staff')],ok:()=>shOpen('staff')||S.staff.some(s=>s.mgr)},
@@ -6015,17 +5991,13 @@ const HELP=[
   ['🧐','食評家','Food critics',['食評家每兩個月來一次，評價會大幅影響人氣。第一次評分後會開放「評論」頁，記下每次做得好和需要改善的地方。'],['A food critic visits every two months and moves your fame a lot. After the first visit, "Reviews" records what went well and what to fix.']],
   ['📰','營運頁','Biz tab',['第一個月結算後開放「營運」頁，可以查看每月收支走勢和全年營業額排名。','員工、食材、舖租、電費、水費煤氣各有自己的頁面，列出每一項支出。按 ◀ ▶ 可以查看之前的月份。','「食材」頁會顯示每種食材的入貨價，以及講價後節省了多少。'],['After the first month, "Biz" opens: monthly trends and the yearly sales ranking.','Staff, groceries, rent, power, and water and gas each have a page listing every cost. Use ◀ ▶ to look at earlier months.','"Groceries" shows the price of each ingredient and how much your bargaining saved.']],
   ['✅','成就','Achievements',['達成成就可以得到研究點，例如服務指定人數、累積收入、擴建店舖或把壽司升至滿級。'],['Achievements give research points: serve a number of guests, earn a total, extend the shop, max out a dish and more.']]]],
- ['連鎖分店','Branches',[
-  ['🏪','開設分店','Opening a branch',['手上有足夠現金（首間 ¥15 萬，其後逐間增加，不會扣除），而這間店有店長接手，就可以在「連鎖」打開地圖，在新地區開設分店。資金、人氣、研究和成就全部保留。','新分店由 7×5 的店面開始，同樣可以一直擴建。每個地區有自己的人流、租金、魚市場價錢、熟客和當地特色，在地圖點擊地區就可以比較。'],['Once you have enough cash in hand (¥150K for the first, more for each one after; it is not taken away) and this shop has a manager to take over, open the map in "Chain" and open a branch in a new district. Money, fame, research and achievements all carry over.','A new branch starts with a 7×5 floor and can be extended in the same way. Each district has its own crowd, rent, fish market prices, regulars and local character. Tap a district on the map to compare them.']],
-  ['⭐','金盤','Gold plates',['開分店會得到金盤。金盤越多，收入越高、座位越容易坐滿。'],['Opening a branch gives gold plates. The more plates, the more income and guests you get.']],
-  ['🗺️','分店地圖','Branch map',['地圖就像一個中轉站：點擊其他店舖可以巡視（親自回去經營）、提取店長代管期間存下的收入，或者查看銷售圖表。','你不在的店舖由店長代管，每月存下平時約五成半至八成的利潤；沒有店長就只有約三成。'],['The map is your hub: tap another shop to visit it and run it yourself, collect what its manager banked, or see its sales chart.','Shops you are away from are run by their managers, who bank roughly 55% to 80% of the usual profit each month; without a manager it is about 30%.']]]],
  ['小貼士','Tips',[
   ['💡','開店初期','Early days',['先學玉子壽司，再添置座位和升級菜式；儲夠錢就與菜攤婆婆合作，學做青瓜卷。','儲到錢就盡快聘請員工，你便不用一個人做所有事；條件達到就擴建，店面越大，座位越多。'],['Learn Tamago Nigiri first, then add seats and upgrade dishes. Save up to sign with the vegetable stall and learn the Cucumber Roll.','Hire staff as soon as you can afford it so you are not doing everything alone, and extend whenever you meet the conditions: a bigger floor fits more seats.']],
   ['⚠️','沒有客人？','No guests?',['請檢查是否已學會至少一款壽司，以及店內有沒有空位。下雨天客人亦會較少。'],['Check that you know at least one sushi and have free seats. Rainy days bring fewer guests too.']],
   ['⚠️','客人經常不滿？','Guests often unhappy?',['看看客人的評語：太擠就加座位，等太久就請廚師和侍應，太骯髒就請清潔員或設置洗手間。'],['Read their comments: add seats if crowded, hire chefs and waiters if waits are long, hire a cleaner or add a toilet if it is dirty.']],
   ['💡','新手教學','The tutorial',['新遊戲開業後，老師傅會一步步教你；教學期間不會有其他通知打擾。教學完成後，各種事件會慢慢出現。'],['In a new game the old master guides you step by step, with no other notices during it. Afterwards, events start to appear gradually.']]]]];
 const HPAGES=HELP.flatMap(c=>c[2].map(p=>({c,p})));
-const HPO=()=>HPAGES.filter(x=>x.c[0]!=='連鎖分店'||S.tabs.fr);// the chapter on branches waits for the Chain tab
+const HPO=()=>HPAGES;
 function helpBox(i){
  if(i==null||i<0){const H=HPO(),toc=HELP.filter(c=>H.some(x=>x.c===c)).map(c=>`<h3>${T(c[0],c[1])}</h3><div class="htoc">${c[2].filter(p=>H.some(x=>x.p===p)).map(p=>{const n=H.findIndex(x=>x.p===p);return`<button data-help="${n}">${p[0]} ${T(p[1],p[2])}</button>`}).join('')}</div>`).join('');
   modal(`<div class="help"><h2>${T('遊戲方式','How to play')}</h2><p class="ds">${T(`共 ${HPO().length} 頁，點擊標題閱讀。`,`${HPO().length} pages. Tap a title to read it.`)}</p>${toc}</div>`,[{t:T('從第一頁開始','Start from page 1'),fn:()=>helpBox(0)},{t:T('取消','Cancel')}])}
@@ -6465,139 +6437,6 @@ function upgradeShop(){
  S.money-=x.cost;S.ext=(S.ext||0)+1;bgC=null;streetC=null;fitCam();extFx={end:clock+6};log(T('店面擴建完成！','Shop extended!'));
  celebrate('🔨',T('擴建完成！','Extension done!'),T(`店面加了一行一列，現在是 ${COLS()}×${DEP()}。每月租金變為 ¥${fmt(rentNow())}。`,`Your shop gained a row and a column and is now ${COLS()}×${DEP()}. Rent is now ¥${fmt(rentNow())}/month.`)+(isBig()?'<br>'+T('下一次是大型擴建，會解鎖更多傢俬和功能！','Next is a big extension, with more furniture and features!'):''),
   [T(`人氣達到 ${x.fame}`,`Reached ${x.fame} fame`),T('距離上次工程已過 2 個月','2 months since the last works'),T('招待了足夠的客人，座位亦已善用','Served enough guests and used the seats well'),T(`支付 ¥${fmt(x.cost)} 擴建費`,`Paid ¥${fmt(x.cost)} for the work`),T('新的地方會閃動數秒','The new floor flashes for a few seconds')])}
-// ===== chain: every shop sits on one map; you run one at a time, and managers keep the others going =====
-const SHARED=new Set(['seatX','crv','crNext','crSaid','mdays','v','fg','fgInit','money','fame','rp','day','month','year','t','res','nid','plates','fr','ach','life','speed','saved','seen','acc','pix','tabs','lang','achR','tut','tutEnd','htut','hired','tutTr','chain','gOn','yearRev','runEarned','newsCd','mktIdx','satTut','hap','uq','branches','dname','aucM','aucMs','aucP','messTold','ev','store']);
-// each new branch asks for more cash in hand; the money is only checked, never taken
-const BR_CASH=[150000,200000,300000,450000],brNeed=()=>BR_CASH[Math.min(3,Object.keys(chainOf().shops).length)],brGain=()=>Math.max(1,Math.floor(Math.sqrt(S.runEarned/30000)));
-const chainOf=()=>S.chain||(S.chain={cur:'home',shops:{}}),ownedLoc=k=>curLoc()===k||!!chainOf().shops[k],locN=k=>T(...LOC[k].n);
-const shopLabel=k=>k===curLoc()?shopN():((chainOf().shops[k]||{}).sname||locN(k));
-const awayRate=o=>{const m=(o.staff||[]).find(s=>s.mgr);return m?.55+ab(m,'mgmt')/600:.3};
-const histBase=h=>{const l=(h||[]).filter(e=>!e.away).slice(-3);return l.length?Math.max(0,l.reduce((a,e)=>a+e.inc-e.cost,0)/l.length):0};
-// managers bank part of each other shop's usual monthly profit for you to collect from the map
-function chainMonth(){const C=chainOf();for(const k in C.shops){const o=C.shops[k],earn=Math.round((o.base||0)*awayRate(o));o.bank=(o.bank||0)+earn;o.hist=o.hist||[];o.hist.push({y:S.year,m:S.month,inc:earn,cost:0,away:1});if(o.hist.length>10)o.hist.shift()}}
-function goShop(k,fresh){const C=chainOf();if(k===C.cur&&!fresh)return 0;
- const ow=S.staff.find(s=>s.owner);S.staff=S.staff.filter(s=>!s.owner);
- const me={};for(const key of Object.keys(S))if(!SHARED.has(key)){me[key]=S[key];delete S[key]}
- me.base=histBase(me.hist);C.shops[C.cur]=me;
- const tg=fresh||C.shops[k];delete C.shops[k];Object.assign(S,tg);C.cur=k;if(ow)S.staff.unshift(ow);
- const bk=Math.round(S.bank||0);S.bank=0;S.money+=bk;
- applyLoc();migrateSup();migrateStaff();migrate2();applyTabs();resetRuntime();streetC=null;bgC=null;fitCam();save();render();return bk}
-// a new branch starts as a small neighbourhood shop: the basic dishes you already know come along, the others are learned again at a discount
-function newShop(){const f=fresh(),o={};for(const key in f)if(!SHARED.has(key))o[key]=f[key];
- const dl={};for(const b of BASEDISH)if(S.dl[b])dl[b]=S.dl[b];if(!dl.tamago)dl.tamago=1;
- let id=S.nid;const it=(kk,x,y,r=1)=>({id:id++,k:kk,x,y,l:1,r});
- Object.assign(o,{shop:1,ext:0,extAt:mIdx(),extSv:S.life.served,dl,sup:{grocer:1},supSeen:{grocer:1},staff:[],cands:[],hist:[],reg:{},trend:100,sname:'',bank:0,doorX:4,m48:1,m49:1,
-  floor:'wood',wall:'wood',ownF:{concrete:1,wood:1},ownW:{shabby:1,wood:1},
-  items:[it('kcounter',2,1),it('freezer',0,0),it('stool',1,4),it('stool',2,4),it('stool',3,4),it('stool',5,4),it('toilet',6,2),it('sink',6,3)]});
- S.nid=id;return o}
-const brReq=()=>{const m=S.staff.find(s=>s.mgr);return[{ok:!!m,t:m?T(`店長${sName(m)}會接手這間店`,`Manager ${sName(m)} takes over this shop`):T('這間店要有一位店長接手（在「員工」把能力總和 400 以上、管理 60 以上，並在職滿一年的員工升為店長）','This shop needs a manager to take over (in "Staff", promote someone with 400+ total ability, 60+ management and a full year in the job)')},
- {ok:S.money>=brNeed(),t:T(`手上有現金 ¥${fmt(brNeed())}（現在 ¥${fmt(Math.min(S.money,brNeed()))}）`,`Have ¥${fmt(brNeed())} in cash (now ¥${fmt(Math.min(S.money,brNeed()))})`)}]};
-const reqH=r=>r.map(x=>`<div class="ds" style="color:${x.ok?'#43a95a':'#e0554a'}">${x.ok?'✓':'✗'} ${x.t}</div>`).join('');
-// ---- district pictures: one small drawn scene for every area, shown on its card ----
-const svB=(x,y,w,h,f,nx,ny,wc='#fff3c4',ww=.5,wh=.5)=>{let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/><rect x="${x+w*.82}" y="${y}" width="${w*.18}" height="${h}" fill="#000" opacity=".12"/>`;const cw=w/nx,ch=(h-4)/ny;
- for(let i=0;i<nx;i++)for(let j=0;j<ny;j++)s+=`<rect x="${(x+cw*(i+.5-ww/2)).toFixed(1)}" y="${(y+3+ch*(j+.5-wh/2)).toFixed(1)}" width="${(cw*ww).toFixed(1)}" height="${(ch*wh).toFixed(1)}" fill="${wc}" opacity="${(i*3+j*5)%7===0?.45:.95}"/>`;return s},
- svP=(x,y,c,o={})=>`<g transform="translate(${x} ${y})"><ellipse cy="0" rx="4.6" ry="1.4" fill="#000" opacity=".18"/><path d="M-1.8-6V-.5M1.8-6V-.5" stroke="${o.p||'#33384a'}" stroke-width="2.4"/><path d="M-3.8-6.5Q-4.2-14 0-14T3.8-6.5Z" fill="${c}"/><circle cy="-17" r="3.5" fill="#f3cfae"/><path d="M-3.6-17.4A3.6 3.6 0 0 1 3.6-17.4Q0-19 -3.6-17.4Z" fill="${o.h||'#33261f'}"/>${o.bag?`<rect x="3.6" y="-8" width="4.6" height="3.6" rx=".6" fill="${o.bag}"/>`:''}${o.hat?`<path d="M-5.6-18.6H5.6L2.6-21H-2.6Z" fill="${o.hat}"/>`:''}${o.pack?`<rect x="-6.4" y="-13.4" width="3.4" height="6" rx="1.4" fill="${o.pack}"/>`:''}</g>`,
- svT=(x,y,s,c='#4f9a4a')=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-1.4" y="-9" width="2.8" height="9" fill="#7a5a3a"/><circle cy="-14" r="7.5" fill="${c}"/><circle cx="-5" cy="-10" r="5" fill="${c}"/><circle cx="5" cy="-10" r="5" fill="${c}"/><circle cx="-2" cy="-16" r="3" fill="#fff" opacity=".18"/></g>`,
- svC=(x,y,c,f=1)=>`<g transform="translate(${x} ${y}) scale(${f} 1)"><path d="M-13-3V-8L-8-9-5-14H5L9-9 13-8V-3Z" fill="${c}"/><path d="M-4-13H-.5V-9.3H-6.4ZM1-13H4.4L7-9.3H1Z" fill="#d7ecf6"/><circle cx="-7.5" cy="-3" r="3" fill="#25272d"/><circle cx="7.5" cy="-3" r="3" fill="#25272d"/><circle cx="-7.5" cy="-3" r="1.1" fill="#aab"/><circle cx="7.5" cy="-3" r="1.1" fill="#aab"/></g>`,
- svCl=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity=".85"><ellipse rx="13" ry="4.5"/><circle cx="-4" cy="-4" r="5"/><circle cx="4" cy="-3" r="4"/></g>`;
-const LOCPIC={
- home:()=>`<rect width="320" height="134" fill="#f7dcb0"/><circle cx="262" cy="30" r="14" fill="#ffc46b"/>${svCl(60,22)}${svCl(190,16,.8)}
-  ${svB(-4,34,52,76,'#d98f74',3,4)}${svB(48,22,46,88,'#8fb0a0',3,5)}${svB(94,40,56,70,'#e3bd79',3,3)}${svB(150,26,44,84,'#b98fa0',3,5)}${svB(194,44,60,66,'#86a5bd',4,3)}${svB(254,30,70,80,'#d9a07c',4,4)}
-  ${[6,52,98,154,198,262].map((x,i)=>`<rect x="${x}" y="88" width="${[36,38,48,36,52,54][i]}" height="22" fill="#4a3a34"/><path d="M${x-3} 88h${[42,44,54,42,58,60][i]}l-4 8H${x+1}Z" fill="${['#c8423a','#2f7a6a','#d9a020','#3a6ea5','#c8423a','#2f7a6a'][i]}"/><rect x="${x+4}" y="98" width="${[28,30,40,28,44,46][i]}" height="12" fill="#ffe2a0"/>`).join('')}
-  <g font-size="9" font-weight="900" text-anchor="middle" fill="#fff"><rect x="42" y="44" width="13" height="36" rx="2" fill="#c8302a"/><text x="48.5" y="56">老</text><text x="48.5" y="66">字</text><text x="48.5" y="76">號</text><rect x="188" y="52" width="13" height="26" rx="2" fill="#1f6a54"/><text x="194.5" y="63">街</text><text x="194.5" y="74">市</text></g>
-  <rect y="110" width="320" height="24" fill="#8d8780"/><path d="M0 122H320M0 127H320" stroke="#c9c4bb" stroke-width="1.2"/>
-  <path d="M0 14Q160 24 320 12" stroke="#55504a" stroke-width=".8" fill="none"/>
-  <g transform="translate(112 92)"><rect width="60" height="33" rx="4" fill="#2f7a4a"/><rect x="4" y="4" width="52" height="8" fill="#fff0c0"/><rect x="4" y="17" width="40" height="8" fill="#fff0c0"/><path d="M16 4v8M28 4v8M40 4v8M14 17v8M24 17v8M34 17v8" stroke="#2f7a4a" stroke-width="2"/><rect x="47" y="16" width="8" height="14" fill="#f4e6c0"/><path d="M0 14.5H60" stroke="#f2c14e" stroke-width="1.5"/><circle cx="14" cy="33" r="3" fill="#222"/><circle cx="44" cy="33" r="3" fill="#222"/></g>
-  ${svP(28,120,'#7a9a5a',{bag:'#d9534a'})}${svP(66,118,'#c85a6a')}${svP(82,121,'#4a6a9a',{bag:'#3a2a22'})}${svP(204,119,'#d9a020')}${svP(236,121,'#6a5a8a',{h:'#d8d8d8'})}${svP(252,119,'#3f8f8a',{pack:'#c8423a'})}${svP(292,120,'#8a5a3a',{bag:'#6a9a4a'})}`,
- biz:()=>`<defs><linearGradient id="lgb" x2="0" y2="1"><stop stop-color="#8fc4ea"/><stop offset="1" stop-color="#dff0f8"/></linearGradient></defs><rect width="320" height="134" fill="url(#lgb)"/>${svCl(40,20,.9)}${svCl(250,14)}
-  ${svB(6,52,34,58,'#9fb4c6',4,7,'#d8ecf7',.7,.6)}${svB(290,48,40,62,'#93a9bd',4,7,'#d8ecf7',.7,.6)}
-  ${svB(38,20,38,90,'#3f6f9a',5,12,'#a8d4ee',.72,.62)}<path d="M84 110V24L104 6 124 24V110Z" fill="#2f5a80"/><path d="M104 6V110M84 24 124 60M84 60 124 24M84 60 124 96M84 96 124 60" stroke="#bfe0f2" stroke-width="1.5" opacity=".8"/>
-  ${svB(130,34,44,76,'#5d86a8',5,9,'#cfe8f6',.74,.6)}<path d="M182 110V30Q182 8 203 8T224 30V110Z" fill="#48789c"/>${Array.from({length:11},(_,i)=>`<path d="M184 ${22+i*8}H222" stroke="#bfe0f2" stroke-width="2.6" opacity=".75"/>`).join('')}
-  ${svB(230,26,36,84,'#34597a',4,11,'#ffe9a8',.66,.55)}${svB(264,60,30,50,'#7f99ae',3,6,'#d8ecf7',.7,.6)}
-  <rect y="108" width="320" height="7" fill="#c9ced2"/><rect y="115" width="320" height="19" fill="#4a4f57"/><path d="M4 124.5H316" stroke="#f2d36b" stroke-width="1.4" stroke-dasharray="11 8"/>
-  <g transform="translate(138 88)"><rect width="30" height="21" fill="#5a3a28"/><path d="M-2 0H32L29 7H1Z" fill="#f4efe6"/><path d="M4 0 5 7H10L10 0ZM16 0V7H21L22 0Z" fill="#2f6a4a"/><rect x="3" y="9" width="12" height="9" fill="#ffe2a0"/><rect x="19" y="9" width="8" height="12" fill="#8a5a3a"/><g transform="translate(15 -9)"><circle r="7" fill="#fff"/><path d="M-3.5-2H2.5V1.5Q2.5 3.5-.5 3.5T-3.5 1.5Z" fill="#6a3f26"/><path d="M2.5-1Q5-.5 2.5 1.6" stroke="#6a3f26" fill="none"/></g></g>
-  ${svC(34,124,'#d8352f')}${svC(88,124,'#f4f4f4')}${svC(226,124,'#d8352f')}${svC(286,124,'#2b3440')}${svC(58,133,'#3a6ea5',-1)}${svC(182,133,'#d8352f',-1)}
-  ${svP(22,112,'#2b3a55',{bag:'#4a2e1e'})}${svP(62,112,'#5a5f6a',{bag:'#222'})}${svP(78,113,'#e9eef2',{p:'#2b3a55'})}${svP(112,112,'#2b3a55',{bag:'#5a3a22'})}${svP(124,113,'#7a3a4a')}${svP(186,112,'#394150',{bag:'#222'})}${svP(200,113,'#e9eef2',{p:'#2b2b33',bag:'#4a2e1e'})}${svP(248,112,'#2b3a55')}${svP(264,113,'#6a5a7a',{bag:'#222'})}${svP(304,112,'#394150')}`,
- res:()=>`<rect width="320" height="134" fill="#ffd9b8"/><rect width="320" height="50" fill="#bfe0ee" opacity=".8"/><circle cx="286" cy="36" r="13" fill="#ffb25a"/>${svCl(150,16)}
-  <path d="M0 72Q50 40 110 66T230 60 320 70V110H0Z" fill="#a9c79a"/>
-  ${[[4,16,50,'#f0b8a6'],[60,8,50,'#f6dd9a'],[116,20,46,'#a9d3c4'],[210,12,50,'#b9c4ea'],[266,22,52,'#f0b8a6']].map(([x,y,w,c],i)=>svB(x,y,w,94-y+14,c,6,10,'#6f8494',.5,.46)+`<rect x="${x+w*.45}" y="${y}" width="${w*.1}" height="${108-y}" fill="#fff" opacity=".55"/>`+[0,1,2].map(j=>`<g transform="translate(${x+6+j*13} ${y+26+((i+j)%3)*17})"><path d="M-3 0H8" stroke="#667" stroke-width=".7"/><path d="M-2 0h3v4h-3zM3 0h3.4v5H3z" fill="${['#e0554a','#3a8fc0','#fff','#f2c14e'][(i+j)%4]}"/></g>`).join('')).join('')}
-  <rect y="106" width="320" height="28" fill="#d8c9a8"/><path d="M0 134V120Q80 112 170 118T320 114V134Z" fill="#86b86a"/>
-  <g transform="translate(170 112)"><path d="M0-2V-24H16V-2M0-24 8-31 16-24" fill="#f2c14e" stroke="#b5862a"/><path d="M16-18Q28-16 34-1" stroke="#e0554a" stroke-width="4" fill="none"/><path d="M0-8H16M0-15H16" stroke="#b5862a"/></g>
-  ${svT(112,120,.9)}${svT(212,124,1.05)}${svT(308,122,1)}${svT(6,124,1)}
-  ${svP(34,126,'#e07a8a',{bag:'#8ac06a'})}<g transform="translate(47 126) scale(.72)">${svP(0,0,'#3fa3d8',{pack:'#f2c14e'})}</g>${svP(78,124,'#6a8a5a',{h:'#dcdcdc'})}${svP(140,127,'#f4f6f8',{p:'#2a4a7a',pack:'#2a4a7a'})}${svP(154,126,'#f4f6f8',{p:'#2a4a7a',pack:'#c8423a'})}<g transform="translate(192 124) scale(.7)">${svP(0,0,'#f2855a')}</g>${svP(242,126,'#4a6a9a',{bag:'#d9a020'})}${svP(256,127,'#c86a9a')}<g transform="translate(267 127) scale(.68)">${svP(0,0,'#8ac06a')}</g>${svP(288,125,'#8a6a4a',{h:'#cfcfcf'})}`,
- sub:()=>`<rect width="320" height="134" fill="#c4e6f2"/><circle cx="46" cy="26" r="13" fill="#ffe08a"/>${svCl(120,20)}${svCl(262,26,.9)}
-  <path d="M-10 84Q40 20 92 62 130 12 176 56 220 24 262 58T330 50V110H-10Z" fill="#7fae7a"/><path d="M-10 92Q60 50 130 84T250 74 330 84V120H-10Z" fill="#5f9a58"/><path d="M150 84Q166 70 160 60T176 44" stroke="#e6d8a8" stroke-width="1.8" stroke-dasharray="3 2" fill="none"/>
-  <rect y="94" width="320" height="40" fill="#9cc56a"/>${[0,1,2,3,4].map(i=>`<path d="M${170+i*9} 134 ${196+i*27} 98" stroke="#6f9a3f" stroke-width="3"/>`).join('')}<path d="M162 134 190 97H320V134Z" fill="#c9dc84" opacity=".45"/>
-  <path d="M0 126Q70 112 124 118T168 96" stroke="#e3d2a2" stroke-width="8" fill="none"/>
-  ${[[18,70,44,34,'#f4ead4','#b5523a'],[70,64,36,40,'#fdf6e6','#4a6a7a'],[232,74,40,28,'#f4ead4','#b5523a']].map(([x,y,w,h,c,r])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/><path d="M${x-5} ${y+1} ${x+w/2} ${y-15} ${x+w+5} ${y+1}Z" fill="${r}"/><rect x="${x+w*.4}" y="${y+h-15}" width="9" height="15" fill="#8a5a3a"/><rect x="${x+5}" y="${y+8}" width="8" height="8" fill="#8cc0d8"/><rect x="${x+w-13}" y="${y+8}" width="8" height="8" fill="#8cc0d8"/>`).join('')}
-  ${svT(10,104,1,'#3f8a45')}${svT(118,100,1.2,'#4a9a4a')}${svT(222,100,.9,'#3f8a45')}${svT(288,102,1.3,'#4a9a4a')}${svT(306,104,1,'#3f8a45')}
-  <g transform="translate(104 122)" stroke="#2a2f38" stroke-width="1.3" fill="none"><circle cx="-7" cy="-4" r="4.4"/><circle cx="7" cy="-4" r="4.4"/><path d="M-7-4-2-11H5L7-4M-2-11 1-4-7-4M5-11 4-14H7"/></g><g transform="translate(103 115)"><path d="M-2-1 2 3M-2 0Q-3-9 1-10T4-2Z" fill="#e0554a" stroke="#33384a" stroke-width="1"/><circle cx="2.4" cy="-13" r="3.2" fill="#f3cfae"/><path d="M-1.2-13.5A3.6 3.6 0 0 1 6-13.5Z" fill="#f2c12e"/></g>
-  ${svP(34,120,'#3fa34d',{pack:'#d9534a',hat:'#d9b86a'})}${svP(48,122,'#e08a3a',{pack:'#3a6ea5'})}${svP(206,120,'#6a8aa0',{hat:'#e0c070'})}${svP(252,126,'#8a5a3a',{hat:'#e0c070'})}`,
- sea:()=>`<defs><linearGradient id="lgs" x2="0" y2="1"><stop stop-color="#5a6fb0"/><stop offset=".6" stop-color="#f29a7a"/><stop offset="1" stop-color="#ffd08a"/></linearGradient></defs><rect width="320" height="134" fill="url(#lgs)"/><circle cx="150" cy="62" r="13" fill="#fff0b8"/>
-  <path d="M0 70Q40 42 84 64T180 62 250 60 320 68V80H0Z" fill="#5a5f8a" opacity=".75"/>
-  <rect y="72" width="320" height="38" fill="#4a86b0"/><path d="M138 74h24M134 80h32M140 86h20M132 93h36" stroke="#ffe0a0" stroke-width="2" opacity=".75"/><path d="M14 82q6-3 12 0M60 92q6-3 12 0M196 84q6-3 12 0M96 78q6-3 12 0" stroke="#cfe6f2" stroke-width="1.4" fill="none"/>
-  <g transform="translate(258 58)" stroke="#fff" fill="none"><circle r="28" stroke-width="2.6"/><circle r="22" stroke-width=".8"/>${Array.from({length:10},(_,i)=>{const a=i*Math.PI/5,x=(28*Math.cos(a)).toFixed(1),y=(28*Math.sin(a)).toFixed(1);return`<path d="M0 0L${x} ${y}" stroke-width=".9"/><circle cx="${x}" cy="${y}" r="3.4" fill="${['#e0554a','#f2c14e','#6ecf9a','#7ab8f0'][i%4]}" stroke="none"/>`}).join('')}<path d="M0 0-16 52M0 0 16 52" stroke-width="3"/><circle r="4" fill="#f2c14e" stroke="none"/></g>
-  <g transform="translate(70 84)"><path d="M-30 2H34L27 12H-23Z" fill="#2f6a4a"/><rect x="-22" y="-7" width="46" height="9" fill="#fdf6e6"/><rect x="-14" y="-14" width="28" height="7" fill="#fdf6e6"/><path d="M-18-3h5M-9-3h5M0-3h5M9-3h5" stroke="#4a86b0" stroke-width="3.4"/><rect x="-2" y="-21" width="6" height="8" fill="#d8352f"/></g>
-  <g transform="translate(186 88)"><path d="M-12 0H14L10 6H-8Z" fill="#8a4a2a"/><path d="M0 0V-18L12-3Z" fill="#fff4dc"/><path d="M-1 0V-15L-9-3Z" fill="#f2c14e"/></g>
-  <rect y="108" width="320" height="26" fill="#d9c3a0"/><path d="M0 116H320M0 125H320" stroke="#bfa680" stroke-width=".8"/><path d="M0 103H320" stroke="#f4f4f4" stroke-width="2"/><path d="${Array.from({length:17},(_,i)=>`M${i*20} 100V110`).join('')}" stroke="#f4f4f4" stroke-width="2"/>
-  ${[22,222,306].map(x=>`<g transform="translate(${x} 112)"><path d="M0 0Q3-18 0-34" stroke="#8a6238" stroke-width="3.4" fill="none"/><path d="M0-34Q-12-42-18-30M0-34Q-6-46-16-42M0-34Q8-46 17-40M0-34Q13-40 18-28M0-34Q2-46 4-48" stroke="#2f7a4a" stroke-width="3.4" fill="none" stroke-linecap="round"/></g>`).join('')}
-  <path d="M110 28q4-4 7 0q3-4 7 0M134 38q3-3 5 0q2-3 5 0" stroke="#fff" stroke-width="1.4" fill="none"/>
-  ${svP(46,124,'#e0554a',{hat:'#f4e2b0'})}${svP(60,126,'#3fa3d8',{pack:'#f2c14e'})}<g transform="translate(98 126)">${svP(0,0,'#2b2b33',{hat:'#2b2b33'})}<path d="M-3-9 6-12" stroke="#a8672f" stroke-width="3"/><circle cx="-3" cy="-8" r="2.8" fill="#c98a3a"/></g>${svP(120,128,'#f2c14e')}${svP(134,126,'#8ac06a',{hat:'#fff'})}${svP(170,125,'#c86a9a',{bag:'#fff'})}${svP(184,127,'#4a6a9a',{pack:'#e0554a'})}${svP(252,125,'#fff',{p:'#3a6ea5',hat:'#f4e2b0'})}${svP(268,127,'#f2855a')}${svP(286,125,'#6a5a9a',{pack:'#3fa34d'})}`};
-// everything the player may want to compare between districts: picture, kind of area, who walks by, rent, fish market and local character
-const LOCMIX=[['上班族','Office workers','#3a6ea5'],['居民','Residents','#43a95a'],['遊客','Visitors','#e08a3a'],['學生','Students','#8a6ac0']];
-function locInfo(k){const L=LOC[k],cur=curLoc(),own=ownedLoc(k),o=k===cur?S:chainOf().shops[k],r=own?Math.round(RENT[o.shop||0]*(1+.15*(o.ext||0))*L.rent):Math.round(RENT[1]*L.rent),x=L.rent/LOC[cur].rent,xs=x.toFixed(x<.995&&x>.1||x%1>.004?2:1).replace(/0$/,'').replace(/\.$/,'');
- return`<svg class="lpic" viewBox="0 0 320 134" role="img" aria-label="${T(...L.n)}">${LOCPIC[k]()}</svg><div class="ds"><b class="lty" style="background:${L.col}">${T(...L.ty)}</b> ${T(...L.d)}</div>
-  <div class="lfs"><div><small>${own?T('現時月租','Rent now'):T('新店月租','Rent for a new shop')}</small><b>¥${fmt(r)}</b><small>${k===cur?T('你現在的店','Your current shop'):T(`同等大小，是現在這區的 ${xs} 倍`,`${xs}x this district, size for size`)}</small></div>
-  <div><small>${T('魚市場價錢','Fish market prices')}</small><b>${T(...L.fl)}</b></div><div><small>${T('人流最多','Busiest')}</small><b>${T(...L.pk)}</b></div></div>
-  <div class="lh">${T('人流分布','Who walks by')}</div><div class="lbar">${LOCMIX.map((m,i)=>`<i style="flex:${L.mix[i]};background:${m[2]}"></i>`).join('')}</div><div class="lleg">${LOCMIX.map((m,i)=>`<span><i style="background:${m[2]}"></i>${T(m[0],m[1])} ${L.mix[i]}%</span>`).join('')}</div>
-  <div class="lh">${T('當地特色','Local character')}</div><div class="lel">${L.el.map(e=>`<span>${T(...e)}</span>`).join('')}</div>`}
-// the map: a harbour city with a mainland peninsula, a long island to the south and small islands around
-function mapSVG(){const cur=curLoc();const NT='M20 40C36 24 70 20 110 24 150 18 190 16 232 28 264 32 294 46 300 64 303 78 288 84 279 77 270 70 263 84 270 95 279 106 298 110 292 125 287 138 270 134 261 126 254 119 247 127 252 138 256 150 244 156 235 149 228 144 221 148 215 144 207 140 206 152 201 160 195 171 190 182 180 184 169 184 164 172 161 161 158 150 150 143 140 139 126 135 112 137 98 133 80 129 70 135 54 129 36 123 28 106 33 92 37 78 18 72 13 58 11 50 13 45 20 40Z',
-  HK='M128 214C134 203 150 198 172 198 196 196 222 199 240 207 252 212 247 222 238 222 234 228 238 238 230 240 221 241 219 230 211 228 204 232 203 243 194 242 185 238 187 229 178 227 162 227 146 226 136 222 130 220 126 218 128 214Z',LT='M10 196C22 180 44 173 62 171 78 166 90 162 98 168 105 175 95 183 88 188 81 196 78 209 62 215 46 222 24 224 14 215 7 208 6 202 10 196Z';
- let s=`<svg class="cmap" viewBox="0 0 320 256" role="img" aria-label="${T('分店地圖','Branch map')}"><defs><linearGradient id="msea" x2="0" y2="1"><stop stop-color="#9fd3e8"/><stop offset="1" stop-color="#6fb6d8"/></linearGradient><clipPath id="mnt"><path d="${NT}"/></clipPath><clipPath id="mhk"><path d="${HK}"/></clipPath><clipPath id="mlt"><path d="${LT}"/></clipPath></defs>
- <rect width="320" height="256" fill="url(#msea)"/><path d="M0 0H320V22C270 8 210 16 150 10 100 14 40 8 0 26Z" fill="#e4e0cf"/>
- <g stroke="#fff" stroke-width="1.2" fill="none" opacity=".55"><path d="M20 152q5-3 10 0t10 0M106 158q5-3 10 0t10 0M284 160q5-3 10 0t10 0M270 196q5-3 10 0t10 0M96 238q5-3 10 0t10 0M262 238q5-3 10 0t10 0M4 134q5-3 10 0"/></g>
- <g fill="#cfeaf4" opacity=".8">${[NT,HK,LT].map(p=>`<path d="${p}" stroke="#cfeaf4" stroke-width="7" stroke-linejoin="round"/>`).join('')}</g>
- <g stroke="#b9a983" stroke-width="1" stroke-linejoin="round" fill="#dfe8bf"><path d="${NT}"/><path d="${HK}"/><path d="${LT}"/><path d="M106 230c6-5 12 0 10 7 4 7-1 14-7 11-7-1-9-12-3-18Z"/><path d="M62 236c5-3 9 0 7 4-1 4-8 5-10 2s0-5 3-6ZM118 188c5-3 10-1 9 3s-8 4-10 2 0-4 1-5ZM296 140c5-2 9 1 8 6s-7 6-9 3-2-8 1-9ZM256 170c5-2 8 1 6 5s-8 3-9 0 1-4 3-5ZM288 208c4-2 8 0 7 4s-8 4-9 1 0-4 2-5Z"/><rect x="36" y="160" width="26" height="8" rx="2" fill="#d9d6cc"/></g>
- <path d="M40 164H58" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 2"/>
- <g clip-path="url(#mnt)"><g fill="#a5c987"><ellipse cx="52" cy="104" rx="20" ry="15"/><ellipse cx="112" cy="84" rx="26" ry="17"/><ellipse cx="180" cy="48" rx="30" ry="13"/><ellipse cx="250" cy="52" rx="28" ry="14"/><ellipse cx="206" cy="118" rx="20" ry="13"/><ellipse cx="272" cy="112" rx="20" ry="16"/><ellipse cx="90" cy="38" rx="20" ry="9"/></g>
-  <g fill="#84b06a"><path d="M98 92 112 70 126 92ZM40 112 52 92 64 112ZM168 54 180 38 192 54ZM240 60 252 42 264 60ZM196 124 206 106 216 124ZM262 122 273 102 284 122ZM118 92 128 78 138 92Z"/></g><g fill="#fff" opacity=".35"><path d="M112 70 107 78 113 76ZM52 92 48 99 54 97ZM252 42 247 49 253 47ZM273 102 268 110 274 108Z"/></g>
-  <path d="M306 56C272 54 244 62 222 74 206 84 190 88 178 96 188 98 200 96 214 92 234 84 264 80 306 76Z" fill="#9fd3e8" stroke="#b9a983" stroke-width="1"/>
-  <g fill="#eadfc4"><path d="M166 138 204 136 198 162 182 186 164 180Z"/><ellipse cx="138" cy="122" rx="20" ry="9"/><ellipse cx="74" cy="74" rx="19" ry="11"/><ellipse cx="166" cy="104" rx="13" ry="7"/><ellipse cx="48" cy="124" rx="14" ry="6"/></g></g>
- <g clip-path="url(#mhk)"><ellipse cx="188" cy="225" rx="44" ry="11" fill="#a5c987"/><path d="M168 230 180 214 192 230ZM196 230 206 216 216 230Z" fill="#84b06a"/><path d="M126 210Q180 192 250 208L246 211Q180 203 128 217Z" fill="#eadfc4"/></g>
- <g clip-path="url(#mlt)"><ellipse cx="46" cy="198" rx="34" ry="16" fill="#a5c987"/><path d="M28 206 42 182 56 206ZM50 204 60 190 70 204Z" fill="#84b06a"/></g>
- <g fill="none" stroke-linecap="round"><g stroke="#a89c82" stroke-width="3.6"><path d="M182 178 184 150 166 112 140 118 100 128 54 120 46 92 74 72 120 56 178 66 190 92 184 130M184 150 226 138 258 118 274 114M136 214Q190 200 240 212M98 130 90 176 60 182"/></g><g stroke="#fff6dc" stroke-width="2"><path d="M182 178 184 150 166 112 140 118 100 128 54 120 46 92 74 72 120 56 178 66 190 92 184 130M184 150 226 138 258 118 274 114M136 214Q190 200 240 212M98 130 90 176 60 182"/></g><path d="M180 182 178 202M206 148 214 204" stroke="#e0554a" stroke-width="1.6" stroke-dasharray="3 3"/></g>
- <g fill="#8d9aa8" stroke="#fff" stroke-width=".4"><path d="M172 164h4v12h-4zM178 168h4v10h-4zM190 160h4v10h-4zM176 198h4v9h-4zM182 195h5v12h-5zM190 199h4v8h-4zM198 198h4v9h-4z"/></g><g fill="#c98f74" stroke="#fff" stroke-width=".4"><path d="M120 114h4v9h-4zM126 110h4v13h-4zM150 112h4v11h-4z"/></g><g fill="#f4ead4"><path d="M58 76h7v5h-7zM84 78h7v5h-7z"/></g><g fill="#b5523a"><path d="M57 76 61.5 72 66 76ZM83 78 87.5 74 92 78Z"/></g>
- <g transform="translate(234 180)"><path d="M-8 0H9L6 5H-5Z" fill="#fff"/><path d="M-3-4H4V0H-3Z" fill="#e0554a"/></g><g transform="translate(140 190)"><path d="M-7 0H8L5 4H-4Z" fill="#2f6a4a"/><path d="M-4-3H5V0H-4Z" fill="#fff"/></g><g transform="translate(286 178)"><path d="M-7 0H7L4 4H-4Z" fill="#8a4a2a"/><path d="M0-1V-12L8-2Z" fill="#fff4dc"/></g>
- <g transform="translate(300 234)"><circle r="11" fill="#fff" opacity=".75"/><path d="M0-9 3 0H-3Z" fill="#c8423a"/><path d="M0 9 3 0H-3Z" fill="#6a7480"/></g>`;
- for(const k in LOC){const L=LOC[k],own=ownedLoc(k),me=k===cur,nm=String(own?shopLabel(k)===locN(k)?T(...L.s):shopLabel(k):T(...L.s)),lb=(nm.length>12?nm.slice(0,11)+'…':nm).replace(/[<&]/g,''),w=[...lb].reduce((a,c)=>a+(c.charCodeAt(0)>255?11:6.4),12);
-  s+=`<g class="pin${me?' me':''}" data-map="${k}" transform="translate(${L.x} ${L.y})" style="cursor:pointer">${me?'<circle r="16" class="pulse" fill="none" stroke="#f2c14e" stroke-width="3"/>':''}<ellipse rx="6" ry="2.4" fill="#000" opacity=".28"/><circle cy="-14" r="22" fill="transparent"/>
-   <path d="M0 0C-4-8-12-12-12-21A12 12 0 0 1 12-21C12-12 4-8 0 0Z" fill="${L.col}" stroke="${own?'#f2c14e':'#fff'}" stroke-width="2.4"/><g transform="translate(0 -21)">${own?'<path d="M-7 1 0-6 7 1V6H-7Z" fill="#fff"/><rect x="-2" y="1.6" width="4" height="4.4" fill="'+L.col+'"/>':'<path d="M-5 0H5M0-5V5" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>'}</g>
-   <rect x="${-w/2}" y="4" width="${w}" height="16" rx="8" fill="rgba(20,25,30,.84)"/><text y="15.8" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${lb}</text></g>`}
- return s+'</svg>'}
-function openMap(){$('#modal').classList.remove('on');const C=chainOf(),cur=curLoc();
- const rows=Object.keys(LOC).map(k=>{const L=LOC[k],own=ownedLoc(k),o=C.shops[k];
-  const sub=k===cur?T('你正在經營這間店','You are running this shop'):own?T(`未取收入 ¥${fmt(Math.round(o.bank||0))}`,`Uncollected ¥${fmt(Math.round(o.bank||0))}`):T(`${L.ty[0]}｜魚價${L.fl[0]}`,`${L.ty[1]} · fish prices: ${L.fl[1].toLowerCase()}`);
-  return`<div class="maprow"><i style="background:${L.col}"></i><div><b>${own?shopLabel(k):locN(k)}</b><small>${own&&k!=='home'||k==='home'?locN(k)+'｜':''}${sub}</small></div><button class="btn${own?' alt':''}" data-map="${k}">${k===cur?T('目前所在','Here'):own?T('管理','Manage'):T('開設分店','Open')}</button></div>`}).join('');
- modal(`<h2>${T('分店地圖','Branch map')}</h2>${mapSVG()}<div class="maprows">${rows}</div>`,[{t:T('關閉','Close'),ghost:1}])}
-function mapPick(k){$('#modal').classList.remove('on');const C=chainOf(),L=LOC[k],back={t:T('返回地圖','Back to map'),fn:openMap,cls:'alt'};
- if(k===curLoc()){modal(`<h2>${shopN()}</h2><div class="ds">${T(`${locN(k)}｜你正在經營這間店`,`${locN(k)} · you are running this shop`)}</div>${locInfo(k)}`,[back]);return}
- if(ownedLoc(k)){const o=C.shops[k],m=(o.staff||[]).find(s=>s.mgr),est=Math.round((o.base||0)*awayRate(o)),bk=Math.round(o.bank||0);
-  modal(`<h2>${shopLabel(k)}</h2><div class="ds">${locN(k)}</div>
-   <div class="slots"><div class="sl"><b>¥${fmt(bk)}</b><span>${T('未取收入','Uncollected')}</span></div><div class="sl"><b>¥${fmt(est)}</b><span>${T('每月預計收入','Expected a month')}</span></div></div>
-   <div class="ds">${m?T(`店長：${sName(m)}`,`Manager: ${sName(m)}`):T('這間店沒有店長，只能賺到平時三成左右的利潤。','No manager here, so it makes only about 30% of its usual profit.')}</div>${locInfo(k)}`,
-   [{t:T('巡視店舖','Visit shop'),fn:()=>{const b=goShop(k);toast('',T('巡視店舖','Shop visit'),T(`老闆，歡迎回到「${shopN()}」！${b?`店長已把這段時間的收入 ¥${fmt(b)} 交給你。`:''}`,`Welcome back to ${shopN()}, boss!${b?` The manager handed you ¥${fmt(b)} earned while you were away.`:''}`),'',m?{n:sName(m),l:staffLook(m)}:undefined)}},
-    {t:T(`提取收入 ¥${fmt(bk)}`,`Collect ¥${fmt(bk)}`),fn:()=>{S.money+=bk;o.bank=0;if(bk)upFx(`+¥${fmt(bk)}`,shopLabel(k),bk>=50000);save();render();mapPick(k)}},
-    {t:T('查看圖表','Charts'),fn:()=>{modal(`<h2>${shopLabel(k)}</h2>${salesChart(0,o.hist||[])}<div class="ds">${T('店長代管的月份只計店長交給你的收入。','Months run by the manager only count what the manager hands you.')}</div>`,[{t:T('返回','Back'),fn:()=>mapPick(k)}])}},back]);return}
- const rq=brReq(),ok=rq.every(r=>r.ok),gain=brGain();
- modal(`<h2>${locN(k)}</h2>${locInfo(k)}
-  <div class="ds" style="margin-top:8px">${T('新分店由 7×5 的店面開始，市場和熟客都是全新的。你已學會的基本壽司會沿用；其他學過的壽司要再學一次，但需要的研究點會少很多。','A new branch starts with a 7×5 floor, a new market and new regulars. Basic sushi you know comes along; other sushi you have learned must be learned again here, for far fewer research points.')}</div>
-  <div class="ds" style="margin-top:6px"><b>${T('開設條件：','Requirements:')}</b></div>${reqH(rq)}${ok?`<div class="ds">${T(`開設後可獲得 ${gain} 個金盤。`,`Opening it gives ${gain} gold plates.`)}</div>`:''}`,
-  (ok?[{t:T('開設分店','Open branch'),cls:'shine',fn:()=>openBranch(k)}]:[]).concat([back]))}
-function openBranch(k){const m=S.staff.find(s=>s.mgr);if(!m||S.money<brNeed()||ownedLoc(k))return;const gain=brGain(),from=shopN();
- S.plates+=gain;S.fr++;S.runEarned=0;goShop(k,newShop());log(T(`「${locN(k)}」分店開張！`,`New branch in ${locN(k)}!`));
- celebrate('',T(`「${locN(k)}」分店開張！`,`New branch in ${locN(k)}!`),T(`店長${sName(m)}會替你打理「${from}」，每月收入會存起來，隨時可以在地圖提取。新分店由 7×5 的店面開始，先到「市場」與當地供應商合作，再到「研究」把菜式帶過來吧！`,`Manager ${sName(m)} will run ${from}; its monthly income is banked for you to collect from the map. The new branch starts with a 7×5 floor: sign the local suppliers in "Market", then bring your dishes over in "Lab"!`),[T(`獲得 ${gain} 個金盤`,`Got ${gain} gold plates`)],who('consultant'));renameShop(1)}
-document.addEventListener('click',e=>{const b=e.target.closest('#mbox [data-map]');if(b){e.stopPropagation();mapPick(b.dataset.map)}},true);
 const sheet=on=>{$('#sheet').classList.toggle('on',on);render()};
 const onAct=e=>{
  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,k=b.dataset.k;
@@ -6667,7 +6506,7 @@ const onAct=e=>{
   if(!opts.length){modal(`<h2>${T('不能轉職','Cannot change role')}</h2><p>${T('沒有可以轉去的職位。店舖最少要有一位廚師，而每位廚師都需要一張廚師枱。','There is no job to move to. The shop needs at least one chef, and every chef needs a chef counter.')}</p>`);return}
   modal(`<h2>${T(`${sName(s)} 轉職為：`,`Move ${sName(s)} to:`)}</h2><p class="ds">${T('轉職後能力保持不變；在新職位工作會提升新職位的能力。','Abilities stay the same; working the new job raises its abilities.')}</p>${free.length?`<div class="trows">${free.join('')}</div>`:''}${swap.length?`<p class="ds" style="margin:14px 0 0"><b>${T('與同事交換職位：','Swap jobs with:')}</b></p><div class="trows">${swap.join('')}</div>`:''}`,opts.concat([{t:T('取消','Cancel')}]));paintIcons();return}
  if(a==='promo'){const s=S.staff.find(s=>s.id==b.dataset.id),c=promoCost();if(s&&promoOk(s)&&S.money>=c){S.money-=c;s.mgr=1;
-  celebrate('⭐',T(`${sName(s)} 升為店長！`,`${sName(s)} is now manager!`),T('店長令全店收入增加 5% 至 15%（管理能力越高越多），月薪增加 50%。','A manager adds 5% to 15% income to the shop (more with higher management), and their wage rises 50%.')+(S.tabs.fr?T('有店長才可以開設連鎖分店，屆時由店長接手這間店，每月為你帶來分紅。',' You need a manager to open a branch: they take over this shop and send you monthly dividends.'):''),[T('能力總和達到 400，管理達到 60','Total ability reached 400 and management 60'),T('在職滿一年','A full year in the job'),T(`支付 ¥${fmt(c)} 晉升費`,`Paid ¥${fmt(c)} promotion fee`)])}}
+  celebrate('⭐',T(`${sName(s)} 升為店長！`,`${sName(s)} is now manager!`),T('店長令全店收入增加 5% 至 15%（管理能力越高越多），月薪增加 50%。','A manager adds 5% to 15% income to the shop (more with higher management), and their wage rises 50%.'),[T('能力總和達到 400，管理達到 60','Total ability reached 400 and management 60'),T('在職滿一年','A full year in the job'),T(`支付 ¥${fmt(c)} 晉升費`,`Paid ¥${fmt(c)} promotion fee`)])}}
  if(a==='fire'){fireAsk(S.staff.find(s=>s.id==b.dataset.id));return}
  if(a==='hire'){const r=b.dataset.r,c=hireCost(r),capN=r==='chef'?chefCap():genCap();if(S.money>=c&&S.staff.filter(s=>s.r===r).length<capN){S.money-=c;const used=S.staff.map(s=>s.n);const s={id:S.nid++,r,n:pick(NAMES.filter(n=>!used.includes(n)))||'新人',l:1,c:Math.floor(Math.random()*6)};S.staff.push(s);syncStaff();upFx(T('新員工！','New hire!'),sName(s),0,b);log(T(`${s.n} 加入成為${r==='chef'?'廚師':'侍應'}！`,`${sName(s)} joined as a ${r==='chef'?'chef':'waiter'}!`));renameStaff(s,1)}}
  if(a==='ingCard'){ingCard(k);return}
@@ -6677,7 +6516,6 @@ const onAct=e=>{
   if(k.startsWith('d_')){const dk=k.slice(2),d=DISH.find(x=>x.k===dk),sups=[...new Set(dishIng(dk).map(i=>SUP.find(s=>s.ings.includes(i))).filter(s=>s&&s.cost))];
    setTimeout(()=>renameDish(dk,1));celebrate('',T(`新菜式推出：「${d.n}」！`,`New dish: ${d.e}!`),T(`「${d.n}」正式加入餐牌，客人會開始點這款壽司。到「餐牌」升級可提高售價。`,`${d.e} is now on the menu and guests will start ordering it. Upgrade it in "Menu" to raise its price.`),
     [T(`集齊食材：${dishIng(dk).map(ingName).join('、')}`,`Got every ingredient: ${dishIng(dk).map(ingName).join(', ')}`)].concat(sups.map(s=>T(`與「${s.n}」合作`,`Signed with ${s.e}`))).concat(rc?[T(`使用了 ${rc} 研究點`,`Spent ${rc} research points`)]:[]))}}}
- if(a==='map'){openMap();return}
  save();render();
 };
 $('#pane').addEventListener('click',onAct);$('#placeBar').addEventListener('click',onAct);
@@ -6959,7 +6797,7 @@ function testAct(k){const closeP=()=>$('#modal').classList.remove('on');let msg=
  if(k==='buyNow'){const r=lockedReg('s')||REG.find(r=>r.u==='s'&&r.ch>=0);if(!r)return;S.buyout={reg:r.id,wait:0,on:1};msg=T('今日由'+r.n+'包場','Buy-out by '+r.ne)}
  if(k==='critic'){critic=true;spawn()}
  if(k==='news')newsEvent();
- if(k==='tabsAll'){S.unAdm=1;S.ivEver=S.laraBlog=1;for(const t of ['ad','build','deco','menu','mkt','staff','res','goal','fr','reg','ach','rv'])S.tabs[t]=1;applyTabs()}
+ if(k==='tabsAll'){S.unAdm=1;S.ivEver=S.laraBlog=1;for(const t of ['ad','build','deco','menu','mkt','staff','res','goal','reg','ach','rv'])S.tabs[t]=1;applyTabs()}
  if(k==='gdReset'){S.fg={s125:1};S.gOn=0;msg=T('新功能教學會在條件達成時再次出現','Guides will appear again when their conditions are met')}
  if(k==='ivAsk'){S.ivEver=0;S.laraBlog=S.laraVisit=S.laraAsk=0;S.iv=null;closeP();ivAsk();return}
  if(k==='ivGo'){S.ivEver=0;S.laraBlog=S.laraVisit=S.laraAsk=0;S.tabs.ad=0;applyTabs();if(S.fg)delete S.fg.heat;closeP();ivRun=null;S.iv={at:gDay()};ivStart();return}
@@ -7025,7 +6863,7 @@ setTimeout(async()=>{try{
  const snap=await Promise.race([doc.get(),new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),10000))]);
  if(!snap.exists&&snap.metadata&&snap.metadata.fromCache){saveSt(T('⚠️ 未能讀取雲端存檔，暫時存於本機','⚠️ Could not read the cloud save. Saving on this device for now.'));return}
  if(snap.exists){const d=snap.data();let cs=null;try{cs=JSON.parse(d.json)}catch(e){}
-  if(cs&&cs.v===2&&(d.ts||0)>localTs){const fo=!cs.fg;S=Object.assign(fresh(),{lang:'zh'},cs);if(fo)S.fgInit=1;migrateSup();migrateStaff();migrate2();applyTabs();for(const k in S.dl)S.dl[k]=Math.min(20,S.dl[k]);$('#modal').classList.remove('on');setPix();resetRuntime();applyLang();save();render();if(!S.sname)renameShop(1);log(T('已載入你的雲端存檔','Loaded your cloud save'))}}
+  if(cs&&cs.v===2&&(d.ts||0)>localTs){const fo=!cs.fg;S=Object.assign(fresh(),{lang:'zh'},cs);if(fo)S.fgInit=1;noChain();migrateSup();migrateStaff();migrate2();applyTabs();for(const k in S.dl)S.dl[k]=Math.min(20,S.dl[k]);$('#modal').classList.remove('on');setPix();resetRuntime();applyLang();save();render();if(!S.sname)renameShop(1);log(T('已載入你的雲端存檔','Loaded your cloud save'))}}
  cdoc=doc;await cloudSave();if(!cLast)saveSt('☁️ 雲端存檔已開');
 }catch(e){saveSt(T('⚠️ 雲端存檔無法使用（','⚠️ Cloud save unavailable (')+String(e&&e.message||e).slice(0,40)+T('）',')'))}},0);render();requestAnimationFrame(frame);
 }
