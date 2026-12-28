@@ -300,7 +300,7 @@ tr.me td{font-weight:900;color:var(--salmon)}
 /* POSTER STYLE: cream paper with halftone dots, thick black outlines, hard shadows, red banners, yellow buttons */
 .ing.ingb{font:inherit;font-size:14px;color:#111;cursor:pointer;background:#fff;border:2px solid #111;box-shadow:2px 2px 0 #111}.ing.ingb:active{transform:translate(2px,2px);box-shadow:none}
 /* seating in the shop list: one slim line per item - picture, name, price */
-.sgrp{margin:12px 0 4px;font-size:14px}.sgrid{border:2px solid #111;background:#fff;color:#111}.scard{display:grid;grid-template-columns:56px minmax(0,1fr) 96px;column-gap:8px;align-content:center;align-items:center;min-height:56px;padding:0 8px 0 4px;border-bottom:1px solid #0002;line-height:1.3}.scard:last-child{border-bottom:0}.scard canvas{grid-column:1;grid-row:1/span 2;width:76px;height:76px;margin:-10px;background:none;border:0!important}.scard .nm{grid-column:2;grid-row:1;align-self:end;font-size:15px;font-weight:700}.scard .stag{grid-column:2;grid-row:2;align-self:start;font-size:12px;color:#6a5640}.scard button,.scard>.done{grid-column:3;grid-row:1/span 2;text-align:center}.scard .stag .unl{display:block;font-size:11px}.sgrid.kit .scard canvas{width:56px;height:56px;margin:0}.scard button{width:100%;min-height:0;padding:6px 4px;font-size:14px}.scard.lock canvas{opacity:.45}.scard{padding-top:4px;padding-bottom:4px}
+.sgrp{margin:12px 0 4px;font-size:14px}.sgrid{border:2px solid #111;background:#fff;color:#111}.scard{display:grid;grid-template-columns:56px minmax(0,1fr) 96px;column-gap:8px;align-content:center;align-items:center;min-height:56px;padding:0 8px 0 4px;border-bottom:1px solid #0002;line-height:1.3}.scard:last-child{border-bottom:0}.scard canvas{grid-column:1;grid-row:1/span 2;width:76px;height:76px;margin:-10px;background:none;border:0!important}.scard .nm{grid-column:2;grid-row:1;align-self:end;font-size:15px;font-weight:700}.scard .stag{grid-column:2;grid-row:2;align-self:start;font-size:12px;color:#6a5640}.scard button,.scard>.done{grid-column:3;grid-row:1/span 2;text-align:center}.scard .stag .unl{display:block;font-size:11px}.sgrid.kit .scard canvas{width:56px;height:56px;margin:0}.scard button{width:100%;min-height:0;padding:6px 4px;font-size:14px}.scard.lock canvas{opacity:.45}.scard.hasc{padding-top:8px;padding-bottom:8px}.scard.hasc canvas{grid-row:1/span 3}.scard.hasc .stag{grid-row:3}.scard.hasc>button,.scard.hasc>.done{grid-row:1/span 1}.scard .clrs{grid-column:2/span 2;grid-row:2;flex-wrap:wrap;margin:4px 0}.scard .clrb{width:30px;height:28px;padding:3px}.scard{padding-top:4px;padding-bottom:4px}
 /* market: one card per supplier - stall picture, name and button on top, the ingredients in a full-width row below */
 .row.srow{grid-template-columns:68px minmax(0,1fr) auto;gap:8px;border:2px solid #111;box-shadow:3px 3px 0 #111;background:#fff;color:#111;padding:8px;margin:0 0 12px}.row.srow:last-child{border-bottom:2px solid #111}.row.srow>canvas{grid-column:1;grid-row:1;width:68px;height:68px;box-sizing:border-box}.row.srow .nm{grid-column:2;grid-row:1;line-height:1.3}.row.srow>.done,.row.srow>button{grid-column:3;grid-row:1}.row.srow>button{box-shadow:none;padding:6px 10px;min-height:0}.row.srow .ingl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;grid-column:1/-1;grid-row:2}.row.srow .ingl .ing.ingb{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:center;gap:2px;min-height:52px;padding:3px 2px;white-space:normal;text-align:left;line-height:1.25;font-size:13px;box-shadow:none}.row.srow .ingl .ingb .igt{display:flex;flex-direction:column;align-items:flex-start;min-width:0}.row.srow .ingl .ingb .igp{display:flex;align-items:center;gap:2px;white-space:nowrap}.row.srow .ingl .ingi{width:34px;height:34px;margin:0;flex:none}.row.srow .ingl .ingb .igp{font-size:12px}.row.srow .ingl.en{grid-template-columns:repeat(2,minmax(0,1fr))}
 /* a wide box spreads out: bigger picture and words, with room between them */
@@ -449,9 +449,9 @@ tr.me td{font-weight:900;color:var(--salmon)}
 <script src="assets/pack/s3.js?v=b5faad8d"></script>
 <script src="assets/pack/s4.js?v=be1143cc"></script>
 <script src="assets/pack/s5.js?v=ae94e3e3"></script>
-<script src="assets/pack/s6.js?v=7927e871"></script>
-<script src="assets/pack/s7.js?v=984b423a"></script>
-<script src="assets/pack/s8.js?v=1d553cbb"></script>
+<script src="assets/pack/s6.js?v=01665c90"></script>
+<script src="assets/pack/s7.js?v=5d508890"></script>
+<script src="assets/pack/s8.js?v=966c0983"></script>
 <script>document.getElementById('boot').remove()</script>
 <!-- /packs -->
 <script>
@@ -700,6 +700,7 @@ const BCAT=[['store','倉庫','Storage'],['kit','廚房','Kitchen'],['seat','枱
 // layout mode: time stops and guests and staff step out of sight, so furniture can be moved, turned and stored freely; Save keeps it, Cancel puts everything back
 let layM=null,ivRun=null;
 const catOf=k=>{const d=ITEM[k];return d.cat||(d.seats?'seat':d.fac?'hyg':d.wall?'wall':BK(k)==='part'?'part':'deco')};
+const clrRow=(vs,pk)=>`<div class="clrs">${vs.map(q=>`<button class="clrb ${q===pk?'on':''}" data-act="clr" data-k="${q}" aria-label="${NM(ITEM[q])}" aria-pressed="${q===pk}"><i style="background:${ITEM[q].clr}"></i></button>`).join('')}</div>`;
 const clrPick={};// the colour picked for each model in the shop list
 const looCap=t=>Math.round(ITEM[t.k].cap||20);
 let mcat='dish',bcat='seat',rcat='dish',gcat='rep',gm=0;// gm = how many months back the accounts are showing
@@ -747,9 +748,11 @@ Object.assign(ITEM,{
  mchair:{n:'乳白餐椅',e:'Milky White Chair',v:'mchair',cost:140,seats:1,cat:'seat',cm:1,ms:0,d:'乳白色軟墊配木腳的靠背餐椅，坐起來舒服。要貼着餐枱（上下左右任何一邊）才有客人坐。',de:'A milky white cushioned chair with wooden legs. It seats a guest only when it touches a table on one of its four sides.'}});
 Object.assign(ITEM,{
  duotable:{n:'卡座長枱',e:'Long Booth Table',v:'duotable',cost:420,cat:'seat',ms:1,xt:4,d:'佔兩格的長木枱，最多招待四位客人。配合雙人卡座使用。',de:'A long wooden table on two squares. Serves up to four guests.'},
- duosofa:{n:'雙人卡座',e:'Booth Bench for Two',v:'duosofa',cost:600,seats:2,cat:'seat',cm:3,ms:1,xt:4,d:'佔兩格的紅色軟墊長椅，坐兩位客人。',de:'A red padded bench on two squares, for two guests.'}});
+ duosofa:{n:'雙人卡座',e:'Booth Bench for Two',v:'duosofa',cost:600,seats:2,cat:'seat',cm:3,ms:1,xt:4,d:'佔兩格的軟墊長椅，坐兩位客人。',de:'A padded bench on two squares, for two guests.',gn:['雙人卡座','Booth Bench for Two'],clr:'#b43e3a'}});
+for(const [k,n,e,c] of [['nsofa','深藍','navy','#33527f'],['gsofa','墨綠','green','#3f7352'],['ysofa','芥末黃','mustard','#d09a34'],['psofa','紫色','purple','#73508a'],['wsofa','米白','cream','#e6d8bc'],['ksofa','黑色','black','#41414c']])ITEM[k]={...ITEM.duosofa,n:`雙人卡座（${n}）`,e:`Booth Bench for Two (${e})`,clr:c,of:'duosofa',gn:undefined};
+ITEM.duosofa.n='雙人卡座（紅色）';ITEM.duosofa.e='Booth Bench for Two (red)';
 // the bench for two and its long table: two squares each
-const isBn=k=>k==='duosofa',isLT=k=>k==='duotable';
+const isBn=k=>!!ITEM[k]&&ITEM[k].v==='duosofa',isLT=k=>k==='duotable';
 const isPT=k=>k==='ptable'||k==='etable',isMC=k=>k==='mchair'||k==='echair',isCh=k=>k==='wchair'||k==='nchair'||k==='pchair'||isMC(k),isTb=k=>k==='wtable'||k==='otable'||isLT(k)||isPT(k);
 for(const k in ITEM)if(ITEM[k].seats&&!isCh(k)&&!isBn(k))ITEM[k].old=1;// the former tables, stools, cushions and booths are retired
 const BASE_ITEMS=['dfridge','wtable','otable','wchair','nchair','mchair','ptable','echair','etable','pstool','stool','lantern','toilet','sink','part','wclock','kcounter','freezer','prep','cabinet','ksink'];
@@ -1255,7 +1258,7 @@ const SEAT_TB={stool:'#c89460',bcush:'#8a7a5a',kcush:'#b89a5a',scush:'#5a3a6a',l
 for(const k in SEAT_TB)if(ITEM[k]&&!ITEM[k].tb)ITEM[k].tb=SEAT_TB[k];
 for(const k in SEAT_XT)if(ITEM[k]){ITEM[k].xt=SEAT_XT[k];ITEM[k].ms=Math.floor(SEAT_XT[k]/4)}
 function seatNews(){const n=extTot()*2;if(S.seatX==null||n<S.seatX){S.seatX=n;return}if(n===S.seatX||$('#modal').classList.contains('on'))return;
- const nw=Object.keys(ITEM).filter(k=>ITEM[k].seats&&!ITEM[k].old&&ITEM[k].xt>S.seatX&&ITEM[k].xt<=n);S.seatX=n;if(nw.length&&!quiet())toast('',T('傢俬店新貨','New furniture'),T(`老闆，店舖大了，傢俬店有更講究的枱凳：${nw.map(k=>ITEM[k].n).join('、')}。可以到「建設」看看！`,`Boss, now that the shop is bigger there are finer seats: ${nw.map(k=>NM(ITEM[k])).join(', ')}. Have a look in "Shop"!`),'',who('builder'))}
+ const nw=Object.keys(ITEM).filter(k=>ITEM[k].seats&&!ITEM[k].old&&!ITEM[k].of&&ITEM[k].xt>S.seatX&&ITEM[k].xt<=n);S.seatX=n;if(nw.length&&!quiet())toast('',T('傢俬店新貨','New furniture'),T(`老闆，店舖大了，傢俬店有更講究的枱凳：${nw.map(k=>(ITEM[k].gn||[ITEM[k].n])[0]).join('、')}。可以到「建設」看看！`,`Boss, now that the shop is bigger there are finer seats: ${nw.map(k=>NM(ITEM[k])).join(', ')}. Have a look in "Shop"!`),'',who('builder'))}
 const itemOk=k=>{const d=ITEM[k];if(d.xt!=null&&(d.seats||isLT(k)))return extTot()*2>=d.xt||!!S.unAll||has('i_'+k);return S.shop>=d.ms&&(BASE_ITEMS.includes(d.of||k)||S.unAll||has('i_'+(d.of||k)))};
 
 
@@ -1990,7 +1993,7 @@ const chairFace=it=>{const f=chairDir(it);return f<0?rot(it):f};
 function chairDir(it){const r=rot(it);for(let n=0;n<(it.tn?1:4);n++){const f=(r+n)%4,t=itemAt(it.x+DV4[f][0],it.y+DV4[f][1]);if(t&&isTb(t.k)&&t!==it)return f}return-1}
 function furnParts(g,it,add,b,c){if(isLT(it.k)||isBn(it.k)){const r=rot(it),K=SPR_DIR[isLT(it.k)?r%2:r],p=P(it.x,it.y),ox=r%2?34:66,put=n=>{const s=spr('furn_'+n+'_'+K,[ox,46]);if(!s.ok)return;g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(p.x)-ox,Math.round(p.y)-46);g.restore()};
   add(b,()=>{for(const [x,y] of cellsOf(it)){const q=P(x+.5,y+.5);ell(g,q.x,q.y+1,26,12,'rgba(0,0,0,.12)')}put(it.k)});
-  if(isBn(it.k)&&r>1)add(b+.03,()=>put('duosofab'));/* seen from behind, the back stands in front of the guests */return}
+  if(isBn(it.k)&&r>1)add(b+.03,()=>put(it.k+'b'));/* seen from behind, the back stands in front of the guests */return}
  const isT=isTb(it.k),isO=it.k==='otable',isP=isPT(it.k),isQ=it.k==='pchair'||isMC(it.k),f=isT?0:chairFace(it),K=isT?SPR_DIR[(it.x*3+it.y+(it.r||0))%4]:SPR_DIR[f],A=isO?FO_ANC[K]:isP?FP_ANC[K]:isT?FT_ANC[K]:isQ?(isMC(it.k)?MC_ANC:FQ_ANC)[K]:it.k==='nchair'?FN_ANC[K]:FC_ANC[K];
  add(isT?b:b-.02,()=>{const q=isP?(it.k==='ptable'?FPS*.96:FPS):it.k==='wtable'?FWT:isT?FSC:it.k==='nchair'?FNS[K]:FSCC;ell(g,c.x,c.y,isT?19:12,isT?9:6,'rgba(0,0,0,.16)');const s=spr((isO?'furn_otable_':isP?'furn_'+it.k+'_':isT?'furn_table_':isQ?'furn_'+it.k+'_':it.k==='nchair'?'furn_nchair_':'furn_chair_')+K,A);if(!s.ok)return;g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(c.x-s.cx*q),Math.round(c.y-s.by*q),Math.round(s.im.width*q),Math.round(s.im.height*q));g.restore()});
  // a guest facing away from us sits in front of the chair back, so the back is drawn again over them (everything above the seat)
@@ -2126,7 +2129,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/29 08:23';
+const GAMEV='v238',BUILD='12/29 08:48';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2145,7 +2148,9 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S));window.__lsOK=1}
 // a counter can stand anywhere: the chef works from a free square beside it (behind it if possible), and the plate waits on another free side for the waiter
 const DV=[[1,0],[0,1],[-1,0],[0,-1]],walkT=(x,y)=>x>=0&&x<COLS()&&y>=0&&y<ROWS()&&!blockedT(x,y);
 const KST=.52;
-function kSpot(kc,at=[kc.x,kc.y]){const f=DV[rot(kc)],st=[-f[0],-f[1]],cx=at[0]+.5,cy=at[1]+.5;
+// a two-chef counter is drawn narrower than its squares: seen from the front, the far chef works nearer its middle, or the board would hang over the end
+const duoFar=(kc,at)=>isDuo(kc.k)&&rot(kc)<2&&at[0]===kc.x&&at[1]===kc.y;
+function kSpot(kc,at=[kc.x,kc.y]){const f=DV[rot(kc)],st=[-f[0],-f[1]],fa=duoFar(kc,at)?.14:0,cx=at[0]+.5+(rot(kc)?fa:0),cy=at[1]+.5+(rot(kc)?0:fa);
  // the chef always stands behind the counter; plates go to the front, or to whichever other side a waiter can reach
  const R=reachSet(),C=COLS(),open=d=>walkT(at[0]+d[0],at[1]+d[1])&&R.has((at[1]+d[1])*C+at[0]+d[0]),pk=[f,[f[1],-f[0]],[-f[1],f[0]]].find(open)||st;
  return{x:cx+st[0]*KST,y:cy+st[1]*KST,dir:DV.findIndex(v=>v[0]===-st[0]&&v[1]===-st[1]),fx:-st[0],fy:-st[1],px:cx+pk[0]*.65,py:cy+pk[1]*.65,...(rot(kc)<2?{ox:cx+.13,oy:cy+.13,fr:1}:{ox:cx+f[0]*.3,oy:cy+f[1]*.3,fr:0}),/* the finished dish waits at the corner nearest to us, or at the far edge, clear of the board and the fish of the next order */kd:at[0]+at[1]+1,kc,at,st:[at[0]-f[0],at[1]-f[1]]}}
@@ -3691,7 +3696,7 @@ function newsEvent(){const sh=shopN(),m=pick(MAGS),opts=[['reporter',T('飲食�
 const tvF=()=>Math.max(1,Math.round(S.fame*.05)),TVH=5;
 const toastQ=[];let toastOn=false;
 // w: who says it, a speaker key or {n,l}; without one, the icon picks the speaker
-function toast(icon,title,text,fx,w){if(S.tut<99&&!S.gOn)return;if(!w||typeof w==='string')w=who(w||ICOSPK[icon]||'neighbour');toastQ.push({title,text,fx,w});if(toastQ.length>4)toastQ.shift();if(!toastOn)nextToast()}
+function toast(icon,title,text,fx,w){if(S.tut<99&&!S.gOn)return;if(!w||typeof w==='string')w=w||ICOSPK[icon]?who(w||ICOSPK[icon]):MENTORW();toastQ.push({title,text,fx,w});if(toastQ.length>4)toastQ.shift();if(!toastOn)nextToast()}
 {const h=document.querySelector('.hud'),f=()=>document.documentElement.style.setProperty('--hb',Math.ceil(h.getBoundingClientRect().height)+'px');new ResizeObserver(f).observe(h);f()}
 function nextToast(){const el=$('#toast');
  if(toastQ.length&&document.body.classList.contains('tuton')&&$('#sheet').classList.contains('on')){toastOn=true;setTimeout(nextToast,900);return}// the old master is already talking above the open list: wait
@@ -5326,11 +5331,12 @@ function draw(){
  const kcP=!wkP&&(placing||moving)&&isKC(placing||moving.k);// chef counters use a preview that stays where you tapped
  const fcP=!wkP&&(placing||moving)&&isSink(placing||moving.k)?placing||moving.k:null;// hand sinks: yellow = works if you turn it
  // while placing, every square you can use is tinted light green
- if(!wkP&&(placing||moving)){g.fillStyle='rgba(80,220,120,.3)';for(let y=0;y<ROWS();y++)for(let x=0;x<COLS();x++)if(canPlace(x,y,moving)){tilePath(g,x,y,.06);g.fill()}
+ const lgK=placing||(moving&&moving.k),fits=lgK&&isLong(lgK)?(x,y)=>seatAt({x,y},moving,lgK,moving?rot(moving):placeRot).ok:(x,y)=>canPlace(x,y,moving);
+ if(!wkP&&(placing||moving)){g.fillStyle='rgba(80,220,120,.3)';for(let y=0;y<ROWS();y++)for(let x=0;x<COLS();x++)if(fits(x,y)){tilePath(g,x,y,.06);g.fill()}
  // a gold dot marks the squares from which this piece would reach a chef or a seat
- const ak=placing||moving.k,tg=auraTargets(ak,moving);if(tg.length)for(let y=0;y<ROWS();y++)for(let x=0;x<COLS();x++)if(tg.some(t=>Math.abs(t[0]-x)<=auR(ak)&&Math.abs(t[1]-y)<=auR(ak)&&!(t[0]===x&&t[1]===y))&&canPlace(x,y,moving)){const q=P(x+.5,y+.5);ell(g,q.x,q.y,4,2.4,'#f2c14e',.8)}
+ const ak=placing||moving.k,tg=auraTargets(ak,moving);if(tg.length)for(let y=0;y<ROWS();y++)for(let x=0;x<COLS();x++)if(tg.some(t=>Math.abs(t[0]-x)<=auR(ak)&&Math.abs(t[1]-y)<=auR(ak)&&!(t[0]===x&&t[1]===y))&&fits(x,y)){const q=P(x+.5,y+.5);ell(g,q.x,q.y,4,2.4,'#f2c14e',.8)}
  // empty squares that must stay clear (the door, or the only way to something) are tinted red with a bar
- for(let y=0;y<ROWS();y++)for(let x=0;x<COLS();x++)if((!itemAt(x,y)||itemAt(x,y)===moving)&&!canPlace(x,y,moving)){tilePath(g,x,y,.06);
+ for(let y=0;y<ROWS();y++)for(let x=0;x<COLS();x++)if((!itemAt(x,y)||itemAt(x,y)===moving)&&!fits(x,y)){tilePath(g,x,y,.06);
   // a counter would fit here if it were turned: yellow
   const D=DOOR();if(kcP&&!(x===D.x&&y===D.y)&&turnOK(x,y,placing||moving.k,moving)||fcP&&!itemAt(x,y)&&!(x===D.x&&y===D.y)&&!canPlace(x,y,moving)&&turnOK(x,y,fcP,moving)){g.fillStyle='rgba(245,195,60,.4)';g.fill();continue}
   g.fillStyle='rgba(230,70,60,.32)';g.fill();const q=P(x+.5,y+.5);rr(g,q.x-9,q.y-2.5,18,5,2,'rgba(214,58,58,.75)')}}
@@ -5475,7 +5481,7 @@ function kc4Glass(g,it){const K=SPR_DIR[(rot(it)+2)%4];
 // what lies on a counter belongs just over the counter itself, so anyone passing in front still covers it
 const kcD=kc=>kc.x+kc.y+1+(isDuo(kc.k)?.5:0);
 function cookOverlay(g,a){
- const H=a.H||{fx:0,fy:1},bx=a.x+H.fx*.48,by=a.y+H.fy*.48;
+ const H=a.H||{fx:0,fy:1},fa=H.kc&&duoFar(H.kc,H.at)?.16:0,bx=a.x+H.fx*.48+(H.fy?fa:0),by=a.y+H.fy*.48+(H.fx?fa:0);
  const h=S.shop?24:22,pr=1-a.t/a.T,d=a.o?a.o.d:DISH[0],q=P(a.x,a.y),SPB=USE_SPRITES,body=SPB?'#f4f4f8':a.s.owner?'#5a6b7a':'#f7f7f7',skin=SPB?'#fcb884':'#f7d4ae';
  if(!(SPB&&pr<.5)){const BW=66,BH=50,oy=Math.round(h+2),bc=pixelArt('board2|'+h,BW,BH,x=>{x.translate(-P(0,0).x,-P(0,0).y);boxC(x,-.34,-.16,.6,.32,h,2,'#f0d6a8','#c9a46e','#a8854f',1)},0,oy,false),bp=P(bx,by);g.save();g.imageSmoothingEnabled=false;g.drawImage(bc,Math.round(bp.x-BW/2),Math.round(bp.y-BH/2-oy));g.restore()}
  const c=P(bx-.04,by),top=c.y-h-2.5;let hk,ho;
@@ -5490,7 +5496,7 @@ function cookOverlay(g,a){
 for(const k in ITEM){const v=ITEM[k].v;if(v&&ROTATES[v])ROTATES[k]=ROTATES[v]}
 // the piece whose range is shown: the one in hand (preview, pointer, or the one just put down), else the selected one
 function auraItem(){const k=placing||(moving&&moving.k);if(!k)return sel;
- const at=isKC(k)?ghost:ITEM[k].wall?wallHover:hover&&inRoom(hover.x,hover.y)?hover:null;if(at){const r0=isKC(k)?placeRot:moving?rot(moving):placeRot,q=onTable(k)?seatAt(at,moving,k,r0):{x:at.x,y:at.y,r:r0};return{id:moving?moving.id:Infinity,k,x:q.x,y:q.y,l:moving?moving.l:takeOut?takeOut.l:1,r:q.r}}
+ const at=isKC(k)?ghost:ITEM[k].wall?wallHover:hover&&inRoom(hover.x,hover.y)?hover:null;if(at){const r0=isKC(k)?placeRot:moving?rot(moving):placeRot,q=onTable(k)||isLong(k)?seatAt(at,moving,k,r0):{x:at.x,y:at.y,r:r0};return{id:moving?moving.id:Infinity,k,x:q.x,y:q.y,l:moving?moving.l:takeOut?takeOut.l:1,r:q.r}}
  return moving||(lastPut&&S.items.includes(lastPut)?lastPut:null)}
 // where the chefs (for kitchen equipment) or the seats (for decor and the rest) are that this kind of piece works on
 function auraTargets(k,mv){if(AURA[k])return S.items.filter(i=>isKC(i.k)&&i!==mv).flatMap(standsOf);
@@ -5798,9 +5804,9 @@ function render(){
   const SC=[],grp=k=>({kcounter:0,prep:1,cabinet:1,ksink:1,fridge:2,freezer:2,dfridge:3,dcounter:3})[BK(k)]??1;// seating and the kitchen are slim lists, one group under each heading
   for(const k of Object.keys(ITEM).sort((a,b)=>ITEM[a].cost-ITEM[b].cost)){if(catOf(k)!==bcat||ITEM[k].uq||ITEM[k].old||ITEM[k].of||(isDk(k)&&!dkOpen()))continue;const d=ITEM[k],ok=itemOk(k),rs=RES.find(r=>r.k==='i_'+(d.of||k));if(!ok&&(d.seats||isLT(k))&&d.xt>Math.min(...Object.values(ITEM).filter(x=>x.seats&&!x.old&&x.xt>extTot()).map(x=>x.xt)))continue;const why=!ok&&(d.seats||isLT(k))?`<span class="unl">🔒 ${T(`再擴建 ${Math.ceil(d.xt/2)-extTot()} 次後有售`,`On sale after ${Math.ceil(d.xt/2)-extTot()} more extension(s)`)}</span>`:S.shop<d.ms?need(SHOP[d.ms]):`<span class="unl">🔒 ${T(`在「研究」學習「${rs?rs.n:d.n}」後解鎖`,`Unlocks after researching "${rs?rs.e:d.e}" in "Lab"`)}</span>`,full=kFull(k);
    if(bcat==='seat'||bcat==='kit'){const b=BK(k),g=bcat==='seat'?(d.seats?1:0):grp(k),tag=bcat==='seat'?(d.seats?(isBn(k)?T('2 位客人｜氣氛 +3','2 guests · mood +3'):d.cm?T(`氣氛 +${d.cm}`,`Atmosphere +${d.cm}`):T('基本款','Basic')):isLT(k)?T('4 位客人','4 guests'):isPT(k)?T('2 位客人','2 guests'):T('1 位客人','1 guest')):AURA[k]?auTxt(auraOf({k,l:1})):d.ksp?(kSize(k)>1?T('2 位廚師・','2 chefs · '):'')+T(`製作速度 +${Math.round(d.ksp*100)}%`,`Making speed +${Math.round(d.ksp*100)}%`):b==='kcounter'?T('每位廚師一張','One per chef'):b==='dfridge'?T('存放飲品','Keeps drinks'):b==='dcounter'?T('飲品員使用','For drinks staff'):'';
-    (SC[g]=SC[g]||[]).push(`<div class="scard ${ok?'':'lock'}">${icon('item',k)}<div class="nm">${NM(d)}</div><div class="stag">${ok?tag:why}</div>${ok?(full?`<span class="done">${T('已達上限','At limit')}</span>`:btn('place','¥'+fmt(d.cost),d.cost,`data-k="${k}"`)):''}</div>`);continue}
+    const vs=d.clr&&ok?Object.keys(ITEM).filter(q=>q===k||ITEM[q].of===k):null,pk=vs&&clrPick[k]||k;(SC[g]=SC[g]||[]).push(`<div class="scard ${ok?'':'lock'} ${vs?'hasc':''}">${icon('item',pk)}<div class="nm">${d.gn?T(...d.gn):NM(d)}</div>${vs?clrRow(vs,pk):''}<div class="stag">${ok?tag:why}</div>${ok?(full?`<span class="done">${T('已達上限','At limit')}</span>`:btn('place','¥'+fmt(d.cost),d.cost,`data-k="${pk}"`)):''}</div>`);continue}
    const vs=d.clr?Object.keys(ITEM).filter(q=>q===k||ITEM[q].of===k):null,pk=vs&&clrPick[k]||k;
-   h+=`<div class="row ${ok?'':'lock'}">${icon('item',pk)}<div><div class="nm">${d.gn?T(...d.gn):NM(d)}</div>${vs&&ok?`<div class="clrs">${vs.map(q=>`<button class="clrb ${q===pk?'on':''}" data-act="clr" data-k="${q}" aria-label="${NM(ITEM[q])}" aria-pressed="${q===pk}"><i style="background:${ITEM[q].clr}"></i></button>`).join('')}</div>`:''}<div class="ds">${DS(d)}</div><div class="ds"><b>${[eff(d),auraTxt({k,l:1})].filter(Boolean).join('<br>')}</b></div>${ok?'':why}</div>${ok?(full?`<span class="done">${T('已達上限','At limit')}</span>`:btn('place','¥'+fmt(d.cost),d.cost,`data-k="${pk}"`)):''}</div>`}
+   h+=`<div class="row ${ok?'':'lock'}">${icon('item',pk)}<div><div class="nm">${d.gn?T(...d.gn):NM(d)}</div>${vs&&ok?clrRow(vs,pk):''}<div class="ds">${DS(d)}</div><div class="ds"><b>${[eff(d),auraTxt({k,l:1})].filter(Boolean).join('<br>')}</b></div>${ok?'':why}</div>${ok?(full?`<span class="done">${T('已達上限','At limit')}</span>`:btn('place','¥'+fmt(d.cost),d.cost,`data-k="${pk}"`)):''}</div>`}
   if(bcat==='seat'||bcat==='kit')h+=(bcat==='seat'?[T('餐枱','Tables'),T('椅子','Chairs')]:[T('廚師枱','Chef counters'),T('備料及煮食','Prep and cooking'),T('雪櫃及冷凍','Cold storage'),T('飲品','Drinks')]).map((t,i)=>SC[i]?`<h3 class="sgrp">${t}</h3><div class="sgrid ${bcat}">${SC[i].join('')}</div>`:'').join('');
  }
  if(tab==='deco'){
@@ -5903,11 +5909,17 @@ function hud(){
 const nextRot=(k,r)=>(r+1)%(ROTATES[k]||1);
 // turn an item; guests already sitting on it turn with it
 // a seat on the floor only turns to a side where its table still fits
-function seatTurn(it){const N=ROTATES[it.k]||1;for(let k=1;k<N;k++){const r=(rot(it)+k)%N;if(canPlace(it.x,it.y,it,it.k,r))return r}return rot(it)}
+// a piece on two squares may pivot on either of them, so it can also turn beside a wall
+const longAt=(x,y,mv,k,r)=>[[x,y],r%2?[x-1,y]:[x,y-1]].find(([a,b])=>canPlace(a,b,mv,k,r));
+function wideTurn(it){for(let k=1;k<4;k++){const r=(rot(it)+k)%(ROTATES[it.k]||1);if(r===rot(it))continue;for(const [x,y] of cellsOf(it)){const q=longAt(x,y,it,it.k,r);if(q){it.x=q[0];it.y=q[1];return r}}}
+ toast('',T('這裏沒有位置轉向','No room to turn here'),T('旁邊要有一格空位。','It needs one free square beside it.'),'',MENTORW());return rot(it)}
+function seatTurn(it){if(isWide(it.k))return wideTurn(it);const N=ROTATES[it.k]||1;for(let k=1;k<N;k++){const r=(rot(it)+k)%N;if(canPlace(it.x,it.y,it,it.k,r))return r}return rot(it)}
 // for a seat: does any side fit here? Keeps the current one when it does
 // when a seat set is placed or moved, the square pointed at is its table: the stools follow, turning if they must
+// two-square pieces that are put down with one tap (chef counters have their own preview)
+const isLong=k=>isWide(k)&&!isKC(k);
 const onTable=k=>seatKind(k)===1||seatKind(k)===2;
-function seatAt(t,mv,k,r0){const at=r=>onTable(k)?{x:t.x-DV4[r][0],y:t.y-DV4[r][1],r}:{x:t.x,y:t.y,r},N=seatKind(k)?ROTATES[k]||1:1;
+function seatAt(t,mv,k,r0){if(isLong(k)){const q=longAt(t.x,t.y,mv,k,r0);return q?{x:q[0],y:q[1],r:r0,ok:true}:{x:t.x,y:t.y,r:r0,ok:false}}const at=r=>onTable(k)?{x:t.x-DV4[r][0],y:t.y-DV4[r][1],r}:{x:t.x,y:t.y,r},N=seatKind(k)?ROTATES[k]||1:1;
  for(let i=0;i<N;i++){const a=at((r0+i)%(ROTATES[k]||4));if(canPlace(a.x,a.y,mv,k,a.r))return{...a,ok:true}}
  return{...at(r0),ok:false}}
 function seatSide(x,y,mv,k,r0){const N=ROTATES[k]||1;for(let i=0;i<N;i++){const r=(r0+i)%N;if(canPlace(x,y,mv,k,r))return r}return r0}
@@ -5931,6 +5943,8 @@ function renameDish(k,first){const d=DISH.find(x=>x.k===k),sg=dishSugs(d);
 const OLDM={n:['老師傅','Old Master'],l:{kind:'chef',body:'#f7f7f7',hair:'#d8d8d8',oldm:1}},maryStaff=()=>S&&S.staff&&S.staff.find(s=>s.mary);
 // every lesson is taught by the old master, who calls the player by name, never "boss". News and tips about running the shop come from Mary (see who())
 const byName=tx=>{const o=S.staff.find(s=>s.owner),n=o&&o.cn||T('年輕人','Young one');return tx.replace(/老闆|Boss\b/g,()=>n)},mSay=byName;
+// who gives shop tips: Mary once she is here, the old master before that
+const MENTORW=()=>maryStaff()?who('accountant'):{n:T(...OLDM.n),l:OLDM.l};
 const MENTOR={n:OLDM.n,l:OLDM.l};const shOpen=t=>$('#sheet').classList.contains('on')&&tab===t;
 const seatN=()=>seats().length;
 const TT=(k,t)=>`#tabs [data-t="${k}"]`;
@@ -6752,9 +6766,9 @@ function sampleSpot(){const k=placing||(moving&&moving.k);if(!k||isKC(k)||ITEM[k
 function turnPlan(){const kc=isKC(placing||moving.k);
  if(placing&&!kc&&turnLast&&lastPut&&S.items.includes(lastPut)&&ROTATES[lastPut.k]){rotateSel(lastPut);placeRot=rot(lastPut);hover=null;wallHover=null;placeMsg='';auraPop(lastPut);syncStaff();reroute();save();render();return}if(placing||kc)placeRot=kc?(placeRot+1)%4:nextRot(placing,placeRot);else if(isCh(moving.k)){moving.r=(chairFace(moving)+1)%4;moving.tn=1}else moving.r=nextRot(moving.k,rot(moving));if(kc)ghostCheck();else{sampleSpot();render()}}
 const chairNote=it=>{if(it&&isBn(it.k)){if(!benchCells(it).some(q=>q.t))toast('',T('卡座前面沒有餐枱','No table in front of the bench'),T('把餐枱放在卡座前面，客人才能入座。','Put a table in front of the bench so guests can sit.'));return}if(it&&isCh(it.k)&&chairDir(it)>=0&&!seatDefs(it).length)toast('',T('這張木枱已經有椅子','This table already has a chair'),T('一張木枱只招待一位客人，多出來的木椅沒有人坐。','One table serves one guest, so extra chairs beside it stay empty.'));if(it&&isCh(it.k)&&chairDir(it)<0)toast('',it.tn?T('椅子沒有面向木枱','Chair is not facing a table'):T('木椅沒有靠着木枱','Chair is not beside a table'),T('木椅要貼着木枱的上下左右才有客人坐。','A chair only seats a guest when it touches a table on one of its four sides.'))};
-function putMoved(p){const q=onTable(moving.k)||seatKind(moving.k)?seatAt(p,moving,moving.k,rot(moving)):p;if(seatKind(moving.k))moving.r=q.r;if(!canPlace(q.x,q.y,moving)){const w=inRoom(q.x,q.y)?q:p;whyNot(w.x,w.y,moving);return}
+function putMoved(p){const q=onTable(moving.k)||seatKind(moving.k)||isLong(moving.k)?seatAt(p,moving,moving.k,rot(moving)):p;if(seatKind(moving.k))moving.r=q.r;if(!canPlace(q.x,q.y,moving)){const w=inRoom(q.x,q.y)?q:p;whyNot(w.x,w.y,moving);return}
  moving.x=q.x;moving.y=q.y;if(isKC(moving.k))moving.r=placeRot;if(isCh(moving.k)&&moving.tn&&chairDir(moving)<0)delete moving.tn;chairNote(moving);sel=moving;moving=null;ghost=null;placeMsg='';syncStaff();reroute();auraPop(sel);save();render()}
-function putNew(p){const d=ITEM[placing];const q=seatKind(placing)?seatAt(p,null,placing,placeRot):p;if(seatKind(placing))placeRot=q.r;if(!canPlace(q.x,q.y,null,placing)){const w=inRoom(q.x,q.y)?q:p;whyNot(w.x,w.y);return}
+function putNew(p){const d=ITEM[placing];const q=seatKind(placing)||isLong(placing)?seatAt(p,null,placing,placeRot):p;if(seatKind(placing))placeRot=q.r;if(!canPlace(q.x,q.y,null,placing)){const w=inRoom(q.x,q.y)?q:p;whyNot(w.x,w.y);return}
  if(takeOut){const e=stoPile(takeOut.k,takeOut.l)[0];if(!e){placing=null;render();return}
   S.store.splice(S.store.indexOf(e),1);S.items.push({...e,id:S.nid++,x:q.x,y:q.y,r:placeRot})}
  else{if(S.money<d.cost)return;S.money-=d.cost;S.items.push({id:S.nid++,k:placing,x:q.x,y:q.y,l:1,r:placeRot})}placeN++;placeMsg='';hover=null;wallHover=null;ghost=null;lastPut=S.items[S.items.length-1];chairNote(lastPut);turnLast=1;syncStaff();reroute();auraPop(lastPut);
