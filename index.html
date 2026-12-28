@@ -875,7 +875,7 @@ const EN_TXT={
  floor:{concrete:'Worn Wood Floor',wood:'Wood Floor',tatami:'Tatami',stone:'Flagstone',ebony:'Ebony',check:'Checkered Tile',terra:'Terracotta Tile',bamboo:'Bamboo Floor',parquet:'Woven Parquet',terrazzo:'Terrazzo',porcelain:'Blue Porcelain Tile',slate:'Black Slate',marble:'Gold-lined Marble'},
  wall:{shabby:'Shabby Plaster',wood:'Wood Wall',shoji:'Shoji Lattice',indigo:'Indigo Waves',gold:'Gold Leaf',plaster:'White Plaster and Posts',brick:'Red Brick',bamboo:'Bamboo Wall',matcha:'Matcha Clay Wall',namako:'Namako Tile Wall',asanoha:'Hemp-leaf Lattice',sakura:'Cherry Blossom Mural',urushi:'Black Lacquer, Gold Clouds',pine:'Old Pine on Gold'},
  res:{d_kappa:['Cucumber Roll Recipe'],kit1:['Kitchen Expansion I','Chef counter limit +1'],kit2:['Kitchen Expansion II','Chef counter limit +1'],kit3:['Kitchen Expansion III','Chef counter limit +1'],rice:['Secret Sushi Rice','All sushi quality +5'],knife:['Master Knives','Sushi speed +20%'],ice:['Flash Freezing','Sushi speed +25%'],master:['Way of the Master','All sushi quality +12']},
- ach:{sv1:['Local Favourite','Serve 200 guests'],sv2:['Endless Queue','Serve 1,000 guests'],sv3:['Known to All','Serve 5,000 guests'],sv4:['Legendary Shop','Serve 20,000 guests'],gv1:['First Praise','Get 10 good reviews from guests'],gv2:['Rave Reviews','Get 50 good reviews from guests'],gv3:['Word of Mouth','Get 200 good reviews from guests'],gv4:['Five-star House','Get 1,000 good reviews from guests'],mn1:['First Pot of Gold','Earn ¥50K in total'],mn2:['Booming Business','Earn ¥500K in total'],mn3:['Money Rolling In','Earn ¥5M in total'],mn4:['Sushi Empire','Earn ¥200M in total'],fm1:['Getting Known','Reach 500 fame'],fm2:['Talk of the Town','Reach 2,500 fame'],fm3:['Star of Food','Reach 9,000 fame'],fm4:['Adored by All','Reach 20,000 fame'],ex2:['Goodbye Stall','Complete 2 extensions'],ex5:['Growing Fast','Complete 5 extensions'],ex8:['Another Level','Complete 8 extensions'],ex10:['Known Far and Wide','Complete all 10 extensions'],l10:['Practice Makes Perfect','Any sushi to Lv10'],l25:['Pure Mastery','Any sushi to Lv20 (max)'],l50:['God of Sushi','Every sushi to Lv20 (max)'],rg1:['First Regular','Have 1 regular'],rg10:['First Regulars','Have 4 regulars'],rg30:['Well Liked','Have 8 regulars'],rg60:['Friends Everywhere','Know every regular'],y2:['One Year In','Run the shop for 1 year'],y5:['Five-Year Shop','Run the shop for 5 years'],st6:['Big Family','Have 6 staff at once'],deco:['Interior Designer','Use a floor and wall other than wood'],all:['Full Menu','Unlock every sushi'],fr1:['First Branch','Open your first branch']},
+ ach:{sv1:['Local Favourite','Serve 200 guests'],sv2:['Endless Queue','Serve 1,000 guests'],sv3:['Known to All','Serve 5,000 guests'],sv4:['Legendary Shop','Serve 20,000 guests'],gv1:['First Praise','Get 10 good reviews from guests'],gv2:['Rave Reviews','Get 50 good reviews from guests'],gv3:['Word of Mouth','Get 200 good reviews from guests'],gv4:['Five-star House','Get 1,000 good reviews from guests'],mn1:['First Pot of Gold','Earn ¥50K in total'],mn2:['Booming Business','Earn ¥500K in total'],mn3:['Money Rolling In','Earn ¥5M in total'],mn4:['Sushi Empire','Earn ¥200M in total'],fm1:['Getting Known','Reach 500 fame'],fm2:['Talk of the Town','Reach 2,500 fame'],fm3:['Star of Food','Reach 9,000 fame'],fm4:['Adored by All','Reach 20,000 fame'],ex2:['Goodbye Stall','Complete 2 extensions'],ex5:['Growing Fast','Complete 5 extensions'],ex8:['Another Level','Complete 8 extensions'],ex10:['Known Far and Wide','Complete all 10 extensions'],l10:['Practice Makes Perfect','Any sushi to Lv10'],l25:['Pure Mastery','Any sushi to Lv20 (max)'],l50:['God of Sushi','Every sushi to Lv20 (max)'],rg1:['First Regular','Have 1 regular'],rg10:['First Regulars','Have 5 regulars'],rg30:['Well Liked','Have 12 regulars'],rg60:['Friends Everywhere','Know every regular'],y2:['One Year In','Run the shop for 1 year'],y5:['Five-Year Shop','Run the shop for 5 years'],st6:['Big Family','Have 6 staff at once'],deco:['Interior Designer','Use a floor and wall other than wood'],all:['Full Menu','Unlock every sushi'],fr1:['First Branch','Open your first branch']},
  rival:['Sushi Taisho','Kaisen Maru','Uogashi','Kaiten Ichiban'],
  names:['Ben Harding','Amy Foster','Jack Winslow','Katie Walsh','David Porter','Grace Ellis','Ryan Bramwell','Lily Marsh','Tom Barlow','Megan Reed','Ethan Brooks','Alice Dawson','Sam Griffin','Chloe Webb','Peter Lawson','Hannah Doyle','Luke Palmer','Sarah Quinn'],
  ev:{festival:['夏日祭典！客人 x2（2 日）','Summer festival! Guests x2 (2 days)'],rain:['大雨，客人減少（1 日）','Heavy rain, fewer guests (1 day)'],tv:['電視台前來採訪！人氣 +5%，客人增加（2 日）','A TV crew visits! Fame +5%, more guests (2 days)'],critic:['聽說今天會有食評家光臨……','Word is a food critic is coming today…'],market:['魚市場特價！壽司升級 7 折（1 日）','Fish market sale! Sushi upgrades 30% off (1 day)']},
@@ -984,8 +984,8 @@ const ACH=[
  ['l25','爐火純青','任何壽司升至 Lv20（滿級）',()=>Object.values(S.dl).some(v=>v>=20),[200,20000]],
  ['l50','壽司之神','所有壽司升至 Lv20（滿級）',()=>DISH.every(d=>(S.dl[d.k]||0)>=20),[1000,200000,'ushell']],
  ['rg1','第一位熟客','有 1 位熟客',()=>regN()>=1,[20,1000]],
- ['rg10','第一批熟客','有 4 位熟客',()=>regN()>=4,[80,8000]],
- ['rg30','人緣極佳','有 8 位熟客',()=>regN()>=8,[200,25000]],
+ ['rg10','第一批熟客','有 5 位熟客',()=>regN()>=5,[80,8000]],
+ ['rg30','人緣極佳','有 12 位熟客',()=>regN()>=12,[200,25000]],
  ['rg60','半城皆友','認識所有熟客',()=>regN()>=regAllN(),[500,80000]],
  ['y2','開業一週年','經營滿 1 年',()=>S.year>=2,[40,3000]],
  ['y5','五年老店','經營滿 5 年',()=>S.year>=6,[300,40000]],
@@ -2027,7 +2027,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/28 10:57';
+const GAMEV='v238',BUILD='12/28 11:12';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2652,8 +2652,17 @@ for(const [id,ch,zh,en,age,lk,why,dream] of [
  [8,9,'健身教練','Personal trainer at the local gym',30,['m'],['魚肉蛋白質豐富，最適合訓練之後食用','fresh fish is just the protein they need after training'],['開設屬於自己的健身室','open a gym of their own']],
  [14,10,'富家子弟、遊手好閒','Living at leisure on family money',27,['m'],['像個大孩子一樣，閒着沒事就來這裏坐坐，對每個人都很友善','a big kid at heart with nothing to do, they drop by and are friendly to everyone'],['沒有甚麼大志，只想每天過得舒舒服服','no great ambition, just a comfortable day every day']],
  [10,26,'咖啡店店員','Café barista',24,['f'],['招呼了客人一整天，最想來這裏讓人招呼','after serving guests all day, this is where they most like to be served'],['開一間屬於自己的咖啡店','open a café of their own']],
+ [2,27,'長跑選手','Long-distance runner',22,['f','yg'],['練跑的路線剛好經過這裏，跑完吃最滿足','the training route passes right by, and sushi tastes best after a run'],['完成一場國際馬拉松','finish an international marathon']],
+ [4,17,'遊戲程式員','Game developer',25,['m'],['寫程式寫到腦袋打結，吃一碟壽司就想通了','when the code gets tangled, one plate of sushi untangles it'],['做出一款全世界都在玩的遊戲','make a game the whole world plays']],
+ [5,29,'幼稚園教師','Kindergarten teacher',26,['f'],['照顧了小朋友一整天，這裏是最安靜舒服的地方','after a whole day with small children, this is the calmest and cosiest place'],['帶全班小朋友來學做壽司','bring the whole class to learn to make sushi']],
+ [28,28,'髮型師','Hairdresser',30,['f'],['站着替客人剪了一整天頭髮，坐在這裏最放鬆','after cutting hair on their feet all day, sitting here is the best way to relax'],['開一間自己的髮廊','open a salon of their own']],
+ [29,31,'建築師','Architect',29,['m'],['這間店的空間很舒服，每次來都坐得很自在','the space is so comfortable that they feel at ease every visit'],['設計一座人人都喜歡的圖書館','design a library that everyone loves']],
+ [49,32,'小說作家','Novelist',36,['m','bd'],['坐在角落聽客人聊天，故事就會自己走出來','sitting in the corner listening to the guests, stories write themselves'],['寫一本改編成電影的小說','write a novel that becomes a film']],
+ [51,33,'高爾夫球教練','Golf coach',38,['m','bd'],['在球場曬了一整天，最想吃一口清涼的壽司','after a day in the sun on the course, a cool piece of sushi is all they want'],['教出一位世界冠軍','coach a world champion']],
+ [52,34,'旅行社老闆','Travel agency owner',40,['m'],['走遍很多地方，還是覺得這裏的壽司最合心意','they have travelled far and wide and still like the sushi here best'],['踏足世界上每一個國家','set foot in every country in the world']],
+ [53,30,'退休雜誌編輯','Retired magazine editor',66,['f','old'],['看過無數餐廳，仍然認為用心的小店最難得','they have seen countless restaurants and still think a shop with heart is the rarest find'],['把一生的見聞寫成回憶錄','write a memoir of everything they have seen']],
  [0,11,'火車司機','Train driver',45,['m'],['末班列車到站後，只有這裏還亮着燈','this is the only light still on after the last train'],['駕駛列車帶家人作一次長途旅行','take their family on a long trip on a train they drive themselves']]]){
- const [n,ne]=CHN[ch];Object.assign(CASTS.home[id],{ch,n,ne,full:n,fe:ne,nick:0,kz:0,zh,en,age,lk,why,dream})}
+ const [n,ne]=CHN[ch];Object.assign(CASTS.home[id],{ch,u:'v',n,ne,full:n,fe:ne,nick:0,kz:0,zh,en,age,lk,why,dream})}
 {const [n,ne]=CHN[12];Object.assign(CASTS.home[17],{ch:12,u:'v',n,ne,full:n,fe:ne,nick:0,kz:0,zh:'報館記者',en:'Newspaper reporter',age:27,lk:['f'],why:['訪問那天嘗過以後，一直忘不了這裏的味道','they have not forgotten the taste since the day of the interview'],dream:['寫一本關於街頭美食的書','write a book about street food']})}
 {const [n,ne]=CHN[16];Object.assign(CASTS.home.find(r=>r.zh==='新晉偶像'),{ch:16,n,ne,full:n,fe:ne,nick:0,kz:0,age:20,lk:['f'],dream:['舉行第一場個人演唱會','hold their first solo concert']})}
 const artReg=ch=>CASTS.home.find(r=>r.ch===ch);
@@ -2662,9 +2671,9 @@ function blankIc(g,w,h){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,h
 const regList=()=>CASTS.home;// one book of regulars, the same people wherever the shop is
 // only people with their own pixel art count as regulars; the rest of the cast list just keeps the numbering
 const regArt=r=>r.ch>=0,regN=()=>REG.filter(r=>regArt(r)&&(S.reg[r.id]||{}).u).length,regAllN=()=>REG.filter(regArt).length;
-// one-off: drop the old regulars without art from a save (Irene took over number 10, so the person there before goes too)
+// one-off: drop the old regulars without art from a save (people with newer art took over old numbers, so whoever was there before goes too)
 function regMig(){for(const [l,o] of [[curLoc(),S],...Object.entries((S.chain&&S.chain.shops)||{})]){if(o.mra)continue;o.mra=1;const C=CASTS.home;
- for(const id in o.reg||{}){const e=o.reg[id];if(l!=='home'||e.o||!C[id]||!regArt(C[id])||C[id].ch===26)delete o.reg[id]}
+ for(const id in o.reg||{}){const e=o.reg[id];if(l!=='home'||e.o||!C[id]||!regArt(C[id])||C[id].ch>16)delete o.reg[id]}
  if(o.buyout&&!(C[o.buyout.reg]&&regArt(C[o.buyout.reg])))o.buyout=null}
  applyLoc()}
 let REG=CASTS.home;
@@ -2749,7 +2758,7 @@ function lockedReg(type){const l=REG.filter(r=>r.ch>=0&&r.u===type&&r.st<=S.shop
 // visits are counted quietly; no pop-up until the story
 function regArrive(c,r){c.reg=r.id;c.look=regLook(r);regSt(r).seen=1;S.regDay=(S.regDay||0)+1}
 function unlockReg(r,why,extra){const st=regSt(r);if(st.u)return;st.u=1;st.why=why;st.x=extra||'';st.seen=1;boost(5,5);
- regJoin(r,T(`${r.n}（${r.zh}）成為了你的熟客！熟客身上會發光，點餐多付 25%，亦會較常光顧。可到「熟客」頁查看資料卡。`,`${r.ne} (${r.en}) is now a regular! Regulars glow, pay 25% more and visit more often. See their profile card in "Guests".`),regWhy(r,st))}
+ regJoin(r,T(`${r.n}（${r.zh}）成為了你的熟客！熟客身上會發光，點餐多付 15%，亦會較常光顧。可到「熟客」頁查看資料卡。`,`${r.ne} (${r.en}) is now a regular! Regulars glow, pay 15% more and visit more often. See their profile card in "Guests".`),regWhy(r,st))}
 function regJoin(r,body,why){modal(`<div class="rgj">${spkBlock({n:regName(r),l:regLook(r)})}</div><div class="dlst rg won">${T('新熟客！','A new regular!')}</div><p>${body}</p><div class="why">${why}</div>`,[{t:T('太好了！','Great!'),cls:'shine'}]);setTimeout(()=>{burstAt(innerWidth/2,innerHeight*.3,28);setTimeout(()=>burstAt(innerWidth/2,innerHeight*.38,20),220)},80)}
 function regWhy(r,st){return T('原因：','Reason: ')+regReason(r,st)}
 // profile card for an unlocked regular
@@ -2920,7 +2929,61 @@ const PQ={};
  [`{n}放下背包：「在咖啡店站了一整天，終於輪到別人招呼我了。」`,`{n} puts down a backpack: "I stood in the café all day. At last it is my turn to be served."`,'D',[`「辛苦了，先喝口熱茶，今天這碟算我請。」`,`"Well done today. Have some hot tea first. This plate is on me."`],[`「坐下慢慢休息吧。」`,`"Sit down and take a rest."`],[`「開店的人每天都是這樣站的。」`,`"People who run a shop stand like this every day."`]],
  [`{n}拿出手機：「我今天的拉花終於成功了，你看，是一條魚！」`,`{n} takes out a phone: "My latte art finally worked today. Look, it is a fish!"`,'B',[`「真像！比我切的魚還要漂亮。」`,`"It really looks like one! Prettier than the fish I cut."`],[`「很有趣，下次試試畫蝦吧。」`,`"What fun. Try a prawn next time."`],[`「喝下去就沒有了，何必花時間。」`,`"It is gone once you drink it. Why spend the time?"`]],
  [`{n}攪着茶杯：「有客人說我沖的咖啡太苦，我想了一整晚。」`,`{n} stirs a cup of tea: "A guest said my coffee was too bitter. I thought about it all night."`,'C',[`「我也試過。記住那句話，明天再沖好一點。」`,`"That happened to me too. Remember it, and make a better cup tomorrow."`],[`「每個人的口味不同，別太介意。」`,`"Tastes differ. Do not take it too hard."`],[`「那應該是真的太苦了。」`,`"Then it probably was too bitter."`]],
- [`{n}認真地問：「我想開一間自己的咖啡店，開張那天，可以和你合作一款壽司配咖啡的套餐嗎？」`,`{n} asks earnestly: "I want to open my own café. On opening day, could we offer a sushi and coffee set together?"`,'A',[`「當然可以，我們一起試味，試到最好為止。」`,`"Of course. Let us taste together until it is just right."`],[`「好主意，先讓我試試你的咖啡。」`,`"Good idea. Let me try your coffee first."`],[`「壽司和咖啡不相配。」`,`"Sushi and coffee do not go together."`]]]
+ [`{n}認真地問：「我想開一間自己的咖啡店，開張那天，可以和你合作一款壽司配咖啡的套餐嗎？」`,`{n} asks earnestly: "I want to open my own café. On opening day, could we offer a sushi and coffee set together?"`,'A',[`「當然可以，我們一起試味，試到最好為止。」`,`"Of course. Let us taste together until it is just right."`],[`「好主意，先讓我試試你的咖啡。」`,`"Good idea. Let me try your coffee first."`],[`「壽司和咖啡不相配。」`,`"Sushi and coffee do not go together."`]]],
+// Long-distance runner
+27:[
+ [`{n}擦着汗：「今天跑了二十公里，雙腳都不聽話了。」`,`{n} wipes away sweat: "Twenty kilometres today. My legs no longer listen to me."`,'D',[`「快坐下，這碗味噌湯請你喝。」`,`"Sit down, quick. This miso soup is on me."`],[`「先休息一會，再慢慢點菜。」`,`"Rest a little, then order when you are ready."`],[`「明天不要跑那麼遠就好了。」`,`"Just do not run so far tomorrow."`]],
+ [`{n}問：「比賽前一晚，吃甚麼壽司最好？」`,`{n} asks: "What sushi is best the night before a race?"`,'B',[`「飯多一點、清淡一點，我替你配一份。」`,`"More rice and light flavours. I will put a set together for you."`],[`「吃你習慣的就最好。」`,`"Whatever you are used to is best."`],[`「隨便吃吧，都一樣。」`,`"Anything. It is all the same."`]],
+ [`{n}低着頭：「昨天的比賽，我最後一公里被人超越了。」`,`{n} looks down: "In yesterday's race I was overtaken in the last kilometre."`,'C',[`「你跑到最後一公里，已經比很多人走得更遠。」`,`"You made it to the last kilometre. That is further than most people go."`],[`「下次把力氣留到最後吧。」`,`"Save some strength for the end next time."`],[`「輸了就是輸了。」`,`"A loss is a loss."`]],
+ [`{n}拿出報名表：「我報了國際馬拉松！那天你可以在終點等我嗎？」`,`{n} takes out a form: "I have entered an international marathon! Will you wait for me at the finish line?"`,'A',[`「一定到，還會帶上你最愛的壽司。」`,`"I will be there, with your favourite sushi."`],[`「我會在店裏為你打氣。」`,`"I will cheer for you from the shop."`],[`「那天要開店，走不開。」`,`"The shop is open that day. I cannot leave."`]]],
+// Game developer
+17:[
+ [`{n}盯着壽司：「我的遊戲裏要有一間壽司店，可以參考你的嗎？」`,`{n} stares at the sushi: "My game needs a sushi shop. May I base it on yours?"`,'B',[`「當然可以，記得把我畫得帥一點。」`,`"Of course. Just make me look good."`],[`「可以，做好讓我試玩。」`,`"Sure. Let me try it when it is done."`],[`「有甚麼好參考的？」`,`"What is there to copy?"`]],
+ [`{n}苦着臉：「修好一個錯誤，又多了三個。」`,`{n} grimaces: "I fixed one bug and got three more."`,'C',[`「一個一個來，切魚也是一刀一刀的。」`,`"One at a time. Fish is cut one slice at a time too."`],[`「休息一下，回去再看。」`,`"Take a break and look again later."`],[`「你是不是愈修愈壞？」`,`"Are you just making it worse?"`]],
+ [`{n}看看手機：「糟糕，忙到現在，原來午飯都沒有吃。」`,`{n} checks the time: "Oh no, I was so busy that I never had lunch."`,'D',[`「這碟小菜先墊墊肚子，不用付錢。」`,`"Start with this side dish. No charge."`],[`「馬上替你做。」`,`"I will make yours right away."`],[`「下次記得看時間。」`,`"Watch the clock next time."`]],
+ [`{n}把手機遞過來：「遊戲做好了！你願意做第一個玩家嗎？」`,`{n} holds out a phone: "The game is finished! Will you be the first player?"`,'A',[`「榮幸之至！今晚收店後我們一起玩。」`,`"It would be an honour! Let us play together after closing."`],[`「好，讓我試試看。」`,`"All right, let me try."`],[`「我不玩遊戲。」`,`"I do not play games."`]]],
+// Kindergarten teacher
+29:[
+ [`{n}笑着說：「今天有小朋友畫了一條三隻眼睛的魚送給我！」`,`{n} laughs: "A child drew me a fish with three eyes today!"`,'B',[`「太有趣了，把它貼在店裏吧！」`,`"How lovely. Let us put it up in the shop!"`],[`「小朋友的想像力真好。」`,`"Children have wonderful imaginations."`],[`「魚只有兩隻眼睛。」`,`"Fish have two eyes."`]],
+ [`{n}小聲說：「唱了一整天兒歌，喉嚨都啞了。」`,`{n} whispers: "I sang nursery rhymes all day and lost my voice."`,'D',[`「先喝杯熱茶，這碟玉子燒也請你吃。」`,`"Have some hot tea, and this tamago is on me."`],[`「那就別說話，慢慢吃。」`,`"Then do not talk. Eat slowly."`],[`「唱少一點不就行了？」`,`"Why not just sing less?"`]],
+ [`{n}有點擔心：「班上有個小朋友怎樣也不肯吃魚。」`,`{n} looks worried: "There is a child in my class who will not eat fish at all."`,'C',[`「試試把壽司捏成小動物的樣子吧。」`,`"Try shaping the sushi like little animals."`],[`「慢慢來，不用勉強。」`,`"Take it slowly. There is no need to force it."`],[`「餓了自然會吃。」`,`"They will eat when they are hungry."`]],
+ [`{n}期待地問：「可以讓全班小朋友來這裏，跟你學做一次壽司嗎？」`,`{n} asks hopefully: "Could my whole class come here and learn to make sushi with you?"`,'A',[`「歡迎！我會準備小圍裙和小飯糰。」`,`"They are welcome! I will prepare little aprons and little rice balls."`],[`「可以，選一個不忙的早上吧。」`,`"Yes. Let us pick a quiet morning."`],[`「小朋友太吵了。」`,`"Children are too noisy."`]]],
+// Hairdresser
+28:[
+ [`{n}打量着你：「老闆，你的髮型可以再精神一點，要不要我給你意見？」`,`{n} looks you over: "Boss, your hair could look a little sharper. Would you like some advice?"`,'B',[`「好啊，交給專業的人最放心。」`,`"Yes, please. I trust a professional."`],[`「下次有空再說吧。」`,`"Maybe next time."`],[`「我戴帽子，不用理。」`,`"I wear a hat. It does not matter."`]],
+ [`{n}小聲說：「今天剪得太短，客人雖然沒有說話，但我看得出來。」`,`{n} says quietly: "I cut it too short today. The guest said nothing, but I could tell."`,'C',[`「你留意得到，就會愈做愈好。」`,`"You noticed, and that is how you get better."`],[`「頭髮很快會長回來的。」`,`"Hair grows back quickly."`],[`「客人應該很生氣。」`,`"The guest must be furious."`]],
+ [`{n}揉着手腕：「一天剪了十五個頭，連筷子也拿不穩了。」`,`{n} rubs a wrist: "Fifteen haircuts in one day. I can hardly hold my chopsticks."`,'D',[`「這碟手卷請你吃，用手拿就可以。」`,`"These hand rolls are on me. No chopsticks needed."`],[`「要不要一把叉子？」`,`"Would you like a fork?"`],[`「那就別接那麼多客人。」`,`"Then do not take so many guests."`]],
+ [`{n}說：「我找到了舖位，但很害怕。你開店那天，怕不怕？」`,`{n} says: "I found a place for my salon, but I am scared. Were you, the day you opened?"`,'A',[`「怕得要命，但踏出第一步就好了。我陪你去看舖位。」`,`"Terrified, but it gets better after the first step. I will come and see the place with you."`],[`「怕是正常的，計好數就去做。」`,`"Being scared is normal. Do the sums and go for it."`],[`「怕就不要開。」`,`"If you are scared, do not open."`]]],
+// Architect
+31:[
+ [`{n}抬頭看着天花：「這裏的光線安排得真好，是你想出來的？」`,`{n} looks up at the ceiling: "The light here is so well planned. Was it your idea?"`,'B',[`「是啊，我想讓每碟壽司都看得清楚。」`,`"Yes. I want every plate of sushi to be seen clearly."`],[`「多謝，慢慢試出來的。」`,`"Thank you. It took some trying."`],[`「燈只要亮就行。」`,`"A lamp only has to be bright."`]],
+ [`{n}收起圖紙：「我的設計又落選了，已經是第四次。」`,`{n} puts away some plans: "My design was turned down again. That makes four times."`,'C',[`「好東西要等對的人看見，繼續畫吧。」`,`"Good work waits for the right eyes. Keep drawing."`],[`「問問評審欠了甚麼。」`,`"Ask the judges what was missing."`],[`「也許你不適合這一行。」`,`"Perhaps this is not for you."`]],
+ [`{n}看着飯粒：「你看，壽司也是建築，太緊會硬，太鬆會散。」`,`{n} studies the rice: "Sushi is architecture too. Too tight and it is hard, too loose and it falls apart."`,'D',[`「說得太好了，這一件請你吃！」`,`"Beautifully said. This piece is on me!"`],[`「對，力度最難掌握。」`,`"Yes. The pressure is the hardest part."`],[`「吃就吃，不要研究。」`,`"Just eat it. Do not study it."`]],
+ [`{n}激動地說：「圖書館的設計入選了！開幕那天，可以請你準備壽司嗎？」`,`{n} is thrilled: "My library design was chosen! Could you make the sushi for the opening?"`,'A',[`「恭喜！我會把壽司砌成圖書館的樣子。」`,`"Congratulations! I will arrange the sushi in the shape of the library."`],[`「恭喜，把人數告訴我吧。」`,`"Congratulations. Tell me how many guests."`],[`「那天我沒空。」`,`"I am not free that day."`]]],
+// Novelist
+32:[
+ [`{n}在本子上寫字：「你有沒有遇過很奇怪的客人？我的小說需要一個。」`,`{n} scribbles in a notebook: "Have you ever had a really strange guest? My novel needs one."`,'B',[`「有！等我收工，慢慢說給你聽。」`,`"I have! Wait until I finish work and I will tell you."`],[`「不如寫你自己？」`,`"Why not write about yourself?"`],[`「客人的事，我不會說。」`,`"I do not talk about guests."`]],
+ [`{n}望着空白的紙：「我寫了三個月，只有第一句。」`,`{n} stares at a blank page: "Three months of writing, and all I have is the first line."`,'C',[`「第一句最難，寫好了就會有第二句。」`,`"The first line is the hardest. The second will come."`],[`「出去走走，也許有靈感。」`,`"Go for a walk. It may help."`],[`「不如找一份正職？」`,`"Why not get a real job?"`]],
+ [`{n}翻翻大衣的口袋：「糟糕，我把錢包留在家裏了……」`,`{n} searches a coat: "Oh no, I left my wallet at home…"`,'D',[`「先吃吧，今天由我請，把我寫進故事就好。」`,`"Eat first. It is on me, as long as you put me in a story."`],[`「下次再付也可以。」`,`"You can pay next time."`],[`「沒有錢就不要坐下。」`,`"No money, no seat."`]],
+ [`{n}把一疊稿紙放在你面前：「小說寫好了，結局發生在一間壽司店。你可以先看嗎？」`,`{n} puts a stack of pages in front of you: "The novel is finished, and it ends in a sushi shop. Would you read it first?"`,'A',[`「我今晚就看，明天告訴你感想。」`,`"I will read it tonight and tell you tomorrow what I think."`],[`「好，有空就看。」`,`"Sure, when I have time."`],[`「太長了，說重點吧。」`,`"Too long. Just give me the main point."`]]],
+// Golf coach
+33:[
+ [`{n}看着你捏壽司：「你的手腕很穩，一定是打高爾夫球的好材料。」`,`{n} watches you shape sushi: "Such steady wrists. You would make a fine golfer."`,'B',[`「真的？有空教我揮一桿吧！」`,`"Really? Teach me a swing some day!"`],[`「我的手只懂捏飯。」`,`"My hands only know rice."`],[`「高爾夫球很悶吧。」`,`"Golf must be boring."`]],
+ [`{n}搖搖頭：「我的學生一緊張，就把球打進水裏。」`,`{n} shakes their head: "Whenever my student gets nervous, the ball goes into the water."`,'C',[`「多給一點信心，下一球就會不同。」`,`"Give them some confidence and the next shot will be different."`],[`「多練習就會好。」`,`"More practice will fix it."`],[`「換一個學生吧。」`,`"Get another student."`]],
+ [`{n}用帽子撥着涼：「今天太熱了，連球桿都燙手。」`,`{n} uses a cap as a fan: "It is so hot today that even the clubs burn."`,'D',[`「來，這杯冰茶請你喝。」`,`"Here, this iced tea is on me."`],[`「坐到涼快一點的位置吧。」`,`"Take a cooler seat."`],[`「那就不要在外面工作。」`,`"Then do not work outdoors."`]],
+ [`{n}說：「我的學生打進世界賽了！可以替我們做一份出發前的壽司嗎？」`,`{n} says: "My student has qualified for the world championship! Could you make us sushi before we leave?"`,'A',[`「沒問題，我會做一份冠軍套餐！」`,`"No problem. I will make a champion's set!"`],[`「可以，祝你們旗開得勝。」`,`"Yes. I wish you every success."`],[`「贏了再來吧。」`,`"Come back when you have won."`]]],
+// Travel agency owner
+34:[
+ [`{n}脫下太陽眼鏡：「我剛從北方回來，那邊的海膽很甜！你有興趣聽嗎？」`,`{n} takes off the sunglasses: "I just got back from the north, and the sea urchin is so sweet! Would you like to hear about it?"`,'B',[`「當然，每一個細節都不要漏掉！」`,`"Of course. Do not leave out a single detail!"`],[`「好啊，邊吃邊說。」`,`"Sure. Tell me while you eat."`],[`「我在忙，下次吧。」`,`"I am busy. Next time."`]],
+ [`{n}苦笑：「有一團客人的行李，全部飛錯了地方。」`,`{n} smiles wryly: "One tour group's luggage all flew to the wrong place."`,'C',[`「客人會記得你怎樣解決，不是記得出錯。」`,`"People remember how you solved it, not that it went wrong."`],[`「希望行李快點找回來。」`,`"I hope the luggage turns up soon."`],[`「這生意真麻煩。」`,`"What a troublesome business."`]],
+ [`{n}拿着電話：「今晚有八個遠道而來的客人，想吃地道的壽司，可以幫忙嗎？」`,`{n} holds a phone: "Eight guests from far away want real sushi tonight. Can you help?"`,'D',[`「可以！我再送他們一人一碗湯。」`,`"Yes! And a bowl of soup for each of them, on me."`],[`「可以，請他們早點來。」`,`"Yes. Ask them to come early."`],[`「太臨時了，不行。」`,`"Too short notice. No."`]],
+ [`{n}攤開地圖：「我想把你的店放進旅行團的行程，當作最後一站，好嗎？」`,`{n} unfolds a map: "I would like to make your shop the last stop on our tours. What do you say?"`,'A',[`「好！我會讓每位旅客帶着笑容回家。」`,`"Yes! I will send every traveller home with a smile."`],[`「可以，每次人數不要太多。」`,`"Yes, as long as the groups are small."`],[`「我不想招呼遊客。」`,`"I do not want tourists."`]]],
+// Retired magazine editor
+30:[
+ [`{n}推一推眼鏡：「餐牌上的字，如果再短一點，會更有味道。」`,`{n} adjusts the glasses: "If the words on your menu were a little shorter, they would have more flavour."`,'B',[`「請你替我改一改，我洗耳恭聽。」`,`"Please edit it for me. I am all ears."`],[`「多謝提議，我會想想。」`,`"Thank you. I will think about it."`],[`「餐牌是我寫的，不用改。」`,`"I wrote the menu. It stays."`]],
+ [`{n}望着街上：「以前一起工作的老朋友，愈來愈少見面了。」`,`{n} looks at the street: "I see less and less of the old friends I used to work with."`,'C',[`「約大家來這裏吧，我留一張大枱給你們。」`,`"Invite them all here. I will keep a big table for you."`],[`「打個電話給朋友吧。」`,`"Why not give them a call?"`],[`「人老了就是這樣。」`,`"That is what getting old is like."`]],
+ [`{n}整理好絲巾：「今天是我退休十周年，想不到是一個人過。」`,`{n} straightens a silk scarf: "It is ten years today since I retired. I did not think I would spend it alone."`,'D',[`「你不是一個人！這碟壽司為你慶祝。」`,`"You are not alone! This plate is to celebrate you."`],[`「恭喜你，慢慢享受。」`,`"Congratulations. Enjoy your meal."`],[`「十年也沒甚麼特別。」`,`"Ten years is nothing special."`]],
+ [`{n}翻開稿紙：「回憶錄的最後一章，我想寫你這間店。你最想讓人記住甚麼？」`,`{n} opens a manuscript: "I want the last chapter of my memoir to be about your shop. What would you like people to remember?"`,'A',[`「每一位客人離開時，都比進來時開心。」`,`"That every guest leaves happier than they came in."`],[`「壽司的味道吧。」`,`"The taste of the sushi, I suppose."`],[`「寫地址和電話就好。」`,`"Just write the address and phone number."`]]]
 });
 function regStory(r){const st=regSt(r);storyOn=true;S.rgd=dayNo();st.next=(st.v||0)+Math.round(needV(r)*.55);st.a=st.a||0;const n=st.tries=(st.tries||0)+1,last=st.a>=66;
  if(r.u==='c'&&!st.x){const cand=S.staff.filter(s=>!s.owner);st.x=cand.length?sName(pick(cand)):T('主廚','the head chef')}
@@ -2982,7 +3045,7 @@ function codexHtml(){const l=curLoc(),REG=regList().filter(regArt),SH=S.shop||0,
  let h=`<div class="card"><div class="nm">${emo('👤')} ${T('熟客圖鑑','Regulars book')}：${n}/${REG.length}</div></div>`;
  const hint={v:()=>T('經常光顧，或會發生一段小故事','Visits often; a small story may happen'),m:()=>T('接受雜誌採訪後或會成為熟客','May become a regular after a magazine interview'),s:()=>T('接受明星包場後成為熟客','Becomes a regular after a celebrity buy-out'),c:()=>T('經常光顧，似乎對某位員工有好感……','Visits often; seems to like one of your staff…')};
  for(let s=0;s<5;s++){const L=REG.filter(r=>r.st===s);if(!L.length)continue;h+=`<h3>${s?STG(s):T('開業初期','From the start')}（${L.filter(r=>regSt(r).u).length}/${L.length}）</h3>`;
-  if(SH<s&&!L.some(r=>regSt(r).u)){h+=`<div class="ds">${T(`擴建 ${s*2} 次後，這 ${L.length} 位客人才會出現。`,`These ${L.length} guests appear at ${s*2} extensions.`)}</div>`;continue}
+  if(SH<s&&!L.some(r=>regSt(r).u)){h+=`<div class="ds">${T(`擴建 ${s*2} 次後，這 ${L.length} 位客人才有機會成為熟客。`,`These ${L.length} guests can become regulars after ${s*2} extensions.`)}</div>`;continue}
   h+='<div class="codex">';for(const r of L){const st=regSt(r),k=st.u?'u':st.seen?'s':'l';
    h+=`<div class="cx ${k}" ${st.u?`data-act="regP" data-k="${l}:${r.id}" role="button" tabindex="0"`:''}>${icon('reg',l+':'+r.id)}<div class="nm">${k==='l'?'？？？':regName(r)}</div><div class="ds">${k==='l'?T('尚未光臨','Not seen yet'):regJob(r)}</div>${k==='s'&&st.a?`<span class="cxb"><i style="width:${st.a}%;background:${rgCol(st.a)}"></i></span><div class="ds">${T('好感度','Affection')}</div>`:''}${st.u?`<div class="ds">${T('點擊查看資料卡','Tap for profile')}</div>`:''}</div>`}
   h+='</div>'}
@@ -3337,7 +3400,7 @@ function pay(c){
  const sat=clamp(50+score+adFx('s')-expect()-Math.max(0,c.waitDone-10)*1.5-Math.min(20,(S.trash||[]).length*3)-(c.dmiss||0),5,100);
  let amt=price(d,l)*(1+.1*(it.l-1))*(1+seatTip(it)+fameTip()+moodTip())*incMult()*(sat>=80?1.15:1)*(1+.05*((c.wl||1)-1))*(1+.04*((c.cl||1)-1));// good service and good cooking are both worth more
 
- if(c.reg!=null){const R=REG[c.reg];if(regSt(R).u)amt*=1.25;if(d.k===R.fav)amt*=1.25;if(c.star&&c.fin)amt+=Math.round((3000+S.shop*8000)*(.6+sat/100))}
+ if(c.reg!=null){const R=REG[c.reg];if(regSt(R).u)amt*=1.15;if(d.k===R.fav)amt*=1.25;if(c.star&&c.fin)amt+=Math.round((3000+S.shop*8000)*(.6+sat/100))}
  if(c.disc)amt*=c.disc;
  if([c.sv,c.ck].some(p=>skOn(p,'rich')))amt*=1.1;if(skOn(c.ck,'gold')&&Math.random()<.1)amt*=2;
  amt*=seasonMult(d.k)*locF().pay;
@@ -4034,7 +4097,7 @@ function step(dt){
  if(S.limWin&&(S.limWin.t-=dt)<=0&&!$('#modal').classList.contains('on')){const o=S.limWin;S.limWin=null;limWinPop(o)}
  for(const c of cust){if(c.star)c.inT=(c.inT||0)+dt;
   if(c.iv&&c.st!=='out'){if(c.st==='in'&&move(c,2.2,dt)){c.st=c.iv==='cam'?'ivCam':'ivSit';c.dir=c.iv==='cam'&&c.fd!=null?c.fd:c.seat.f}continue}
-  if(c.st==='in'){if(move(c,2.2,dt)){if(looTurn(c))continue;c.st='wait';const fv=c.reg!=null&&S.dl[REG[c.reg].fav]?DISH.find(d=>d.k===REG[c.reg].fav):null;c.dish=fv||(()=>{const L=DISH.filter(d=>S.dl[d.k]),P=L.filter(primeD),O=L.filter(d=>!primeD(d)),F=O.filter(d=>locLike(d.k));return P.length&&(!O.length||Math.random()<.4)?pick(P):F.length&&Math.random()<.35?pickLv(F):pickLv(O.length?O:L)})();orders.push({c,d:c.dish});if(!c.judge)wishMiss(c)}}
+  if(c.st==='in'){if(move(c,2.2,dt)){if(looTurn(c))continue;c.st='wait';const fv=c.reg!=null&&S.dl[REG[c.reg].fav]&&(c.star||Math.random()<.5)?DISH.find(d=>d.k===REG[c.reg].fav):null;c.dish=fv||(()=>{const L=DISH.filter(d=>S.dl[d.k]),P=L.filter(primeD),O=L.filter(d=>!primeD(d)),F=O.filter(d=>locLike(d.k));return P.length&&(!O.length||Math.random()<.4)?pick(P):F.length&&Math.random()<.35?pickLv(F):pickLv(O.length?O:L)})();orders.push({c,d:c.dish});if(!c.judge)wishMiss(c)}}
   else if(c.st==='wait'){c.wait+=dt;if(c.wait>(c.star||c.judge?150:45))leave(c,1)}
   else if(c.st==='eat'){c.eatT-=dt;if(c.eatT<=0)afterMeal(c)}
   else if(dining(c))drinkStep(c,dt);
@@ -4221,7 +4284,7 @@ const NEWC={7:{p:'char8_',w:{1:[51.5,87],7:[52.5,87],5:[52,88.5],3:[52,88.5]},e:
  32:{p:'char33_',w:{1:[50,81.5],7:[50,81.5],5:[50,81.5],3:[50,81.5]},e:{1:[53.5,82],7:[45.5,82],5:[42.5,80],3:[56.5,80]},h:{1:[50,80],7:[50,80],5:[50,80],3:[50,80]}},
  33:{p:'char34_',w:{1:[50,78.5],7:[50,78.5],5:[50,79.5],3:[50,79.5]},e:{1:[54,82],7:[45,82],5:[42,78],3:[57,78]},h:{1:[50,79],7:[50,79],5:[50,78],3:[50,78]}},
  34:{p:'char35_',w:{1:[50,81.5],7:[50,81.5],5:[50,81.5],3:[50,81.5]},e:{1:[54.5,82],7:[44.5,82],5:[44,80],3:[55,80]},h:{1:[50,80],7:[50,80],5:[50,79],3:[50,79]}}};
-// Sam, Ken, Ben, Kate, Jade, May, Eve, Ruby, Victoria, Hazel, Jennifer, Jack, Max, Victor and Henry: ordinary walk-in guests who never become regulars; Irene (26) is a regular
+// Sam, Ken, Ben, Kate, Jade, May, Eve, Ruby, Victoria, Hazel, Jennifer, Jack, Max, Victor and Henry: nine of them (Sam and the last eight) are regulars too, the other six are ordinary guests
 for(const c of [17,18,19,20,21,22,23,24,26,27,28,29,30,31,32,33,34])for(const k of [1,7,5,3]){const p=NEWC[c].p;for(let i=0;i<8;i++)spr(p+'walk_'+k+'_'+i,NEWC[c].w[k]);spr(p+'ws_'+k+'_8',NEWC[c].e[k]);for(let i=0;i<9;i++){spr(p+'eat_'+k+'_'+i,NEWC[c].e[k]);spr(p+'chew_'+k+'_'+i,NEWC[c].e[k]);spr(p+'wash_'+k+'_'+i,NEWC[c].h[k])}}
 // Lily the star: comes when she books the whole shop, and afterwards as a regular
 for(const k of [1,7,5,3]){for(let i=0;i<8;i++)spr('char17_walk_'+k+'_'+i,NEWC[16].w[k]);spr('char17_ws_'+k+'_8',NEWC[16].e[k]);for(let i=0;i<9;i++){spr('char17_eat_'+k+'_'+i,NEWC[16].e[k]);spr('char17_chew_'+k+'_'+i,NEWC[16].e[k]);spr('char17_wash_'+k+'_'+i,NEWC[16].h[k])}}
@@ -5459,7 +5522,7 @@ const ACH_GRP=[['man','服務客人','Guests',['sv1','sv2','sv3','sv4']],['star'
 const achProg=k=>{const L=S.life,rg=regN,top=()=>Math.max(0,...Object.values(S.dl));
  const P={sv1:[L.served,200],sv2:[L.served,1000],sv3:[L.served,5000],sv4:[L.served,2e4],gv1:[L.good||0,10],gv2:[L.good||0,50],gv3:[L.good||0,200],gv4:[L.good||0,1000],mn1:[L.earned,5e4],mn2:[L.earned,5e5],mn3:[L.earned,5e6],mn4:[L.earned,2e8],
   fm1:[S.fame,500],fm2:[S.fame,2500],fm3:[S.fame,9000],fm4:[S.fame,2e4],ex2:[extTot(),2],ex5:[extTot(),5],ex8:[extTot(),8],ex10:[extTot(),10],l10:[top(),10],l25:[top(),20],
-  l50:[DISH.filter(d=>(S.dl[d.k]||0)>=20).length,DISH.length],all:[DISH.filter(d=>S.dl[d.k]).length,DISH.length],rg1:[rg(),1],rg10:[rg(),4],rg30:[rg(),8],rg60:[rg(),regAllN()],
+  l50:[DISH.filter(d=>(S.dl[d.k]||0)>=20).length,DISH.length],all:[DISH.filter(d=>S.dl[d.k]).length,DISH.length],rg1:[rg(),1],rg10:[rg(),5],rg30:[rg(),12],rg60:[rg(),regAllN()],
   y2:[S.year-1,1],y5:[S.year-1,5],st6:[S.staff.length,6]}[k];return P?[Math.max(0,Math.floor(Math.min(P[0],P[1]))),P[1]]:null};
 const achNum=n=>EN()?(n>=1e6?+(n/1e6).toFixed(1)+'M':n>=1e4?+(n/1e3).toFixed(1)+'k':fmt(n)):(n>=1e8?+(n/1e8).toFixed(1)+'億':n>=1e4?+(n/1e4).toFixed(1)+'萬':fmt(n));
 function achMedal(ic,tier,on){const C=!on?['#b9ae9a','#d8cfbd','#8d8270']:[['#c9793a','#eaa765','#7c4318'],['#aab4bf','#e3e9ef','#5d6976'],['#e8ae2c','#ffd968','#8a5a00'],['#c4452f','#ef7a5f','#6e1f12']][tier];
