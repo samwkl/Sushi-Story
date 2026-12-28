@@ -219,7 +219,7 @@ h3{margin:16px 0 4px;font-size:17px}
 .mbox,.card{position:relative}.xcl{position:absolute;right:4px;top:4px;z-index:2}.mbox:has(>.xcl)>h2:first-of-type,.card:has(.xcl) .nm{padding-right:40px}
 .pcard{border:0;background:none;padding:0;cursor:pointer;display:block;line-height:0}.pcard canvas{display:block}
 .row:has(>.pcard),.row:has(>canvas[data-staff]){grid-template-columns:60px minmax(0,1fr) auto}.row .pcard canvas,.row>canvas[data-staff]{width:60px;height:60px}.row:has(>.rico){grid-template-columns:68px minmax(0,1fr) auto}.supic.rico{width:68px;height:68px;box-sizing:border-box}.supic.rico canvas{width:64px;height:64px;border:0!important}.row:has(>canvas[data-dish]){grid-template-columns:68px minmax(0,1fr) auto}.row>canvas[data-dish]{width:68px;height:68px;box-sizing:border-box}
-.sk{display:inline-block;font-size:12px;font-weight:900;color:#fff;border-radius:6px;padding:0 7px;margin-left:6px;vertical-align:2px;line-height:18px;letter-spacing:1px}.sk[style*="#d9a521"]{color:#3a2a00}.pg{display:inline-block;font-size:11px;font-weight:900;color:#fff;border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:2px;line-height:17px}
+.sk{cursor:help;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;display:inline-block;font-size:12px;font-weight:900;color:#fff;border-radius:6px;padding:0 7px;margin-left:6px;vertical-align:2px;line-height:18px;letter-spacing:1px}.sk[style*="#d9a521"]{color:#3a2a00}.pg{display:inline-block;font-size:11px;font-weight:900;color:#fff;border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:2px;line-height:17px}
 #tabs button[hidden]{display:none}
 .spk{width:56px;height:56px;flex:none;border-radius:50%;background:radial-gradient(circle at 50% 38%,#fff6e4,#e6cfa6);border:2px solid #c9a46e}
 .tn{font-weight:900;font-size:13px;color:#8a5a2b}.tn span{color:#2a1d14;font-weight:700;margin-left:4px}
@@ -249,7 +249,7 @@ body.tuton #app{--sh:min(78%,760px,calc(100% - var(--bot) - env(safe-area-inset-
 .htoc{display:flex;flex-wrap:wrap;gap:6px}.htoc button{border:0;border-radius:10px;padding:7px 10px;font:inherit;font-size:14px;font-weight:700;background:#f3e4c9;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:4px}
 .catw{display:flex;gap:8px;align-items:stretch;margin:10px 0 6px}.catw .cats{flex:1;margin:0;align-content:flex-start}.stob{position:relative;flex:none;min-width:70px;border:0;border-radius:14px;padding:6px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;font-size:14px;font-weight:900;line-height:1.2;background:#2c8c84;color:#fff;cursor:pointer}.stob.on{background:#1f6f69;box-shadow:0 0 0 3px #bdf0e6 inset}.stob svg{display:block}.stob b{position:absolute;right:-4px;top:-6px;min-width:22px;background:var(--salmon);color:#fff;border-radius:999px;padding:1px 6px;font-size:13px;text-align:center}
 .satb{display:grid;grid-template-columns:1fr;gap:3px;text-align:left;margin:8px 0;position:relative}.satb span{font-size:14px;font-weight:700}.satb i{display:block;position:relative;height:14px;border-radius:7px;background:#ead9bb;margin-right:62px}.satb i b{display:block;height:100%;border-radius:7px}.satb i u{position:absolute;left:80%;top:-3px;bottom:-3px;width:2px;background:var(--ink)}.satb em{position:absolute;right:0;bottom:-3px;width:54px;font-style:normal;font-weight:900;display:flex;gap:4px;align-items:center}
-.rcats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 8px}.rcatb{border:0;border-radius:14px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;font-size:15px;font-weight:900;line-height:1.2;background:#f3e4c9;color:var(--ink);cursor:pointer}.rcatb.on{background:var(--salmon);color:#fff}.rcatb svg{display:block}.rico svg{display:block;width:40px;height:40px}.supc{image-rendering:pixelated}.rcatb .adic{margin:-2px 0 0}.adic{display:block;width:64px;height:64px;margin:0;image-rendering:pixelated}
+.sktip{position:fixed;z-index:100000;max-width:min(270px,calc(100vw - 16px));box-sizing:border-box;padding:8px 12px;background:#fff;color:#111;border:2px solid #111;box-shadow:3px 3px 0 #111;font-size:15px;line-height:1.5;pointer-events:none}.rcats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 8px}.rcatb{border:0;border-radius:14px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;font-size:15px;font-weight:900;line-height:1.2;background:#f3e4c9;color:var(--ink);cursor:pointer}.rcatb.on{background:var(--salmon);color:#fff}.rcatb svg{display:block}.rico svg{display:block;width:40px;height:40px}.supc{image-rendering:pixelated}.rcatb .adic{margin:-2px 0 0}.adic{display:block;width:64px;height:64px;margin:0;image-rendering:pixelated}
 .pmr{text-align:center}.pmd{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 10px}.pmd canvas{width:72px;height:72px}.pms{display:flex;align-items:center;gap:10px;margin:8px 0;text-align:left;opacity:0;animation:pmIn .45s ease-out forwards}.pms .bub{margin:0;flex:1;min-width:0}.pmt{margin:14px 0 2px;padding:12px;border-radius:14px;background:#2f5a3c;color:#fff;display:grid;gap:2px;opacity:0;animation:pmIn .5s ease-out forwards}.pmt b{font-size:22px}.pmt.t0{background:#4a4f58}.pmt.t2{background:#b8443a}.pmt .inc{color:#fff;font-weight:700}@keyframes pmIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
 .hapl{list-style:none;margin:10px 0 0;padding:10px 12px;border-radius:12px;display:grid;gap:6px;font-weight:700;font-size:15px}.hapl.g{background:#dff3df}.hapl.b{background:#fbe0da}
 .stog{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:8px 0}.stoi{position:relative;border:0;border-radius:14px;padding:8px 4px;font:inherit;color:var(--ink);background:#f3e4c9;cursor:pointer;text-align:center}.stoi canvas{width:64px;height:64px;display:block;margin:0 auto}.stoi b{position:absolute;right:6px;top:6px;background:var(--salmon);color:#fff;border-radius:999px;padding:1px 8px;font-size:15px}.stoi span{display:block;font-size:13px;font-weight:900;line-height:1.25}.stoi small{font-size:12px;opacity:.8}.stoi:disabled{opacity:.5}
@@ -1304,8 +1304,8 @@ const SKL={
 const SKP=[0,0,.1,.2,.3,.3,.3];// chance a candidate of each grade (E to SS) has a skill
 const skFit=(s,k)=>{const r=SKL[k].r;return r==='any'||r.includes(s.r)};
 const skOn=(s,k)=>!!s&&s.sk===k&&!!SKL[k]&&skFit(s,k);
-const skTag=s=>{if(!s||!s.sk||!SKL[s.sk])return'';const k=s.sk,on=skFit(s,k);return`<span class="sk" style="background:${SKL[k].c};${on?'':'opacity:.5'}">${T(...SKL[k].n)}</span>`};
-const skLine=s=>{if(!s||!s.sk||!SKL[s.sk])return'';const k=s.sk;return`<div class="ds"><b>${T(...SKL[k].n)}</b>${T('：',': ')}${T(...SKL[k].d)}<br>${T('適用崗位：','Works as: ')}<b>${skJobs(k)}</b></div>`};
+const skTag=s=>{if(!s||!s.sk||!SKL[s.sk])return'';const k=s.sk,on=skFit(s,k);return`<span class="sk" data-sk="${k}" style="background:${SKL[k].c};${on?'':'opacity:.5'}">${T(...SKL[k].n)}</span>`};
+const skTipT=k=>`<b>${T(...SKL[k].n)}</b><br>${T(...SKL[k].d)}<br>${T('適用崗位：','Works as: ')}${skJobs(k)}`;
 // which jobs a skill works in, as written on a profile (the drinks job is left out until it exists)
 const skJobs=k=>{const r=SKL[k].r;if(r==='any')return T('所有崗位','any job');const L=r.filter(x=>x!=='bar'||dkOpen());return(L.length?L:r).map(roleN).join(T('、',', '))};
 const abPct=(s,k)=>Math.min(100,ab(s,k)/Math.max(1.5,Math.max(...ABK.map(q=>potOf(s,q)))/100));
@@ -1706,7 +1706,7 @@ function staffCard(s){if(!s)return;const P0=s.pi!=null?staffPool()[s.pi]:null,md
  <div class="cvts">${tiles}</div>
  ${s.owner?'':sec(T('現在心情','Mood'),`<div class="cvm"><i style="width:${Math.max(4,Math.min(100,s.md??60))}%;background:${md[2]}"></i></div>`+para(`<b style="color:${md[2]}">${L(md)}</b>${moodBoost(s)>1?T('，幹勁十足，工作表現更好',', fired up and working better'):''}${s.snk?T('，而且很想偷吃壽司',', and eyeing the sushi'):''}`))}
  ${bio?sec(T('背景故事','Story'),para(bio)):''}${dream?sec(T('夢想','Dream'),para(dream)):''}
- ${sec(T('專長','Special skill'),sk?para(`<b style="color:${sk.c}">${L(sk.n)}</b>　${L(sk.d)}`):para(T('暫時未有特別專長。','No special skill yet.')))}
+ ${sec(T('專長','Special skill'),sk?para(skTag(s)):para(T('暫時未有特別專長。','No special skill yet.')))}
  ${sec(T('能力','Abilities'),radarSVG(s))}
  ${road?sec(T('升做店長的條件','Road to manager'),`<ul>${step(absum(s)>=400,T(`能力總和 400（現在 ${Math.floor(absum(s))}）`,`Total ability 400 (now ${Math.floor(absum(s))})`))}${step(ab(s,'mgmt')>=60,T(`管理 60（現在 ${Math.floor(ab(s,'mgmt'))}）`,`Management 60 (now ${Math.floor(ab(s,'mgmt'))})`))}${step(workM(s)>=12,T(`在職 12 個月（現在 ${workM(s)}）`,`12 months here (now ${workM(s)})`))}</ul>`):''}
  ${think?sec(T('對老闆的看法','What they think of the Boss'),`<div class="cvq l">「${think[0].replace(/。$/,'')}」</div>`+para(`${T('態度：','Attitude: ')}<b>${think[1]}</b>`)):''}
@@ -2060,7 +2060,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/28 23:21';
+const GAMEV='v238',BUILD='12/28 23:24';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4219,18 +4219,24 @@ function step(dt){
   else if(a.st==='deliver'){if(move(a,spd,dt)){if(a.fd!=null)a.dir=a.fd;a.o.c.sv=a.s;serve(a.o.c,a.o,1+abw(a.s,'serve')/15);a.o=null;a.st='return';a.hk=hk;a.path=route(a.x,a.y,H.x,H.y)}}
   else if(a.st==='return'){if(a.hk!==hk){a.hk=hk;a.path=route(a.x,a.y,H.x,H.y)}if(move(a,spd,dt)){a.st='idle';a.dir=H.dir}}
  }
+ // whoever is on the way to the counter with a free hand also takes what is finished in the meantime
+ const room=w=>w.st==='pick'&&w.o&&(w.q||[]).length<trayN(w.s)-1;
+ for(const w of waiters)while(ready.length&&room(w)){const o=ready.shift();if(!o.c.gone)(w.q=w.q||[]).push(o)}
  for(const [wi,w] of waiters.entries()){waiterHome(w,wi);
   const spd=2.4*(1+abw(w.s,'speed')*.006)*(skOn(w.s,'swift')?1.5:1);
   if(w.st==='dk'){if(!dkRun(w,spd,dt)){w.st='back';w.path=route(w.x,w.y,w.hx,w.hy)}continue}
   if((w.st==='idle'||w.st==='back')&&dup.length&&(!ready.length||dkWant())&&dkTake(w))continue;
   if((w.st==='idle'||w.st==='back')&&ready.length){
    while(ready.length&&!w.o){const o=ready.shift();if(!o.c.gone)w.o=o}
+   w.wt=0;
    // a skilled waiter takes two or three finished plates in one trip
    if(w.o){w.q=[];while(ready.length&&w.q.length<trayN(w.s)-1){const o=ready.shift();if(!o.c.gone)w.q.push(o)}
     w.st='pick';w.path=route(w.x,w.y,w.o.px??w.o.x,w.o.py??2.15)}
   }
   if(w.st==='idle'&&!w.path.length&&(w.x!==w.hx||w.y!==w.hy))w.path=route(w.x,w.y,w.hx,w.hy);
   if(!move(w,spd,dt))continue;
+  // the two-at-once ability: waits a moment at the counter when the next dish is nearly done
+  if(w.st==='pick'&&skOn(w.s,'two')&&room(w)&&(w.wt=(w.wt||0)+dt)<4&&chefs.some(a=>a.st==='cook'&&a.o&&!a.o.c.gone&&a.t<4-w.wt))continue;
   if(w.st==='pick'){w.st='go';w.path=srvTo(w,w.o.c)}
   else if(w.st==='go'){if(w.fd!=null)w.dir=w.fd;w.o.c.sv=w.s;serve(w.o.c,w.o,1+abw(w.s,'serve')/15);grow(w.s,'serve',.06);grow(w.s,'speed',.02);w.o=null;
    // on to the nearest guest still waiting for one of the plates
@@ -5682,7 +5688,7 @@ function render(){
    <div class="ds">🧹 ${T('清潔度','Cleanliness')} <b>${cl}%</b></div>`;
   for(const s of S.staff){const main=ROLES[s.r][3],tw=trainWait(s),full=ABK.every(k=>ab(s,k)>=potOf(s,k)),ca=chefs.find(a=>a.s===s),au=ca&&ca.H&&ca.H.kc?chefAura(ca.H.kc,ca.H.st):null;
    h+=`<div class="row"><button class="pcard" data-act="sCard" data-id="${s.id}" aria-label="${T('員工卡','Staff card')}">${icon('staff',s.id)}</button><div><div class="nm">${sName(s)}${grTag(s)}${skTag(s)}${s.el?`<span class="pg" style="background:#b8862a">${T('名廚','Star')}</span>`:''}<button class="pen" data-act="rnS" data-id="${s.id}" aria-label="${T('改名','Rename')}">✏️</button></div><div class="ds">${s.mgr?`<b class="mgrn">${rankName(s)}</b>`:ROLES[s.r][2]+' '+(s.owner?roleN(s.r):rankName(s))}${s.owner?'':T('｜月薪 ¥',' · wage ¥')+fmt(salary(s))}</div>
-    ${skLine(s)}<div class="abs">${ABK.map(k=>`<div class="ab"><span>${abS(k)}</span><b>${Math.floor(ab(s,k))}${au&&au[k]?` <em style="color:#6fd36a;font-style:normal">+${au[k]}</em>`:''}${s.mx&&s.mx[k]?' <em class="mx">Max</em>':''}</b><i><u style="width:${abPct(s,k)}%"></u></i></div>`).join('')}</div>
+    <div class="abs">${ABK.map(k=>`<div class="ab"><span>${abS(k)}</span><b>${Math.floor(ab(s,k))}${au&&au[k]?` <em style="color:#6fd36a;font-style:normal">+${au[k]}</em>`:''}${s.mx&&s.mx[k]?' <em class="mx">Max</em>':''}</b><i><u style="width:${abPct(s,k)}%"></u></i></div>`).join('')}</div>
     ${promoOk(s)?`<div class="ds">${T('能力已達標，並已在職滿一年，可以升為店長。','Able enough and a full year in the job: ready to become manager.')}</div>`:promoAb(s)?`<div class="ds">${T(`能力已足夠成為店長，在職滿一年就有機會（現在：${workT(s)}）。`,`Able enough to be manager, once they have worked here a full year (now: ${workT(s)}).`)}</div>`:''}</div>
     <div style="display:flex;gap:6px;flex-direction:column;align-items:stretch">${btn('trainM',T('培訓','Train'),null,`data-id="${s.id}"`)}${s.owner?'':btn('role',T('轉職','Role'),null,`data-id="${s.id}"`,'alt')}${promoOk(s)?btn('promo',T('升店長 ¥','Promote ¥')+fmt(promoCost()),promoCost(),`data-id="${s.id}"`):''}${s.owner?'':btn('fire',T('辭退','Fire'),null,`data-id="${s.id}"`,'ghost')}</div></div>`}
   h+=`<h3>${T('招聘','Recruit')}</h3>`;
@@ -5690,7 +5696,7 @@ function render(){
    const lk=S.shop<CHMS[k];h+=`<div class="row ${lk?'lock':''}"><div class="supic rico">${ICO(k)}</div><div><div class="nm">${T(ch[1],ch[2])}</div><div class="ds">${T(`${ch[6]}｜${a}–${b} 人`,`${ch[7]} · ${a}–${b} people`)}</div>${lk?`<span class="unl">🔒 ${stgLock(CHMS[k])}</span>`:''}</div>${lk?'':S.pendRec?(S.pendRec.k===k?`<span class="done">${T('等候回覆','Waiting')}</span>`:''):btn('recruit',T('招聘 ¥','Post ¥')+fmt(c),c,`data-k="${k}"`)}</div>`}
   if(S.cands.length){h+=`<h3>${T('應徵者','Candidates')}</h3>`;
    for(const s of S.cands){const sal=salary(s);
-    h+=`<div class="row">${icon('staff','cand'+s.id)}<div><div class="nm">${sName(s)}${grTag(s)}${skTag(s)}${s.el?`<span class="pg" style="background:#b8862a">${T('名廚','Star')}</span>`:''}</div><div class="ds">${T('期望月薪 ¥','Wants ¥')}${fmt(sal)}${T('',' /month')}</div>${skLine(s)}<div class="abs">${ABK.map(k=>`<div class="ab"><span>${abS(k)}</span><b>${ab(s,k)}</b><i><u style="width:${abPct(s,k)}%"></u></i></div>`).join('')}</div></div>${btn('hireC',T('聘請 ¥','Hire ¥')+fmt(sal),sal,`data-id="${s.id}"`)}</div>`}}
+    h+=`<div class="row">${icon('staff','cand'+s.id)}<div><div class="nm">${sName(s)}${grTag(s)}${skTag(s)}${s.el?`<span class="pg" style="background:#b8862a">${T('名廚','Star')}</span>`:''}</div><div class="ds">${T('期望月薪 ¥','Wants ¥')}${fmt(sal)}${T('',' /month')}</div><div class="abs">${ABK.map(k=>`<div class="ab"><span>${abS(k)}</span><b>${ab(s,k)}</b><i><u style="width:${abPct(s,k)}%"></u></i></div>`).join('')}</div></div>${btn('hireC',T('聘請 ¥','Hire ¥')+fmt(sal),sal,`data-id="${s.id}"`)}</div>`}}
  }
  if(tab==='res'){
   h+=`<div class="ds">${T('每賣出一件壽司 +1 研究點。','Each sushi sold gives +1 research point.')}</div>`;
@@ -6649,6 +6655,12 @@ function clickAt(p,wh){
  if(placing){putNew(p);return}
  sel=(wh&&wallAt(wh.x,wh.y))||itemAt(p.x,p.y)||null;$('#sheet').classList.remove('on');render();
 }
+// what an ability does: shown while the pointer is on its tag, or while a finger holds it (and a moment after)
+{let tip=null,tm=0;const off=()=>{clearTimeout(tm);if(tip){tip.remove();tip=null}},on=b=>{off();const k=b.dataset.sk;if(!SKL[k])return;tip=document.createElement('div');tip.className='sktip';tip.setAttribute('role','tooltip');tip.innerHTML=skTipT(k);document.body.append(tip);const r=b.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';tip.style.top=(r.top-h-8>8?r.top-h-8:r.bottom+8)+'px'};
+ const at=e=>e.target.closest&&e.target.closest('.sk[data-sk]');
+ document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'){const b=at(e);if(b)on(b);else off()}});document.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&at(e))off()});
+ document.addEventListener('pointerdown',e=>{const b=at(e);if(b)on(b);else off()},true);for(const n of ['pointerup','pointercancel'])document.addEventListener(n,e=>{if(tip&&e.pointerType!=='mouse'){clearTimeout(tm);tm=setTimeout(off,n==='pointerup'?1500:0)}},true);
+ document.addEventListener('scroll',off,true);document.addEventListener('contextmenu',e=>{if(at(e))e.preventDefault()});document.addEventListener('click',e=>{if(at(e))e.stopPropagation()},true)}
 cv.addEventListener('contextmenu',e=>{e.preventDefault();if(!lift&&!holdT&&(placing||moving)){placing=null;moving=null;render()}});
 addEventListener('keydown',e=>{
  if(e.target.closest&&e.target.closest('input,textarea'))return;
