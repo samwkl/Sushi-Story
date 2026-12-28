@@ -423,8 +423,8 @@ tr.me td{font-weight:900;color:var(--salmon)}
 <script src="assets/pack/s2.js?v=66b8960e"></script>
 <script src="assets/pack/s3.js?v=dbecc4da"></script>
 <script src="assets/pack/s4.js?v=6eda7448"></script>
-<script src="assets/pack/s5.js?v=1627ee51"></script>
-<script src="assets/pack/s6.js?v=4e992aca"></script>
+<script src="assets/pack/s5.js?v=b04e4aa4"></script>
+<script src="assets/pack/s6.js?v=11364e95"></script>
 <script src="assets/pack/s7.js?v=8dce678b"></script>
 <script>document.getElementById('boot').remove()</script>
 <!-- /packs -->
@@ -507,14 +507,14 @@ const ITEM={
  screen:{n:'屏風',cost:4000,ap:7,ms:2,d:'可以轉向'},
  aquarium:{n:'水族箱',cost:8000,ap:10,ms:2,d:'可以轉向，吸引客人'},
  stonelamp:{n:'石燈籠',cost:12000,ap:12,ms:3,d:'和風石燈'},
- koi:{n:'錦鯉池',cost:25000,ap:18,ms:3,d:'錦鯉悠然暢游'},
+ koi:{n:'錦鯉池',cost:25000,ap:18,rg:2,ms:3,d:'錦鯉悠然暢游'},
  toilet:{n:'洗手間',cost:3000,ms:1,fac:'toilet',cap:20,d:'擴建 2 次後必須設置。每 20 人使用後會變髒，需要清潔員清潔'},
  sink:{n:'洗手盆',cost:1500,ms:1,fac:'sink',d:'部分客人如廁後需要洗手，不會變髒。正面要對着空地'},
  part:{n:'間隔牆',cost:400,ms:1,tab:'deco',d:'用來圍起洗手間，客人會更舒適'},
- wclock:{n:'掛鐘（胡桃木）',gn:['掛鐘','Wall Clock'],clr:'#76402a',cost:400,ap:2,ms:0,wall:1,tab:'deco',d:'木框圓形掛鐘',de:'A round clock with a wooden frame.'},
- owclock:{n:'掛鐘（原木色）',e:'Wall Clock (natural wood)',v:'wclock',of:'wclock',clr:'#d4a264',cost:400,ap:2,ms:0,wall:1,tab:'deco',d:'木框圓形掛鐘',de:'A round clock with a wooden frame.'},
- bwclock:{n:'掛鐘（黑色）',e:'Wall Clock (black)',v:'wclock',of:'wclock',clr:'#34343c',cost:400,ap:2,ms:0,wall:1,tab:'deco',d:'木框圓形掛鐘',de:'A round clock with a wooden frame.'},
- wwclock:{n:'掛鐘（白色）',e:'Wall Clock (white)',v:'wclock',of:'wclock',clr:'#f1efed',cost:400,ap:2,ms:0,wall:1,tab:'deco',d:'木框圓形掛鐘',de:'A round clock with a wooden frame.'},
+ wclock:{n:'掛鐘（胡桃木）',gn:['掛鐘','Wall Clock'],clr:'#76402a',cost:400,ap:2,ms:0,wall:1,tab:'deco',d:'圓形掛鐘，會顯示店內的時間',de:'A round wall clock that shows the time in the game.'},
+ owclock:{n:'掛鐘（原木色）',e:'Wall Clock (natural wood)',v:'wclock',of:'wclock',clr:'#d4a264',cost:400,ap:2,ms:0,wall:1,tab:'deco',d:'圓形掛鐘，會顯示店內的時間',de:'A round wall clock that shows the time in the game.'},
+ bwclock:{n:'掛鐘（黑色）',e:'Wall Clock (black)',v:'wclock',of:'wclock',clr:'#34343c',cost:400,ap:2,ms:0,wall:1,tab:'deco',d:'圓形掛鐘，會顯示店內的時間',de:'A round wall clock that shows the time in the game.'},
+ wwclock:{n:'掛鐘（白色）',e:'Wall Clock (white)',v:'wclock',of:'wclock',clr:'#f1efed',cost:400,ap:2,ms:0,wall:1,tab:'deco',d:'圓形掛鐘，會顯示店內的時間',de:'A round wall clock that shows the time in the game.'},
  wpaint:{n:'富士山掛畫',cost:1200,ap:4,ms:1,wall:1,tab:'deco',d:'掛在牆上'},
  wscroll:{n:'書法掛軸',cost:3500,ap:7,ms:2,wall:1,tab:'deco',d:'掛在牆上'},
  wfan:{n:'金扇',cost:9000,ap:11,ms:3,wall:1,tab:'deco',d:'掛在牆上'},
@@ -559,10 +559,10 @@ Object.assign(ITEM,{
  wgtoilet:{n:'至尊皇室座廁（白色）',e:'Supreme Royal Toilet (white)',v:'toilet',art:'wcroyw',of:'gtoilet',clr:'#f4efec',fac:'toilet',cost:40000,ms:4,mo:30,cap:60,ap:8,tp:.12,d:'金紋雲石配鍍金座圈，客人都想用',de:'Gold-veined marble with a gilded seat. Every guest wants a go.'},
  ygtoilet:{n:'至尊皇室座廁（灰色）',e:'Supreme Royal Toilet (grey)',v:'toilet',art:'wcroyy',of:'gtoilet',clr:'#969ba4',fac:'toilet',cost:40000,ms:4,mo:30,cap:60,ap:8,tp:.12,d:'金紋雲石配鍍金座圈，客人都想用',de:'Gold-veined marble with a gilded seat. Every guest wants a go.'},
  ggtoilet:{n:'至尊皇室座廁（翡翠綠）',e:'Supreme Royal Toilet (emerald)',v:'toilet',art:'wcroyg',of:'gtoilet',clr:'#1a4e47',fac:'toilet',cost:40000,ms:4,mo:30,cap:60,ap:8,tp:.12,d:'金紋雲石配鍍金座圈，客人都想用',de:'Gold-veined marble with a gilded seat. Every guest wants a go.'},
- ssink:{n:'普通洗手盆（白色）',e:'Regular Hand Sink (white)',v:'sink',art:'bsink',gn:['普通洗手盆','Regular Hand Sink'],clr:'#f4efec',fac:'sink',cost:3000,ms:1,mo:8,ap:2,d:'乾淨的陶瓷洗手盆',de:'A clean ceramic hand sink.'},
- bsink2:{n:'普通洗手盆（黑色）',e:'Regular Hand Sink (black)',v:'sink',art:'bsinkb',of:'ssink',clr:'#3a3b45',fac:'sink',cost:3000,ms:1,mo:8,ap:2,d:'乾淨的陶瓷洗手盆',de:'A clean ceramic hand sink.'},
- rsink2:{n:'普通洗手盆（紅色）',e:'Regular Hand Sink (red)',v:'sink',art:'bsinkr',of:'ssink',clr:'#c0282c',fac:'sink',cost:3000,ms:1,mo:8,ap:2,d:'乾淨的陶瓷洗手盆',de:'A clean ceramic hand sink.'},
- ysink2:{n:'普通洗手盆（灰色）',e:'Regular Hand Sink (grey)',v:'sink',art:'bsinky',of:'ssink',clr:'#969ba4',fac:'sink',cost:3000,ms:1,mo:8,ap:2,d:'乾淨的陶瓷洗手盆',de:'A clean ceramic hand sink.'},
+ ssink:{n:'普通洗手盆（白色）',e:'Regular Hand Sink (white)',v:'sink',art:'bsink',gn:['普通洗手盆','Regular Hand Sink'],clr:'#f4efec',fac:'sink',cost:4500,ms:1,mo:8,ap:2,d:'乾淨的陶瓷洗手盆',de:'A clean ceramic hand sink.'},
+ bsink2:{n:'普通洗手盆（黑色）',e:'Regular Hand Sink (black)',v:'sink',art:'bsinkb',of:'ssink',clr:'#3a3b45',fac:'sink',cost:4500,ms:1,mo:8,ap:2,d:'乾淨的陶瓷洗手盆',de:'A clean ceramic hand sink.'},
+ rsink2:{n:'普通洗手盆（紅色）',e:'Regular Hand Sink (red)',v:'sink',art:'bsinkr',of:'ssink',clr:'#c0282c',fac:'sink',cost:4500,ms:1,mo:8,ap:2,d:'乾淨的陶瓷洗手盆',de:'A clean ceramic hand sink.'},
+ ysink2:{n:'普通洗手盆（灰色）',e:'Regular Hand Sink (grey)',v:'sink',art:'bsinky',of:'ssink',clr:'#969ba4',fac:'sink',cost:4500,ms:1,mo:8,ap:2,d:'乾淨的陶瓷洗手盆',de:'A clean ceramic hand sink.'},
  csink:{n:'高級雲石洗手盆（胡桃木）',e:'Premium Marble Sink (walnut)',v:'sink',art:'sinklux',gn:['高級雲石洗手盆','Premium Marble Sink'],clr:'#5a3627',fac:'sink',cost:9000,ms:2,mo:18,ap:5,tp:.05,d:'木盆櫃配雲石枱面和金色水龍頭',de:'A walnut cabinet with a marble top and a gold tap.'},
  bcsink:{n:'高級雲石洗手盆（黑色）',e:'Premium Marble Sink (black)',v:'sink',art:'sinkluxb',of:'csink',clr:'#2c2c33',fac:'sink',cost:9000,ms:2,mo:18,ap:5,tp:.05,d:'漆面盆櫃配雲石枱面和金色水龍頭',de:'A black lacquered cabinet with a marble top and a gold tap.'},
  rcsink:{n:'高級雲石洗手盆（紅色）',e:'Premium Marble Sink (red)',v:'sink',art:'sinkluxr',of:'csink',clr:'#a82428',fac:'sink',cost:9000,ms:2,mo:18,ap:5,tp:.05,d:'漆面盆櫃配雲石枱面和金色水龍頭',de:'A red lacquered cabinet with a marble top and a gold tap.'},
@@ -591,7 +591,7 @@ Object.assign(ITEM,{
  tropical:{n:'熱帶魚缸',e:'Tropical Tank',v:'aquarium',cost:14000,ap:14,ms:3,mo:22,c1:'#3fa3d8',c2:'#f2c14e',d:'佔兩格，熱帶魚在珊瑚間暢泳，可以轉向',de:'Takes two squares. Tropical fish among the corals. Can be turned.'},
  gcat:{n:'金招財貓',e:'Golden Lucky Cat',v:'cat',cost:15000,ap:6,tip:.25,ms:3,mo:20,c1:'#e8c25a',d:'金光閃閃，附近客人多付更多',de:'Shiny gold: nearby guests pay even more.'},
  snowlamp:{n:'雪見燈籠',e:'Snow Lantern',v:'stonelamp',cost:20000,ap:15,ms:3,mo:26,c1:'#c8c4bc',d:'淺色石材的雪見燈籠',de:'A pale stone snow-viewing lantern.'},
- goldkoi:{n:'金鯉池',e:'Golden Koi Pond',v:'koi',cost:45000,ap:25,ms:4,mo:32,c1:'#f2c14e',c2:'#ffffff',d:'佔兩格，金色錦鯉在紅橋下暢游，帶來財運',de:'Takes two squares. Golden koi swim under a red bridge and bring good fortune.'},
+ goldkoi:{n:'金鯉池',e:'Golden Koi Pond',v:'koi',cost:45000,ap:25,rg:2,ms:4,mo:32,c1:'#f2c14e',c2:'#ffffff',d:'佔兩格，金色錦鯉在紅橋下暢游，帶來財運',de:'Takes two squares. Golden koi swim under a red bridge and bring good fortune.'},
  wnoren:{n:'暖簾',e:'Noren Curtain',v:'wnoren',wall:1,cost:1500,ap:3,ms:1,mo:5,c1:'#24406e',d:'掛在牆上的布簾',de:'A cloth curtain on the wall.'},
  wgclock:{n:'古董掛鐘',e:'Antique Clock',v:'wclock',wall:1,cost:2500,ap:4,ms:1,mo:8,c1:'#c9902a',d:'金色框的古董鐘',de:'An antique clock with a gold frame.'},
  wwave:{n:'浮世繪版畫',e:'Ukiyo-e Print',v:'wpaint',wall:1,cost:3000,ap:5,ms:1,mo:9,c1:'#f0e6cc',c2:'#24406e',c3:'#e07a3a',d:'藍色調的浮世繪',de:'A blue ukiyo-e print.'},
@@ -976,7 +976,7 @@ const SUPN={
 SUP.forEach(s=>{s.n0=s.n;s.e0=s.e});
 DISH.forEach(d=>{d.e=EN_TXT.dish[d.k];d.dish=1});
 Object.assign(EN_TXT.item,{toilet:['Toilet','Required from 2 extensions. Gets dirty after 20 uses and needs a cleaner'],sink:['Hand Sink','Some guests wash their hands after the toilet. Never gets dirty. Its front must face an open square'],part:['Partition Wall','Wall off the toilet so guests feel comfortable'],
- wclock:['Wall Clock (walnut)','A round clock with a wooden frame.'],wpaint:['Mt Fuji Painting','Hangs on a wall'],wscroll:['Calligraphy Scroll','Hangs on a wall'],wfan:['Golden Fan','Hangs on a wall']});
+ wclock:['Wall Clock (walnut)','A round wall clock that shows the time in the game.'],wpaint:['Mt Fuji Painting','Hangs on a wall'],wscroll:['Calligraphy Scroll','Hangs on a wall'],wfan:['Golden Fan','Hangs on a wall']});
 for(const k in ITEM)if(EN_TXT.item[k]){ITEM[k].e=EN_TXT.item[k][0];ITEM[k].de=EN_TXT.item[k][1]}
 for(const k in FLOORS)FLOORS[k].e=EN_TXT.floor[k];
 for(const k in WALLS)WALLS[k].e=EN_TXT.wall[k];
@@ -1116,7 +1116,7 @@ const isWide=k=>BK(k)==='dcounter'||k==='fridge4'||k==='tropical'||k==='goldkoi'
 // one-off: stations placed while they took one square. Turn or slide them to fit; with no room they go to storage
 function ebonyMig(){const all=[S,...Object.values((S.chain&&S.chain.shops)||{})].flatMap(o=>o.items||[]).concat(S.store||[]).filter(i=>i.k==='kcounter5');if(!all.length)return;all.forEach(i=>i.k='kcounter3');S.money+=34000*all.length}
 // two models are gone: anyone who had them gets the regular one and the difference back
-function bathMig(){const M={wtoilet:['etoilet',2500],asink:['ssink',2000]};for(const i of [S,...Object.values((S.chain&&S.chain.shops)||{})].flatMap(o=>o.items||[]).concat(S.store||[]))if(M[i.k]){S.money+=M[i.k][1];i.k=M[i.k][0]}}
+function bathMig(){const M={wtoilet:['etoilet',2500],asink:['ssink',500]};for(const i of [S,...Object.values((S.chain&&S.chain.shops)||{})].flatMap(o=>o.items||[]).concat(S.store||[]))if(M[i.k]){S.money+=M[i.k][1];i.k=M[i.k][0]}}
 function barFit(){ebonyMig();bathMig();if(!S.mbar){S.mbar=1;wideFit(i=>BK(i.k)==='dcounter')}if(!S.mkc4){S.mkc4=1;wideFit(i=>i.k==='kcounter4')}if(!S.mfr4){S.mfr4=1;wideFit(i=>i.k==='fridge4')}if(!S.mtk2){S.mtk2=1;wideFit(i=>i.k==='tropical'||i.k==='goldkoi')}}
 function wideFit(pick){for(const it of S.items.filter(pick)){S.items.splice(S.items.indexOf(it),1);const x=it.x,y=it.y,r0=rot(it);let ok=false;
   for(let k=0;k<4&&!ok;k++){const r=(r0+k)%4,o=r%2?[1,0]:[0,1];for(const s of [0,1])if(!ok&&canPlace(x-s*o[0],y-s*o[1],null,it.k,r)){it.x=x-s*o[0];it.y=y-s*o[1];it.r=r;S.items.push(it);ok=true}}
@@ -1902,7 +1902,8 @@ const nearMood=it=>{const d=ITEM[it.k];if(d.seats)return 0;if(d.fac==='toilet')r
  const b=isKC(it.k)?KCNA[it.k]||1:(d.fac==='sink'||BK(it.k)==='part')&&!d.ap?1:0;return b*(1+.25*((it.l||1)-1))};
 // the squares a piece works from: both of them for a two-square piece
 const auSq=o=>isWide(o.k)&&!isKC(o.k)?cellsOf(o).map(([x,y])=>({x,y})):[effP(o)];
-const inAura=(it,x,y)=>auSq(it).some(e=>Math.abs(e.x-x)<=1&&Math.abs(e.y-y)<=1);
+const auR=k=>ITEM[k].rg||1;// how many squares out a piece works; the koi ponds reach two
+const inAura=(it,x,y)=>{const n=auR(it.k);return auSq(it).some(e=>Math.abs(e.x-x)<=n&&Math.abs(e.y-y)<=n)};
 // everything the equipment around a counter adds to its chef
 const chefAura=(kc,st)=>{const o={cook:0,speed:0};if(kc){const [x,y]=st||standOf(kc);for(const i of S.items)if(AURA[i.k]&&!i.leak&&inAura(i,x,y)){const a=auraOf(i);for(const k in a)o[k]+=a[k]}}return o};
 const N1=v=>String(+v.toFixed(1)),sg=v=>(v>=0?'+':'')+N1(v);
@@ -1911,7 +1912,7 @@ const dkUp=l=>1+.1*((l||1)-1);// each level of the drinks fridge or counter adds
 const auraTxt=it=>{const d=ITEM[it.k],a=AURA[it.k];if(d.seats||isTb(it.k))return'';if(it.k==='dfridge'||it.k==='dcounter')return(it.l||1)>1?T(`這裏供應的飲品售價 +${Math.round((dkUp(it.l)-1)*100)}%`,`Drinks from here sell for +${Math.round((dkUp(it.l)-1)*100)}%`):'';if(a)return T('周圍八格的廚師：','Chefs within 8 squares: ')+auTxt(auraOf(it));
  if(d.fac==='toilet'&&!d.ap)return T('變髒後，周圍八格的座位：氣氛 -3','When dirty, seats within 8 squares: mood -3');
  const m=decorAp({k:it.k,l:it.l||1})+nearMood(it),p=d.tip?Math.round(d.tip*(1+.2*((it.l||1)-1))*100):0;
- return T('周圍八格的座位：氣氛 ','Seats within 8 squares: mood ')+sg(m)+(p?T(`、客人多付 ${p}%`,`, guests pay +${p}%`):'')+(d.tp?'<br>'+T(`客人用後會給小費：消費的 ${Math.round(bathPct(it)*100)}%`,`Guests tip after using it: ${Math.round(bathPct(it)*100)}% of their bill`):'')};
+ return (d.rg?T(`周圍 ${d.rg} 格內的座位：氣氛 `,`Seats within ${d.rg} squares: mood `):T('周圍八格的座位：氣氛 ','Seats within 8 squares: mood '))+sg(m)+(p?T(`、客人多付 ${p}%`,`, guests pay +${p}%`):'')+(d.tp?'<br>'+T(`客人用後會給小費：消費的 ${Math.round(bathPct(it)*100)}%`,`Guests tip after using it: ${Math.round(bathPct(it)*100)}% of their bill`):'')};
 // from the premium models up, a guest who used a clean toilet or sink leaves a tip, a share of what the meal cost
 const bathPct=it=>(ITEM[it.k].tp||0)*(1+.2*((it.l||1)-1));
 function bathTip(c,it){const p=bathPct(it),amt=Math.round((c.paid||0)*p);if(!amt||!S.items.includes(it)||it.leak||(BK(it.k)==='toilet'&&(it.uses||0)>looCap(it)))return;
@@ -2073,7 +2074,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/28 14:05';
+const GAMEV='v238',BUILD='12/28 14:11';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4423,7 +4424,7 @@ function chefSpr(o,k,sx,sy,hold){const K=SPR_DIR[o.dir??1];
 for(const k of[1,7,5,3])for(let i=1;i<4;i++)spr('furn_fridgeo_'+k+'_'+i,[54,80]);
 // everything that hangs on a wall: [sprite, width, height of the flat picture, height of its lower edge above the floor]
 const WPIC={wpaint:['fuji',30,43,25],wsunset:['wsunset',30,30,32],wwave:['wwave',30,32,31],wsakura:['wsakura',24,46,24],wscroll:['wcall',22,56,17],wbamboo:['winkb',22,54,18],wfuku:['wfuku',26,42,26],usign:['wsign',28,30,32],wnoren:['wnoren',30,38,30],wclock:['wclock',28,30,38],owclock:['wclocko',28,30,38],bwclock:['wclockb',28,30,38],wwclock:['wclockw',28,30,38],wgclock:['wclockg',28,30,38],wfan:['wfan',30,30,34],wrfan:['wfanr',30,30,34],wnfan:['wfann',30,30,34],wkfan:['wfank',30,30,34]};
-for(let i=0;i<8;i++)spr('char_idle_dir'+i);for(const k of SPR_DIR){for(let i=0;i<8;i++){spr('char_walk_'+k+'_'+i,WALK_ANC[k]);spr('char_chefwalk_'+k+'_'+i,CHEF_ANC[k])}spr('char_ws_'+k+'_8',EAT_ANC[k]);for(let i=0;i<8;i++)spr('char2_walk_'+k+'_'+i,CH_WALK[k]);spr('char2_ws_'+k+'_8',CH_EAT[k]);spr('char3_ws_'+k+'_8',HG_EAT[k]);spr('char4_ws_'+k+'_8',EM_EAT[k]);spr('char5_ws_'+k+'_8',HG_EAT[k]);spr('char5_stand_'+k,RG_STAND[k]);for(let i=0;i<8;i++)spr('char5_walk_'+k+'_'+i,RG_WALK[k]);for(let i=0;i<9;i++){spr('char5_eat_'+k+'_'+i,HG_EAT[k]);spr('char5_chew_'+k+'_'+i,HG_EAT[k])}for(let i=0;i<8;i++)spr('char4_walk_'+k+'_'+i,EM_WALK[k]);for(let i=0;i<9;i++){spr('char4_eat_'+k+'_'+i,EM_EAT[k]);spr('char4_chew_'+k+'_'+i,EM_EAT[k])}for(let i=0;i<8;i++)spr('char3_walk_'+k+'_'+i,HG_WALK[k]);for(let i=0;i<9;i++){spr('char3_eat_'+k+'_'+i,HG_EAT[k]);spr('char3_chew_'+k+'_'+i,HG_EAT[k])}for(let i=0;i<9;i++){spr('char2_eat_'+k+'_'+i,CH_EAT[k]);spr('char2_chew_'+k+'_'+i,CH_EAT[k])}}for(const k of SPR_DIR){for(let i=0;i<(k===1||k===7?11:9);i++)spr('char_eat_'+k+'_'+i,EAT_ANC[k]);for(let i=0;i<9;i++)spr('char_chew_'+k+'_'+i,EAT_ANC[k])}for(const k of SPR_DIR){for(let i=0;i<9;i++)spr('char_make_'+k+'_'+i,[50,80]);for(let i=0;i<9;i++)spr('char_slice_'+k+'_'+i,CHEF_ANC2[k]);for(let i=0;i<9;i++)spr('char_hold_'+k+'_'+i,CHEF_ANC2[k])}for(const k of SPR_DIR){spr('furn_otable_'+k,FO_ANC[k]);spr('furn_ptable_'+k,FP_ANC[k]);spr('furn_pchair_'+k,FQ_ANC[k]);spr('furn_mchair_'+k,MC_ANC[k]);spr('furn_echair_'+k,MC_ANC[k]);spr('furn_etable_'+k,FP_ANC[k]);spr('furn_kc_'+k,FKC_ANC[k]);spr('furn_kc2_'+k,FKC2_ANC[k]);spr('furn_kc3_'+k,FKC3_ANC[k]);spr('furn_kc4_'+k,FKC4_ANC[k]);spr('furn_kc6_'+k,FKC6_ANC[k]);if(k===5||k===3)spr('furn_kc6g_'+k,FKC6_ANC[k]);spr('furn_toilet_'+k,FWC_ANC[k]);for(const q of ['wc2','wc2b','wc2r','wc2y'])spr('furn_'+q+'_'+k,FW2_ANC[k]);for(const q of ['wclux','wcluxb','wcluxr','wcluxy','wcfive','wcfiveb','wcfiver','wcfivey','wcluxg','wcroyg','wcfivew','wcroy','wcroyw','wcroyy'])spr('furn_'+q+'_'+k,BATH[q][k]);for(const q of ['bsink','bsinkb','bsinkr','bsinky','sinklux','sinkluxb','sinkluxr','sinkluxy','sinkfive','sinkfiveb','sinkfiver','sinkfivey','sinkluxg','sinkroyg','sinkfivew','sinkroy','sinkroyw','sinkroyy']){const A=(BATH[q]||FBS_ANC)[k];spr('furn_'+q+'_'+k,A);for(let i=3;i<8;i++)spr('furn_'+q+'w_'+k+'_'+i,A)}if(k===1||k===3)for(const q in WPIC)spr('furn_'+WPIC[q][0]+'_'+k,[WPIC[q][1]>>1,WPIC[q][2]]);spr('furn_sink_'+k,FSK_ANC[k]);spr('furn_fridge4_'+k,FF4_ANC);spr('furn_fridge_'+k,FF1_ANC[k]);spr('furn_dcounter_'+k,DC_ANC[k]);spr('furn_fridge5_'+k,FF5_ANC[k]);spr('furn_nchair_'+k,FN_ANC[k]);spr('furn_table_'+k,FT_ANC[k]);spr('furn_chair_'+k,FC_ANC[k])}
+for(let i=0;i<8;i++)spr('char_idle_dir'+i);for(const k of SPR_DIR){for(let i=0;i<8;i++){spr('char_walk_'+k+'_'+i,WALK_ANC[k]);spr('char_chefwalk_'+k+'_'+i,CHEF_ANC[k])}spr('char_ws_'+k+'_8',EAT_ANC[k]);for(let i=0;i<8;i++)spr('char2_walk_'+k+'_'+i,CH_WALK[k]);spr('char2_ws_'+k+'_8',CH_EAT[k]);spr('char3_ws_'+k+'_8',HG_EAT[k]);spr('char4_ws_'+k+'_8',EM_EAT[k]);spr('char5_ws_'+k+'_8',HG_EAT[k]);spr('char5_stand_'+k,RG_STAND[k]);for(let i=0;i<8;i++)spr('char5_walk_'+k+'_'+i,RG_WALK[k]);for(let i=0;i<9;i++){spr('char5_eat_'+k+'_'+i,HG_EAT[k]);spr('char5_chew_'+k+'_'+i,HG_EAT[k])}for(let i=0;i<8;i++)spr('char4_walk_'+k+'_'+i,EM_WALK[k]);for(let i=0;i<9;i++){spr('char4_eat_'+k+'_'+i,EM_EAT[k]);spr('char4_chew_'+k+'_'+i,EM_EAT[k])}for(let i=0;i<8;i++)spr('char3_walk_'+k+'_'+i,HG_WALK[k]);for(let i=0;i<9;i++){spr('char3_eat_'+k+'_'+i,HG_EAT[k]);spr('char3_chew_'+k+'_'+i,HG_EAT[k])}for(let i=0;i<9;i++){spr('char2_eat_'+k+'_'+i,CH_EAT[k]);spr('char2_chew_'+k+'_'+i,CH_EAT[k])}}for(const k of SPR_DIR){for(let i=0;i<(k===1||k===7?11:9);i++)spr('char_eat_'+k+'_'+i,EAT_ANC[k]);for(let i=0;i<9;i++)spr('char_chew_'+k+'_'+i,EAT_ANC[k])}for(const k of SPR_DIR){for(let i=0;i<9;i++)spr('char_make_'+k+'_'+i,[50,80]);for(let i=0;i<9;i++)spr('char_slice_'+k+'_'+i,CHEF_ANC2[k]);for(let i=0;i<9;i++)spr('char_hold_'+k+'_'+i,CHEF_ANC2[k])}for(const k of SPR_DIR){spr('furn_otable_'+k,FO_ANC[k]);spr('furn_ptable_'+k,FP_ANC[k]);spr('furn_pchair_'+k,FQ_ANC[k]);spr('furn_mchair_'+k,MC_ANC[k]);spr('furn_echair_'+k,MC_ANC[k]);spr('furn_etable_'+k,FP_ANC[k]);spr('furn_kc_'+k,FKC_ANC[k]);spr('furn_kc2_'+k,FKC2_ANC[k]);spr('furn_kc3_'+k,FKC3_ANC[k]);spr('furn_kc4_'+k,FKC4_ANC[k]);spr('furn_kc6_'+k,FKC6_ANC[k]);if(k===5||k===3)spr('furn_kc6g_'+k,FKC6_ANC[k]);spr('furn_toilet_'+k,FWC_ANC[k]);for(const q of ['wc2','wc2b','wc2r','wc2y'])spr('furn_'+q+'_'+k,FW2_ANC[k]);for(const q of ['wclux','wcluxb','wcluxr','wcluxy','wcfive','wcfiveb','wcfiver','wcfivey','wcluxg','wcroyg','wcfivew','wcroy','wcroyw','wcroyy'])spr('furn_'+q+'_'+k,BATH[q][k]);for(const q of ['bsink','bsinkb','bsinkr','bsinky','sinklux','sinkluxb','sinkluxr','sinkluxy','sinkfive','sinkfiveb','sinkfiver','sinkfivey','sinkluxg','sinkroyg','sinkfivew','sinkroy','sinkroyw','sinkroyy']){const A=(BATH[q]||FBS_ANC)[k];spr('furn_'+q+'_'+k,A);for(let i=3;i<8;i++)spr('furn_'+q+'w_'+k+'_'+i,A)}if(k===1||k===3)for(const q in WPIC){const A=[WPIC[q][1]>>1,WPIC[q][2]];spr('furn_'+WPIC[q][0]+'_'+k,A);spr('furn_'+WPIC[q][0]+'_0',A)}spr('furn_sink_'+k,FSK_ANC[k]);spr('furn_fridge4_'+k,FF4_ANC);spr('furn_fridge_'+k,FF1_ANC[k]);spr('furn_dcounter_'+k,DC_ANC[k]);spr('furn_fridge5_'+k,FF5_ANC[k]);spr('furn_nchair_'+k,FN_ANC[k]);spr('furn_table_'+k,FT_ANC[k]);spr('furn_chair_'+k,FC_ANC[k])}
 // hand washing: bending at the sink, nine frames per direction. Roger has no front-facing portrait yet
 // Mary as a chef (her own nine-frame make, slice and plate-carrying sets and an eight-frame walk): feet anchor per direction
 const MARY_ANC={make:{1:[48.4,80],7:[51.6,80],5:[51.4,80],3:[48.6,80]},hold:{1:[49.8,80],7:[50.2,80],5:[51,81],3:[46.9,80]},slice:{1:[49.4,80],7:[50.6,80],5:[51.9,80],3:[48.1,80]},walk:{1:[48.9,81],7:[51.1,81],5:[51.8,80],3:[48.2,80]},mop:{1:[57.6,90.5],7:[54.4,90.5],5:[51.4,85.5],3:[60.5,85.5]}};
@@ -4728,7 +4729,10 @@ function itemParts(g,it,tm){
  if(V.wall){const RW=y===0,Wp=(t,z)=>{const p=RW?P(x+t,y):P(x,y+t);return[p.x,p.y-z]};
   add(x+y+.15,()=>{
    if(WPIC[it.k]){const [n,w,h,z]=WPIC[it.k],hw=w>>1,s=spr('furn_'+n+'_'+(RW?1:3),[hw,h]),m=Wp(.5,z);if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(m[0]-hw),Math.round(m[1]-h-(hw>>1)+1));
-    if(k==='wclock'){const a=Math.floor(tm)%60*Math.PI/30,ox=Math.round(m[0]-hw),oy=Math.round(m[1]-h-(hw>>1)+1);g.fillStyle='#c62828';for(let i=2;i<8;i++){const u=Math.round(13.5+Math.sin(a)*i),v=Math.round(14.5-Math.cos(a)*i*1.1);g.fillRect(ox+u,oy+v+((RW?u:w-1-u)>>1),1,1)}}g.restore()}}
+    if(k==='wclock'){// the hands show the time of the game day
+     const [hh,mm]=gameHM(),ox=Math.round(m[0]-hw),oy=Math.round(m[1]-h-(hw>>1)+1),px=(u,v,c)=>{g.fillStyle=c;g.fillRect(ox+u,oy+v+((RW?u:w-1-u)>>1),1,1)},
+      hand=(a,L,fat)=>{const s=Math.sin(a),c=Math.cos(a);for(let i=1;i<=L;i+=.5){const u=Math.round(13.5+s*i),v=Math.round(14.5-c*i*1.07);px(u,v,'#1a1a1c');if(fat)Math.abs(s)>Math.abs(c)?px(u,v-1,'#1a1a1c'):px(u-1,v,'#1a1a1c')}};
+     hand((hh%12+mm/60)*Math.PI/6,5,1);hand(mm*Math.PI/30,8,0);px(13,14,'#efb02b');px(14,14,'#dd9e1e');px(13,15,'#dd9e1e');px(14,15,'#955c0a')}g.restore()}}
   });
   if(l>=5)add(x+y+.2,()=>sparkle(g,RW?P(x+.5,y+.1):P(x+.1,y+.5),tm,x*3+y));return out}
  if(V.kz!=null){add(b,()=>kitDraw(g,it));if(l>=5)add(b+.03,()=>sparkle(g,c,tm,x*3+y));return out}
@@ -4935,6 +4939,8 @@ const bgKey=()=>S.floor+JSON.stringify(S.cells||{})+S.wall+S.shop+'/'+(S.ext||0)
 // ---- the street around the shop (cached like the room background) ----
 let streetC=null,LG=null;
 // 0 = full day, 1 = full night; each game day: day, dusk, night, dawn
+// the clock on the wall: a game day starts at 6 in the morning; the minutes go in quarters, so the hand does not whirl
+const gameHM=()=>{const q=Math.floor((S.t||0)/DAY*96+1e-6);return[(6+Math.floor(q/4))%24,q%4*15]};
 function nightF(){const p=S.t/DAY;return p<.55?0:p<.68?(p-.55)/.13:p<.88?1:Math.max(0,1-(p-.88)/.12)}
 function bldgOld(g,x0,y0,x1,y1,h,wall,side,roof,win){
  const L=(x,y,z)=>{const p=P(x,y);return[p.x,p.y-z]};
@@ -5118,7 +5124,7 @@ function draw(){
 
  const sel2=moving||sel;
  // the 3x3 area that the piece in hand (or the selected one) works on
- const auIt=auraItem();if(auIt&&!ITEM[auIt.k].seats){const Q=auSq(auIt),e=Q[0],e2=Q[Q.length-1],x0=Math.max(0,e.x-1),y0=Math.max(0,e.y-1),x1=Math.min(COLS(),e2.x+2),y1=Math.min(ROWS(),e2.y+2),a=P(x0,y0),b2=P(x1,y0),c2=P(x1,y1),d2=P(x0,y1);
+ const auIt=auraItem();if(auIt&&!ITEM[auIt.k].seats){const Q=auSq(auIt),e=Q[0],e2=Q[Q.length-1],rn=auR(auIt.k),x0=Math.max(0,e.x-rn),y0=Math.max(0,e.y-rn),x1=Math.min(COLS(),e2.x+1+rn),y1=Math.min(ROWS(),e2.y+1+rn),a=P(x0,y0),b2=P(x1,y0),c2=P(x1,y1),d2=P(x0,y1);
   poly(g,[[a.x,a.y],[b2.x,b2.y],[c2.x,c2.y],[d2.x,d2.y]],'rgba(255,214,90,.26)');g.setLineDash([5,4]);g.strokeStyle='#e0a020';g.lineWidth=2;g.stroke();g.setLineDash([])}
  // food scraps on the floor: dropped sashimi, shiso leaf, chopsticks, rice, lemon slice
  if(S.trash)for(const t0 of S.trash){const q=P(t0.x,t0.y);trashPx(g,Math.round(q.x),Math.round(q.y),t0.k%4)}
@@ -5139,7 +5145,7 @@ function draw(){
  // while placing, every square you can use is tinted light green
  if(!wkP&&(placing||moving)){g.fillStyle='rgba(80,220,120,.3)';for(let y=0;y<ROWS();y++)for(let x=0;x<COLS();x++)if(canPlace(x,y,moving)){tilePath(g,x,y,.06);g.fill()}
  // a gold dot marks the squares from which this piece would reach a chef or a seat
- const ak=placing||moving.k,tg=auraTargets(ak,moving);if(tg.length)for(let y=0;y<ROWS();y++)for(let x=0;x<COLS();x++)if(tg.some(t=>Math.abs(t[0]-x)<=1&&Math.abs(t[1]-y)<=1&&!(t[0]===x&&t[1]===y))&&canPlace(x,y,moving)){const q=P(x+.5,y+.5);ell(g,q.x,q.y,4,2.4,'#f2c14e',.8)}
+ const ak=placing||moving.k,tg=auraTargets(ak,moving);if(tg.length)for(let y=0;y<ROWS();y++)for(let x=0;x<COLS();x++)if(tg.some(t=>Math.abs(t[0]-x)<=auR(ak)&&Math.abs(t[1]-y)<=auR(ak)&&!(t[0]===x&&t[1]===y))&&canPlace(x,y,moving)){const q=P(x+.5,y+.5);ell(g,q.x,q.y,4,2.4,'#f2c14e',.8)}
  // empty squares that must stay clear (the door, or the only way to something) are tinted red with a bar
  for(let y=0;y<ROWS();y++)for(let x=0;x<COLS();x++)if((!itemAt(x,y)||itemAt(x,y)===moving)&&!canPlace(x,y,moving)){tilePath(g,x,y,.06);
   // a counter would fit here if it were turned: yellow
@@ -5478,7 +5484,7 @@ function paintIcons0(){
   if(c.dataset.item&&!ITEM[c.dataset.item].wall){const k=c.dataset.item,r=+(c.dataset.r||1)%4,[l,t,w,h]=icBox(k,r),z=Math.min(isCh(k)||isTb(k)?1.7:1.5,88/Math.max(w,h));
    g.setTransform(z,0,0,z,48-(l+w/2)*z,48-(t+h/2)*z);withOrigin(0,0,()=>icParts(g,k,r));return}
   const s=.62;g.setTransform(2*s,0,0,2*s,0,0);
-  if(c.dataset.item&&ITEM[c.dataset.item].wall){withOrigin(22,72,()=>{const a=P(0,0),b=P(1,0);poly(g,[[a.x,a.y],[b.x,b.y],[b.x,b.y-76],[a.x,a.y-76]],'#a87a52');itemParts(g,{k:c.dataset.item,x:0,y:0,l:1,r:1},0).forEach(p=>p.f())});return}
+  if(c.dataset.item&&ITEM[c.dataset.item].wall){const [n,w,h]=WPIC[c.dataset.item],s=spr('furn_'+n+'_0',[w>>1,h]);if(s.ok){g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;const z=Math.max(1,Math.floor(Math.min((c.width-4)/w,(c.height-4)/h)*2)/2);g.drawImage(s.im,Math.round((c.width-w*z)/2),Math.round((c.height-h*z)/2),w*z,h*z)}return}
   withOrigin(38.7,32,()=>{
    if(c.dataset.reg!=null){const [rl,ri]=c.dataset.reg.split(':'),ro=cxShop(rl),r=regList()[+ri];faceIc(g,c.width,regLook(r),1,c)}
    if(c.dataset.staff){const cid=String(c.dataset.staff).replace('cand',''),cnd=String(c.dataset.staff).startsWith('cand');let st=(cnd?S.cands.find(s=>s.id==cid):S.staff.find(s=>s.id==c.dataset.staff))||{r:c.dataset.staff,c:2};if(c.dataset.asr)st={...st,r:c.dataset.asr};const q=P(.5,.5);
@@ -5941,7 +5947,7 @@ const HELP=[
   ['🍽️','枱凳','Seating',['座位越多，同時可以招待的客人越多；越舒適的座位，客人越滿意。','破木凳便宜但不舒適，越高級的枱凳越舒適、越漂亮。店舖每擴建一次，傢俬店就會有更講究的款式。'],['More seats serve more guests at once; comfier seats make them happier.','Old stools are cheap but uncomfortable; finer sets are comfier and prettier. Each extension brings finer styles to the furniture shop.']],
   ['🚽','洗手間','Toilets',['擴建 2 次後，客人需要洗手間。洗手間用過一定人次便會變髒，需要清潔員清潔。','較好的座廁要更多人次才會變髒；用假牆圍起洗手間，客人會更自在。'],['From 2 extensions, guests need a toilet. It gets dirty after a number of uses and a cleaner must clean it.','Better toilets last longer before getting dirty. Walling the toilet off with partitions puts guests at ease.']],
   ['🧼','洗手盆','Hand sinks',['部分客人用完洗手間後想洗手，沒有洗手盆會令他們不滿。較好的洗手盆亦會增加氣氛。','洗手盆有正面，客人要站在正面才洗到手。正面被牆或傢俬擋住時，頭上會出現紅色禁止標誌，點擊它再按「轉向」就可以。'],['Some guests want to wash their hands after the toilet, and are unhappy without a sink. Nicer sinks also add mood.','Guests wash from the front of the sink. If a wall or furniture is in front of it, a red no-entry sign appears: tap the sink, then "Turn".']],
-  ['⭐','效果範圍','Effect range',['除了枱凳，每件傢俬都會影響周圍八格。點擊傢俬，或者放置的時候，就會看到黃色範圍和影響了誰。','廚房設備（冷凍櫃、雪櫃、備料枱、廚具櫃、鋅盤）會增加範圍內廚師的廚藝和速度；裝飾、洗手盆等會改變範圍內座位的氣氛。傢俬款式越高級，效果越大。','變髒的洗手間會令周圍的座位氣氛下降，記得保持清潔。'],['Every piece except seating works on the 8 squares around it. Tap it, or place it, to see the yellow area and who it reaches.','Kitchen equipment raises the cooking and speed of chefs in range. Decor, sinks and the rest change the mood of seats in range. Upgrades make the effect stronger.','A dirty toilet lowers the mood of the seats around it, so keep it clean.']],
+  ['⭐','效果範圍','Effect range',['除了枱凳，每件傢俬都會影響周圍八格，錦鯉池和金鯉池更遠達兩格。點擊傢俬，或者放置的時候，就會看到黃色範圍和影響了誰。','廚房設備（冷凍櫃、雪櫃、備料枱、廚具櫃、鋅盤）會增加範圍內廚師的廚藝和速度；裝飾、洗手盆等會改變範圍內座位的氣氛。傢俬款式越高級，效果越大。','變髒的洗手間會令周圍的座位氣氛下降，記得保持清潔。'],['Every piece except seating works on the 8 squares around it; koi ponds reach two squares out. Tap it, or place it, to see the yellow area and who it reaches.','Kitchen equipment raises the cooking and speed of chefs in range. Decor, sinks and the rest change the mood of seats in range. Upgrades make the effect stronger.','A dirty toilet lowers the mood of the seats around it, so keep it clean.']],
   ['🖼️','裝飾與氣氛','Decor and mood',['擺放在地上的裝飾會為附近 3×3 範圍內的座位增加氣氛，氣氛越高，客人越滿意。','招財貓、「福」字掛軸等還會令附近客人多付錢。'],['Floor decor adds mood to seats within its 3×3 area. More mood means happier guests.','Lucky cats, the fortune scroll and similar items also make nearby guests pay more.']],
   ['🖼️','牆上裝飾與假牆','Wall decor and partitions',['牆上裝飾掛在左面或右面牆上，同樣為附近座位增加氣氛。','假牆用來分隔地方，例如圍起洗手間。'],['Wall decor hangs on the left or right wall and adds mood to nearby seats.','Partitions divide the floor, for example around the toilet.']],
   ['🔪','廚師枱與廚師','Chef counters',['每位廚師需要一張廚師枱，而且只會站在枱後的一格。放置或點擊廚師枱時，半透明的廚師會顯示他站在哪裏。','站的位置被堵住，廚師就不能工作，枱上會有紅色標誌。按「轉向」可以換另一邊站；四個方向都不行，就要移位或者移開旁邊的傢俬。','黃色格子代表要先轉向才可以放。其他廚房設備亦可以轉向。'],['Every chef needs a counter, and stands only on the one square behind it. When you place or tap a counter, a see-through chef shows where that is.','If that square is blocked the chef cannot work and the counter shows a red sign. "Turn" moves the chef to another side; if no side works, move the counter or the furniture around it.','Yellow squares need a turn first. Other kitchen equipment can be turned too.']],
