@@ -2027,7 +2027,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/28 11:12';
+const GAMEV='v238',BUILD='12/28 11:26';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2665,6 +2665,8 @@ for(const [id,ch,zh,en,age,lk,why,dream] of [
  const [n,ne]=CHN[ch];Object.assign(CASTS.home[id],{ch,u:'v',n,ne,full:n,fe:ne,nick:0,kz:0,zh,en,age,lk,why,dream})}
 {const [n,ne]=CHN[12];Object.assign(CASTS.home[17],{ch:12,u:'v',n,ne,full:n,fe:ne,nick:0,kz:0,zh:'報館記者',en:'Newspaper reporter',age:27,lk:['f'],why:['訪問那天嘗過以後，一直忘不了這裏的味道','they have not forgotten the taste since the day of the interview'],dream:['寫一本關於街頭美食的書','write a book about street food']})}
 {const [n,ne]=CHN[16];Object.assign(CASTS.home.find(r=>r.zh==='新晉偶像'),{ch:16,n,ne,full:n,fe:ne,nick:0,kz:0,age:20,lk:['f'],dream:['舉行第一場個人演唱會','hold their first solo concert']})}
+// when each regular turns up: a few at the opening, more after every two extensions (by look.ch)
+[[11,3,26,8,1],[2,5,27,12,16],[9,7,17,29],[6,28,32,31],[10,33,34,30]].forEach((l,st)=>l.forEach(ch=>CASTS.home.find(r=>r.ch===ch).st=st));
 const artReg=ch=>CASTS.home.find(r=>r.ch===ch);
 const noArt=o=>!o.art&&!o.mary&&!o.kind&&!o.staff&&o.body!=='#5f7588'&&(o.ch==null||o.ch<0);
 function blankIc(g,w,h){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,h);const u=Math.min(w,h),x=w/2,y=(h-u)/2;g.fillStyle='#bdb5a4';g.beginPath();g.arc(x,y+u*.38,u*.22,0,7);g.fill();g.beginPath();g.ellipse(x,y+u,u*.38,u*.36,0,Math.PI,0);g.fill();g.fillStyle='#fff';g.font='900 '+Math.round(u*.28)+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('?',x,y+u*.39);g.restore()}
@@ -2749,8 +2751,8 @@ function regStar(g,x,y,c){const R=c.star?6.5:5;pxo(g,x,y-68+Math.sin(clock*3)*2,
 // who walks in: unlocked regulars (fewer of them after a move), plus a few not-yet-regular guests who keep coming back
 function pickReg(){const busy=new Set(cust.filter(x=>x.reg!=null).map(x=>x.reg)),uch=chUsed();for(const r of REG)if(r.ch!=null&&uch.has(r.ch))busy.add(r.id);
  for(const r of REG)if(r.ch===12&&(!S.laraHappy||S.laraVisit))busy.add(r.id);
- const un=REG.filter(r=>r.ch>=0&&regSt(r).u&&r.st<=S.shop&&!busy.has(r.id));// nobody without their own pixel art walks in
- const pool=REG.filter(r=>r.ch>=0&&(r.u==='v'||r.u==='c')&&r.st<=S.shop&&!regSt(r).u).sort((a,b)=>((b.ch!=null)-(a.ch!=null))||((b.st===S.shop)-(a.st===S.shop))||((regSt(b).v||0)-(regSt(a).v||0))||a.id-b.id).slice(0,3).filter(r=>!busy.has(r.id));
+ const un=REG.filter(r=>r.ch>=0&&regSt(r).u&&!busy.has(r.id));// nobody without their own pixel art walks in
+ const pool=REG.filter(r=>r.ch>=0&&(r.u==='v'||r.u==='c')&&r.st<=S.shop&&!regSt(r).u).sort((a,b)=>((b.ch!=null)-(a.ch!=null))||((b.st===S.shop)-(a.st===S.shop))||((regSt(b).v||0)-(regSt(a).v||0))||a.id-b.id).slice(0,3).concat(REG.filter(r=>r.ch>=0&&r.st>S.shop&&regSt(r).a>0&&!regSt(r).u)).filter(r=>!busy.has(r.id));
  const w=[...un.map(r=>[r,r.st===S.shop?2:.8]),...pool.map(r=>[r,r.st===S.shop?2.5:1.5])];
  const la=S.laraHappy&&REG.find(r=>r.ch===12);if(la&&!regSt(la).u&&!busy.has(la.id)&&!pool.includes(la))w.push([la,3]);if(!w.length)return null;
  let x=Math.random()*w.reduce((a,b)=>a+b[1],0);for(const [r,v] of w)if((x-=v)<=0)return r;return w[w.length-1][0]}
@@ -3045,7 +3047,7 @@ function codexHtml(){const l=curLoc(),REG=regList().filter(regArt),SH=S.shop||0,
  let h=`<div class="card"><div class="nm">${emo('👤')} ${T('熟客圖鑑','Regulars book')}：${n}/${REG.length}</div></div>`;
  const hint={v:()=>T('經常光顧，或會發生一段小故事','Visits often; a small story may happen'),m:()=>T('接受雜誌採訪後或會成為熟客','May become a regular after a magazine interview'),s:()=>T('接受明星包場後成為熟客','Becomes a regular after a celebrity buy-out'),c:()=>T('經常光顧，似乎對某位員工有好感……','Visits often; seems to like one of your staff…')};
  for(let s=0;s<5;s++){const L=REG.filter(r=>r.st===s);if(!L.length)continue;h+=`<h3>${s?STG(s):T('開業初期','From the start')}（${L.filter(r=>regSt(r).u).length}/${L.length}）</h3>`;
-  if(SH<s&&!L.some(r=>regSt(r).u)){h+=`<div class="ds">${T(`擴建 ${s*2} 次後，這 ${L.length} 位客人才有機會成為熟客。`,`These ${L.length} guests can become regulars after ${s*2} extensions.`)}</div>`;continue}
+  if(SH<s&&!L.some(r=>regSt(r).u||regSt(r).a>0)){h+=`<div class="ds">${T(`擴建 ${s*2} 次後，這 ${L.length} 位客人才有機會成為熟客。`,`These ${L.length} guests can become regulars after ${s*2} extensions.`)}</div>`;continue}
   h+='<div class="codex">';for(const r of L){const st=regSt(r),k=st.u?'u':st.seen?'s':'l';
    h+=`<div class="cx ${k}" ${st.u?`data-act="regP" data-k="${l}:${r.id}" role="button" tabindex="0"`:''}>${icon('reg',l+':'+r.id)}<div class="nm">${k==='l'?'？？？':regName(r)}</div><div class="ds">${k==='l'?T('尚未光臨','Not seen yet'):regJob(r)}</div>${k==='s'&&st.a?`<span class="cxb"><i style="width:${st.a}%;background:${rgCol(st.a)}"></i></span><div class="ds">${T('好感度','Affection')}</div>`:''}${st.u?`<div class="ds">${T('點擊查看資料卡','Tap for profile')}</div>`:''}</div>`}
   h+='</div>'}
