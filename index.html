@@ -451,7 +451,7 @@ tr.me td{font-weight:900;color:var(--salmon)}
 <script src="assets/pack/s5.js?v=ae94e3e3"></script>
 <script src="assets/pack/s6.js?v=01665c90"></script>
 <script src="assets/pack/s7.js?v=5d508890"></script>
-<script src="assets/pack/s8.js?v=966c0983"></script>
+<script src="assets/pack/s8.js?v=25743700"></script>
 <script>document.getElementById('boot').remove()</script>
 <!-- /packs -->
 <script>
@@ -2129,7 +2129,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/29 11:27';
+const GAMEV='v238',BUILD='12/29 13:20';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2317,7 +2317,17 @@ function move(o,spd,dt){
 }
 // people on the street: customers walk in from down the road, and some people just pass by
 const outsideRoom=o=>o.x<0||o.y<0||o.x>COLS()||o.y>ROWS();
-const inRt=c=>{const D=doorOut();return outsideRoom(c)?[{x:D.x,y:D.y},...route(D.x,D.y,c.seat.x,c.seat.y)]:route(c.x,c.y,c.seat.x,c.seat.y)};
+// nobody walks through furniture: a guest walks to the open square beside the seat (or toilet) and is then simply seated, and gets up onto such a square too.
+// The best square is near the seat and on the way; stepping over the back of the seat is the last choice
+function besideOf(it,s,fx,fy){const C=COLS(),R=ROWS(),Rs=reachSet(),F=DV4[isCh(it.k)?chairFace(it):rot(it)%4],loo=ITEM[it.k].fac==='toilet';let b=null,bd=Infinity;
+ for(const [cx,cy] of cellsOf(it))for(const [dx,dy] of DV4){const x=cx+dx,y=cy+dy;if(x<0||y<0||x>=C||y>=R||!Rs.has(y*C+x)||blockedT(x,y))continue;
+  let px=fx,py=fy,L=0;for(const p of route(fx,fy,x+.5,y+.5)){L+=Math.abs(p.x-px)+Math.abs(p.y-py);px=p.x;py=p.y}
+  const d=L+8*(Math.abs(x+.5-s.x)+Math.abs(y+.5-s.y))+(dx===-F[0]&&dy===-F[1]?8:loo&&!(dx===F[0]&&dy===F[1])?4:0);if(d<bd){bd=d;b={x:x+.5,y:y+.5}}}
+ return b}
+function seatRt(fx,fy,s){const b=s.it&&S.items.includes(s.it)&&blockedT(Math.floor(s.x),Math.floor(s.y))?besideOf(s.it,s,clamp(fx,.5,COLS()-.5),clamp(fy,.5,ROWS()-.5)):null;return b?route(fx,fy,b.x,b.y):route(fx,fy,s.x,s.y)}
+const looSeat=t=>({it:t,x:t.x+.5,y:t.y+.5});
+function standUp(c,tx,ty){const it=itemAt(Math.floor(c.x),Math.floor(c.y));if(!it)return;const b=besideOf(it,{x:c.x,y:c.y},tx,ty);if(b){c.x=b.x;c.y=b.y}}
+const inRt=c=>{const D=doorOut();return outsideRoom(c)?[{x:D.x,y:D.y},...seatRt(D.x,D.y,c.seat)]:seatRt(c.x,c.y,c.seat)};
 const roadEnd=(far,sg=Math.random()<.5?-1:1)=>{const d=DOOR(),L=far||6;return d.s?{x:COLS()+.8,y:d.y+.5+sg*L}:{x:d.x+.5+sg*L,y:ROWS()+.8}};
 let peds=[],pedAcc=0;
 // every guest character is one person: never two on screen. Guests in the shop, guests still walking away and people passing in the street all count
@@ -2332,7 +2342,7 @@ function spawn(opt={}){
  const free=useSeats().filter(s=>!occ[s.id]&&!s.it.dirty);if(!free.length&&!opt.seat)return;
  // each guest character can be in the shop only once: a new guest must look different from everyone still on screen
  const usedCh=chUsed(),freeCh=(S.mary?guestCh():[0,...guestCh()]).filter(k=>!usedCh.has(k));if(!freeCh.length&&opt.star==null&&!opt.iv&&!opt.lara&&!opt.judge)return;
- const D=doorOut(),s=opt.seat||(opt.iv?ivSeat(free,opt):pick(free)),R0=roadEnd(4+Math.random()*3),c={x:R0.x,y:R0.y,path:[{x:D.x,y:D.y},...route(D.x,D.y,s.x,s.y)],st:'in',seat:s,dir:3,seed:Math.random(),
+ const D=doorOut(),s=opt.seat||(opt.iv?ivSeat(free,opt):pick(free)),R0=roadEnd(4+Math.random()*3),c={x:R0.x,y:R0.y,path:[{x:D.x,y:D.y},...seatRt(D.x,D.y,s)],st:'in',seat:s,dir:3,seed:Math.random(),
   pen:0,needLoo:Math.random()<.3,wash:Math.random()<.7,look:{body:pick(BODY),pants:pick(PANTS),hair:pick(HAIR),hs:Math.floor(Math.random()*5),skin:pick(SKIN),skirt:Math.random()<.35,eye:pick(EYES),ch:freeCh.length?freeCh[Math.floor(Math.random()*freeCh.length)]:pick(guestCh())},wait:0,critic};
  if(c.critic&&usedCh.has(4))c.critic=false;/* the critic has Roger's face: they wait until Roger is off the screen */
  if(critic&&!usedCh.has(4)&&!opt.star&&!S.tour&&!opt.iv&&!opt.lara&&!opt.judge){critic=false;c.critic=true;c.look={body:'#222',pants:'#222',hair:'#9a9a9a',hs:0,skin:SKIN[0],glasses:1,ch:4};log(T('食評家來了！要好好招待。','A food critic walked in! Treat them well.'))}
@@ -3347,10 +3357,10 @@ function ivOwner(){for(const L of [chefs,waiters,bars,cleaners]){const i=L.findI
 const ivIdle=a=>!a.o&&!a.dk&&!(a.q&&a.q.length)&&['idle','back','return'].includes(a.st);
 // the owner steps out of the work lists and sits down as a guest-like figure; afterwards the real one goes back to work from that spot
 function ivOwnerSit(R){const {a,L,i}=R.ow,os=R.seats[1];L.splice(L.indexOf(a),1);R.own=a;R.ownI=i;
- const c={x:a.x,y:a.y,path:route(a.x,a.y,os.x,os.y),st:'in',seat:os,dir:a.dir??1,seed:Math.random(),pen:0,wait:0,iv:'own',look:{...staffLook(a.s),eye:EYES[(a.s.c+2)%6],ch:'leo'},nm:[sName(a.s),sName(a.s)],job:['老闆','Owner']};
+ const c={x:a.x,y:a.y,path:seatRt(a.x,a.y,os),st:'in',seat:os,dir:a.dir??1,seed:Math.random(),pen:0,wait:0,iv:'own',look:{...staffLook(a.s),eye:EYES[(a.s.c+2)%6],ch:'leo'},nm:[sName(a.s),sName(a.s)],job:['老闆','Owner']};
  occ[os.id]=c;cust.push(c);R.ownC=c}
 function ivOwnerBack(R){if(!R||!R.own)return;const a=R.own,r=a.s.r,L=r==='chef'?chefs:r==='waiter'?waiters:r==='bar'?bars:cleaners,c=R.ownC;
- if(c){a.x=c.x;a.y=c.y;c.del=1;if(occ[c.seat.id]===c)delete occ[c.seat.id]}
+ if(c){const D=doorIn();standUp(c,D.x,D.y);a.x=c.x;a.y=c.y;c.del=1;if(occ[c.seat.id]===c)delete occ[c.seat.id]}
  for(let k=L.length-1;k>=0;k--)if(L[k].s===a.s)L.splice(k,1);
  a.path=[];a.st='idle';a.o=null;a.hk='';L.splice(Math.min(R.ownI||0,L.length),0,a);R.own=null;R.ownC=null}
 // a free floor square near the two seats, not a seat itself, where the photographer stands
@@ -3549,12 +3559,12 @@ function mealEnd(c){
  if(!c.star&&!c.judge&&c.seat.it&&!quiet()&&Math.random()<.05){c.seat.it.dirty=1;messSay()}
  if(c.seat.it&&!c.judge)gstRec(c,gstSat(c));pay(c);// guests pay at their seat; the toilet trip earns nothing
  if(c.judge){c.tasted=1;const sk=facsR('sink').filter(o=>!o.leak);if(!sk.length){leave(c);return}// after tasting, the assessor washes his hands before he goes
-  const o=pick(sk),f=DV[rot(o)];if(occ[c.seat.id]===c)delete occ[c.seat.id];c.washIt=o;c.washR=rot(o);c.st='toSink';c.path=route(c.x,c.y,o.x+.5+f[0]*.6,o.y+.5+f[1]*.6);return}
+  const o=pick(sk),f=DV[rot(o)];if(occ[c.seat.id]===c)delete occ[c.seat.id];c.washIt=o;c.washR=rot(o);c.st='toSink';standUp(c,o.x+.5+f[0]*.6,o.y+.5+f[1]*.6);c.path=route(c.x,c.y,o.x+.5+f[0]*.6,o.y+.5+f[1]*.6);return}
  if(S.shop>=1&&c.needLoo){const ts=facsR('toilet');
   if(!ts.length){c.lpen=15;complain(c,T('這裏竟然沒有洗手間！','There is no toilet here!'),.3,'noloo');leave(c);return}
   const free=ts.filter(t=>!cust.some(o=>o!==c&&!o.gone&&o.looIt===t&&(o.st==='toLoo'||o.st==='inLoo')));
   if(!free.length){c.lpen=(c.lpen||0)+8;complain(c,T('洗手間有人，等不到便走了……','The toilet is taken. I cannot wait…'),.25,'loobusy');leave(c);return}
-  const t=free.sort((a,b)=>(a.uses||0)-(b.uses||0))[0];if(occ[c.seat.id]===c)delete occ[c.seat.id];c.looIt=t;c.st='toLoo';c.path=route(c.x,c.y,t.x+.5,t.y+.5);return}
+  const t=free.sort((a,b)=>(a.uses||0)-(b.uses||0))[0];if(occ[c.seat.id]===c)delete occ[c.seat.id];c.looIt=t;c.st='toLoo';standUp(c,t.x+.5,t.y+.5);c.path=seatRt(c.x,c.y,looSeat(t));return}
  leave(c)}
 // a little litter, on the nearest open floor square (not under furniture) so it is easy to tap
 const TRASH_MAX=4;
@@ -3573,7 +3583,7 @@ function addTrash(x,y){S.trash=S.trash||[];if(S.trash.length>=TRASH_MAX)return;c
 function pickTrash(t){S.trash=S.trash.filter(o=>o!==t);S.money+=8;floats.push({x:t.x,y:t.y,z:4,txt:'+8',col:'#8ee07a',t:1.2,coin:1});save()}
 const cleanPct=()=>Math.max(0,100-(S.trash||[]).length*7);
 function leave(c,angry){
- const di=doorIn();c.st='out';c.gone=true;if(occ[c.seat.id]===c)delete occ[c.seat.id];if(!c.judge&&Math.random()<.05)addTrash(c.x,c.y);c.path=route(c.x,c.y,di.x,di.y).concat(doorOut(),roadEnd(4+Math.random()*3));
+ const di=doorIn();c.st='out';c.gone=true;if(occ[c.seat.id]===c)delete occ[c.seat.id];if(!c.judge&&Math.random()<.05)addTrash(c.x,c.y);standUp(c,di.x,di.y);c.path=route(c.x,c.y,di.x,di.y).concat(doorOut(),roadEnd(4+Math.random()*3));
  if(c.lpen)S.fame=Math.max(0,S.fame-c.lpen*.1);
  orders=orders.filter(o=>o.c!==c);dord=dord.filter(o=>o.c!==c);dup=dup.filter(o=>o.c!==c);
  if(angry&&c.judge){c.tasted=1;return}
@@ -4342,14 +4352,14 @@ function step(dt){
  critStep(dt);pedStep(dt);
  if(S.limWin&&(S.limWin.t-=dt)<=0&&!$('#modal').classList.contains('on')){const o=S.limWin;S.limWin=null;limWinPop(o)}
  for(const c of cust){if(c.star)c.inT=(c.inT||0)+dt;
-  if(c.iv&&c.st!=='out'){if(c.st==='in'&&move(c,2.2,dt)){c.st=c.iv==='cam'?'ivCam':'ivSit';c.dir=c.iv==='cam'&&c.fd!=null?c.fd:c.seat.f}continue}
-  if(c.st==='in'){if(move(c,2.2,dt)){if(looTurn(c))continue;c.st='wait';const fv=c.reg!=null&&S.dl[REG[c.reg].fav]&&(c.star||Math.random()<.5)?DISH.find(d=>d.k===REG[c.reg].fav):null;c.dish=fv||(()=>{const L=DISH.filter(d=>S.dl[d.k]),P=L.filter(primeD),O=L.filter(d=>!primeD(d)),F=O.filter(d=>locLike(d.k));return P.length&&(!O.length||Math.random()<.4)?pick(P):F.length&&Math.random()<.35?pickLv(F):pickLv(O.length?O:L)})();orders.push({c,d:c.dish});if(!c.judge)wishMiss(c)}}
+  if(c.iv&&c.st!=='out'){if(c.st==='in'&&move(c,2.2,dt)){c.st=c.iv==='cam'?'ivCam':'ivSit';if(c.iv!=='cam'){c.x=c.seat.x;c.y=c.seat.y}c.dir=c.iv==='cam'&&c.fd!=null?c.fd:c.seat.f}continue}
+  if(c.st==='in'){if(move(c,2.2,dt)){if(looTurn(c))continue;c.st='wait';c.x=c.seat.x;c.y=c.seat.y;const fv=c.reg!=null&&S.dl[REG[c.reg].fav]&&(c.star||Math.random()<.5)?DISH.find(d=>d.k===REG[c.reg].fav):null;c.dish=fv||(()=>{const L=DISH.filter(d=>S.dl[d.k]),P=L.filter(primeD),O=L.filter(d=>!primeD(d)),F=O.filter(d=>locLike(d.k));return P.length&&(!O.length||Math.random()<.4)?pick(P):F.length&&Math.random()<.35?pickLv(F):pickLv(O.length?O:L)})();orders.push({c,d:c.dish});if(!c.judge)wishMiss(c)}}
   else if(c.st==='wait'){c.wait+=dt;if(c.wait>(c.star||c.judge?150:45))leave(c,1)}
   else if(c.st==='eat'){c.eatT-=dt;if(c.eatT<=0)afterMeal(c)}
   else if(dining(c))drinkStep(c,dt);
-  else if(c.st==='toLoo'){if(move(c,2.2,dt)){c.st='inLoo';c.lt=2.5;const t=c.looIt;t.uses=(t.uses||0)+1;
+  else if(c.st==='toLoo'){if(move(c,2.2,dt)){c.st='inLoo';c.lt=2.5;const t=c.looIt;c.x=t.x+.5;c.y=t.y+.5;t.uses=(t.uses||0)+1;
    if(t.uses>looCap(t)){c.lpen=(c.lpen||0)+12;complain(c,T('洗手間很髒！','The toilet is filthy!'),.25,'loo')}else if(!looWalled(t)){c.lpen=(c.lpen||0)+4;complain(c,T('洗手間沒有遮擋……','The toilet has no walls…'),.1,'nowall')}}}
-  else if(c.st==='inLoo'){c.lt-=dt;if(c.lt<=0){bathTip(c,c.looIt);const sk=facsR('sink').filter(s=>!s.leak);if(c.wash&&sk.length){const n=s=>cust.filter(o=>o.washIt===s&&!o.gone&&(o.st==='toSink'||o.st==='wash')).length,m=Math.min(...sk.map(n)),s=pick(sk.filter(s=>n(s)===m)),f=DV[rot(s)];c.washIt=s;c.washR=rot(s);c.st='toSink';c.path=route(c.x,c.y,s.x+.5+f[0]*.6,s.y+.5+f[1]*.6)}else{if(c.wash){c.lpen=(c.lpen||0)+6;complain(c,T('沒有洗手盆！','No sink to wash my hands!'),.15,'nosink')}leave(c)}}}
+  else if(c.st==='inLoo'){c.lt-=dt;if(c.lt<=0){bathTip(c,c.looIt);const sk=facsR('sink').filter(s=>!s.leak);if(c.wash&&sk.length){const n=s=>cust.filter(o=>o.washIt===s&&!o.gone&&(o.st==='toSink'||o.st==='wash')).length,m=Math.min(...sk.map(n)),s=pick(sk.filter(s=>n(s)===m)),f=DV[rot(s)];c.washIt=s;c.washR=rot(s);c.st='toSink';standUp(c,s.x+.5+f[0]*.6,s.y+.5+f[1]*.6);c.path=route(c.x,c.y,s.x+.5+f[0]*.6,s.y+.5+f[1]*.6)}else{if(c.wash){c.lpen=(c.lpen||0)+6;complain(c,T('沒有洗手盆！','No sink to wash my hands!'),.15,'nosink')}leave(c)}}}
   else if(c.st==='toSink'){const s=c.washIt,f=DV[c.washR];
    if(move(c,2.2,dt)){if(S.items.includes(s)&&Math.hypot(s.x+.5+f[0]*.6-c.x,s.y+.5+f[1]*.6-c.y)<.1&&rot(s)===c.washR){c.st='wash';c.lt=2;c.dir=(c.washR+2)%4}else leave(c)}}
   else if(c.st==='wash'){c.lt-=dt;if(c.lt<=0){bathTip(c,c.washIt);leave(c)}}
@@ -4456,9 +4466,9 @@ function pxPill(g,x,y,w,h,col){w=Math.ceil(w/2)*2;g.fillStyle=col;const X=Math.r
 // a plate of three pieces, the same look wherever it is held or put down (x,y is the plate centre)
 // every sushi has one sheet: eight directions across (S, SE, E ... SW), one row for each number of pieces left (full first), then a single piece
 const suN=d=>d.roll&&d.k!=='futo'?4:2;
-// a white plate carries the sushi from the kitchen to the guest; on the table the sushi stands by itself
-function pxPlate(g,x,y,wide){const c=wide?pixelArt('plate2',30,16,t=>{ell(t,0,0,10.6,5,'#e6dccb',1);ell(t,0,-.6,9.4,4,'#fffaf0');ell(t,0,-.5,7,2.8,'#f1eadb')}):pixelArt('plate3',26,14,t=>{ell(t,0,0,8.6,4.2,'#e6dccb',1);ell(t,0,-.5,7.5,3.3,'#fffaf0');ell(t,0,-.4,5.4,2.2,'#f1eadb')});g.save();g.imageSmoothingEnabled=false;g.drawImage(c,Math.round(x-(wide?15:13)),Math.round(y-(wide?8:7)));g.restore()}
-function suDraw(g,x,y,d,K=1,left=9){const t=spr('su_'+d.k,[8,11]);if(!t.ok)return;const N=suN(d),row=left<0?N+1:N-Math.min(N,left);g.save();g.imageSmoothingEnabled=false;g.drawImage(t.im,K*16,row*16,16,16,Math.round(x)-8,Math.round(y)-11,16,16);g.restore()}
+// every sushi stands on its wooden board, also once it is eaten; from the kitchen to the guest a white plate goes under the board
+function pxPlate(g,x,y){const c=pixelArt('plate2',30,16,t=>{ell(t,0,0,10.6,5,'#e6dccb',1);ell(t,0,-.6,9.4,4,'#fffaf0');ell(t,0,-.5,7,2.8,'#f1eadb')});g.save();g.imageSmoothingEnabled=false;g.drawImage(c,Math.round(x-15),Math.round(y-8));g.restore()}
+function suDraw(g,x,y,d,K=1,left=9){const t=spr('su_'+d.k,[8,11]);if(!t.ok)return;const N=suN(d),row=left<0?N+1:N-Math.min(N,left);g.save();g.imageSmoothingEnabled=false;g.drawImage(t.im,K*20,row*20,20,20,Math.round(x)-10,Math.round(y)-13,20,20);g.restore()}
 // the larger picture is only for the order bubble; in the shop a piece of sushi stays smaller than a hand
 // where the eating hand is in each picture from picking up to the mouth: [first picture, x,y, x,y ...]; the other two directions are mirror images
 const EAT_HAND={'1':[1,64,59,68,57,61,44,55,44],'12':[2,59,53,57,42],'13':[2,71,57,67,46,64,42,61,45],'14':[1,68,55,72,51,70,42,60,40],'15':[1,66,56,66,56,66,50,62,45,59,44],'16':[1,64,55,60,46,58,45],'17':[1,56,54,54,45,52,41],'18':[2,62,55,63,47,56,42],'19':[2,66,55,63,45,60,44],'110':[1,70,58,72,54,68,41,58,38],'111':[1,64,56,68,59,70,52,63,45],'112':[1,68,55,68,51,60,39],'113g':[1,72,69,74,68,64,50],'117':[1,64,61,71,59,68,47,60,42],'118':[1,70,59,72,58,67,45,55,44],'119':[2,68,55,72,48,65,38,56,38],'120':[1,69,55,65,45,60,40,56,38],'121':[3,59,52,56,43],'122':[2,62,51,53,43],'123':[3,55,47,52,43],'124':[2,57,55,53,44,51,44],'125':[3,56,50,55,49,55,43],'127':[1,66,59,71,56,69,45,58,41],'128':[1,63,54,60,48,58,43],'129':[2,52,54,53,49,52,44],'130':[2,64,57,65,49,62,41],'131':[1,65,55,68,51,63,43,54,43],'132':[2,66,53,59,47,54,43],'133':[2,66,56,68,44,64,43,57,41],'134':[1,65,58,67,59,65,50,61,43,60,41],'135':[2,68,53,53,44],'5':[3,38,51,35,44,35,41],'52':[3,29,59,28,47,35,42],'53':[1,40,49,38,45,38,43],'54':[2,30,54,31,44,36,42],'55':[3,38,45,37,43],'56':[2,36,44,35,41,34,41],'57':[2,38,52,38,44,35,41,34,39],'58':[1,34,62,28,56,27,46,33,42,35,41],'59':[1,29,56,30,49,32,46],'510':[3,26,50,28,42,31,40],'511':[3,25,60,25,58,28,53,33,46],'512':[2,37,41,35,38,36,35],'513g':[3,45,50,42,48],'517':[1,34,55,28,51,28,43,34,40],'518':[2,37,46,35,42],'519':[2,36,44],'520':[3,42,47,38,45],'521':[1,34,52,32,45,36,43,34,41],'522':[3,34,41,30,41],'523':[1,33,53,31,47,34,42],'524':[1,33,52,30,47,31,42,32,41,36,43],'527':[1,39,47,38,43,36,41],'528':[1,33,50,32,41,34,42],'529':[1,33,56,30,42,36,38],'530':[1,32,60,31,56,31,45,32,41],'531':[1,34,50,33,41,32,42],'532':[2,37,44,34,42],'533':[3,31,47,32,48,31,45,33,42],'534':[3,38,45,38,45],'535':[3,36,43,37,42]};
@@ -4631,11 +4641,11 @@ function personW(g,sx,sy,o){
  if((o.art||o.body==='#5f7588'||(o.mary&&o.kind&&o.kind!=='cleaner'))&&!o.sit){gx=g;return chefSpr(o,o.key,sx,sy,!!o.carry)}
  const dir=o.dir??1;
  if(o.key){if(!o.sit)o.key._sp=null;if(!(o.moving&&!o.sit)){o.key._lx=sx;o.key._ly=sy}}
- if(o.sit&&o.ch==='leo'){const K=SPR_DIR[dir],t=spr('leo_sit_'+K,LEO_SIT[K]);if(!t.ok)return;g.save();g.translate(Math.round(sx),Math.round(sy+2));g.imageSmoothingEnabled=false;g.drawImage(t.im,-Math.round(t.cx),-t.by);g.restore();return}
+ if(o.sit&&o.ch==='leo'){const K=SPR_DIR[dir],t=spr('leo_sit_'+K,LEO_SIT[K]),st=o.key&&o.key.seat&&o.key.seat.it;if(!t.ok)return;g.save();g.translate(Math.round(sx),Math.round(sy+2+(dir<2&&st&&isBn(st.k)?5:0)));g.imageSmoothingEnabled=false;g.drawImage(t.im,-Math.round(t.cx),-t.by);g.restore();return}
  if(o.sit){const fr=9;// no sitting-down animation: a guest simply appears seated (the last walk-to-sit frame is the seated pose)
   const EK=SPR_DIR[dir],PX=o.ch===12&&!(o.key&&o.key.st==='ivSit')?'char13g_':NEWC[o.ch]?NEWC[o.ch].p:o.ch===6?'char7_':o.ch===5?'char6_':o.ch===4?'char5_':o.ch===3?'char4_':o.ch===2?'char3_':o.ch?'char2_':'char_',EA=NEWC[o.ch]?NEWC[o.ch].e:o.ch===6?JS_EAT:o.ch===5?JN_EAT:o.ch===3?EM_EAT:o.ch>=2?HG_EAT:o.ch?CH_EAT:EAT_ANC;let en=null;if(fr>=9&&o.eat){const ne=!o.ch&&(EK===1||EK===7)?11:9,u=o.eat.b?o.eat.b.u:Math.floor(clock*8)%27,pp=(i,n)=>i<n?i:2*n-2-i;en=u<ne?PX+'eat_'+EK+'_'+u:PX+'chew_'+EK+'_'+pp((u-ne)%16,9)}// while eating: raise the food to the mouth (eating), then chew; repeats
   if(o.ch===12&&o.key&&o.key.st==='ivSit'){const k=o.key;if(k._mic==null)k._mic=clock;en=PX+'eat_'+EK+'_'+Math.min(8,Math.max(0,Math.floor((clock-k._mic)*8)))}// interviewing: raises the microphone once and keeps it there
-  const sk=o.key&&o.key.seat&&o.key.seat.it&&o.key.seat.it.k,sb=o.ch===11&&(EK===5||EK===3)&&sk&&isMC(sk)?(EK===5?1:-1):0,mb=sk&&o.ch!==11&&(EK===5||EK===3)&&isCh(sk)?(EK===5?1:-1)*(sk==='wchair'?6:5):0;/* seen from behind, every chair: onto the seat, against the back *//* Scott is wide: seen from behind on the white and black chairs he sits a little lower and nearer the back */const t=en?spr(en,EA[EK]):spr(PX+'ws_'+EK+'_'+Math.min(8,fr),EA[EK]);if(!t.ok)return;g.save();const mc=(EK===7||EK===1)&&o.key&&o.key.seat&&o.key.seat.it&&isMC(o.key.seat.it.k);const onBn=sk&&isBn(sk),bx=onBn&&(EK===5||EK===3)?(EK===5?-3:3)-bodyMid(spr(PX+'ws_'+EK+'_8',EA[EK]),t):(EK===5||EK===3)&&sk&&isCh(sk)?seatMidX(o.key.seat.it,dir)-bodyMid(spr(PX+'ws_'+EK+'_8',EA[EK]),t)+(EK===5?-SIT_FWD:SIT_FWD):null;g.translate(Math.round(bx!=null?sx+bx:sx+(onBn?(EK===7?-6:6):0)+(mc?(EK===7?-4:4):0)+(sk&&isCh(sk)&&(EK===7||EK===1)?(EK===7?-3:o.ch===10?-2:o.ch===24?3:4)/* the two front views mirror each other: a little toward the table, chair back showing behind */:0)+sitFwd(EK,sk)),Math.round(EK!==7&&EK!==1?sy+3-(t.foot-t.by)+(sb?4:0)-(bx!=null?SIT_UP+SIT_FWD/2:0):sy+2-(mc?3:0)-(sk&&isCh(sk)?3:0)+(o.ch!==11?7:0)));// seen from behind, everyone's feet stand on the floor, whatever the height of their picture; seen from the front the seated art floats, so it sits 7px lower (Scott's anchor already allows for it)
+  const sk=o.key&&o.key.seat&&o.key.seat.it&&o.key.seat.it.k,sb=o.ch===11&&(EK===5||EK===3)&&sk&&isMC(sk)?(EK===5?1:-1):0,mb=sk&&o.ch!==11&&(EK===5||EK===3)&&isCh(sk)?(EK===5?1:-1)*(sk==='wchair'?6:5):0;/* seen from behind, every chair: onto the seat, against the back *//* Scott is wide: seen from behind on the white and black chairs he sits a little lower and nearer the back */const t=en?spr(en,EA[EK]):spr(PX+'ws_'+EK+'_'+Math.min(8,fr),EA[EK]);if(!t.ok)return;g.save();const mc=(EK===7||EK===1)&&o.key&&o.key.seat&&o.key.seat.it&&isMC(o.key.seat.it.k);const onBn=sk&&isBn(sk),bx=onBn&&(EK===5||EK===3)?(EK===5?-3:3)-bodyMid(spr(PX+'ws_'+EK+'_8',EA[EK]),t):(EK===5||EK===3)&&sk&&isCh(sk)?seatMidX(o.key.seat.it,dir)-bodyMid(spr(PX+'ws_'+EK+'_8',EA[EK]),t)+(EK===5?-SIT_FWD:SIT_FWD):null;g.translate(Math.round(bx!=null?sx+bx:sx+(mc?(EK===7?-4:4):0)+(sk&&isCh(sk)&&(EK===7||EK===1)?(EK===7?-3:o.ch===10?-2:o.ch===24?3:4)/* the two front views mirror each other: a little toward the table, chair back showing behind */:0)+sitFwd(EK,sk)),Math.round(EK!==7&&EK!==1?sy+3-(t.foot-t.by)+(sb?4:0)-(bx!=null?SIT_UP+SIT_FWD/2:0):sy+2-(mc?3:0)-(sk&&isCh(sk)?3:0)+(o.ch!==11?7:0)+(onBn?4:0)/* on a bench: hips down on the cushion, back near the backrest */));// seen from behind, everyone's feet stand on the floor, whatever the height of their picture; seen from the front the seated art floats, so it sits 7px lower (Scott's anchor already allows for it)
  g.imageSmoothingEnabled=false;g.drawImage(t.im,-Math.round(t.cx),-t.by);
   // the piece of sushi in the fingers, until it is in the mouth
   if(o.eat&&o.eat.b&&o.eat.b.j>=0){const B=o.eat.b,hx=B.H[1+B.j*2],hy=B.H[2+B.j*2],ml=EK===7||EK===3;suDraw(g,(ml?t.im.width-1-hx:hx)-Math.round(t.cx)+(EK===1||EK===3?1:-1),hy-t.by,o.eat.dish,EK,-1)}
@@ -5361,7 +5371,7 @@ function draw(){
  for(const a of chefs){parts.push({d:a.x+a.y+.005,f:()=>{const q=P(a.x,a.y),mv=a.path.length>0,cooking=a.st==='cook';
    personW(g,q.x,q.y,{key:a,...staffLook(a.s),eye:EYES[(a.s.c+2)%6],dir:a.dir,moving:mv,ph:clock*12,cook:cooking?1-a.t/a.T:null,dish:a.o&&a.o.d,carry:a.st==='deliver'||dkCarry(a)});if(dkCarry(a))dkHand(g,a,q);
    if(a.noK){const by=q.y-58+Math.sin(clock*3)*1.5,bx=q.x+15;pxAsk(g,bx,by+8)}
-   if(a.st==='deliver'){const fx=(a.dir===1||a.dir===2)?-13:13;const px=USE_SPRITES&&a._hx!=null?a._hx:q.x+fx,py=USE_SPRITES&&a._hy!=null?a._hy+2:q.y-23;pxPlate(g,px,py,USE_SPRITES&&a._hx!=null&&a._hw);suDraw(g,px,py+1,a.o.d,SPR_DIR[a.dir]);if(primeD(a.o.d))primeSpark(g,px,py-5,11)}
+   if(a.st==='deliver'){const fx=(a.dir===1||a.dir===2)?-13:13;const px=USE_SPRITES&&a._hx!=null?a._hx:q.x+fx,py=USE_SPRITES&&a._hy!=null?a._hy+2:q.y-23;pxPlate(g,px,py);suDraw(g,px,py+1,a.o.d,SPR_DIR[a.dir]);if(primeD(a.o.d))primeSpark(g,px,py-5,11)}
    if(cooking){pxBar(g,q.x,q.y-76,1-a.t/a.T)}
    if(tags)nameTag(g,q.x,q.y-80-(cooking?8:0),sName(a.s))}});
   if(a.st==='cook')parts.push({d:a.H&&a.H.kc&&rot(a.H.kc)<2?kcD(a.H.kc)+.03:a.x+a.y+.03,f:()=>cookOverlay(g,a)});}
@@ -5370,8 +5380,8 @@ function draw(){
  // a dish stays on the counter until the waiter who is coming for it has really picked it up
  for(const o of [...ready,...waiters.flatMap(w=>w.st==='pick'&&w.o?[w.o,...(w.q||[])]:[])])if(!o.c.gone){const top=glassTop(o.gc),kc=top&&o.gc.kc;// on the two-chef counter a finished dish waits on top of the glass case
   parts.push({d:top?(rot(kc)<2&&chefs.some(a=>a.st==='cook'&&a.H&&a.H.kc===kc)?kcD(kc)+.07:kcD(kc)+.02):(o.kd??Math.floor(o.x)+1)+(o.fr?.04:1.01),f:()=>{const q=top||P(o.x,o.y??1.66),y=top?q.y:q.y-24;pxPlate(g,q.x,y+1);suDraw(g,q.x,y+2,o.d,SPR_DIR[top?(rot(kc)+2)%4:0]);if(primeD(o.d))primeSpark(g,q.x,y-5,12)}})}
- for(const c of cust){if(c.st==='eat'){const it=c.seat.it,F=DV4[c.seat.f],LT=(isBn(it.k)||isCh(it.k))&&seatTbl(c.seat),lk=LT&&(isLT(LT.k)||isBn(it.k))?LT.k:0;const px=lk?c.seat.x+F[0]*(isLT(lk)?.8:.78):c.seat.x+F[0]*(isCh(it.k)?(isPT((tableOf(it)||{}).k)?((tableOf(it)||{}).k==='ptable'?.76:.78):.86):seatKind(it.k)===3?.66:.8),py=lk?c.seat.y+F[1]*(isLT(lk)?.8:.78):c.seat.y+F[1]*(isCh(it.k)?(isPT((tableOf(it)||{}).k)?((tableOf(it)||{}).k==='ptable'?.76:.78):.86):seatKind(it.k)===3?.66:.8),hh=lk?(isLT(lk)?20:lk==='ptable'?17:isPT(lk)?16:lk==='otable'?FO_H:Math.round(FT_H*FWT)):isCh(it.k)&&isPT((tableOf(it)||{}).k)?((tableOf(it)||{}).k==='ptable'?17:16):isCh(it.k)&&(tableOf(it)||{}).k==='otable'?FO_H:isCh(it.k)&&(tableOf(it)||{}).k==='wtable'?Math.round(FT_H*FWT):tblH(it.k),d=c.dish,left=biteOf(c).left;
-  parts.push({d:lk&&isLT(lk)?LT.x+LT.y+1.52:seatKind(it.k)===3?it.x+it.y+2.01:Math.floor(px)+Math.floor(py)+1.01,f:()=>{const m=P(px,py);suDraw(g,m.x,m.y-hh+4,d,SPR_DIR[(c.seat.f+2)%4],left);if(primeD(d))primeSpark(g,m.x,m.y-hh-3,9)}})}
+ for(const c of cust){if(c.st==='eat'){const it=c.seat.it,F=DV4[c.seat.f],LT=(isBn(it.k)||isCh(it.k))&&seatTbl(c.seat),lk=LT&&(isLT(LT.k)||isBn(it.k))?LT.k:0;const px=lk?c.seat.x+F[0]*(isLT(lk)?.8:.78):c.seat.x+F[0]*(isCh(it.k)?(isPT((tableOf(it)||{}).k)?(atTable(tableOf(it)).length>1?.74:.88):.95):seatKind(it.k)===3?.66:.8),py=lk?c.seat.y+F[1]*(isLT(lk)?.8:.78):c.seat.y+F[1]*(isCh(it.k)?(isPT((tableOf(it)||{}).k)?(atTable(tableOf(it)).length>1?.74:.88):.95):seatKind(it.k)===3?.66:.8),hh=lk?(isLT(lk)?20:lk==='ptable'?17:isPT(lk)?16:lk==='otable'?FO_H:Math.round(FT_H*FWT)):isCh(it.k)&&isPT((tableOf(it)||{}).k)?((tableOf(it)||{}).k==='ptable'?17:16):isCh(it.k)&&(tableOf(it)||{}).k==='otable'?FO_H:isCh(it.k)&&(tableOf(it)||{}).k==='wtable'?Math.round(FT_H*FWT):tblH(it.k),d=c.dish,left=biteOf(c).left;
+  parts.push({d:lk&&isLT(lk)?LT.x+LT.y+1.52:seatKind(it.k)===3?it.x+it.y+2.01:Math.floor(px)+Math.floor(py)+1.01,f:()=>{const m=P(px,py);suDraw(g,m.x,m.y-hh+(isCh(it.k)?2:4),d,SPR_DIR[(c.seat.f+2)%4],left);if(primeD(d))primeSpark(g,m.x,m.y-hh-3,9)}})}
   if(c.st==='inLoo'){parts.push({d:c.x+c.y+.02,f:()=>looPerson(g,c)});continue}
   const seated=seatedSt(c);
 
@@ -5382,8 +5392,8 @@ function draw(){
  for(const w of waiters)parts.push({d:w.x+w.y+.005,f:()=>{const q=P(w.x,w.y),cr=w.o&&w.st==='go',mv=w.path.length>0;
   personW(g,q.x,q.y,{key:w,...staffLook(w.s),eye:EYES[(w.s.c+4)%6],dir:w.dir,moving:mv,ph:clock*12,carry:cr||dkCarry(w)});if(dkCarry(w))dkHand(g,w,q);
   if(cr){const mh=USE_SPRITES&&w._hx!=null,fx=mh?w._hx-q.x:(w.dir===1||w.dir===2)?-13:13,fy=mh?w._hy+2-q.y:-23;// one plate, or a long tray with everything for this trip side by side
-   const L=[w.o,...(w.q||[])],n=L.length-1,sd=fx<0?-1:1;if(n)ell(g,q.x+fx+sd*n*9,q.y+fy+1,11+n*9,5.6+n*.4,'#b5713d',1);
-   L.forEach((o,i)=>{pxPlate(g,q.x+fx+sd*i*18,q.y+fy,!n&&mh&&w._hw);suDraw(g,q.x+fx+sd*i*18,q.y+fy+1,o.d,SPR_DIR[w.dir])});if(primeD(w.o.d))primeSpark(g,q.x+fx,q.y+fy-5,11)}
+   const L=[w.o,...(w.q||[])],n=L.length-1,sd=fx<0?-1:1;if(n)ell(g,q.x+fx+sd*n*11,q.y+fy+1,13+n*11,6.4+n*.4,'#b5713d',1);
+   L.forEach((o,i)=>{pxPlate(g,q.x+fx+sd*i*22,q.y+fy);suDraw(g,q.x+fx+sd*i*22,q.y+fy+1,o.d,SPR_DIR[w.dir])});if(primeD(w.o.d))primeSpark(g,q.x+fx,q.y+fy-5,11)}
   if(tags)nameTag(g,q.x,q.y-64,sName(w.s))}});
  for(const w of cleaners)parts.push({d:w.x+w.y+.005,f:()=>{const q=P(w.x,w.y),mv=w.path.length>0;
   personW(g,q.x,q.y,{key:w,...staffLook(w.s),eye:EYES[(w.s.c+1)%6],dir:w.dir,moving:mv,ph:clock*12});
@@ -5925,7 +5935,7 @@ function seatAt(t,mv,k,r0){if(isLong(k)){const q=longAt(t.x,t.y,mv,k,r0);return 
 function seatSide(x,y,mv,k,r0){const N=ROTATES[k]||1;for(let i=0;i<N;i++){const r=(r0+i)%N;if(canPlace(x,y,mv,k,r))return r}return r0}
 function rotateSel(it){if(!ROTATES[it.k])return;if((isCh(it.k)||isBn(it.k))&&cust.some(c=>c.seat&&c.seat.it===it&&!c.gone)){toast('',T('客人坐着','A guest is sitting there'),T('等客人離開後才可以轉這張椅子。','You can turn this chair after the guest leaves.'));return}if(isCh(it.k)){it.r=(chairFace(it)+1)%4;it.tn=1;syncStaff();reroute();return}it.r=(seatKind(it.k)||isWide(it.k))&&S.items.includes(it)?seatTurn(it):nextRot(it.k,rot(it));if(isKC(it.k)){syncStaff();reroute()}
  for(const c of cust)if(c.seat&&c.seat.it===it&&!c.gone){const sn=+c.seat.id.split(':')[1],d=seatDefs(it).find((d,n)=>(d.n??n)===sn);if(!d)continue;
-  Object.assign(c.seat,{x:it.x+d.dx,y:it.y+d.dy,f:d.f,z:d.z});if(['wait','eat','dWait','drink','ivSit','ivCam'].includes(c.st)){c.x=c.seat.x;c.y=c.seat.y}else if(c.st==='in'&&c.path.length)c.path[c.path.length-1]={x:c.seat.x,y:c.seat.y}}
+  Object.assign(c.seat,{x:it.x+d.dx,y:it.y+d.dy,f:d.f,z:d.z});if(['wait','eat','dWait','drink','ivSit','ivCam'].includes(c.st)){c.x=c.seat.x;c.y=c.seat.y}else if(c.st==='in'&&c.path.length)c.path=inRt(c)}
  save();render()}
 // big unlock pop-up that says what you did to earn it
 // rename pop-up: input pre-filled with a suggestion, tap a chip to use another
