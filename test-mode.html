@@ -449,8 +449,8 @@ tr.me td{font-weight:900;color:var(--salmon)}
 <script src="assets/pack/s3.js?v=008388fe"></script>
 <script src="assets/pack/s4.js?v=2e48561c"></script>
 <script src="assets/pack/s5.js?v=fca50cac"></script>
-<script src="assets/pack/s6.js?v=7c0fc7da"></script>
-<script src="assets/pack/s7.js?v=e4b24b46"></script>
+<script src="assets/pack/s6.js?v=66e05dac"></script>
+<script src="assets/pack/s7.js?v=5d7b0f50"></script>
 <script src="assets/pack/s8.js?v=e8f6bece"></script>
 <script>document.getElementById('boot').remove()</script>
 <!-- /packs -->
@@ -2210,7 +2210,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/30 09:33';
+const GAMEV='v238',BUILD='12/30 09:48';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4705,7 +4705,7 @@ function chefSpr(o,k,sx,sy,hold){const K=SPR_DIR[o.dir??1];
 for(const k of[1,7,5,3])for(let i=1;i<4;i++)spr('furn_fridgeo_'+k+'_'+i,[54,80]);
 // everything that hangs on a wall: [sprite, width, height of the flat picture, height of its lower edge above the floor]
 const WPIC={wpaint:['fuji',30,43,25],wsunset:['wsunset',30,30,32],wwave:['wwave',30,32,31],wsakura:['wsakura',24,46,24],wscroll:['wcall',22,56,17],wbamboo:['winkb',22,54,18],wfuku:['wfuku',26,42,26],usign:['wsign',28,30,32],wnoren:['wnoren',30,38,30],wclock:['wclock',28,30,38],owclock:['wclocko',28,30,38],bwclock:['wclockb',28,30,38],wwclock:['wclockw',28,30,38],wgclock:['wclockg',28,30,38],wfan:['wfan',30,30,34],wrfan:['wfanr',30,30,34],wnfan:['wfann',30,30,34],wkfan:['wfank',30,30,34]};
-for(let i=0;i<8;i++)spr('char_idle_dir'+i);for(const k of SPR_DIR){spr('furn_magstand_'+k,[21,60]);for(let i=0;i<8;i++){spr('char_walk_'+k+'_'+i,WALK_ANC[k]);spr('char_chefwalk_'+k+'_'+i,CHEF_ANC[k])}spr('char_ws_'+k+'_8',EAT_ANC[k]);for(let i=0;i<8;i++)spr('char2_walk_'+k+'_'+i,CH_WALK[k]);spr('char2_ws_'+k+'_8',CH_EAT[k]);spr('char3_ws_'+k+'_8',HG_EAT[k]);spr('char4_ws_'+k+'_8',EM_EAT[k]);spr('char5_ws_'+k+'_8',HG_EAT[k]);spr('char5_stand_'+k,RG_STAND[k]);for(let i=0;i<8;i++)spr('char5_walk_'+k+'_'+i,RG_WALK[k]);for(let i=0;i<9;i++){spr('char5_eat_'+k+'_'+i,HG_EAT[k]);spr('char5_chew_'+k+'_'+i,HG_EAT[k])}for(let i=0;i<8;i++)spr('char4_walk_'+k+'_'+i,EM_WALK[k]);for(let i=0;i<9;i++){spr('char4_eat_'+k+'_'+i,EM_EAT[k]);spr('char4_chew_'+k+'_'+i,EM_EAT[k])}for(let i=0;i<8;i++)spr('char3_walk_'+k+'_'+i,HG_WALK[k]);for(let i=0;i<9;i++){spr('char3_eat_'+k+'_'+i,HG_EAT[k]);spr('char3_chew_'+k+'_'+i,HG_EAT[k])}for(let i=0;i<9;i++){spr('char2_eat_'+k+'_'+i,CH_EAT[k]);spr('char2_chew_'+k+'_'+i,CH_EAT[k])}}for(const k of SPR_DIR){for(let i=0;i<(k===1||k===7?11:9);i++)spr('char_eat_'+k+'_'+i,EAT_ANC[k]);for(let i=0;i<9;i++)spr('char_chew_'+k+'_'+i,EAT_ANC[k])}for(const k of SPR_DIR){for(let i=0;i<9;i++)spr('char_make_'+k+'_'+i,[50,80]);for(let i=0;i<9;i++)spr('char_slice_'+k+'_'+i,CHEF_ANC2[k]);for(let i=0;i<9;i++)spr('char_hold_'+k+'_'+i,CHEF_ANC2[k])}for(const k of SPR_DIR){spr('furn_otable_'+k,FO_ANC[k]);spr('furn_ptable_'+k,FP_ANC[k]);spr('furn_pchair_'+k,FQ_ANC[k]);spr('furn_mchair_'+k,MC_ANC[k]);spr('furn_echair_'+k,MC_ANC[k]);spr('furn_etable_'+k,FP_ANC[k]);spr('furn_kc_'+k,FKC_ANC[k]);spr('furn_kc4_'+k,FKC4_ANC[k]);spr('furn_kc6t_'+k,FKC6_ANC[k]);spr('furn_kc7t_'+k,FKC6_ANC[k]);if(k===5||k===3)spr('furn_kc6g_'+k,FKC6_ANC[k]);spr('furn_toilet_'+k,FWC_ANC[k]);for(const q of ['wc2','wc2b','wc2r','wc2y'])spr('furn_'+q+'_'+k,FW2_ANC[k]);for(const q of ['wclux','wcluxb','wcluxr','wcluxy','wcfive','wcfiveb','wcfiver','wcfivey','wcluxg','wcroyg','wcfivew','wcroy','wcroyw','wcroyy'])spr('furn_'+q+'_'+k,BATH[q][k]);for(const q of ['bsink','bsinkb','bsinkr','bsinky','sinklux','sinkluxb','sinkluxr','sinkluxy','sinkfive','sinkfiveb','sinkfiver','sinkfivey','sinkluxg','sinkroyg','sinkfivew','sinkroy','sinkroyw','sinkroyy']){const A=(BATH[q]||FBS_ANC)[k];spr('furn_'+q+'_'+k,A);for(let i=3;i<8;i++)spr('furn_'+q+'w_'+k+'_'+i,A)}if(k===1||k===3)for(const q in WPIC){const A=[WPIC[q][1]>>1,WPIC[q][2]];spr('furn_'+WPIC[q][0]+'_'+k,A);spr('furn_'+WPIC[q][0]+'_0',A)}spr('furn_sink_'+k,FSK_ANC[k]);spr('furn_fridge4_'+k,FF4_ANC);spr('furn_fridge_'+k,FF1_ANC[k]);spr('furn_dcounter_'+k,DC_ANC[k]);spr('furn_fridge5_'+k,FF5_ANC[k]);spr('furn_duosofa_'+k,[k===1||k===5?66:34,46]);spr('furn_duotable_'+k,[k===1||k===5?66:34,46]);if(k===5||k===3)spr('furn_duosofab_'+k,[k===5?66:34,46]);spr('furn_nchair_'+k,FN_ANC[k]);spr('furn_table_'+k,FT_ANC[k]);spr('furn_chair_'+k,FC_ANC[k])}
+for(let i=0;i<8;i++)spr('char_idle_dir'+i);for(const k of SPR_DIR){spr('furn_magstand_'+k,[21,60]);for(let i=0;i<8;i++){spr('char_walk_'+k+'_'+i,WALK_ANC[k]);spr('char_chefwalk_'+k+'_'+i,CHEF_ANC[k])}spr('char_ws_'+k+'_8',EAT_ANC[k]);for(let i=0;i<8;i++)spr('char2_walk_'+k+'_'+i,CH_WALK[k]);spr('char2_ws_'+k+'_8',CH_EAT[k]);spr('char3_ws_'+k+'_8',HG_EAT[k]);spr('char4_ws_'+k+'_8',EM_EAT[k]);spr('char5_ws_'+k+'_8',HG_EAT[k]);spr('char5_stand_'+k,RG_STAND[k]);for(let i=0;i<8;i++)spr('char5_walk_'+k+'_'+i,RG_WALK[k]);for(let i=0;i<9;i++){spr('char5_eat_'+k+'_'+i,HG_EAT[k]);spr('char5_chew_'+k+'_'+i,HG_EAT[k])}for(let i=0;i<8;i++)spr('char4_walk_'+k+'_'+i,EM_WALK[k]);for(let i=0;i<9;i++){spr('char4_eat_'+k+'_'+i,EM_EAT[k]);spr('char4_chew_'+k+'_'+i,EM_EAT[k])}for(let i=0;i<8;i++)spr('char3_walk_'+k+'_'+i,HG_WALK[k]);for(let i=0;i<9;i++){spr('char3_eat_'+k+'_'+i,HG_EAT[k]);spr('char3_chew_'+k+'_'+i,HG_EAT[k])}for(let i=0;i<9;i++){spr('char2_eat_'+k+'_'+i,CH_EAT[k]);spr('char2_chew_'+k+'_'+i,CH_EAT[k])}}for(const k of SPR_DIR){for(let i=0;i<(k===1||k===7?11:9);i++)spr('char_eat_'+k+'_'+i,EAT_ANC[k]);for(let i=0;i<9;i++)spr('char_chew_'+k+'_'+i,EAT_ANC[k])}for(const k of SPR_DIR){for(let i=0;i<9;i++)spr('char_make_'+k+'_'+i,[50,80]);for(let i=0;i<9;i++)spr('char_slice_'+k+'_'+i,CHEF_ANC2[k]);for(let i=0;i<9;i++)spr('char_hold_'+k+'_'+i,CHEF_ANC2[k])}for(const k of SPR_DIR){spr('furn_otable_'+k,FO_ANC[k]);spr('furn_ptable_'+k,FP_ANC[k]);spr('furn_pchair_'+k,FQ_ANC[k]);spr('furn_mchair_'+k,MC_ANC[k]);spr('furn_echair_'+k,MC_ANC[k]);spr('furn_etable_'+k,FP_ANC[k]);spr('furn_kc_'+k,FKC_ANC[k]);spr('furn_kc4_'+k,FKC4_ANC[k]);if(k===5||k===3)spr('furn_kc6g_'+k,FKC6_ANC[k]);spr('furn_toilet_'+k,FWC_ANC[k]);for(const q of ['wc2','wc2b','wc2r','wc2y'])spr('furn_'+q+'_'+k,FW2_ANC[k]);for(const q of ['wclux','wcluxb','wcluxr','wcluxy','wcfive','wcfiveb','wcfiver','wcfivey','wcluxg','wcroyg','wcfivew','wcroy','wcroyw','wcroyy'])spr('furn_'+q+'_'+k,BATH[q][k]);for(const q of ['bsink','bsinkb','bsinkr','bsinky','sinklux','sinkluxb','sinkluxr','sinkluxy','sinkfive','sinkfiveb','sinkfiver','sinkfivey','sinkluxg','sinkroyg','sinkfivew','sinkroy','sinkroyw','sinkroyy']){const A=(BATH[q]||FBS_ANC)[k];spr('furn_'+q+'_'+k,A);for(let i=3;i<8;i++)spr('furn_'+q+'w_'+k+'_'+i,A)}if(k===1||k===3)for(const q in WPIC){const A=[WPIC[q][1]>>1,WPIC[q][2]];spr('furn_'+WPIC[q][0]+'_'+k,A);spr('furn_'+WPIC[q][0]+'_0',A)}spr('furn_sink_'+k,FSK_ANC[k]);spr('furn_fridge4_'+k,FF4_ANC);spr('furn_fridge_'+k,FF1_ANC[k]);spr('furn_dcounter_'+k,DC_ANC[k]);spr('furn_fridge5_'+k,FF5_ANC[k]);spr('furn_duosofa_'+k,[k===1||k===5?66:34,46]);spr('furn_duotable_'+k,[k===1||k===5?66:34,46]);if(k===5||k===3)spr('furn_duosofab_'+k,[k===5?66:34,46]);spr('furn_nchair_'+k,FN_ANC[k]);spr('furn_table_'+k,FT_ANC[k]);spr('furn_chair_'+k,FC_ANC[k])}
 // hand washing: bending at the sink, nine frames per direction. Roger has no front-facing portrait yet
 // Mary as a chef (her own nine-frame make, slice and plate-carrying sets and an eight-frame walk): feet anchor per direction
 const MARY_ANC={make:{1:[48.4,80],7:[51.6,80],5:[51.4,80],3:[48.6,80]},hold:{1:[49.8,80],7:[50.2,80],5:[51,81],3:[46.9,80]},slice:{1:[49.4,80],7:[50.6,80],5:[51.9,80],3:[48.1,80]},walk:{1:[48.9,81],7:[51.1,81],5:[51.8,80],3:[48.2,80]},mop:{1:[57.6,90.5],7:[54.4,90.5],5:[51.4,85.5],3:[60.5,85.5]}};
@@ -5023,11 +5023,29 @@ function klIm(ln,kd,r,A,duo=0){const key='kl|'+ln+kd+r+A.join('')+duo;if(PXC[key
  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');for(let j=0;j<H;j++)for(let i=0;i<W;i++){const n=j*W+i;let k=null;if(id[n]===1)k=col[n];else if(!id[n]&&((i&&id[n-1]===1)||(i<W-1&&id[n+1]===1)||(j&&id[n-W]===1)||(j<H-1&&id[n+W]===1)))k=V.line;if(k){g.fillStyle=k;g.fillRect(i,j,1,1)}}
  if(kd==='s'){const [bx,by]=[[.17,.5],[.5,.17],[.83,.5],[.5,.83]][r],px0=Math.round(36+(bx-by)*32),py0=Math.round(36+(bx+by)*16-TZ),m=r===1||r===2;KTAP.forEach((R,j)=>[...R].forEach((ch,i)=>{if(ch==='.')return;g.fillStyle=ch==='o'?V.line:V.tap[ch==='L'?0:1];g.fillRect(m?px0+2-i:px0-2+i,py0-11+j,1,1)}))}
  return PXC[key]=c}
+// the glass case of a two-chef counter: a true box along the guests' side, so every edge runs with the edge of the counter. Fish on a black tray inside; the panes stay see-through
+const GCH=6,GCA=[.26,1.74],GCB=[.67,.94],GCC={b:{fr:['#ffffff','#e3a94a','#b87a2c'],lid:[232,244,250],pane:[176,212,232],fish:[['#ff9a52','#f07a2e'],['#ffb27a','#f59048'],['#dc3a48','#b8202f'],['#ff9a52','#f07a2e'],['#ffc9a8','#f5a27c']]},g:{fr:['#fff0b0','#f2c040','#b87a1c'],lid:[255,232,150],pane:[244,208,110],fish:[['#ff9d96','#f07c78'],['#f8765a','#dc5238'],['#ffa63a','#f0851a'],['#ff9d96','#f07c78'],['#ff8a2a','#e8680f']]}};
+const gcAt=(r,a,b)=>r===0?[b,a]:r===1?[a,b]:r===2?[1-b,a]:[a,1-b];
+function gcIm(ln,r,over){const key='gc|'+ln+r+(over?1:0);if(PXC[key])return PXC[key];const V=GCC[ln],Z0=KLS[ln].H,Z1=Z0+GCH,W=152,H=124,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),I=g.createImageData(W,H),D=I.data,on=new Uint8Array(W*H);
+ const mk=(a0,a1,b0,b1,z0,z1,o)=>{const p=gcAt(r,a0,b0),q=gcAt(r,a1,b1);return{x0:Math.min(p[0],q[0]),x1:Math.max(p[0],q[0]),y0:Math.min(p[1],q[1]),y1:Math.max(p[1],q[1]),z0,z1,...o}};
+ const box=mk(...GCA,...GCB,Z0,Z1),IN=[mk(GCA[0],GCA[1],...GCB,Z0,Z0+1,{t:1})],n=V.fish.length,L=(GCA[1]-GCA[0]-.12)/n;V.fish.forEach((f,i)=>IN.push(mk(GCA[0]+.09+i*L,GCA[0]+.03+(i+1)*L,.71,.9,Z0+1,Z0+4,{f})));
+ const hit=(b,X,Y)=>{let bd=-9,h=null;for(let s=0;s<3;s++){let x,y,z;if(!s){z=b.z1;const q=(Y+z)/16;x=(q+X)/2;y=(q-X)/2}else if(s===1){x=b.x1;y=x-X;z=(x+y)*16-Y}else{y=b.y1;x=y+X;z=(x+y)*16-Y}
+  if(x<b.x0-1e-6||x>b.x1+1e-6||y<b.y0-1e-6||y>b.y1+1e-6||z<b.z0-1e-6||z>b.z1+1e-6||x+y<=bd+1e-6)continue;bd=x+y;h={s,x,y,z,d:x+y}}return h};
+ const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,k)=>a.map((v,i)=>Math.round(v*(1-k)+b[i]*k));
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){const X=(i+.5-76)/32,Y=j+.5-56,h=hit(box,X,Y);if(!h)continue;const n=j*W+i;on[n]=1;let cl=null,al=1,bd=-9;
+  for(const b of IN){const q=hit(b,X,Y);if(!q||q.d<=bd)continue;bd=q.d;if(b.t)cl='#15171d';else{const m=Math.floor((r%2?q.x:q.y)*32+(r%2?q.y:q.x)*16)%5===0;cl=q.s?b.f[1]:m?'#fff0e4':b.f[0]}}
+  // the frame runs along every edge of the box
+  const e=1/32,ex=Math.min(h.x-box.x0,box.x1-h.x),ey=Math.min(h.y-box.y0,box.y1-h.y),fr=!h.s?ex<e*1.1||ey<e*1.1:Math.floor(h.z)>=Z1-1||(h.s===1?ey:ex)<e;
+  if(fr)cl=V.fr[h.s?h.s===1?1:2:(ex<e*1.1&&h.x>box.x0+.1||ey<e*1.1&&h.y>box.y0+.1)?0:1];
+  else{const T=h.s?V.pane:V.lid,sh=h.s&&(Math.floor((h.s===1?h.y:h.x)*32)+Math.floor(h.z))%17<2;if(cl)cl=mix(rgb(cl),sh?[255,255,255]:T,h.s?(sh?.35:.12):.4);else{cl=T;al=(h.s?.35:.4)*(over?.4:1)}}
+  if(typeof cl==='string')cl=rgb(cl);D[n*4]=cl[0];D[n*4+1]=cl[1];D[n*4+2]=cl[2];D[n*4+3]=Math.round(al*255)}
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){const n=j*W+i;if(!on[n]&&((i&&on[n-1])||(i<W-1&&on[n+1])||(j&&on[n-W])||(j<H-1&&on[n+W]))){D[n*4]=ln==='g'?42:20;D[n*4+1]=ln==='g'?20:22;D[n*4+2]=ln==='g'?8:30;D[n*4+3]=255}}
+ g.putImageData(I,0,0);return PXC[key]=c}
 // the whole piece as it stands on the floor; a two-chef counter is two joined squares with its glass case on top
 function klPic(it){const [ln,kd]=KLINE[it.k],r=rot(it);if(!isDuo(it.k)){const p=P(it.x,it.y),im=klIm(ln,kd,r,klArms(it));return{im,x:Math.round(p.x)-36,y:Math.round(p.y)-36,w:im.width,h:im.height}}
- const C=cellsOf(it).map((c,n)=>({c,n})).sort((a,b)=>a.c[0]+a.c[1]-b.c[0]-b.c[1]),A=C.map(o=>klArms(it,o.n)),K=SPR_DIR[(r+2)%4],gl=spr(DUO[it.k].p.slice(0,-1)+'t_'+K,FKC6_ANC[K]),p=P(C[0].c[0],C[0].c[1]),x0=Math.round(p.x)-76,y0=Math.round(p.y)-56,key='kd|'+it.k+r+A.join('|')+(gl.ok?1:0);let im=PXC[key];
+ const C=cellsOf(it).map((c,n)=>({c,n})).sort((a,b)=>a.c[0]+a.c[1]-b.c[0]-b.c[1]),A=C.map(o=>klArms(it,o.n)),p=P(C[0].c[0],C[0].c[1]),x0=Math.round(p.x)-76,y0=Math.round(p.y)-56,key='kd|'+it.k+r+A.join('|');let im=PXC[key];
  if(!im){im=document.createElement('canvas');im.width=152;im.height=124;const g=im.getContext('2d');C.forEach((o,i)=>{const q=P(o.c[0],o.c[1]);g.drawImage(klIm(ln,kd,r,A[i],i+1),Math.round(q.x)-36-x0,Math.round(q.y)-36-y0)});
-  if(gl.ok){const m=midOf(it),q=P(m.x,m.y);g.drawImage(gl.im,Math.round(q.x-gl.cx)-x0,Math.round(q.y-gl.by)-y0);PXC[key]=im}}
+  g.drawImage(gcIm(ln,r),0,0);PXC[key]=im}
  return{im,x:x0,y:y0,w:152,h:124}}
 function klDraw(g,it){cellsOf(it).forEach(([x,y],n)=>{const A=klArms(it,n),e=(i,a,b)=>A[i]?a:b,q=[[e(2,0,.04),e(3,0,.04)],[e(0,1,1.03),e(3,0,.04)],[e(0,1,1.03),e(1,1,1.03)],[e(2,0,.04),e(1,1,1.03)]];g.fillStyle='rgba(0,0,0,.18)';g.beginPath();q.forEach(([a,b],i)=>{const v=P(x+a,y+b);g[i?'lineTo':'moveTo'](v.x,v.y)});g.closePath();g.fill()});
  const p=klPic(it);g.save();g.imageSmoothingEnabled=false;g.drawImage(p.im,p.x,p.y);g.restore()}
@@ -5524,6 +5542,8 @@ function draw(){
    if(a.st==='deliver'){const fx=(a.dir===1||a.dir===2)?-13:13;const px=USE_SPRITES&&a._hx!=null?a._hx:q.x+fx,py=USE_SPRITES&&a._hy!=null?a._hy+2:q.y-23;pxPlate(g,px,py);suDraw(g,px,py+1,a.o.d,SPR_DIR[a.dir]);if(primeD(a.o.d))primeSpark(g,px,py-5,11)}
    if(cooking){pxBar(g,q.x,q.y-76,1-a.t/a.T)}
    if(tags)nameTag(g,q.x,q.y-80-(cooking?8:0),sName(a.s))}});
+  // at a counter with a glass case the arms come last, so neither the counter nor the case ever covers them
+  if(a.st==='cook'&&a.H&&a.H.kc&&isDuo(a.H.kc.k)&&rot(a.H.kc)<2)parts.push({d:kcD(a.H.kc)+.065,f:()=>{if(a._sl&&a._sl.t.ok)chefOver(g,a._sl,a.H.kc)}});
   if(a.st==='cook')parts.push({d:a.H&&a.H.kc&&rot(a.H.kc)<2?kcD(a.H.kc)+.03:a.x+a.y+.03,f:()=>cookOverlay(g,a)});}
  // the two-chef counter has a glass case on the guests' side: seen from the front it goes back over the food being cut
  for(const it of S.items)if(isDuo(it.k)&&it!==moving&&rot(it)<2&&chefs.some(a=>a.st==='cook'&&a.H&&a.H.kc===it))parts.push({d:kcD(it)+.06,f:()=>kc4Glass(g,it)});
@@ -5626,13 +5646,13 @@ const PREP_ANC=[32,46],PREPB_ANC=[[30,39],[30,39],[30,39],[30,39]];
 const SINK_ANC=[[[33,49],[30,49],[31,49],[33,49]],[[32,46],[32,46],[32,46],[32,46]],[[32,46],[32,46],[32,46],[32,46]]];
 const CAB_ANC=[[20,54],[20,54],[20,54],[20,54]];
 const duoSpr=(k,K)=>spr(DUO[k].p+K,(k==='kcounter4'?FKC4_ANC:FKC6_ANC)[K]);
-function glassTop(gc){if(!gc||gc.kc===moving||!S.items.includes(gc.kc))return null;const K=SPR_DIR[(rot(gc.kc)+2)%4],m=midOf(gc.kc),q=P(m.x,m.y),s=Math.sign(P(gc.at[0]+.5,gc.at[1]+.5).x-q.x),up=K===1||K===5;
+function glassTop(gc){if(!gc||gc.kc===moving||!S.items.includes(gc.kc))return null;if(isKL(gc.kc.k)){const kc=gc.kc,r=rot(kc),n=r%2?gc.at[0]-kc.x:gc.at[1]-kc.y,o=gcAt(r,n?1.36:.64,(GCB[0]+GCB[1])/2),q=P(kc.x+o[0],kc.y+o[1]);return{x:Math.round(q.x),y:Math.round(q.y)-KLS[KLINE[kc.k][0]].H-GCH-1}}const K=SPR_DIR[(rot(gc.kc)+2)%4],m=midOf(gc.kc),q=P(m.x,m.y),s=Math.sign(P(gc.at[0]+.5,gc.at[1]+.5).x-q.x),up=K===1||K===5;
  const D=DUO[gc.kc.k],h=s*((K===3||K===5)&&D.hb||D.half);return{x:Math.round(q.x+D.top[K][0]+h),y:Math.round(q.y+D.top[K][1]+(up?-h/2:h/2))}}
 // only the glass pixels of the counter's picture (tint see-through, frame solid)
 const GLASS={};
 function kc4Glass(g,it){const K=SPR_DIR[(rot(it)+2)%4];
  // the black counter has its glass as a picture of its own
- if(it.k!=='kcounter4'){const t=spr(DUO[it.k].p.slice(0,-1)+'g_'+K,FKC6_ANC[K]);if(t.ok){const m=midOf(it),q=P(m.x,m.y);g.save();g.imageSmoothingEnabled=false;g.drawImage(t.im,Math.round(q.x-t.cx),Math.round(q.y-t.by));g.restore()}return}
+ if(it.k!=='kcounter4'){const p=klPic(it);g.save();g.imageSmoothingEnabled=false;g.drawImage(gcIm(KLINE[it.k][0],rot(it),1),p.x,p.y);g.restore();return}
  const s=spr('furn_kc4_'+K,FKC4_ANC[K]);if(!s.ok)return;
  if(!GLASS[K]){const c=document.createElement('canvas');c.width=s.im.width;c.height=s.im.height;const x=c.getContext('2d');x.drawImage(s.im,0,0);const D=x.getImageData(0,0,c.width,c.height),d=D.data,W=c.width,o=new Uint8ClampedArray(d),blue=i=>i>=0&&i<d.length&&d[i+3]>8&&d[i+2]>d[i]+12;
   for(let i=0;i<d.length;i+=4){const dark=d[i+3]>8&&d[i]+d[i+1]+d[i+2]<230;o[i+3]=blue(i)?140:dark&&(blue(i-4)||blue(i+4))&&(blue(i-W*4)||blue(i+W*4)||blue(i-W*8)||blue(i+W*8))?255:0}
@@ -5647,6 +5667,11 @@ function kcPic(it){if(isKL(it.k))return klPic(it);const K=SPR_DIR[(rot(it)+(isDu
 const HANDL=new WeakMap();
 function handLayer(t,K){let c=HANDL.get(t);if(c)return c;c=document.createElement('canvas');c.width=100;c.height=90;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(t.im,50-t.cx,100-t.by);const D=x.getImageData(0,0,100,90),d=D.data,sd=K===1?1:-1,keep=new Uint8Array(9000);
  for(let j=62;j<90;j++)for(let i=20;i<80;i++){const p=(j*100+i)*4;if(d[p+3]<60)continue;if(j<80&&(i-50)*sd>=11)keep[j*100+i]=1;else if(d[p]>90&&d[p]>d[p+1]+14&&d[p+1]>d[p+2]&&d[p]-d[p+2]>35)for(let v=-1;v<2;v++)for(let u=-2;u<3;u++){const n=(j+v)*100+i+u,m=n*4;if(j+v<90&&(!v&&!u||d[m]+d[m+1]+d[m+2]<230))keep[n]=1}}
+ // and the sleeve above each hand, so the arm lies on the counter in one piece
+ {const low=new Int16Array(100).fill(-1);for(let i=20;i<80;i++)for(let j=62;j<90;j++)if(keep[j*100+i]){const p=(j*100+i)*4;if(d[p]>90&&d[p]>d[p+1]+14&&d[p+1]>d[p+2]&&d[p]-d[p+2]>35)low[i]=j}
+  for(let i=20;i<80;i++){let b=-1;for(let u=-2;u<3;u++)if(low[i+u]>b)b=low[i+u]-Math.max(0,Math.abs(u)-1);if(b>0)for(let j=b;j>=50;j--)if(d[(j*100+i)*4+3]>=60)keep[j*100+i]=1}
+  // the far sleeve too: cloth, not only its outline
+  let b=-1,e=-99;for(let i=20;i<80;i++)if(low[i]>b&&(i-50)*sd<11)b=low[i];for(let i=20;i<80;i++)if(low[i]>b-3&&(i-50)*sd<11)e=Math.max(e,(i-50)*sd);if(b>0)for(let k=e;k<13;k++){const i=50+k*sd;for(let j=50;j<=b;j++)if(d[(j*100+i)*4+3]>=60)keep[j*100+i]=1}}
  for(let i=0;i<9000;i++)if(!keep[i])d[i*4+3]=0;x.putImageData(D,0,0);HANDL.set(t,c);return c}
 let OVC=null;
 // the chef over the food on the counter. Seen from the front his body stays behind the counter and only the hands reach over it
@@ -5655,7 +5680,7 @@ function chefOver(g,s,kc){const back=s.K===3||s.K===5,p=!back&&kc&&rot(kc)<2?kcP
  else{if(!OVC){OVC=document.createElement('canvas');OVC.width=100;OVC.height=90}const x=OVC.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,100,90);x.drawImage(s.t.im,50-s.t.cx,100-s.t.by);x.globalCompositeOperation='destination-out';x.drawImage(p.im,p.x-s.x+50,p.y-s.y+100,p.w,p.h);x.globalCompositeOperation='source-over';x.drawImage(handLayer(s.t,s.K),0,0);g.drawImage(OVC,s.x-50,s.y-100)}
  g.restore()}
 function cookOverlay(g,a){
- const H=a.H||{fx:0,fy:1},fa=H.kc&&duoFar(H.kc,H.at)?.16:0,bx=a.x+H.fx*.48+(H.fy?fa:0),by=a.y+H.fy*.48+(H.fx?fa:0);
+ const H=a.H||{fx:0,fy:1},fa=H.kc&&duoFar(H.kc,H.at)?.16:0,gc=H.kc&&isDuo(H.kc.k)&&isKL(H.kc.k)?.16:0,/* clear of the glass case */bx=a.x+H.fx*(.48-gc)+(H.fy?fa:0),by=a.y+H.fy*(.48-gc)+(H.fx?fa:0);
  const h=S.shop?24:22,pr=1-a.t/a.T,d=a.o?a.o.d:DISH[0],q=P(a.x,a.y),SPB=USE_SPRITES,body=SPB?'#f4f4f8':a.s.owner?'#5a6b7a':'#f7f7f7',skin=SPB?'#fcb884':'#f7d4ae';
  if(!(SPB&&pr<.5)){const BW=66,BH=50,oy=Math.round(h+2),bc=pixelArt('board2|'+h,BW,BH,x=>{x.translate(-P(0,0).x,-P(0,0).y);boxC(x,-.34,-.16,.6,.32,h,2,'#f0d6a8','#c9a46e','#a8854f',1)},0,oy,false),bp=P(bx,by);g.save();g.imageSmoothingEnabled=false;g.drawImage(bc,Math.round(bp.x-BW/2),Math.round(bp.y-BH/2-oy));g.restore()}
  const c=P(bx-.04,by),top=c.y-h-2.5;let hk,ho;
@@ -5664,7 +5689,7 @@ function cookOverlay(g,a){
   const sl=(clock*2.4)%1,pull=sl<.65?sl/.65:1-(sl-.65)/.35,lift=sl<.65?0:Math.sin((sl-.65)/.35*Math.PI)*2.5;ho={x:f.x-4,y:f.y-h-8};hk={x:q.x+7+Math.sin(clock*4.2)*4.5,y:q.y-17}}// hand and knife slide left and right together in a straight line// the knife is held upright beside the fish and chops down onto it (reference animation)
  else{const k=(pr-.5)*2,b=Math.abs(Math.sin(clock*12))*1.5;{const rc=pixelArt('rice',14,9,t=>ell(t,0,0,4.2,2.7,'#fffaf0',1));g.save();g.imageSmoothingEnabled=false;g.drawImage(rc,Math.round(c.x-7),Math.round(top-2.5-4.5));g.restore()}if(k>.45){const tc=pixelArt('top|'+d.c,18,10,t=>{rr(t,-4.5,-2.5,9,3.2,1.2,d.c,1);rr(t,-3.5,-2.5,5,1,.5,'rgba(255,255,255,.45)')});g.save();g.imageSmoothingEnabled=false;g.drawImage(tc,Math.round(c.x-9),Math.round(top-6-1.5-5));g.restore()}
   if(k>.85){g.save();g.translate(c.x+10,top-2);suDraw(g,0,3,d,1,-1);g.restore()}const turn=Math.sin(clock*7)*.8,press=Math.max(0,Math.sin(clock*8.5))*2.2;ho={x:c.x-3+turn,y:top-3.5};hk={x:c.x+2.6-turn,y:top-7.5+press}}
- g.lineCap='butt';if(SPB&&pr<.5&&a._sl&&a._sl.t.ok){const s=a._sl;{const sd=s.K===1||s.K===3?1:-1;pixIng(g,s.x+sd*15,s.y+((s.K===1||s.K===7)?10:-9.5)-h,sd,d)}chefOver(g,s,H.kc);if(!a.s.owner&&!a.s.mary&&!hasArt(a.s))maryKnife(g,s)}if(SPB&&pr>=.5&&a._sl&&a._sl.t.ok){const s=a._sl;chefOver(g,s,H.kc)}// the board lies under the chef while he forms the sushi: draw his sprite again over it
+ g.lineCap='butt';if(SPB&&pr<.5&&a._sl&&a._sl.t.ok){const s=a._sl;{const sd=s.K===1||s.K===3?1:-1;const n=gc?1:0,dn=s.K===1||s.K===7;pixIng(g,s.x+sd*(15-3*n),s.y+(dn?10-2*n:-9.5+n)-h,sd,d)}chefOver(g,s,H.kc);if(!a.s.owner&&!a.s.mary&&!hasArt(a.s))maryKnife(g,s)}if(SPB&&pr>=.5&&a._sl&&a._sl.t.ok){const s=a._sl;chefOver(g,s,H.kc)}// the board lies under the chef while he forms the sushi: draw his sprite again over it
 // the whole fish lies on the counter, then the slicing sprite (arms and knife) is drawn again over it
 }
 for(const k in ITEM){const v=ITEM[k].v;if(v&&ROTATES[v])ROTATES[k]=ROTATES[v]}
