@@ -2003,7 +2003,9 @@ const nearMood=it=>{const d=ITEM[it.k];if(d.seats)return 0;if(d.fac==='toilet')r
  const b=isKC(it.k)?KCNA[it.k]||1:(d.fac==='sink'||BK(it.k)==='part')&&!d.ap?1:0;return b*(1+.25*((it.l||1)-1))};
 // the squares a piece works from: both of them for a two-square piece
 const auSq=o=>isWide(o.k)&&!isKC(o.k)?cellsOf(o).map(([x,y])=>({x,y})):[effP(o)];
-const auR=k=>ITEM[k].rg||1;// how many squares out a piece works; the koi ponds reach two
+// how many squares out a piece works: one, or two (5x5) for decor from the gold lantern (5,000) upwards
+for(const k in ITEM){const d=ITEM[k];if(!d.wall&&!d.uq&&!d.old&&d.cost>=5000&&catOf(k)==='deco')d.rg=Math.max(2,d.rg||1)}
+const auR=k=>ITEM[k].rg||1,auBox=k=>{const n=auR(k)*2+1;return(n+(isWide(k)?1:0))+'×'+n};
 const inAura=(it,x,y)=>{const n=auR(it.k);return auSq(it).some(e=>Math.abs(e.x-x)<=n&&Math.abs(e.y-y)<=n)};
 // everything the equipment around a counter adds to its chef
 const chefAura=(kc,st)=>{const o={cook:0,speed:0};if(kc){const [x,y]=st||standOf(kc);for(const i of S.items)if(AURA[i.k]&&!i.leak&&inAura(i,x,y)){const a=auraOf(i);for(const k in a)o[k]+=a[k]}}return o};
@@ -2013,7 +2015,7 @@ const dkUp=l=>1+.1*((l||1)-1);// each level of the drinks fridge or counter adds
 const auraTxt=it=>{const d=ITEM[it.k],a=AURA[it.k];if(d.seats||isTb(it.k))return'';if(it.k==='dfridge'||it.k==='dcounter')return(it.l||1)>1?T(`這裏供應的飲品售價 +${Math.round((dkUp(it.l)-1)*100)}%`,`Drinks from here sell for +${Math.round((dkUp(it.l)-1)*100)}%`):'';if(a)return T('周圍八格的廚師：','Chefs within 8 squares: ')+auTxt(auraOf(it));
  if(d.fac==='toilet'&&!d.ap)return T('變髒後氣氛 -3','Mood -3 when dirty');
  const m=decorAp({k:it.k,l:it.l||1})+nearMood(it),p=d.tip?Math.round(d.tip*(1+.2*((it.l||1)-1))*100):0;
- return (d.rg?T(`周圍 ${d.rg} 格氣氛 `,`Mood within ${d.rg} squares `):T('周圍八格氣氛 ','Mood within 8 squares '))+sg(m)+(p?T(`、客人多付 ${p}%`,`, guests pay +${p}%`):'')+(d.tp?'<br>'+T(`客人用後會給小費：消費的 ${Math.round(bathPct(it)*100)}%`,`Guests tip after using it: ${Math.round(bathPct(it)*100)}% of their bill`):'')};
+ return T(`${auBox(it.k)} 格內氣氛 `,`Mood in ${auBox(it.k)} squares `)+sg(m)+(p?T(`、客人多付 ${p}%`,`, guests pay +${p}%`):'')+(d.tp?'<br>'+T(`客人用後會給小費：消費的 ${Math.round(bathPct(it)*100)}%`,`Guests tip after using it: ${Math.round(bathPct(it)*100)}% of their bill`):'')};
 // from the premium models up, a guest who used a clean toilet or sink leaves a tip, a share of what the meal cost
 const bathPct=it=>(ITEM[it.k].tp||0)*(1+.2*((it.l||1)-1));
 function bathTip(c,it){const p=bathPct(it),amt=Math.round((c.paid||0)*p);if(!amt||!S.items.includes(it)||it.leak||(BK(it.k)==='toilet'&&(it.uses||0)>looCap(it)))return;
@@ -2186,7 +2188,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/29 18:13';
+const GAMEV='v238',BUILD='12/29 18:15';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
