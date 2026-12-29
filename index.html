@@ -1081,10 +1081,12 @@ const SH=()=>SHOP[S.shop];
 // the shop is one place that keeps growing: milestones are told as extension progress (every second one unlocks new things)
 const STG=i=>T(`擴建 ${i*2} 次後`,`${i*2} extensions`),stgLock=i=>T(`擴建 ${i*2} 次後解鎖`,`Unlocks at ${i*2} extensions`);
 // each shop can be extended 4 times (row, column, row, column) before moving to the next shop
-const COLS=()=>4+extTot()+(S.gC||0),DEP=()=>3+extTot()+(S.gD||0),ROWS=()=>DEP()+2;
+// the first five extensions add one row and one column, the last five add two of each: 4x3 grows to 19x18
+const extAdd=n=>n>5?2:1,extSz=n=>n+Math.max(0,n-5);
+const COLS=()=>4+extSz(extTot())+(S.gC||0),DEP=()=>3+extSz(extTot())+(S.gD||0),ROWS=()=>DEP()+2;
 // the last four works only ask you to stay famous (a little under what the biggest shop itself took): money, months and guests set the pace there
 // every extension costs more than the one before; the big ones in between are SHOP[n].cost (5,000 / 28,000 / 220,000 / 1,000,000)
-// ten extensions in all, each one adds a row and a column; every second one (the big ones) also lifts the shop to the next rank
+// ten extensions in all; every second one (the big ones) also lifts the shop to the next rank
 const EXTCOST=[600,20000,40000,120000,200000,700000,1000000,1200000,1500000,1800000],EXTFAME=[75,150,600,1050,2475,3900,5550,7200,8100,9600];
 const extMaxS=()=>S.shop<4?1:2,isBig=()=>(S.ext||0)>=extMaxS()&&S.shop<4;
 // fame cannot climb past what the next extension asks for; it keeps growing only after you extend (what you already have is kept)
@@ -1097,7 +1099,7 @@ const mIdx=()=>(S.year-1)*12+S.month;
 // one long run of extensions on the same site: every second one also lifts the shop to the next rank
 const extN=()=>extTot(),EXTMAX=10;
 // each extension also needs: fame, 2 months since the last building work, guests served since then, and a well-used floor
-function extReq(){const x=extInfo(),gone=mIdx()-(S.extAt??-99),sv=S.life.served-(S.extSv??0),needSv=50*x.n,seat=useSeats().length,needSeat=x.n===1?2:Math.ceil(COLS()*DEP()*.12)*2;// the very first extension only asks for two seats
+function extReq(){const x=extInfo(),gone=mIdx()-(S.extAt??-99),sv=S.life.served-(S.extSv??0),needSv=50*x.n,seat=useSeats().length,needSeat=x.n===1?2:Math.min(6+2*x.n,Math.ceil(COLS()*DEP()*.12)*2);// the very first extension only asks for two seats; the last ones never ask for more than there are guests to fill (26)
  return[{ok:S.fame>=x.fame,t:T(`人氣達到 ${x.fame}（現在 ${Math.floor(S.fame)}）`,`Fame ${x.fame} (now ${Math.floor(S.fame)})`)},
   {ok:gone>=2,t:T(`距離上次工程最少 2 個月（${gone>=2?'已足夠':`還差 ${2-gone} 個月`}）`,`At least 2 months since the last works (${gone>=2?'done':`${2-gone} more`})`)},
   {ok:sv>=needSv,t:T(`上次工程後招待 ${needSv} 位客人（現在 ${Math.min(sv,needSv)}）`,`Serve ${needSv} guests since the last works (now ${Math.min(sv,needSv)})`)},
@@ -1856,7 +1858,7 @@ function migrate2(){moneyMig();goneMig();migWood();mdayMig();{const keep=s=>s.ow
  // v107: drinks now need research, a fridge and a counter. Shops that already sold drinks get all of that for free, waiting in storage
  // v110: hand sinks have a front that needs an open square; turn the ones that face a wall or furniture, once
  if(!S.m110){S.m110=1;const D=DOOR(),fs=flood(floorSet(),D.x,D.y);for(const i of S.items)if(isSink(i.k)&&!okWay(i,fs,S.items)){const o=rot(i);i.r=[1,0,2,3].find(r=>okWay({...i,r},fs,S.items))??o}}
- if(!S.m201){S.m201=1;if(S.shop!=null){const sh=S.shop,e0=S.ext||0,oc=[4,7,10,13,16][sh]+Math.floor(e0/2),od=[3,5,7,9,11][sh]+Math.ceil(e0/2),e1=sh<4?(e0>=2?1:0):(e0>=4?2:e0>=2?1:0);S.ext=e1;const n=sh*2+e1;S.gC=Math.max(0,oc-(4+n));S.gD=Math.max(0,od-(3+n));S.seatX=null}}
+ if(!S.m201){S.m201=1;if(S.shop!=null){const sh=S.shop,e0=S.ext||0,oc=[4,7,10,13,16][sh]+Math.floor(e0/2),od=[3,5,7,9,11][sh]+Math.ceil(e0/2),e1=sh<4?(e0>=2?1:0):(e0>=4?2:e0>=2?1:0);S.ext=e1;const n=sh*2+e1;S.gC=Math.max(0,oc-(4+extSz(n)));S.gD=Math.max(0,od-(3+extSz(n)));S.seatX=null}}
  if(!S.m107){S.m107=1;if(S.shop>=2&&S.staff.some(s=>s.r==='bar')){['tea','beer','sake','ume'].forEach(k=>S.res['b_'+k]=1);S.res.i_dcounter=1;(S.store=S.store||[]).push({k:'dfridge',l:1,r:1},{k:'dcounter',l:1,r:1});
   setTimeout(()=>toast('',T('飲品新安排','Drinks have changed'),(T(`老闆，飲品雪櫃和飲品櫃檯放在倉庫，擺好就可以賣飲品。`,`Boss, a drinks fridge and counter are in storage. Set them up to sell drinks.`)),'',who('helper')),2500)}}
  S.items=S.items.filter(i=>ITEM[i.k]);// v50: the rice cooker was taken out of the game
@@ -2188,7 +2190,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/29 18:15';
+const GAMEV='v238',BUILD='12/29 18:19';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -5396,7 +5398,7 @@ function draw(){
  if(sel2)for(const [sx,sy] of cellsOf(sel2)){tilePath(g,sx,sy,.04);g.setLineDash([6,4]);g.lineDashOffset=-clock*20;g.strokeStyle='#ffe08a';g.lineWidth=2.5;g.stroke();g.setLineDash([])}
  if(extFx&&clock>extFx.end)extFx=null;
  if(extFx){const C=COLS(),R=ROWS(),a=.25+.25*Math.sin(clock*6);g.fillStyle=`rgba(255,214,90,${a})`;g.strokeStyle='#ffd65a';g.lineWidth=2;
-  for(let x=0;x<C;x++){tilePath(g,x,R-1,.04);g.fill();g.stroke()}for(let y=2;y<R-1;y++){tilePath(g,C-1,y,.04);g.fill();g.stroke()}}
+  const k=extAdd(extTot());for(let y=0;y<R;y++)for(let x=0;x<C;x++)if(y>=R-k||(x>=C-k&&y>=2)){tilePath(g,x,y,.04);g.fill();g.stroke()}}
  const parts=kitchenParts(g);if(auIt)auraTags(g,parts,auIt);
  const wkP=(placing&&ITEM[placing].wall)||(moving&&ITEM[moving.k].wall);
  if(wkP&&wallHover){const h=wallHover,ok=canPlace(h.x,h.y,moving),RW=h.y===0,q=t=>RW?P(h.x+t,0):P(0,h.y+t),a=q(0),b=q(1);
@@ -5872,7 +5874,7 @@ function render(){
   h+=`<div class="card shop"><div class="nm">${T(`「${shopN()}」（${sz}）`,`${shopN()} (${sz})`)}<button class="pen" data-act="rnShop" aria-label="${T('改店名','Rename shop')}">✏️</button></div><div class="ds">${T('每月租金','Monthly rent')} <span class="cost">¥${fmt(rentNow())}</span></div>`;
   h+=`<div class="ds" style="margin-top:6px"><b>${T(`已擴建 ${xn}／10 次`,`Extended ${xn} of 10`)}</b>　${[...Array(10)].map((_,i)=>i<xn?'🟩':'⬜').join('')}</div>`;
   if(xn<10){const rq=extReq(),okF=rq.every(r=>r.ok);
-   h+=`<div class="ds">${x.big?T(`下一次大型擴建：店面 ${COLS()+1}×${DEP()+1}，月租 ¥${fmt(RENT[S.shop+1])}`,`Next, a big extension: ${COLS()+1}×${DEP()+1}, rent ¥${fmt(RENT[S.shop+1])}/month`):T(`下一次擴建：店面 ${COLS()+1}×${DEP()+1}，租金 +20%。`,`Next extension: ${COLS()+1}×${DEP()+1} floor, rent +20%.`)}</div><div class="ds">${T(`擴建前人氣上限：${x.fame}`,`Fame limit until then: ${x.fame}`)}</div><div class="ds">${T('擴建條件：','Requirements:')}</div>${[...rq,cashReq(x.cost)].map(r=>`<div class="ds" style="color:${r.ok?'#43a95a':'#e0554a'}">${r.ok?'✓':'✗'} ${r.t}</div>`).join('')}<div class="acts">${okF&&S.money>=x.cost?btn('ext',(x.big?T('大型擴建 ¥','Big extension ¥'):T('擴建 ¥','Extend ¥'))+fmt(x.cost),x.cost):''}</div></div>`}
+   h+=`<div class="ds">${x.big?T(`下一次大型擴建：店面 ${COLS()+extAdd(x.n)}×${DEP()+extAdd(x.n)}，月租 ¥${fmt(RENT[S.shop+1])}`,`Next, a big extension: ${COLS()+extAdd(x.n)}×${DEP()+extAdd(x.n)}, rent ¥${fmt(RENT[S.shop+1])}/month`):T(`下一次擴建：店面 ${COLS()+extAdd(x.n)}×${DEP()+extAdd(x.n)}，租金 +20%。`,`Next extension: ${COLS()+extAdd(x.n)}×${DEP()+extAdd(x.n)} floor, rent +20%.`)}</div><div class="ds">${T(`擴建前人氣上限：${x.fame}`,`Fame limit until then: ${x.fame}`)}</div><div class="ds">${T('擴建條件：','Requirements:')}</div>${[...rq,cashReq(x.cost)].map(r=>`<div class="ds" style="color:${r.ok?'#43a95a':'#e0554a'}">${r.ok?'✓':'✗'} ${r.t}</div>`).join('')}<div class="acts">${okF&&S.money>=x.cost?btn('ext',(x.big?T('大型擴建 ¥','Big extension ¥'):T('擴建 ¥','Extend ¥'))+fmt(x.cost),x.cost):''}</div></div>`}
   else h+=`<div class="ds" style="margin-top:6px">${T('店舖已經擴建到最大！','Your shop is as big as it gets!')}</div></div>`;
   // the shop card (rent, extension progress and requirements) only shows under the yellow Extend category
   const shopI=h.lastIndexOf('<div class="card shop">'),shopH=h.slice(shopI);h=h.slice(0,shopI);
@@ -6108,7 +6110,7 @@ const GUIDES=[
   {t:TG('老闆，擴建的條件都達到了，店舖可以加大！','Boss, you meet the conditions to extend: the shop can grow!'),btn:TEACH},
   {t:TG('先到「建設」。','First, go to "Shop".'),lb:['點擊「建設」','Tap "Shop"'],sel:[TT('build')],ok:()=>shOpen('build')},
   {t:TG('點擊紅色的「擴建」。','Tap the red "Extend".'),lb:['擴建','Extend'],sel:['[data-act="bcat"][data-k="ext"]'],ok:()=>bcat==='ext'&&shOpen('build')},
-  {t:TG('這裏寫明下一次擴建的大小、費用和條件，每次都會同時加一行和一列。儲夠錢就按「擴建」。','This shows the size, cost and conditions of the next extension. Every one adds a row and a column. Once you have the money, tap "Extend": the shop grows.'),lb:['擴建','Extend'],sel:['[data-act="ext"]','.card.shop'],btn:GOT,end:1}]},
+  {t:TG('這裏寫明下一次擴建的大小、費用和條件，每次店面都會加大。儲夠錢就按「擴建」。','This shows the size, cost and conditions of the next extension. Every one makes the floor bigger. Once you have the money, tap "Extend": the shop grows.'),lb:['擴建','Extend'],sel:['[data-act="ext"]','.card.shop'],btn:GOT,end:1}]},
  {k:'rank',ok:()=>isBig()&&extReq().every(r=>r.ok),s:[
   {t:()=>['老闆，下一次是大型擴建，會解鎖新傢俬、員工名額和新功能！','Boss, the next one is a big extension: it unlocks new furniture, staff slots and features!'],btn:TEACH},
   {t:TG('先到「建設」。','First, go to "Shop".'),lb:['點擊「建設」','Tap "Shop"'],sel:[TT('build')],ok:()=>shOpen('build')},
@@ -6665,12 +6667,12 @@ function upgradeShop(){
  syncStaff();bgC=null;fitCam();extFx={end:clock+6};log(T('大型擴建完成！','Big extension done!'));
  const newIt=Object.keys(ITEM).filter(k=>!ITEM[k].uq&&ITEM[k].ms===S.shop&&itemOk(k)).map(k=>NM(ITEM[k])),newDeco=[...Object.values(FLOORS),...Object.values(WALLS)].filter(f=>f.ms===S.shop).map(NM);
  celebrate('🔨',T('大型擴建完成！','Big extension done!'),
-  (S.shop===1?T('裝修師傅贈送了木地板和木牆。','The builder threw in a wood floor and walls.')+'<br>':'')+T(`店面加了一行一列，現在是 ${COLS()}×${DEP()}，員工名額 ${genCap()}${S.shop===1?'，另設一個清潔專位':S.shop===2?'，另設一個飲品專位':''}。每月租金變為 ¥${fmt(rentNow())}。`,`The floor gained a row and a column and is now ${COLS()}×${DEP()}. Staff slots ${genCap()}${S.shop===1?', plus a cleaner slot':S.shop===2?', plus a drinks slot':''}. Rent is now ¥${fmt(rentNow())}/month.`)
+  (S.shop===1?T('裝修師傅贈送了木地板和木牆。','The builder threw in a wood floor and walls.')+'<br>':'')+T(`店面加了${extAdd(extTot())>1?'兩行兩列':'一行一列'}，現在是 ${COLS()}×${DEP()}，員工名額 ${genCap()}${S.shop===1?'，另設一個清潔專位':S.shop===2?'，另設一個飲品專位':''}。每月租金變為 ¥${fmt(rentNow())}。`,`The floor gained ${extAdd(extTot())>1?'two rows and two columns':'a row and a column'} and is now ${COLS()}×${DEP()}. Staff slots ${genCap()}${S.shop===1?', plus a cleaner slot':S.shop===2?', plus a drinks slot':''}. Rent is now ¥${fmt(rentNow())}/month.`)
   +(newIt.length?'<br>'+T('新傢俬：','New furniture: ')+newIt.join(T('、',', ')):'')+(newDeco.length?'<br>'+T('新裝修：','New decor: ')+newDeco.join(T('、',', ')):''),
   [T(`人氣達到 ${x.fame}`,`Reached ${x.fame} fame`),T('距離上次工程已過 2 個月','2 months since the last works'),T('招待了足夠的客人，座位亦已善用','Served enough guests and used the seats well'),T(`支付 ¥${fmt(x.cost)} 工程費`,`Paid ¥${fmt(x.cost)} for the work`)]);
 }function extendShop(){if(extTot()>=10)return;if(isBig()){upgradeShop();return}const x=extInfo();if(S.money<x.cost||!extReq().every(r=>r.ok))return;S.extAt=mIdx();S.extSv=S.life.served;
  S.money-=x.cost;S.ext=(S.ext||0)+1;bgC=null;streetC=null;fitCam();extFx={end:clock+6};log(T('店面擴建完成！','Shop extended!'));
- celebrate('🔨',T('擴建完成！','Extension done!'),T(`店面加了一行一列，現在是 ${COLS()}×${DEP()}。每月租金變為 ¥${fmt(rentNow())}。`,`Your shop gained a row and a column and is now ${COLS()}×${DEP()}. Rent is now ¥${fmt(rentNow())}/month.`)+(isBig()?'<br>'+T('下一次是大型擴建，會解鎖更多傢俬和功能！','Next is a big extension, with more furniture and features!'):''),
+ celebrate('🔨',T('擴建完成！','Extension done!'),T(`店面加了${extAdd(extTot())>1?'兩行兩列':'一行一列'}，現在是 ${COLS()}×${DEP()}。每月租金變為 ¥${fmt(rentNow())}。`,`Your shop gained ${extAdd(extTot())>1?'two rows and two columns':'a row and a column'} and is now ${COLS()}×${DEP()}. Rent is now ¥${fmt(rentNow())}/month.`)+(isBig()?'<br>'+T('下一次是大型擴建，會解鎖更多傢俬和功能！','Next is a big extension, with more furniture and features!'):''),
   [T(`人氣達到 ${x.fame}`,`Reached ${x.fame} fame`),T('距離上次工程已過 2 個月','2 months since the last works'),T('招待了足夠的客人，座位亦已善用','Served enough guests and used the seats well'),T(`支付 ¥${fmt(x.cost)} 擴建費`,`Paid ¥${fmt(x.cost)} for the work`),T('新的地方會閃動數秒','The new floor flashes for a few seconds')])}
 const sheet=on=>{$('#sheet').classList.toggle('on',on);render()};
 const onAct=e=>{
