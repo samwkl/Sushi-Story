@@ -196,7 +196,7 @@ h3{margin:16px 0 4px;font-size:17px}
 .scb .on{animation:satin .3s}.s0 .on{background:linear-gradient(#ff8a78 4px,#d8443a 4px)}.s1 .on{background:linear-gradient(#ffe894 4px,#f2b928 4px)}.s2 .on{background:linear-gradient(#8fe08a 4px,#3a9a4a 4px)}@keyframes satin{0%{transform:scaleY(.2)}}
 .sct{display:flex;align-items:center;justify-content:center;gap:14px;border:3px solid #111;padding:8px 12px;margin:12px 0;text-align:left;color:#111}.sct small{display:block;font-size:14px;font-weight:900}.sct strong{font-size:34px;line-height:1}.sct u{text-decoration:none;font-size:18px;opacity:.65}.k2{background:#bfe8b4}.k1{background:#ffe49a}.k0{background:#ffc2b4}.kw{background:#e4dac4}.kw .pxf{filter:grayscale(1)}
 .sck{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.sck>div{display:flex;flex-direction:column;align-items:center;gap:3px;border:3px solid #111;padding:6px 2px;color:#111}.sck .pxf{width:36px;height:36px}.sck small{display:flex;align-items:center;gap:4px;font-weight:900;font-size:14px}.sck .pxh{width:18px;height:18px}
-.gch{display:flex;align-items:center;gap:14px;text-align:left;margin:0 -14px;padding:12px 52px 12px 14px;background:#c4452f;color:#fff6e2;border-bottom:4px solid #111}.gch canvas{width:84px!important;height:84px!important;flex:none;margin:0!important}.gch>div{min-width:0}#mbox .gch h2,.gch h2{margin:0!important;padding:0!important;background:none!important;border:0!important;color:#fff6e2!important;text-align:left!important;font-size:21px}.gch small{display:block;font-size:13px;opacity:.9}.gch .gst{justify-content:flex-start;margin:5px 0 4px}.gpp{display:flex;gap:3px}.gpp i{width:11px;height:8px;background:#8a2a1c;border:2px solid #111;box-sizing:border-box}.gc2 .bub{text-align:center}
+.gch{display:flex;align-items:center;gap:14px;text-align:left;margin:0 -14px;padding:12px 52px 12px 14px;background:#c4452f;color:#fff6e2;border-bottom:4px solid #111}.gch canvas{width:84px!important;height:84px!important;flex:none;margin:0!important}.gch>div{min-width:0}#mbox .gch h2,.gch h2{margin:0!important;padding:0!important;background:none!important;border:0!important;color:#fff6e2!important;text-align:left!important;font-size:21px}.gch small{display:block;font-size:13px;opacity:.9}.gch .gst{justify-content:flex-start;margin:5px 0 4px}.gpp{display:flex;flex-wrap:wrap;gap:3px;width:102px}.gface{width:18px;height:18px;flex:none}.gc2 .bub{text-align:center}
 .rgs{position:relative;margin:0 -14px 14px;border:4px solid #111;border-width:4px 0;overflow:hidden}.rgs canvas{display:block;width:100%;height:auto;image-rendering:pixelated}.rgn{position:absolute;left:0;bottom:0;background:#c4452f;color:#fff6e2;border:3px solid #111;border-width:3px 3px 0 0;padding:3px 10px;line-height:1.25}.rgn b{display:block;font-size:17px}.rgn small{font-size:12px}.rgl{position:absolute;right:8px;top:8px;display:flex;gap:3px;background:#fff6e2;border:3px solid #111;padding:4px 5px}.rgl.pop{animation:rgpop .4s}@keyframes rgpop{50%{transform:scale(1.15)}}
 #mbox .rgq{position:relative;border-width:3px!important;text-align:center}#mbox .rgq:before{content:"";position:absolute;top:-13px;left:50%;margin-left:-9px;border:9px solid transparent;border-top:0;border-bottom:11px solid #111}
 #mbox .rgo .btn.rg0{background:#a9dcf0!important}#mbox .rgo .btn.rg1{background:#ffd75a!important}#mbox .rgo .btn.rg2{background:#ffb39c!important}#mbox .rgo .btn.good{background:#2e9a48!important;color:#fff!important}#mbox .rgo .btn.bad{background:#a8322a!important;color:#fff!important}
@@ -2190,7 +2190,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/29 18:19';
+const GAMEV='v238',BUILD='12/29 18:25';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2449,6 +2449,8 @@ const HEARTP=(f,cls)=>pxPic({p:{o:'#1c0f08',r:'#f0506a',l:'#ffb0bc',w:'#fff6e2'}
 const SATN=()=>[T('食物飲品','Food & drink'),T('服務清潔','Service & clean'),T('環境氣氛','Atmosphere')];
 // three bars of five blocks each, and the total with a face; p = null while the guest is still waiting for the food
 const satHtml=p=>{const t=p&&p[0]+p[1]+p[2],k=p?satLv(t):1;return`<div class="sc3">${SATN().map((n,i)=>`<div class="scr s${i}">${pxPic(SATI[i])}<b>${n}</b><span class="scb">${[0,1,2,3,4].map(j=>`<i class="${p&&j<p[i]?'on':''}"></i>`).join('')}</span><em>${p?p[i]:'–'}</em></div>`).join('')}</div><div class="sct ${p?'k'+k:'kw'}">${faceP(k)}<div><small>${p?[T('生氣','Angry'),T('還可以','Okay'),T('很開心','Happy')][k]:T('等候用餐','Waiting to eat')}</small><strong>${p?t:'–'}<u>/15</u></strong></div></div>`};
+// one small face per visit: red unhappy, yellow so-so, green happy
+const FACE=[['...ooo...','..o...o..'],['.........','..ooooo..'],['..o...o..','...ooo...']],satFace=l=>pxPic({p:{o:'#1c0f08',c:SATC[l]},r:['..ooooo..','.occccco.','occccccco','occococco',...FACE[l].map((r,i)=>[...r].map((ch,k)=>k===0||k===8?'o':ch==='o'?'o':'c').join('')),'occccccco','.occccco.','..ooooo..']},'gface');
 const satStars=n=>`<div class="gst">${[1,2,3,4,5].map(i=>`<span class="${i>n?'off':''}">${IC.star}</span>`).join('')}</div>`;
 
 function gstMood(c){if(c.iv)return[c.iv==='cam'?T('準備拍照','Getting the camera ready'):T('正在接受採訪','Taking part in the interview'),.8];const w=c.wait||0,dn=c.dish?NM(c.dish):'',s=gstSat(c);
@@ -2489,7 +2491,7 @@ function guestCard(c){
   (R&&st.u?[{t:T('查看資料卡','See their profile'),fn:()=>regProfile(R)}]:[]).concat([{t:T('關閉','Close')}]));
  // while the card is open it follows the guest; the stars are the average of their last ten visits, this one included
  let last='';const tick=()=>{const m=$('#gSat'),v=$('#gStar'),w=$('#gSay');if(!m||!$('#modal').classList.contains('on'))return;if(!cust.includes(c)&&last)return;
-  const p=['in','wait'].includes(c.st)?null:gstPts(c),k=gstId(c),L=((S.gr||{})[k]||[]).concat(p&&!c.rated?[p[0]+p[1]+p[2]]:[]).slice(-10),n=L.length?Math.max(1,Math.round(L.reduce((a,x)=>a+x,0)/L.length/3)):0,h=satHtml(p),s=gstSay(c),x=satStars(n)+`<span class="gpp">${L.map(t=>`<i style="background:${SATC[satLv(t)]}"></i>`).join('')+'<i></i>'.repeat(10-L.length)}</span>`;
+  const p=['in','wait'].includes(c.st)?null:gstPts(c),k=gstId(c),L=((S.gr||{})[k]||[]).concat(p&&!c.rated?[p[0]+p[1]+p[2]]:[]).slice(-10),n=L.length?Math.max(1,Math.round(L.reduce((a,x)=>a+x,0)/L.length/3)):0,h=satHtml(p),s=gstSay(c),x=satStars(n)+`<span class="gpp">${L.map(t=>satFace(satLv(t))).join('')}</span>`;
   if(h+s+x!==last){last=h+s+x;m.innerHTML=h;w.textContent=s;v.innerHTML=x;paintIcons()}setTimeout(tick,400)};tick();paintIcons()}
 // ---- regular customers: 100 people who appear at different shop stages and are unlocked in different ways ----
 // unlock: v = visits often, m = accepted magazine interview, s = celebrity buy-out, c = has a crush on a staff member
@@ -5556,6 +5558,19 @@ function kc4Glass(g,it){const K=SPR_DIR[(rot(it)+2)%4];
  const m=midOf(it),q=P(m.x,m.y);g.save();g.imageSmoothingEnabled=false;g.drawImage(GLASS[K],Math.round(q.x-s.cx),Math.round(q.y-s.by));g.restore()}
 // what lies on a counter belongs just over the counter itself, so anyone passing in front still covers it
 const kcD=kc=>kc.x+kc.y+1+(isDuo(kc.k)?.5+wideD(kc):0);
+// the picture of a counter as it stands on the floor
+function kcPic(it){const K=SPR_DIR[(rot(it)+(isDuo(it.k)?2:0))%4],m=isDuo(it.k)?midOf(it):{x:it.x+.5,y:it.y+.5},q=P(m.x,m.y),d=isDuo(it.k),s=d?duoSpr(it.k,K):it.k==='kcounter'?spr('furn_kc_'+K,FKC_ANC[K]):it.k==='kcounter2'?spr('furn_kc2_'+K,FKC2_ANC[K]):it.k==='kcounter3'?spr('furn_kc3_'+K,FKC3_ANC[K]):null,f=d?1:FKC_S;return s&&s.ok?{im:s.im,x:Math.round(q.x-s.cx*f),y:Math.round(q.y-s.by*f),w:Math.round(s.im.width*f),h:Math.round(s.im.height*f)}:null}
+// only the hands (with cuffs), the working arm and the knife of a chef's picture
+const HANDL=new WeakMap();
+function handLayer(t,K){let c=HANDL.get(t);if(c)return c;c=document.createElement('canvas');c.width=100;c.height=90;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(t.im,50-t.cx,100-t.by);const D=x.getImageData(0,0,100,90),d=D.data,sd=K===1?1:-1,keep=new Uint8Array(9000);
+ for(let j=62;j<90;j++)for(let i=20;i<80;i++){const p=(j*100+i)*4;if(d[p+3]<60)continue;if(j<80&&(i-50)*sd>=11)keep[j*100+i]=1;else if(d[p]>90&&d[p]>d[p+1]+14&&d[p+1]>d[p+2]&&d[p]-d[p+2]>35)for(let v=-1;v<2;v++)for(let u=-2;u<3;u++){const n=(j+v)*100+i+u,m=n*4;if(j+v<90&&(!v&&!u||d[m]+d[m+1]+d[m+2]<230))keep[n]=1}}
+ for(let i=0;i<9000;i++)if(!keep[i])d[i*4+3]=0;x.putImageData(D,0,0);HANDL.set(t,c);return c}
+let OVC=null;
+// the chef over the food on the counter. Seen from the front his body stays behind the counter and only the hands reach over it
+function chefOver(g,s,kc){const back=s.K===3||s.K===5,p=!back&&kc&&rot(kc)<2?kcPic(kc):null;g.save();g.imageSmoothingEnabled=false;
+ if(!p){g.beginPath();g.rect(s.x-50,s.y-100,100,back?86:80);g.clip();g.translate(s.x,s.y);g.drawImage(s.t.im,-s.t.cx,-s.t.by)}
+ else{if(!OVC){OVC=document.createElement('canvas');OVC.width=100;OVC.height=90}const x=OVC.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,100,90);x.drawImage(s.t.im,50-s.t.cx,100-s.t.by);x.globalCompositeOperation='destination-out';x.drawImage(p.im,p.x-s.x+50,p.y-s.y+100,p.w,p.h);x.globalCompositeOperation='source-over';x.drawImage(handLayer(s.t,s.K),0,0);g.drawImage(OVC,s.x-50,s.y-100)}
+ g.restore()}
 function cookOverlay(g,a){
  const H=a.H||{fx:0,fy:1},fa=H.kc&&duoFar(H.kc,H.at)?.16:0,bx=a.x+H.fx*.48+(H.fy?fa:0),by=a.y+H.fy*.48+(H.fx?fa:0);
  const h=S.shop?24:22,pr=1-a.t/a.T,d=a.o?a.o.d:DISH[0],q=P(a.x,a.y),SPB=USE_SPRITES,body=SPB?'#f4f4f8':a.s.owner?'#5a6b7a':'#f7f7f7',skin=SPB?'#fcb884':'#f7d4ae';
@@ -5566,7 +5581,7 @@ function cookOverlay(g,a){
   const sl=(clock*2.4)%1,pull=sl<.65?sl/.65:1-(sl-.65)/.35,lift=sl<.65?0:Math.sin((sl-.65)/.35*Math.PI)*2.5;ho={x:f.x-4,y:f.y-h-8};hk={x:q.x+7+Math.sin(clock*4.2)*4.5,y:q.y-17}}// hand and knife slide left and right together in a straight line// the knife is held upright beside the fish and chops down onto it (reference animation)
  else{const k=(pr-.5)*2,b=Math.abs(Math.sin(clock*12))*1.5;{const rc=pixelArt('rice',14,9,t=>ell(t,0,0,4.2,2.7,'#fffaf0',1));g.save();g.imageSmoothingEnabled=false;g.drawImage(rc,Math.round(c.x-7),Math.round(top-2.5-4.5));g.restore()}if(k>.45){const tc=pixelArt('top|'+d.c,18,10,t=>{rr(t,-4.5,-2.5,9,3.2,1.2,d.c,1);rr(t,-3.5,-2.5,5,1,.5,'rgba(255,255,255,.45)')});g.save();g.imageSmoothingEnabled=false;g.drawImage(tc,Math.round(c.x-9),Math.round(top-6-1.5-5));g.restore()}
   if(k>.85){g.save();g.translate(c.x+10,top-2);suDraw(g,0,3,d,1,-1);g.restore()}const turn=Math.sin(clock*7)*.8,press=Math.max(0,Math.sin(clock*8.5))*2.2;ho={x:c.x-3+turn,y:top-3.5};hk={x:c.x+2.6-turn,y:top-7.5+press}}
- g.lineCap='butt';if(SPB&&pr<.5&&a._sl&&a._sl.t.ok){const s=a._sl;{const sd=s.K===1||s.K===3?1:-1;pixIng(g,s.x+sd*15,s.y+((s.K===1||s.K===7)?10:-9.5)-h,sd,d)}g.save();g.beginPath();g.rect(s.x-50,s.y-100,100,s.K===1||s.K===7?80:86);g.clip();g.translate(s.x,s.y);g.imageSmoothingEnabled=false;g.drawImage(s.t.im,-s.t.cx,-s.t.by);g.restore();if(!a.s.owner&&!a.s.mary&&!hasArt(a.s))maryKnife(g,s)}if(SPB&&pr>=.5&&a._sl&&a._sl.t.ok){const s=a._sl;g.save();g.beginPath();g.rect(s.x-50,s.y-100,100,s.K===1||s.K===7?80:86);g.clip();g.translate(s.x,s.y);g.imageSmoothingEnabled=false;g.drawImage(s.t.im,-s.t.cx,-s.t.by);g.restore()}// the board lies under the chef while he forms the sushi: draw his sprite again over it
+ g.lineCap='butt';if(SPB&&pr<.5&&a._sl&&a._sl.t.ok){const s=a._sl;{const sd=s.K===1||s.K===3?1:-1;pixIng(g,s.x+sd*15,s.y+((s.K===1||s.K===7)?10:-9.5)-h,sd,d)}chefOver(g,s,H.kc);if(!a.s.owner&&!a.s.mary&&!hasArt(a.s))maryKnife(g,s)}if(SPB&&pr>=.5&&a._sl&&a._sl.t.ok){const s=a._sl;chefOver(g,s,H.kc)}// the board lies under the chef while he forms the sushi: draw his sprite again over it
 // the whole fish lies on the counter, then the slicing sprite (arms and knife) is drawn again over it
 }
 for(const k in ITEM){const v=ITEM[k].v;if(v&&ROTATES[v])ROTATES[k]=ROTATES[v]}
