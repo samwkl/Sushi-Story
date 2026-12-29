@@ -2005,8 +2005,8 @@ const nearMood=it=>{const d=ITEM[it.k];if(d.seats)return 0;if(d.fac==='toilet')r
  const b=isKC(it.k)?KCNA[it.k]||1:(d.fac==='sink'||BK(it.k)==='part')&&!d.ap?1:0;return b*(1+.25*((it.l||1)-1))};
 // the squares a piece works from: both of them for a two-square piece
 const auSq=o=>isWide(o.k)&&!isKC(o.k)?cellsOf(o).map(([x,y])=>({x,y})):[effP(o)];
-// how many squares out a piece works: one, or two (5x5) for decor from the gold lantern (5,000) upwards
-for(const k in ITEM){const d=ITEM[k];if(!d.wall&&!d.uq&&!d.old&&d.cost>=5000&&catOf(k)==='deco')d.rg=Math.max(2,d.rg||1)}
+// how many squares out a piece works: one, or two (5x5) for the gifts and for decor from the gold lantern (5,000) upwards
+for(const k in ITEM){const d=ITEM[k];if(d.uq||!d.wall&&!d.old&&d.cost>=5000&&catOf(k)==='deco')d.rg=Math.max(2,d.rg||1)}
 const auR=k=>ITEM[k].rg||1,auBox=k=>{const n=auR(k)*2+1;return(n+(isWide(k)?1:0))+'×'+n};
 const inAura=(it,x,y)=>{const n=auR(it.k);return auSq(it).some(e=>Math.abs(e.x-x)<=n&&Math.abs(e.y-y)<=n)};
 // everything the equipment around a counter adds to its chef
@@ -2190,7 +2190,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/29 18:25';
+const GAMEV='v238',BUILD='12/30 09:13';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -5389,7 +5389,7 @@ function draw(){
  paintGhost(g);
 
  const sel2=moving||sel;
- // the 3x3 area that the piece in hand (or the selected one) works on
+ // the area that the piece in hand (or the selected one) works on
  const auIt=auraItem();if(auIt&&!ITEM[auIt.k].seats){const Q=auSq(auIt),e=Q[0],e2=Q[Q.length-1],rn=auR(auIt.k),x0=Math.max(0,e.x-rn),y0=Math.max(0,e.y-rn),x1=Math.min(COLS(),e2.x+1+rn),y1=Math.min(ROWS(),e2.y+1+rn),a=P(x0,y0),b2=P(x1,y0),c2=P(x1,y1),d2=P(x0,y1);
   poly(g,[[a.x,a.y],[b2.x,b2.y],[c2.x,c2.y],[d2.x,d2.y]],'rgba(255,214,90,.26)');g.setLineDash([5,4]);g.strokeStyle='#e0a020';g.lineWidth=2;g.stroke();g.setLineDash([])}
  // food scraps on the floor: dropped sashimi, shiso leaf, chopsticks, rice, lemon slice
