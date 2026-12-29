@@ -74,7 +74,7 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .placebar.on{display:block}
 
 .row.adon{box-shadow:inset 0 0 0 2px #6fbf6a;padding-left:8px;padding-right:8px}.adst{color:#43a95a;font-weight:900}.adfx{display:flex;flex-wrap:wrap;gap:2px 12px}.adfx>span{white-space:nowrap}.adst,.adrs{text-align:center}.adrs{color:#8a7d68!important}.adst small,.adrs small{display:block;font-size:13px;font-weight:700}
-body.lay #tabs,body.lay #sheet{display:none!important}.layc .lays{display:flex;overflow-x:auto;gap:6px;margin:8px 0 2px;grid-template-columns:none}.layc .lays .stoi{flex:0 0 68px;padding:4px 2px;min-height:0}.layc .lays canvas{width:38px!important;height:38px!important}.layc .lays small{display:none}.layq{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0}.layq canvas{width:48px;height:48px}.layq b{font-size:24px}
+body.lay #tabs,body.lay #sheet{display:none!important}.layc .layq{display:inline-flex;margin:0 0 0 8px;gap:4px;vertical-align:middle}.layc .layq canvas{width:34px!important;height:34px!important}.layc .layq b{display:none}.layc .lays{display:flex;overflow-x:auto;gap:6px;margin:8px 0 2px;grid-template-columns:none}.layc .lays .stoi{flex:0 0 68px;padding:4px 2px;min-height:0}.layc .lays canvas{width:38px!important;height:38px!important}.layc .lays small{display:none}.layq{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0}.layq canvas{width:48px;height:48px}.layq b{font-size:24px}
 .ing{display:inline-flex;align-items:center;gap:4px;margin:3px 6px 0 0;padding:1px 8px;border-radius:10px;background:#f3e4c9;color:var(--ink);font-size:13px;white-space:nowrap;max-width:100%;box-sizing:border-box;flex-wrap:wrap;row-gap:0}
 .ing i{width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,0,0,.35);flex:none}
 .ing .igt{display:inline-flex;align-items:center;flex-wrap:wrap;column-gap:4px}.ing .ingi{width:26px;height:26px;image-rendering:pixelated;flex:none;margin:-4px -2px -4px -4px}.ing .ingi.big{width:48px;height:48px}
@@ -443,13 +443,13 @@ tr.me td{font-weight:900;color:var(--salmon)}
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <!-- packs -->
 <div id="boot" style="position:fixed;inset:0;z-index:99999;background:#1c1412;color:#fff6e2;display:flex;align-items:center;justify-content:center;font:16px sans-serif">&#36617;&#20837;&#20013;&#8230; Loading</div>
-<script src="assets/pack/s0.js?v=945dcf47"></script>
-<script src="assets/pack/s1.js?v=6bf30866"></script>
-<script src="assets/pack/s2.js?v=594126c0"></script>
-<script src="assets/pack/s3.js?v=b5faad8d"></script>
-<script src="assets/pack/s4.js?v=be1143cc"></script>
-<script src="assets/pack/s5.js?v=ae94e3e3"></script>
-<script src="assets/pack/s6.js?v=792a22df"></script>
+<script src="assets/pack/s0.js?v=677cfec6"></script>
+<script src="assets/pack/s1.js?v=7fd279d7"></script>
+<script src="assets/pack/s2.js?v=161fbed6"></script>
+<script src="assets/pack/s3.js?v=008388fe"></script>
+<script src="assets/pack/s4.js?v=2e48561c"></script>
+<script src="assets/pack/s5.js?v=fca50cac"></script>
+<script src="assets/pack/s6.js?v=0c56b8f8"></script>
 <script src="assets/pack/s7.js?v=5d508890"></script>
 <script src="assets/pack/s8.js?v=25743700"></script>
 <script>document.getElementById('boot').remove()</script>
@@ -698,7 +698,7 @@ DRINK.sort((a,b)=>a.ms-b.ms||a.rc-b.rc);
 const BCAT=[['store','倉庫','Storage'],['kit','廚房','Kitchen'],['seat','枱凳','Seating'],['hyg','衛生','Hygiene'],['deco','裝飾','Decor'],['wall','牆上裝飾','Wall decor'],['part','假牆','Partitions']],
  BCAT2=[['wallp','牆身','Walls'],['floor','地板','Floors']];// shop-wide styles, listed after the furniture groups in "Shop"
 // layout mode: time stops and guests and staff step out of sight, so furniture can be moved, turned and stored freely; Save keeps it, Cancel puts everything back
-let layM=null,ivRun=null;
+let layM=null,ivRun=null,selBox=null,grp=null,gd=null,boxOn=0,grpMv=0;
 const catOf=k=>{const d=ITEM[k];return d.cat||(d.seats?'seat':d.fac?'hyg':d.wall?'wall':BK(k)==='part'?'part':'deco')};
 const clrRow=(vs,pk)=>`<div class="clrs">${vs.map(q=>`<button class="clrb ${q===pk?'on':''}" data-act="clr" data-k="${q}" aria-label="${NM(ITEM[q])}" aria-pressed="${q===pk}"><i style="background:${ITEM[q].clr}"></i></button>`).join('')}</div>`;
 const clrPick={};// the colour picked for each model in the shop list
@@ -1123,6 +1123,8 @@ const blockedT=(x,y)=>S.items.some(i=>!ITEM[i.k].wall&&covers(i,x,y));
 // seats take more than one square: a single is a seat and its little table, a double (and a booth) is seat, table, seat.
 // (x,y) is a seat for singles and doubles, the rest runs off in the direction turned to, so all four turns differ
 const DV4=[[1,0],[0,1],[-1,0],[0,-1]];
+// two long pieces side by side but one square out of step have the same depth: the one nearer the viewer gets a little more, so it is always drawn in front
+const wideD=i=>isWide(i.k)?.022*(rot(i)%2?i.y:i.x):0;
 const seatKind=k=>{if(!ITEM[k]||!ITEM[k].seats||isCh(k)||isBn(k))return 0;const K=BK(k);return K==='pstool'||K==='chair'?1:K==='booth'?3:2};
 const axisY=i=>BK(i.k)==='booth'?!(rot(i)%2):!!(rot(i)%2);
 // the sake station is long: two squares, running across the way it faces; its middle is where it is drawn
@@ -1609,12 +1611,10 @@ const aucWait=ms=>new Promise(r=>setTimeout(r,ms));
 const LVY=300,LVS={2:[[27,226,-1],[165,226,1]],3:[[30,206,-1],[165,226,1],[22,258,-1]],4:[[30,206,-1],[162,206,1],[22,258,-1],[170,258,1]]};
 // how each bidder holds the numbered sign: the arm on the side of the lot is drawn anew, bent with the sign at the shoulder or stretched up when bidding.
 // [first column of the hanging arm (it is cleared), its rows, points to take the colours of sleeve, forearm and hand from, sleeve: 0 none 1 short 2 long, line colour]
-const BIDP={'13_1':[57,52,63,39,48,38,58,39,61,1,'#0a0808'],'13_7':[40,52,63,61,48,61,57,60,62,1,'#0a0808'],'14_1':[59,54,66,40,51,38,59,38,64,1,'#08080a'],'14_7':[40,54,66,60,51,62,58,62,65,1,'#08080a'],'36_1':[57,52,64,41,49,40,54,40,54,1,'#2a100c'],
- '37_1':[60,53,65,40,51,38,60,39,64,1,'#1c1010'],'37_7':[39,53,65,60,51,61,60,60,64,1,'#1c1010'],'38_1':[58,50,63,40,51,40,51,39,61,2,'#1a1218'],'38_7':[41,50,63,60,51,60,51,60,61,2,'#1a1218'],'39_1':[59,48,65,37,52,37,52,38,63,2,'#2a120c'],'39_7':[39,48,65,61,52,61,52,60,63,2,'#2a120c'],
- '40_1':[58,48,66,40,54,40,54,39,62,0,'#1c0e0a'],'40_7':[40,48,66,60,54,60,54,60,62,0,'#1c0e0a'],'41_1':[57,50,64,40,52,40,52,38,61,2,'#1c1410'],'41_7':[40,50,64,59,52,59,52,59,61,2,'#1c1410'],'42_1':[60,50,63,41,50,38,58,38,62,1,'#28100c'],'42_7':[37,50,63,64,50,62,58,62,62,1,'#28100c'],
- '43_1':[57,50,63,38,50,37,57,37,61,1,'#28140c'],'43_7':[40,50,63,60,49,59,57,58,61,1,'#28140c'],leo:[62,53,71,63,56,63,56,64,68,2,'#0a0808',6]};
+const BIDP={'13_1':[57,52,63,39,48,38,58,39,61,1,'#0a0808'],'13_7':[40,52,63,61,48,61,57,60,62,1,'#0a0808'],'14_1':[59,54,66,40,51,38,59,38,64,1,'#08080a'],'14_7':[40,54,66,60,51,62,58,62,65,1,'#08080a'],
+ leo:[62,53,71,63,56,63,56,64,68,2,'#0a0808',6]};
 // sleeve, forearm and hand where the picture has no clean spot to take them from
-const BIDH={'13_7':[[66,70,82],[226,164,126],[226,164,126]],39:[[236,220,180],[236,220,180],[242,176,144]],40:[[98,58,34],[98,58,34],[98,58,34]],42:[[224,58,58],[204,126,80],[204,126,80]],43:[[239,230,204],[220,154,94],[220,154,94]]};
+const BIDH={'13_7':[[66,70,82],[226,164,126],[226,164,126]]};
 // an arm from shoulder over elbow to hand, in the flat shading of the figures, with a dark line round it
 function pxArm(g,P,col,line,sl){const m=new Map(),dk=c=>c.map(v=>Math.round(v*.76)),[sx,sy,ex,ey,hx,hy]=P,cap=(x0,y0,x1,y1,r,c)=>{const L=Math.hypot(x1-x0,y1-y0)||1,D=dk(c);for(let y=Math.floor(Math.min(y0,y1)-r);y<=Math.max(y0,y1)+r;y++)for(let x=Math.floor(Math.min(x0,x1)-r);x<=Math.max(x0,x1)+r;x++){const u=Math.max(0,Math.min(1,((x-x0)*(x1-x0)+(y-y0)*(y1-y0))/L/L)),a=x-x0-(x1-x0)*u,b=y-y0-(y1-y0)*u;if(a*a+b*b<=r*r)m.set(x+','+y,b*.8+a*.4>r*.3?D:c)}};
  const [S1,F1,H1]=col;cap(ex,ey,hx,hy,2.2,sl===2?S1:F1);cap(sx,sy,ex,ey,sl?2.9:2.3,sl?S1:F1);if(sl===2)cap(ex,ey,ex+(hx-ex)*.6,ey+(hy-ey)*.6,2.6,S1);cap(hx,hy,hx,hy,2.6,H1);
@@ -1624,23 +1624,51 @@ const bidMk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=
 // clear a hanging arm (columns from x on, in direction d) and close the edge of the body with a line
 function armOff(g,w,x,d,y0,y1,line){const a=g.getImageData(0,0,w,y1+1).data,at=(X,Y)=>{const i=(Y*w+X)*4;return a[i+3]>100?a[i]+a[i+1]+a[i+2]:-1};g.clearRect(d>0?x:0,y0,d>0?w-x:x+1,y1-y0+1);g.fillStyle=line;for(let y=y0;y<=y1;y++)if(at(x-d,y)>120)g.fillRect(x,y,1,1)}
 const bidC=new Map();
-// a bidder with sign n; up: 0 at the shoulder, 1 half way, 2 stretched up
-function bidder(ch,s,n,col,up){const flip=ch===36&&s>0,v=ch==='leo'?'leo':ch+'_'+(s<0||flip?1:7),t=spr(ch==='leo'?'leo_idle_3_0':'fd_'+v),B=BIDP[v];if(!t.ok||!B)return t;const key=[v,s,n,col,up].join();if(bidC.has(key))return bidC.get(key);
+// the fishers with their own picture of a closed fist (bd_*): where that fist is, what has to go when the arm moves, and how the arm is built.
+// [picture, fist x,y,w,h, first column of the arm, its rows, shoulder x,y, sleeve: 0 none 1 short 2 long, sleeve colour, line colour]; pictures with the arm on the left are mirrored for the other side
+const BIDR={'37_1':['37_1',66,48,7,8,60,47,57,57,49,1,[92,116,182],'#1c1010'],'37_7':['37_7',27,48,7,8,39,47,57,42,49,1,[92,116,182],'#1c1010'],36:['36_7',30,51,7,7,41,51,57,42,49,1,[46,44,44],'#2a100c'],
+ '38_1':['38_1',63,46,7,8,59,46,56,56,49,2,[56,76,118],'#1a1218'],'38_7':['38_7',29,46,7,8,40,46,56,43,49,2,[56,76,118],'#1a1218'],39:['39_7',26,44,8,9,38,44,56,42,49,2,[236,220,180],'#2a120c'],40:['40_7',26,44,9,9,39,44,57,42,49,0,[94,55,33],'#150d09'],
+ 41:['41_1',63,47,7,8,58,46,55,55,48,2,[46,86,56],'#1c1410'],'42_1':['42_1',64,45,8,7,61,45,57,58,48,1,[228,58,54],'#28100c'],'42_7':['42_7',26,45,8,7,37,45,57,41,48,1,[228,58,54],'#28100c'],
+ '43_1':['43_1',62,46,7,8,58,46,56,55,49,1,[240,232,206],'#28140c'],'43_7':['43_7',28,46,7,8,40,46,56,43,49,1,[240,232,206],'#28140c'],35:['35_0',30,47,8,9,39,46,59,42,49,1,[238,238,238],'#28100c']};
+const RIGC=new Map();
+// one picture of such a fisher with the fist moved by (mx,my) from where it is drawn; the arm bends at the elbow to follow it
+function rigArm(k,mx,my,flip,way){const R=BIDR[k],[f,fx,fy,fw,fh,X,y0,y1,sx,sy,sl,sc,line]=R,t=spr('bd_'+f);if(!t.ok)return null;const key=[f,mx,my,flip,way].join();let o=RIGC.get(key);if(o)return o;
+ const w=t.im.width,h=t.im.height,d=f.endsWith('_1')?1:-1,[C,G]=bidMk(w,h),[B,Q]=bidMk(w,h),[F,P]=bidMk(fw,fh);Q.drawImage(t.im,0,0);P.drawImage(t.im,-fx,-fy);if(flip){G.translate(w,0);G.scale(-1,1)}
+ if(mx||my){const n={},a=P.getImageData(0,0,fw,fh).data;let top=0;for(let i=0;i<a.length;i+=4)if(a[i+3]>100)top=Math.max(top,a[i]);for(let i=0;i<a.length;i+=4)if(a[i+3]>100&&a[i]>top*.7){const c=a[i]+','+a[i+1]+','+a[i+2];n[c]=(n[c]||0)+1}const sk=Object.keys(n).sort((p,q)=>n[q]-n[p])[0].split(',').map(Number);
+  armOff(Q,w,X,d,y0,y1,line);const wy=way===1?-3:2,hx=fx+(fw>>1)+mx-(way?0:d),hy=fy+(fh>>1)+my+wy,dx=hx-sx,dy=hy-sy,L=Math.hypot(dx,dy)||1,b=Math.sqrt(Math.max(0,60-Math.min(15.4,L)**2/4)),
+   // the elbow hangs below and outside; a lowered arm is nearly straight; for the blow with the gavel it stays beside the body
+   [ax,ay,ex,ey]=way===2?[sx+d*2,sy+1,sx+d*6,sy+7]:way===1?[sx,sy,Math.round((sx+hx)/2)+d*2,Math.round((sy+hy)/2)]:[sx,sy,Math.round(sx+dx/2+d*Math.abs(dy)/L*b),Math.round(sy+dy/2+Math.abs(dx)/L*b)];
+  const go=()=>pxArm(G,[ax,ay,ex,ey,hx,hy],[sc,sk,sk],line,sl);if(way===2){G.drawImage(B,0,0);go()}else{go();G.drawImage(B,0,0)}}
+ else G.drawImage(B,0,0);
+ G.setTransform(1,0,0,1,0,0);const bx=flip?w-fx-fw+(-mx):fx+mx;o={C,w,h,F,bx,by:fy+my,fw,fh,hx:bx+(fw>>1),hy:fy+my+(fh>>1),d:flip?-d:d,cx:(flip?-d:d)>0?48:51,foot:t.by,flip};
+ o.fist=g=>{g.save();if(flip){g.translate(bx+fw,o.by);g.scale(-1,1);g.drawImage(F,0,0)}else g.drawImage(F,bx,o.by);g.restore()};RIGC.set(key,o);return o}
+const DIG=['111101101101111','010110010010111','111001111100111','111001111001111','101101111001001'];
+// how far the fist travels: at rest it is the picture itself; then up in two steps, stretched, and a little nod at the top
+const BUP=[[0,0],[0,-5],[-1,-10],[-2,-13],[-2,-12]];
+function rigBid(ch,s,n,col,up){const own=BIDR[ch+'_'+(s<0?1:7)],k=own?ch+'_'+(s<0?1:7):ch;if(!BIDR[k])return null;const flip=!own&&BIDR[k][0].endsWith('_1')!==(s<0),dr=BIDR[k][0].endsWith('_1')?1:-1,key=['r',ch,s<0,n,col,up].join();if(bidC.has(key))return bidC.get(key);
+ const dn=up<0,Q=BIDR[k],[a,b]=dn?[(Q[5]+dr*2-Q[1]-(Q[3]>>1))*dr,62-Q[2]-(Q[4]>>1)]:BUP[up],r=rigArm(k,a*dr,b,flip,dn?1:0);if(!r)return{ok:0};const [C,G]=bidMk(r.w,r.h);G.drawImage(r.C,0,0);
+ if(!dn){const R=(c,x,y,w,h)=>{G.fillStyle=c;G.fillRect(x,y,w,h)},x=r.hx,y=r.hy,q=x+r.d*4;
+  // the stick leans a little away from the face
+  for(const [c,o,w] of [['#2a1408',-2,4],['#c98a4e',-1,2]])for(let j=(c==='#2a1408'?7:6);j>=-11;j--)R(c,x+o+r.d*(j<-8?3:j<-5?2:j<-2?1:0),y+j,w,1);
+  R('#2a1408',q-8,y-26,16,16);R(col,q-7,y-25,14,14);R('#fff6e2',q-5,y-23,10,10);for(let i=0;i<15;i++)if(DIG[n][i]==='1')R('#2a1408',q-3+i%3*2,y-23+Math.floor(i/3)*2,2,2)}
+ r.fist(G);const o={ok:1,im:C,cx:r.cx,by:r.foot};bidC.set(key,o);return o}
+// a bidder with sign n; up: -1 sign put away, 0 at rest, 1 and 2 on the way, 3 and 4 stretched up. Those without a fist picture yet get a drawn arm
+function bidder(ch,s,n,col,up){const rg=rigBid(ch,s,n,col,up);if(rg)return rg;if(up<0)return spr('fd_'+ch+'_'+(s<0?1:7));up=[0,1,1,2,2][up];const flip=false,v=ch==='leo'?'leo':ch+'_'+(s<0?1:7),t=spr(ch==='leo'?'leo_idle_3_0':'fd_'+v),B=BIDP[v];if(!t.ok||!B)return t;const key=[v,s,n,col,up].join();if(bidC.has(key))return bidC.get(key);
  const im=t.raw||t.im,w=im.width,h=im.height,d=v.endsWith('7')?-1:1,[X,y0,y1,a,b,c,e,p,q,sl,line,dy=0]=B,[C,G]=bidMk(w,h),[C2,G2]=bidMk(w,h);G2.drawImage(im,0,0);const pk=(x,y)=>[...G2.getImageData(x,y,1,1).data].slice(0,3),cl=BIDH[v]||BIDH[ch]||[pk(a,b),pk(c,e),pk(p,q)];armOff(G2,w,X,d,y0,y1,line);
  const E=[[4,57,14,58],[7,52,14,47],[6,43,11,35]][up],H=[X+d*E[2],E[3]+dy];if(flip){G.translate(w,0);G.scale(-1,1)}
  pxArm(G,[X-d*2,48+dy,X+d*E[0],E[1]+dy,...H],cl,line,sl);G.drawImage(C2,0,0);if(flip)G.setTransform(1,0,0,1,0,0);
  // the sign on its stick, then the fingers closed round the stick
  const hx=flip?w-1-H[0]:H[0],hy=H[1],R=(c,x,y,w,h)=>{G.fillStyle=c;G.fillRect(x,y,w,h)},Y=hy-17;R('#2a1408',hx-2,Y+8,4,14);R('#c98a4e',hx-1,Y+8,2,13);R('#2a1408',hx-8,Y-8,16,16);R(col,hx-7,Y-7,14,14);R('#fff6e2',hx-5,Y-5,10,10);
- const D=['111101101101111','010110010010111','111001111100111','111001111001111','101101111001001'][n];for(let i=0;i<15;i++)if(D[i]==='1')R('#2a1408',hx-3+i%3*2,Y-5+Math.floor(i/3)*2,2,2);
+ const D=DIG[n];for(let i=0;i<15;i++)if(D[i]==='1')R('#2a1408',hx-3+i%3*2,Y-5+Math.floor(i/3)*2,2,2);
  const hc=`rgb(${cl[2]})`,hd=`rgb(${cl[2].map(v=>Math.round(v*.7))})`;R(line,hx-3,hy-3,6,7);R(hc,hx-2,hy-2,4,5);R(hd,hx-2,hy,4,1);R(hd,hx-2,hy+2,4,1);
  const o={ok:1,im:C,cx:flip?w-t.cx:t.cx,by:t.by};bidC.set(key,o);return o}
-// the auctioneer: a wooden block in one hand, the gavel in the other; it comes down on the block when the lot is sold
-function caller(hit){const t=spr(FRONT_ART[BOSS.auction.l.ch]);if(!t.ok)return t;const key='call'+hit;if(bidC.has(key))return bidC.get(key);const im=t.raw||t.im,w=im.width,[C,G]=bidMk(w,im.height),line='#28100c',wh=[236,234,232],sk=[234,170,140];G.drawImage(im,0,0);armOff(G,w,39,-1,55,65,line);armOff(G,w,57,1,55,66,line);
- const R=(c,x,y,w,h)=>{G.fillStyle=c;G.fillRect(x,y,w,h)};
- pxArm(G,[59,50,61,57,54,61],[wh,sk,sk],line,1);R('#2a1408',46,54,13,6);R('#d89658',47,55,11,2);R('#a8683a',47,57,11,2);
- if(hit){pxArm(G,[37,50,34,56,38,52],[wh,sk,sk],line,1);R('#2a1408',39,50,10,4);R('#d89658',39,51,10,2);R('#2a1408',48,45,8,10);R('#a8683a',49,46,6,8);R('#f2c14e',49,49,6,2)}
- else{pxArm(G,[37,50,32,56,29,50],[wh,sk,sk],line,1);R('#2a1408',27,38,4,10);R('#d89658',28,38,2,10);R('#2a1408',23,32,12,8);R('#a8683a',24,33,10,6);R('#f2c14e',28,33,2,6);R('rgb('+sk+')',27,48,4,4);R('#b87a60',27,50,4,1)}
- const o={ok:1,im:C,cx:t.cx,by:t.by};bidC.set(key,o);return o}
+// the auctioneer: a wooden block in one hand, the gavel in his fist; the gavel goes up and comes down on the block when the lot is sold (0 rest, 1 lifted, 2 struck)
+function caller(st){const key='call'+st;if(bidC.has(key))return bidC.get(key);const r=rigArm(35,...[[0,0],[0,-9],[7,-1]][st],false,st===2?2:0);if(!r)return{ok:0};const [C,G]=bidMk(r.w,r.h),line='#28100c',sk=[238,181,152];G.drawImage(r.C,0,0);armOff(G,r.w,58,1,47,67,line);
+ const R=(c,x,y,w,h)=>{G.fillStyle=c;G.fillRect(x,y,w,h)},x=r.hx,y=r.hy;
+ pxArm(G,[58,49,62,56,56,61],[[238,238,238],sk,sk],line,1);R('#2a1408',45,56,14,6);R('#d89658',46,57,12,2);R('#a8683a',46,59,12,2);R('rgb('+sk+')',55,60,4,3);R('#c7896d',55,62,4,1);
+ if(st===2){R('#2a1408',x,y-2,10,4);R('#d89658',x,y-1,10,2);R('#2a1408',x+8,y-6,9,12);R('#a8683a',x+9,y-5,7,10);R('#f2c14e',x+9,y-1,7,2)}
+ else{R('#2a1408',x-2,y-10,4,17);R('#d89658',x-1,y-10,2,16);R('#2a1408',x-9,y-18,14,9);R('#a8683a',x-8,y-17,12,7);R('#f2c14e',x-3,y-17,2,7)}
+ r.fist(G);const o={ok:1,im:C,cx:50,by:r.foot};bidC.set(key,o);return o}
 function aucShow(A){if($('#modal').classList.contains('on')||$('#aucFx')){setTimeout(()=>aucShow(A),400);return}
  const d=document.createElement('div');d.id='aucFx';d.className='live';d.innerHTML=`<div class="lvw"><div id="aucSt"></div><div class="lvs"><canvas></canvas><div class="lvl"></div></div><div class="lvc"><div id="aucW"></div><div id="aucTip"></div><div class="aucacts" id="aucB"></div></div></div>`;document.body.appendChild(d);
  aucDraw(A);aucBtns(A);aucStage(A,d);setTimeout(aucBot,400)}
@@ -1654,10 +1682,10 @@ function aucStage(A,d){const c=d.querySelector('canvas'),box=d.querySelector('.l
  const shade=(x,y)=>{ell(g,x,y-1,14,5,'rgba(20,26,34,.3)')};
  const say=(o,x,y,s,hot)=>bub.push([o,x,Math.max(y,LVY-H+15),s,hot]);// never above the edge of the picture
  (function fr(now){if(!d.isConnected)return;const r=box.getBoundingClientRect(),h=Math.max(60,Math.min(LVY,Math.round(r.height/(r.width/192))));if(h!==H){H=h;c.width=384;c.height=H*2;sig=''}
-  const t=now/1000,y0=LVY-H,sp=A.sp&&now-A.sp.t<2600?A.sp:null,age=sp?(now-sp.t)/1000:9,hop=age<.3?Math.round(Math.sin(age/.3*Math.PI)*3):0,upN=()=>age<.13||age>2.5?1:2;bub.length=0;
+  const t=now/1000,y0=LVY-H,sp=A.sp&&now-A.sp.t<2600?A.sp:null,age=sp?(now-sp.t)/1000:9,hop=age<.3?Math.round(Math.sin(age/.3*Math.PI)*3):0,upN=()=>age<.08||age>2.52?1:age<.16||age>2.44?2:age<1.6&&Math.floor(age/.22)%2?4:3;bub.length=0;
   g.setTransform(2,0,0,2,0,-y0*2);g.imageSmoothingEnabled=false;px('#1c1412',0,y0,192,H);if(room.ok)g.drawImage(room.im,0,0);
   // the auctioneer stands behind the ice, gavel in hand
-  const co=sp&&sp.k==='co',hit=co&&sp.hit&&age>.12&&age<.75;shade(92,214);body(caller(hit?1:0),92,214,t*1.6,co&&!sp.hit?hop:0);
+  const co=sp&&sp.k==='co',hit=co&&sp.hit&&age>.12&&age<.75;shade(92,214);body(caller(hit?2:co&&sp.hit&&age<=.12?1:0),92,214,t*1.6,co&&!sp.hit?hop:0);
   if(hit&&age<.5){const q=(age-.12)*22;for(const [a,b] of [[-1,0],[1,0],[-.7,-.8],[.7,-.8]])px('#ffe27a',94+a*(7+q),190+b*(4+q),2,2)}
   if(co)say(sp.txt,92,133,0,sp.hit);else if(A.ty&&A.ty.co)say('…',92,133,0);
   // today's lot on the ice, a cold mist over it and a few glints
@@ -1665,7 +1693,7 @@ function aucStage(A,d){const c=d.querySelector('canvas'),box=d.querySelector('.l
   for(let i=0;i<9;i++){const u=(t*.22+i*.37)%1,x=70+(i*23)%54+Math.sin(t+i)*3;g.globalAlpha=.42*(1-u);px("#eef8fd",x,250-u*34,5-u*3,2);px('#eef8fd',x+1,245-u*34,3,4)}g.globalAlpha=1;
   for(const [x,y,p] of [[84,221,0],[111,226,2.1],[99,213,4.2]]){const s=Math.sin(t*2.2+p);if(s>.6){px('#fffbe0',x,y,1,1);if(s>.8){px('#fff3b0',x-2,y,5,1);px('#fff3b0',x,y-2,1,5)}}}
   // the other bidders: they face the lot, hold up a paddle when they bid, and keep watching once they are out: only the name tag turns grey
-  A.rv.map((v,i)=>[v,seats[i],i]).sort((a,b)=>a[1][1]-b[1][1]).forEach(([v,[x,y,s],i])=>{const me=sp&&sp.k===v,ld=A.lead===v.n,ch=BOSS[v.n[3]].l.ch;shade(x,y);body(v.out?spr('fd_'+ch+'_'+(s<0?1:7)):bidder(ch,s,i+1,v.n[2],me&&sp.bid?upN():0),x,y,t*1.5+i*1.9,me?hop:0);
+  A.rv.map((v,i)=>[v,seats[i],i]).sort((a,b)=>a[1][1]-b[1][1]).forEach(([v,[x,y,s],i])=>{const me=sp&&sp.k===v,ld=A.lead===v.n,ch=BOSS[v.n[3]].l.ch;shade(x,y);body(bidder(ch,s,i+1,v.n[2],v.out?-1:me&&sp.bid?upN():0),x,y,t*1.5+i*1.9,me?hop:0);
    const tx=me?sp.txt:A.gasp&&now-A.gasp<1500&&!v.out?'！':A.ty&&A.ty.rv&&!v.out?'…':'';if(y>250||!tx)say(aucS(v.n)+(v.out?T(' 退出',' out'):''),x,y>250?y+15:y-64,s||-1,v.out?'nm out':ld?'nm ld':'nm');/* in the back row the words take the place of the name */if(tx)say(tx,x,y-64,s,me&&sp.bid)});
   // you and your companion in front, seen from behind
   const you=sp&&sp.k==='you';body(bidder('leo',-1,0,'#c4452f',you&&sp.bid?upN():0),62,322,t*1.4,you?hop:0);if(you&&sp.txt)say(sp.txt,50,246,0,sp.bid);
@@ -2022,7 +2050,7 @@ const chairFace=it=>{const f=chairDir(it);return f<0?rot(it):f};
 function chairDir(it){const r=rot(it);for(let n=0;n<(it.tn?1:4);n++){const f=(r+n)%4,t=itemAt(it.x+DV4[f][0],it.y+DV4[f][1]);if(t&&isTb(t.k)&&t!==it)return f}return-1}
 function furnParts(g,it,add,b,c){if(isLT(it.k)||isBn(it.k)){const r=rot(it),K=SPR_DIR[isLT(it.k)?r%2:r],p=P(it.x,it.y),ox=r%2?34:66,put=n=>{const s=spr('furn_'+n+'_'+K,[ox,46]);if(!s.ok)return;g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(p.x)-ox,Math.round(p.y)-46);g.restore()};
   add(b,()=>{for(const [x,y] of cellsOf(it)){const q=P(x+.5,y+.5);ell(g,q.x,q.y+1,26,12,'rgba(0,0,0,.12)')}put(it.k)});
-  if(isBn(it.k)&&r>1)add(b+.03,()=>put(it.k+'b'));/* seen from behind, the back stands in front of the guests */return}
+  if(isBn(it.k)&&r>1)add(b+.02,()=>put(it.k+'b'));/* seen from behind, the back stands in front of the guests */return}
  const isT=isTb(it.k),isO=it.k==='otable',isP=isPT(it.k),isQ=it.k==='pchair'||isMC(it.k),f=isT?0:chairFace(it),K=isT?SPR_DIR[(it.x*3+it.y+(it.r||0))%4]:SPR_DIR[f],A=isO?FO_ANC[K]:isP?FP_ANC[K]:isT?FT_ANC[K]:isQ?(isMC(it.k)?MC_ANC:FQ_ANC)[K]:it.k==='nchair'?FN_ANC[K]:FC_ANC[K];
  add(isT?b:b-.02,()=>{const q=isP?(it.k==='ptable'?FPS*.96:FPS):it.k==='wtable'?FWT:isT?FSC:it.k==='nchair'?FNS[K]:FSCC;ell(g,c.x,c.y,isT?19:12,isT?9:6,'rgba(0,0,0,.16)');const s=spr((isO?'furn_otable_':isP?'furn_'+it.k+'_':isT?'furn_table_':isQ?'furn_'+it.k+'_':it.k==='nchair'?'furn_nchair_':'furn_chair_')+K,A);if(!s.ok)return;g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(c.x-s.cx*q),Math.round(c.y-s.by*q),Math.round(s.im.width*q),Math.round(s.im.height*q));g.restore()});
  // a guest facing away from us sits in front of the chair back, so the back is drawn again over them (everything above the seat)
@@ -2158,7 +2186,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/29 15:48';
+const GAMEV='v238',BUILD='12/29 18:13';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4953,7 +4981,7 @@ function partIm(pat,A,J){const key='pw|'+pat+'|'+A.join('')+'|'+J.join('');if(PX
  g.putImageData(im,0,0);return PXC[key]=c}
 
 function itemParts(g,it,tm){
- const {x,y}=it,k=BK(it.k),V=ITEM[it.k],r=rot(it),ax=r%2,l=Math.min(5,it.l||1),c=P(x+.5,y+.5),b=x+y+1+(isWide(it.k)?.5:0),out=[];
+ const {x,y}=it,k=BK(it.k),V=ITEM[it.k],r=rot(it),ax=r%2,l=Math.min(5,it.l||1),c=P(x+.5,y+.5),b=x+y+1+(isWide(it.k)?.5+wideD(it):0),out=[];
  const add=(d,f)=>out.push({d,f});
  const pad=V.pad||TIER.pad[l-1],wood=TIER.wood[l-1],tbw=V.tb||TIER.table[l-1],pl=TIER.plastic[l-1];
  if(V.wall){const RW=y===0,Wp=(t,z)=>{const p=RW?P(x+t,y):P(x,y+t);return[p.x,p.y-z]};
@@ -5415,12 +5443,12 @@ function draw(){
  for(const o of [...ready,...waiters.flatMap(w=>w.st==='pick'&&w.o?[w.o,...(w.q||[])]:[])])if(!o.c.gone&&!(layM&&o.gc&&o.gc.kc&&!S.items.includes(o.gc.kc))){const top=glassTop(o.gc),kc=top&&o.gc.kc;// on the two-chef counter a finished dish waits on top of the glass case
   parts.push({d:top?(rot(kc)<2&&chefs.some(a=>a.st==='cook'&&a.H&&a.H.kc===kc)?kcD(kc)+.07:kcD(kc)+.02):(o.kd??Math.floor(o.x)+1)+(o.fr?.04:1.01),f:()=>{const q=top||P(o.x,o.y??1.66),y=top?q.y:q.y-24;pxPlate(g,q.x,y+1);suDraw(g,q.x,y+2,o.d,SPR_DIR[top?(rot(kc)+2)%4:0]);if(primeD(o.d))primeSpark(g,q.x,y-5,12)}})}
  for(const c of cust){if(c.st==='eat'){const it=c.seat.it,F=DV4[c.seat.f],LT=(isBn(it.k)||isCh(it.k))&&seatTbl(c.seat),lk=LT&&(isLT(LT.k)||isBn(it.k))?LT.k:0;const px=lk?c.seat.x+F[0]*(isLT(lk)?.8:.78):c.seat.x+F[0]*(isCh(it.k)?(isPT((tableOf(it)||{}).k)?(atTable(tableOf(it)).length>1?.74:.88):.95):seatKind(it.k)===3?.66:.8),py=lk?c.seat.y+F[1]*(isLT(lk)?.8:.78):c.seat.y+F[1]*(isCh(it.k)?(isPT((tableOf(it)||{}).k)?(atTable(tableOf(it)).length>1?.74:.88):.95):seatKind(it.k)===3?.66:.8),hh=lk?(isLT(lk)?20:lk==='ptable'?17:isPT(lk)?16:lk==='otable'?FO_H:Math.round(FT_H*FWT)):isCh(it.k)&&isPT((tableOf(it)||{}).k)?((tableOf(it)||{}).k==='ptable'?17:16):isCh(it.k)&&(tableOf(it)||{}).k==='otable'?FO_H:isCh(it.k)&&(tableOf(it)||{}).k==='wtable'?Math.round(FT_H*FWT):tblH(it.k),d=c.dish,left=biteOf(c).left;
-  parts.push({d:lk&&isLT(lk)?LT.x+LT.y+1.52:seatKind(it.k)===3?it.x+it.y+2.01:Math.floor(px)+Math.floor(py)+1.01,f:()=>{const m=P(px,py);suDraw(g,m.x,m.y-hh+(isCh(it.k)?2:4),d,SPR_DIR[(c.seat.f+2)%4],left);if(primeD(d))primeSpark(g,m.x,m.y-hh-3,9)}})}
+  parts.push({d:lk&&isLT(lk)?LT.x+LT.y+1.52+wideD(LT):seatKind(it.k)===3?it.x+it.y+2.01:Math.floor(px)+Math.floor(py)+1.01,f:()=>{const m=P(px,py);suDraw(g,m.x,m.y-hh+(isCh(it.k)?2:4),d,SPR_DIR[(c.seat.f+2)%4],left);if(primeD(d))primeSpark(g,m.x,m.y-hh-3,9)}})}
   if(c.st==='inLoo'){parts.push({d:c.x+c.y+.02,f:()=>looPerson(g,c)});continue}
   const seated=seatedSt(c);
 
   if(S.mary&&c.look&&!c.look.ch&&!c.look.kind&&!c.look.mary&&c.iv!=='own')c.look.ch=pick(chFree().length?chFree():guestCh());// once Mary is staff, the guest version of her never visits again
-  parts.push({d:seated&&isBn(c.seat.it.k)?c.seat.it.x+c.seat.it.y+1.51+(+c.seat.id.split(':')[1])*.005:c.x+c.y+.005,f:()=>{const q=P(c.x,c.y),zz=seated?c.seat.z:0,gl=c.reg!=null&&(c.star||regSt(REG[c.reg]).u);if(gl)regGlow(g,q.x,q.y-zz,c);
+  parts.push({d:seated&&isBn(c.seat.it.k)?c.seat.it.x+c.seat.it.y+1.51+wideD(c.seat.it)+(+c.seat.id.split(':')[1])*.005:c.x+c.y+.005,f:()=>{const q=P(c.x,c.y),zz=seated?c.seat.z:0,gl=c.reg!=null&&(c.star||regSt(REG[c.reg]).u);if(gl)regGlow(g,q.x,q.y-zz,c);
   const who=()=>personW(g,q.x,q.y-(seated&&isCh(c.seat.it.k)&&(c.seat.f===2||c.seat.f===3)?0:zz),{key:c,...c.look,dir:seated?c.seat.f:c.dir,sit:seated,low:zz<8,z:zz,tbl:seated,moving:!seated&&c.st!=='wash'&&c.st!=='ivCam',carry:c.st==='wash',ph:clock*12,sip:c.st==='drink'&&c.dk?{up:Math.max(0,Math.sin(c.dt*2.6)),d:c.dk}:null,eat:c.st==='eat'?{p:1-c.eatT/c.eatMax,dish:c.dish,seed:c.seed,b:biteOf(c)}:null});const si=seated&&c.seat.it;if(si&&isCh(si.k)&&(c.seat.f===2||c.seat.f===3))sitOnChair(g,si,c.seat.f,q,who,c.look&&c.look.ch===11);else if(si&&isBn(si.k)&&c.seat.f>1){g.save();g.beginPath();g.rect(q.x-70,q.y-140,140,130);g.clip();who();g.restore()}else who();if(c.iv==='cam'&&c.look.ch!==15)camPic(g,q.x,q.y-zz);if(gl)regStar(g,q.x,q.y-zz,c);}})}
  if(!layM)for(const p of peds)parts.push({d:p.x+p.y+.005,f:()=>{const q=P(p.x,p.y);personW(g,q.x,q.y,{key:p,...p.look,dir:p.dir,moving:true,ph:clock*12})}});
  for(const w of waiters)parts.push({d:w.x+w.y+.005,f:()=>{const q=P(w.x,w.y),cr=w.o&&w.st==='go',mv=w.path.length>0;
@@ -5433,7 +5461,7 @@ function draw(){
   personW(g,q.x,q.y,{key:w,...staffLook(w.s),eye:EYES[(w.s.c+1)%6],dir:w.dir,moving:mv,ph:clock*12});
   if(tags)nameTag(g,q.x,q.y-64,sName(w.s))}});
  // finished drinks wait on the counter for a waiter; seen from behind, the shelves hide them
- dup.filter(o=>o.it&&o.it.k==='dcounter'&&rot(o.it)<2).forEach((o,i)=>{const m=midOf(o.it),f=DV[rot(o.it)];parts.push({d:m.x+m.y+.02,f:()=>{const w=(i%3-1)*.26,q=P(m.x+f[0]*.16+f[1]*w,m.y+f[1]*.16+f[0]*w);pxDrink(g,q.x,q.y-26,o.d,.85)}})});
+ dup.filter(o=>o.it&&o.it.k==='dcounter'&&rot(o.it)<2).forEach((o,i)=>{const m=midOf(o.it),f=DV[rot(o.it)];parts.push({d:m.x+m.y+.02+wideD(o.it),f:()=>{const w=(i%3-1)*.26,q=P(m.x+f[0]*.16+f[1]*w,m.y+f[1]*.16+f[0]*w);pxDrink(g,q.x,q.y-26,o.d,.85)}})});
  for(const w of bars)parts.push({d:w.x+w.y+.005,f:()=>{const q=P(w.x,w.y),mv=w.path.length>0;
   personW(g,q.x,q.y,{key:w,...staffLook(w.s),eye:EYES[(w.s.c+3)%6],dir:w.dir,moving:mv,ph:clock*12,carry:dkCarry(w)});
   if(dkCarry(w))dkHand(g,w,q);else if(w.st==='mix'){rr(g,q.x-15,q.y-36+Math.sin(clock*22)*4,6,11,2,'#d9dde0',1)}
@@ -5443,7 +5471,7 @@ function draw(){
  const D=DOOR();
  parts.push({d:-9,f:()=>doorMat(g)});// lies on the floor, under everyone
  hapDraw(g,parts);messDraw(g,parts);
- streetParts(g,parts);parts.sort((a,b)=>a.d-b.d).forEach(p=>p.f());carGlow(g,nightF());
+ streetParts(g,parts);grpDraw(g,parts);parts.sort((a,b)=>a.d-b.d).forEach(p=>p.f());carGlow(g,nightF());
  if(!layM)for(const c of cust){const q=P(c.x,c.y),zz=c.seat.z;
   if(c.st==='dWait'){const x=q.x,y=q.y-c.seat.z-59;pxBubble(g,x,y-1,26,22,'#fff');pxDrink(g,x,y+6,c.dk,.95)}
   if(c.st==='wait'){const hot=c.wait>25,x=q.x+(hot?Math.sin(clock*30)*1.2:0),y=q.y-zz-69,col=hot?'#ffd2cc':primeD(c.dish)?'#ffd75a':'#fff';pxBubble(g,x,y-1,28,20,col);suBub(g,x,y,c.dish)}}
@@ -5523,7 +5551,7 @@ function kc4Glass(g,it){const K=SPR_DIR[(rot(it)+2)%4];
   d.set(o);x.putImageData(D,0,0);GLASS[K]=c}
  const m=midOf(it),q=P(m.x,m.y);g.save();g.imageSmoothingEnabled=false;g.drawImage(GLASS[K],Math.round(q.x-s.cx),Math.round(q.y-s.by));g.restore()}
 // what lies on a counter belongs just over the counter itself, so anyone passing in front still covers it
-const kcD=kc=>kc.x+kc.y+1+(isDuo(kc.k)?.5:0);
+const kcD=kc=>kc.x+kc.y+1+(isDuo(kc.k)?.5+wideD(kc):0);
 function cookOverlay(g,a){
  const H=a.H||{fx:0,fy:1},fa=H.kc&&duoFar(H.kc,H.at)?.16:0,bx=a.x+H.fx*.48+(H.fy?fa:0),by=a.y+H.fy*.48+(H.fx?fa:0);
  const h=S.shop?24:22,pr=1-a.t/a.T,d=a.o?a.o.d:DISH[0],q=P(a.x,a.y),SPB=USE_SPRITES,body=SPB?'#f4f4f8':a.s.owner?'#5a6b7a':'#f7f7f7',skin=SPB?'#fcb884':'#f7d4ae';
@@ -5583,13 +5611,13 @@ const layKC=()=>{const n=roleCount('chef'),was=layM.items.filter(i=>isKC(i.k)).r
 // special guests must not be sent away by packing up the shop
 const laySpec=()=>!!(ivRun&&ivRun.ph!=='prep'&&ivRun.ph!=='ask')||cust.some(c=>!c.gone&&(c.judge||c.star||c.critic||c.iv||c.lara));
 function layClear(){if(!layM||!S.items.length)return;
- if(laySpec()){modal(`<h2>${T('暫時不能收起','Not right now')}</h2><p>${T('有特別客人在店內，請等客人離開。','A special guest is here. Please wait until they leave.')}</p>`);return}
- const n=S.items.length,g=cust.some(c=>!c.gone);
+ if(laySpec()){layWait();return}
+ grpOff();const n=S.items.length,g=cust.some(c=>!c.gone);
  modal(`<h2>${T('全部收入倉庫？','Store everything?')}</h2><div class="layq">${[...new Set(S.items.map(i=>i.k))].slice(0,4).map(k=>icon("item",k)).join("")}<b>x${n}</b></div><p>${T('店內所有傢俬和裝飾都會收入倉庫，不收費。','All furniture and decor goes into storage, free of charge.')}${g?'<br>'+T('儲存新佈置後，現在的客人會離開。','The guests here now will leave once you save.'):''}</p>`,
   [{t:T('全部收起','Store all'),fn:()=>{if(!layM)return;S.store=(S.store||[]).concat(S.items.map(i=>{const e={...i};delete e.x;delete e.y;delete e.id;return e}));S.items=[];sel=moving=placing=takeOut=ghost=hover=null;placeMsg='';syncStaff();render()}},{t:T('取消','Cancel'),ghost:1}]);paintIcons()}
-function layOut(keep){if(!layM||(keep&&layKC()))return;const L=layM;layM=null;sel=null;moving=null;placing=null;takeOut=null;doorSel=false;doorMove=false;ghost=null;hover=null;document.body.classList.remove('lay');
+function layOut(keep){if(!layM||(keep&&layKC()))return;const L=layM;grpOff();layM=null;sel=null;moving=null;placing=null;takeOut=null;doorSel=false;doorMove=false;ghost=null;hover=null;document.body.classList.remove('lay');
  if(!keep){S.items=L.items;for(const [i,x,y,r] of L.pos){i.x=x;i.y=y;i.r=r}S.store=L.store;[S.doorSide,S.doorX,S.doorY]=L.door}
- else{// guests whose seat was put away leave quietly; the rest move with their seats
+ else{if(L.gain)S.money+=L.gain;// guests whose seat was put away leave quietly; the rest move with their seats
   for(const c of cust){if(c.gone||!c.seat||!c.seat.it)continue;const it=c.seat.it;
    if(!S.items.includes(it)){if(occ[c.seat.id]===c)delete occ[c.seat.id];if(dining(c))pay(c);c.gone=true;c.st='out';c.path=[];c.x=DOOR().x+.5;c.y=DOOR().y+.5;continue}
    const sn=+c.seat.id.split(':')[1],d=seatDefs(it).find((d,n)=>(d.n??n)===sn);if(!d)continue;Object.assign(c.seat,{x:it.x+d.dx,y:it.y+d.dy,f:d.f,z:d.z});
@@ -5759,7 +5787,7 @@ const ACT_I={rot:actI('<path d="M19 12a7 7 0 1 1-2.6-5.4" fill="none" stroke="#2
  sell:actI('<path d="M3 3h9l9 9-9 9-9-9z" fill="#e0554a" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8" cy="8" r="2" fill="#fff" stroke="#111" stroke-width="1"/>'),
  desel:actI('<path d="M3 13l6 6L21 6" fill="none" stroke="#111" stroke-width="6"/><path d="M3 13l6 6L21 6" fill="none" stroke="#43c463" stroke-width="3"/>')};
 ACT_I.paintEnd=ACT_I.desel;
-Object.assign(ACT_I,{rotM:ACT_I.rot,doorM:ACT_I.mv,doorR:ACT_I.rot,doorX:ACT_I.desel});
+Object.assign(ACT_I,{gMv:ACT_I.mv,gSto:ACT_I.stoIn,gSell:ACT_I.sell,rotM:ACT_I.rot,doorM:ACT_I.mv,doorR:ACT_I.rot,doorX:ACT_I.desel});
 const btn=(act,label,cost,extra='',cls='')=>`<button class="btn ${cls}" data-act="${act}" ${extra} ${cost!=null?`data-cost="${cost}"`:''}>${ACT_I[act]||''}${label}</button>`;
 let paneH='',barH='';
 const KCTIP=()=>T('點擊格子預覽，黃色格子要先轉向','Tap a square to preview; yellow ones need a turn');
@@ -5819,7 +5847,7 @@ function achHtml(){const list=ACH,got=list.filter(a=>S.ach[a[0]]).length;
  return h}
 
 function render(){
- dirty=0;let h='';checkTabs();
+ dirty=0;let h='';checkTabs();if((grp||selBox||boxOn)&&(!layM||placing||moving||sel||doorSel||doorMove))grpOff();
  const open=$('#sheet').classList.contains('on');document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',open&&b.dataset.t===tab));
  $('#sheetTitle').textContent=(document.querySelector('#tabs [data-t="'+tab+'"]')||{}).textContent||'';
  $('#shopname').textContent=shopN()+' ✎';{const n=S.comp&&S.comp.star;if(n)$('#shopname').insertAdjacentHTML('beforeend',' '+(n<4?redStar(18).repeat(n):redStar(18)+'×'+n))}
@@ -5831,8 +5859,10 @@ function render(){
  if(moving)card+=`<div class="card">${ROTATES[moving.k]&&!isKC(moving.k)?`<canvas class="rpv" width="96" height="96" data-item="${moving.k}" data-r="${rot(moving)}"></canvas>`:''}<div class="nm">${T('搬移中：','Moving: ')}${NM(ITEM[moving.k])}</div><div class="ds">${isKC(moving.k)?KCTIP():T('點擊淺綠色的格子','Tap a light green square')}</div>${placeMsg?`<div class="ds" style="color:#e0322a;font-weight:900">${placeMsg}</div>`:''}<div class="acts">${isKC(moving.k)?btn('put',T('放在這裏','Put here'),null,ghost&&canPlace(ghost.x,ghost.y,moving)?'':'disabled')+btn('rotM',R,null,'','alt'):ROTATES[moving.k]?btn('rotM',R):''}${btn('stoIn',T('放入倉庫','Store'),null,'','alt')}<button class="x xcl" data-act="cancel" aria-label="${T('關閉','Close')}">${XSVG}</button></div></div>`;
  else if(sel){const d=ITEM[sel.k],b=!layM&&busy(sel),bz=T('有客人正在使用','Occupied'),blk=needsWay(sel)&&!itemOK(sel);
   card+=`<div class="card"><div class="nm">${NM(d)}${sel.l>1?` Lv${sel.l}`:""}</div>${blk?`<div class="ds" style="color:#e0322a;font-weight:900">⚠️ ${isKC(sel.k)?turnOK(sel.x,sel.y,sel.k,sel)?T('這個方向廚師沒有位置站，不能在這裏工作。請按「轉向」換另一邊。','The chef has no room to stand on this side and cannot work here. Tap "Turn" to use another side.'):T('四個方向廚師都沒有位置站。請把廚師枱移位，或者移開旁邊的傢俬。','The chef has no room to stand whichever way it faces. Move this counter, or move the furniture around it.'):isSink(sel.k)&&turnOK(sel.x,sel.y,sel.k,sel)?T('洗手盆正面被擋住，客人洗不到手。請按「轉向」，讓正面對着空地。','Something is in front of the sink, so guests cannot wash their hands. Tap "Turn" so it faces an open square.'):T(`被紅色的傢俬圍住了，請留一條通道。`,`Boxed in by the red pieces. Leave a way through.`)}</div>`:''}<div class="ds">${d.seats?T(`座位 ${d.seats}｜客人多付 ${(sel.l-1)*10}%，滿意度 +${(sel.l-1)*3}`,`Seats ${d.seats} · guests pay +${(sel.l-1)*10}%, satisfaction +${(sel.l-1)*3}`)+T(`｜從附近得到氣氛 ${sg(seatNear(sel))}`,` · mood from around ${sg(seatNear(sel))}`):isKC(sel.k)?T('廚師從附近設備得到：','The chef gets from nearby equipment: ')+(auTxt(chefAura(sel))||T('暫時沒有','nothing yet')):''}</div><div class="ds"><b>${auraTxt(sel)}</b>${AURA[sel.k]&&!S.items.some(c=>isKC(c.k)&&inAura(sel,...standOf(c)))?`<br><span style="color:#e8a33a">${T('黃色範圍內沒有廚師。移近廚師站的格子，才會加能力。','No chef stands in the yellow area. Move it next to a chef to get the bonus.')}</span>`:''}</div>
-  <div class="acts">${ROTATES[sel.k]?btn('rot',R,null,'','alt'):''}${btn('mv',b?bz:T('移位','Move'),null,b?'disabled':'','alt')}${b?'':btn('stoIn',T('放入倉庫','Store'),null,'','alt')}${layM?'':btn('sell',b?bz:T('賣出 +¥','Sell +¥')+fmt(d.cost/2),null,b?'disabled':'','ghost')}${btn('desel',T('完成','Done'),null,'','ghost')}</div></div>`}
- if(layM&&!moving&&!sel&&!placing&&!doorSel)card+=`<div class="card layc"><div class="nm">${T('佈置模式','Layout mode')}</div><div class="ds">${T('時間已暫停','Time is paused')}</div>${(S.store||[]).length?`<div class="stog lays">${stoBtns()}</div>`:''}${reachBad?`<div class="ds" style="color:#e0322a;font-weight:900">⚠️ ${T(`有 ${reachBad} 件傢俬被圍住，走不進去。`,`${reachBad} pieces are boxed in.`)}</div>`:''}${layKC()?`<div class="ds" style="color:#e0322a;font-weight:900">${T(`還要放置廚師枱（欠 ${layKC()} 個廚師位）`,`Chef places still needed: ${layKC()}`)}</div>`:''}<div class="acts">${btn('laySave',T('儲存','Save'),null,layKC()?'disabled':'')}${btn('layX',T('取消','Cancel'),null,'','ghost')}${btn('layClr',T('全部收起','Store all'),null,S.items.length?'':'disabled','alt')}</div></div>`;
+  <div class="acts">${ROTATES[sel.k]?btn('rot',R,null,'','alt'):''}${btn('mv',b?bz:T('移位','Move'),null,b?'disabled':'','alt')}${b?'':btn('stoIn',T('放入倉庫','Store'),null,'','alt')}${layM?btn('gSell',T('賣出 +¥','Sell +¥')+fmt(d.cost/2),null,'','ghost'):btn('sell',b?bz:T('賣出 +¥','Sell +¥')+fmt(d.cost/2),null,b?'disabled':'','ghost')}${btn('desel',T('完成','Done'),null,'','ghost')}</div></div>`}
+ if(layM&&(selBox||boxOn))card+=`<div class="card layc"><div class="nm">${selBox?T(`已選 ${boxHas().length} 件`,`${boxHas().length} selected`):T('拖過要選的傢俬','Drag over the pieces')}</div>${selBox?'':`<div class="acts">${btn('gX',T('取消','Cancel'),null,'','ghost')}</div>`}</div>`;
+ else if(layM&&grp)card+=`<div class="card layc"><div class="nm">${T(`已選 ${grp.length} 件`,`${grp.length} selected`)}${gd?'':grpPics()}</div>${gd?'':(grpMv?`<div class="ds">${T('拖動，或點擊新位置','Drag, or tap the new place')}</div>`:'')+`<div class="acts">${btn('gMv',T('移位','Move'),null,'',grpMv?'':'alt')}${btn('gSto',T('放入倉庫','Store'),null,'','alt')}${btn('gSell',T('賣出 +¥','Sell +¥')+fmt(grpWorth()),null,'','ghost')}<button class="x xcl" data-act="gX" aria-label="${T('關閉','Close')}">${XSVG}</button></div>`}</div>`;
+ else if(layM&&!moving&&!sel&&!placing&&!doorSel)card+=`<div class="card layc"><div class="nm">${T('佈置模式','Layout mode')}</div><div class="ds">${T('時間已暫停','Time is paused')}${layM.gain?`　${T('賣出','Sold')} <b>+¥${fmt(layM.gain)}</b>`:''}</div>${(S.store||[]).length?`<div class="stog lays">${stoBtns()}</div>`:''}${reachBad?`<div class="ds" style="color:#e0322a;font-weight:900">⚠️ ${T(`有 ${reachBad} 件傢俬被圍住，走不進去。`,`${reachBad} pieces are boxed in.`)}</div>`:''}${layKC()?`<div class="ds" style="color:#e0322a;font-weight:900">${T(`還要放置廚師枱（欠 ${layKC()} 個廚師位）`,`Chef places still needed: ${layKC()}`)}</div>`:''}<div class="acts">${btn('laySave',T('儲存','Save'),null,layKC()?'disabled':'')}${btn('layX',T('取消','Cancel'),null,'','ghost')}${btn('boxOn',T('框選','Select area'),null,S.items.length?'':'disabled','alt')}${btn('layClr',T('全部收起','Store all'),null,S.items.length?'':'disabled','alt')}</div></div>`;
  const SKTIP=()=>(placeN?T(`已放置 ${placeN} 件。`,`${placeN} placed. `):'')+T('點擊淺綠色的格子，黃色格子要先轉向','Tap a light green square; yellow ones need a turn');
  if(placing)card+=`<div class="card">${ROTATES[placing]&&!isKC(placing)?`<canvas class="rpv" width="96" height="96" data-item="${placing}" data-r="${placeRot}"></canvas>`:''}${seatKind(placing)?`<div class="ds">${T(`連枱一起佔 ${seatKind(placing)+1} 格`,`Takes ${seatKind(placing)+1} squares with its table`)}</div>`:isCh(placing)||isBn(placing)?`<div class="ds">${T('椅子要貼着餐枱','Place it next to a table')}</div>`:''}<div class="nm">${takeOut?`${T('從倉庫取出：','From storage: ')}${NM(ITEM[placing])} Lv${takeOut.l}　x${outN()}`:`${T('放置中：','Placing: ')}${NM(ITEM[placing])}　¥${fmt(ITEM[placing].cost)}`}</div><div class="ds">${isKC(placing)?KCTIP():isSink(placing)?SKTIP():placeN?T(`已放置 ${placeN} 件`,`${placeN} placed`):ITEM[placing].wall?T('點擊牆壁放置','Tap a wall square'):T('點擊淺綠色的格子','Tap a light green square')}</div><div class="ds"><b>${auraTxt({k:placing,l:takeOut?takeOut.l:1})}</b>${auraTargets(placing).length&&!ITEM[placing].wall?T(`（有金點的格子會影響到${AURA[placing]?'廚師':'座位'}）`,` (gold dots: squares that reach a ${AURA[placing]?'chef':'seat'})`):''}</div>${placeMsg?`<div class="ds" style="color:#e0322a;font-weight:900">${placeMsg}</div>`:''}<div class="acts">${isKC(placing)?btn('put',T('放在這裏','Put here'),null,ghost&&canPlace(ghost.x,ghost.y)?'':'disabled'):''}${placeN?btn('cancel',T('完成','Done'),null,'',isKC(placing)?'ghost':''):''}${ROTATES[placing]?btn('rotP',R,null,'','alt'):''}${takeOut&&!layM?btn('stoSell',T('賣出一件 +¥','Sell one +¥')+fmt(ITEM[placing].cost/2),null,'','ghost'):''}<button class="x xcl" data-act="cancel" aria-label="${T('關閉','Close')}">${XSVG}</button></div></div>`;
  if(tab==='build'){
@@ -6662,6 +6692,10 @@ const onAct=e=>{
  if(a==='cancel'){placing=null;moving=null;ghost=null}
  if(a==='put'&&ghost){if(moving)putMoved(ghost);else if(placing)putNew(ghost);return}
  if(a==='desel')sel=null;
+ if(a==='boxOn'){boxOn=1;grp=null}
+ if(a==='gX')grpOff();
+ if(a==='gMv')grpMv=grpMv?0:1;
+ if(a==='gSto'||a==='gSell'){if(a==='gSell'&&sel)grp=[sel];grpAway(a==='gSell');return}
  if(a==='rotP'||(a==='rotM'&&moving)){turnPlan();return}
  if(a==='rot'&&sel){rotateSel(sel);return}
  if(a==='mv'&&sel&&(layM||!busy(sel))){moving=sel;sel=null;placing=null;placeMsg='';ghost=null;if(isKC(moving.k)){placeRot=rot(moving);ghost={x:moving.x,y:moving.y};ghostCheck()}}
@@ -6744,8 +6778,8 @@ const ptrs=new Map();let drag=null,pinch=null;
 const HOLD=300;let holdT=0,lift=null;
 const unhold=()=>{clearTimeout(holdT);holdT=0};
 // a piece stands up from its square, so a finger on its body lands behind it: look a little lower until something is found
-function pieceAt(p){const wh=wallHit(p.x,p.y),w=wh&&wallAt(wh.x,wh.y);for(const d of [0,14,28,42]){const t=tileAt(p.x,p.y+d*cam.z),it=itemAt(t.x,t.y);if(it)return{it,t}}return w?{it:w,t:tileAt(p.x,p.y),wh}:null}
-function holdStart(p){unhold();if(placing||moving||doorMove||(S.tut!==99&&!S.gOn))return;const hit=pieceAt(p);if(!hit)return;const{it,t,wh}=hit;
+function pieceAt(p,D=[0,14,28,42]){const wh=wallHit(p.x,p.y),w=wh&&wallAt(wh.x,wh.y);for(const d of D){const t=tileAt(p.x,p.y+d*cam.z),it=itemAt(t.x,t.y);if(it)return{it,t}}return w?{it:w,t:tileAt(p.x,p.y),wh}:null}
+function holdStart(p){unhold();if(placing||moving||doorMove||(S.tut!==99&&!S.gOn))return;const hit=pieceAt(p,layM?[0,14]:undefined);if(!hit){if(layM&&!paintF)holdT=setTimeout(()=>{holdT=0;if(drag&&!drag.moved&&grpFree())boxStart(p)},HOLD);return}const{it,t,wh}=hit;
  holdT=setTimeout(()=>{holdT=0;if(!drag||drag.moved||!S.items.includes(it))return;
   const say=(txt,col)=>floats.push({x:it.x+.5,y:it.y+.5,z:44,txt,col,t:1.8});
   if(paintF)return;
@@ -6758,6 +6792,34 @@ function holdStart(p){unhold();if(placing||moving||doorMove||(S.tut!==99&&!S.gOn
 function liftAt(p,L=lift){const wh=wallHit(p.x,p.y),t=tileAt(p.x,p.y);if(ITEM[L.it.k].wall)return wh&&{x:wh.x,y:wh.y,wh};return{x:t.x+L.dx,y:t.y+L.dy}}
 function liftMove(p){const a=liftAt(p);if(!a){wallHover=null;hover=null;return}if(a.x+','+a.y!==lift.from)lift.went=true;hover={x:a.x,y:a.y};wallHover=a.wh||null;
  if(isKC(lift.it.k)&&(!ghost||ghost.x!==a.x||ghost.y!==a.y)&&inRoom(a.x,a.y)){ghost={x:a.x,y:a.y};ghostCheck()}}
+// ---- layout mode: hold the floor and drag (or tap "Select area" first) to pick everything in an area, then move, store or sell it in one go ----
+// selBox: the area being drawn; grp: the picked pieces; gd: the group being dragged; boxOn: the next drag draws an area; grpMv: the next drag or tap moves the group
+const tileIn=p=>{const t=tileAt(p.x,p.y);return{x:Math.max(0,Math.min(COLS()-1,t.x)),y:Math.max(0,Math.min(ROWS()-1,t.y))}};
+const boxR=()=>[Math.min(selBox.x0,selBox.x1),Math.min(selBox.y0,selBox.y1),Math.max(selBox.x0,selBox.x1),Math.max(selBox.y0,selBox.y1)];
+const boxHas=()=>{const [a,b,c,d]=boxR();return S.items.filter(i=>!ITEM[i.k].wall&&cellsOf(i).some(([x,y])=>x>=a&&x<=c&&y>=b&&y<=d))};
+const grpFree=()=>layM&&!placing&&!moving&&!doorMove&&!lift;
+const grpOff=()=>{if(gd)grpBack();selBox=grp=gd=null;boxOn=grpMv=0};
+function boxStart(p){const t=tileIn(p);selBox={x0:t.x,y0:t.y,x1:t.x,y1:t.y};grp=null;sel=null;doorSel=false;grpMv=0;cv.classList.add('drag');try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}render()}
+function boxMove(p){const t=tileIn(p);if(t.x===selBox.x1&&t.y===selBox.y1)return;selBox.x1=t.x;selBox.y1=t.y;render()}
+function boxEnd(keep){const L=boxHas();selBox=null;boxOn=0;grp=keep&&L.length?L:null;render()}
+// every square of the group is free floor, and the door stays clear
+function grpFits(){const D=DOOR(),b=new Set(S.items.filter(i=>!ITEM[i.k].wall&&!grp.includes(i)).flatMap(i=>cellsOf(i).map(c=>c.join())));return grp.every(i=>cellsOf(i).every(([x,y])=>inRoom(x,y)&&!(x===D.x&&y===D.y)&&!b.has(x+','+y)))}
+function grpGrab(p){const t=tileAt(p.x,p.y),C=grp.flatMap(cellsOf),X=C.map(c=>c[0]),Y=C.map(c=>c[1]);gd={t,at:grp.map(i=>[i,i.x,i.y]),b:[Math.min(...X),Math.min(...Y),Math.max(...X),Math.max(...Y)],dx:0,dy:0,ok:true}}
+function grpTo(dx,dy){const [a,b,c,d]=gd.b;dx=Math.max(-a,Math.min(COLS()-1-c,dx));dy=Math.max(-b,Math.min(ROWS()-1-d,dy));if(dx===gd.dx&&dy===gd.dy)return;gd.dx=dx;gd.dy=dy;if(!gd.went){gd.went=1;render()}for(const [i,x,y] of gd.at){i.x=x+dx;i.y=y+dy}gd.ok=grpFits()}
+const grpBack=()=>{for(const [i,x,y] of gd.at){i.x=x;i.y=y}};
+function grpDrop(){const g=gd;if(!g.ok){grpBack();toast('',T('這裏放不下','It does not fit here'),T('紅色的格子已有東西，或者是門口。','The red squares are taken, or are the doorway.'),'',MENTORW())}gd=null;if(g.ok&&g.went)grpMv=0;syncStaff();reroute();render()}
+const grpWorth=()=>grp.reduce((s,i)=>s+ITEM[i.k].cost/2,0);
+const grpPics=()=>`<div class="layq">${[...new Set(grp.map(i=>i.k))].slice(0,4).map(k=>icon('item',k)).join('')}<b>x${grp.length}</b></div>`;
+function grpAway(sell){if(!grp||!grp.length)return;if(laySpec()&&grp.some(i=>ITEM[i.k].seats)){layWait();return}const L=grp;
+ const go=()=>{if(!layM)return;if(sell){layM.gain=(layM.gain||0)+L.reduce((s,i)=>s+ITEM[i.k].cost/2,0)}else S.store=(S.store||[]).concat(L.map(i=>{const e={...i};delete e.x;delete e.y;delete e.id;return e}));S.items=S.items.filter(i=>!L.includes(i));grp=null;sel=null;grpMv=0;syncStaff();reroute();render()};
+ if(!sell){go();return}
+ modal(`<h2>${T('賣出這些傢俬？','Sell these pieces?')}</h2>${grpPics()}<p><b>+¥${fmt(grpWorth())}</b></p>`,[{t:T('賣出','Sell'),fn:go},{t:T('取消','Cancel'),ghost:1,fn:()=>{if(layM&&!grp){grp=L;render()}}}]);paintIcons()}
+const layWait=()=>modal(`<h2>${T('暫時不能收起','Not right now')}</h2><p>${T('有特別客人在店內，請等客人離開。','A special guest is here. Please wait until they leave.')}</p>`);
+// a tap while a group is picked: a piece joins or leaves it, the empty floor lets go of it
+function grpTap(p){const it=itemAt(p.x,p.y);if(it&&!ITEM[it.k].wall){grp=grp.includes(it)?grp.filter(i=>i!==it):[...grp,it];if(!grp.length)grp=null}else grp=null;grpMv=0;render()}
+function grpDraw(g,parts){if(!layM||(!selBox&&!grp))return;const L=selBox?boxHas():grp,bad=gd&&!gd.ok;parts.push({d:1e6,f:()=>{
+ if(selBox){const [a,b,c,d]=boxR(),A=P(a,b),B=P(c+1,b),C=P(c+1,d+1),D=P(a,d+1);g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.lineTo(C.x,C.y);g.lineTo(D.x,D.y);g.closePath();g.fillStyle='rgba(255,215,90,.22)';g.fill();g.strokeStyle='#ffe08a';g.lineWidth=2.5;g.stroke()}
+ for(const i of L)for(const [x,y] of cellsOf(i)){tilePath(g,x,y,.05);g.fillStyle=bad?'rgba(230,60,50,.42)':'rgba(255,215,90,.34)';g.fill();g.strokeStyle=bad?'#e0322a':'#ffe08a';g.lineWidth=2.5;g.stroke()}}})}
 // letting go puts it down; a square that will not take it leaves it in hand, to be tapped down or cancelled as before
 function liftDrop(p){const L=lift;lift=null;if(moving!==L.it)return;const a=liftAt(p,L);
  if(!a||!L.went||(!L.tb&&a.x+','+a.y===L.from)){moving=null;ghost=null;hover=null;wallHover=null;sel=L.it;render();return}
@@ -6765,15 +6827,17 @@ function liftDrop(p){const L=lift;lift=null;if(moving!==L.it)return;const a=lift
 const liftCancel=()=>{if(!lift)return;if(moving===lift.it){moving=null;ghost=null;hover=null;wallHover=null;render()}lift=null};
 cv.style.webkitTouchCallout='none';cv.style.webkitUserSelect='none';
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const p=local(e);ptrs.set(e.pointerId,p);
- if(ptrs.size===1){drag={sx:p.x,sy:p.y,cx:cam.x,cy:cam.y,moved:false};holdStart(p)}
- if(ptrs.size===2){unhold();liftCancel();const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:cam.z};drag=null}});
+ if(ptrs.size===1){drag={sx:p.x,sy:p.y,cx:cam.x,cy:cam.y,moved:false};if(grpFree()&&boxOn)boxStart(p);else if(grpFree()&&grp&&(grpMv||grp.includes((pieceAt(p)||{}).it)))grpGrab(p);else holdStart(p)}
+ if(ptrs.size===2){unhold();liftCancel();if(gd){grpBack();gd=null}if(selBox){selBox=null;render()}const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:cam.z};drag=null}});
 cv.addEventListener('pointermove',e=>{const p=local(e);
  if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,p);
  if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y);zoomAt((a.x+b.x)/2,(a.y+b.y)/2,pinch.z*d/pinch.d/cam.z);bgTimer=performance.now()+250;return}
+ if(selBox||gd){if(ptrs.has(e.pointerId)){if(selBox)boxMove(p);else{const t=tileAt(p.x,p.y);grpTo(t.x-gd.t.x,t.y-gd.t.y)}}return}
  if(lift){if(ptrs.has(e.pointerId))liftMove(p);return}
  if(drag){const dx=p.x-drag.sx,dy=p.y-drag.sy;if(Math.hypot(dx,dy)>(holdT?16:6)){unhold();drag.moved=true;cv.classList.add('drag')}if(drag.moved){cam.x=drag.cx-dx/cam.z;cam.y=drag.cy-dy/cam.z;clampCam()}}
  hover=tileAt(p.x,p.y);wallHover=wallHit(p.x,p.y)});
 function endPtr(e){const p=local(e);ptrs.delete(e.pointerId);cv.classList.remove('drag');unhold();
+ if(selBox||gd){const up=e.type==='pointerup';if(selBox)boxEnd(up);else if(!up){grpBack();gd=null;render()}else if(gd.went)grpDrop();else if(grpMv){const t=tileAt(p.x,p.y),[a,b,c,d]=gd.b;grpTo(t.x-((a+c)>>1),t.y-((b+d)>>1));grpDrop()}else{const it=(pieceAt(p)||{}).it;gd=null;if(it)grpTap(it)}drag=null;if(ptrs.size<2)pinch=null;return}
  if(lift){if(e.type==='pointerup')liftDrop(p);else liftCancel();drag=null;if(ptrs.size<2)pinch=null;return}
  if(drag&&!drag.moved&&e.type==='pointerup'&&!placing&&!moving&&!doorMove&&!paintF){let m=null;for(const d of [-10,0,14,28,42,56,70,84,98]){const t=tileAt(p.x,p.y+d*cam.z),it=itemAt(t.x,t.y);if(it&&(it.dirty||it.leak)){m=it;break}}if(m){cleanMess(m);ptrs.delete(e.pointerId);drag=null;if(ptrs.size<2)pinch=null;return}}
  if(drag&&!drag.moved&&e.type==='pointerup')clickAt(tileAt(p.x,p.y),wallHit(p.x,p.y));
@@ -6837,6 +6901,7 @@ function clickAt(p,wh){
  hover=p;wallHover=wh||null;turnLast=0;
  if(paintF){if(lastTouch&&!(paintPick&&paintPick.x===p.x&&paintPick.y===p.y&&paintPick.k===paintF)){paintPick={x:p.x,y:p.y,k:paintF};return}paintCell(p.x,p.y);paintPick=null;return}
  if(doorMove){if(doorOk(p.x,p.y)){setDoor(p.x,p.y);reroute();doorMove=false;doorSel=false;doorMsg='';save();render()}else doorSay(p.x,p.y);return}
+ if(layM&&grp&&!placing&&!moving){grpTap(p);return}
  // the player can pick up food scraps by tapping them
  if(!placing&&!moving){const it=itemAt(p.x,p.y);if(it&&(it.dirty||it.leak)){cleanMess(it);return}}
  if(!placing&&!moving&&p.fx!=null){const t=(S.trash||[]).map(t=>[t,Math.hypot(t.x-p.fx,t.y-p.fy)]).filter(a=>a[1]<.7).sort((a,b)=>a[1]-b[1])[0];if(t){pickTrash(t[0]);return}}
@@ -6860,7 +6925,7 @@ function clickAt(p,wh){
 cv.addEventListener('contextmenu',e=>{e.preventDefault();if(!lift&&!holdT&&(placing||moving)){placing=null;moving=null;render()}});
 addEventListener('keydown',e=>{
  if(e.target.closest&&e.target.closest('input,textarea'))return;
- if(e.key==='Escape'){if(placing||sel||moving){placing=null;sel=null;moving=null;render()}else if($('#sheet').classList.contains('on'))sheet(false)}
+ if(e.key==='Escape'){if(grp||boxOn){grpOff();render();return}if(placing||sel||moving){placing=null;sel=null;moving=null;render()}else if($('#sheet').classList.contains('on'))sheet(false)}
  if(e.key==='r'||e.key==='R'){if(placing||moving)turnPlan();else if(sel)rotateSel(sel)}
  if(e.key==='+'||e.key==='=')zoomAt(W/2,H/2,1.25);if(e.key==='-')zoomAt(W/2,H/2,.8);
 });
