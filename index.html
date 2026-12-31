@@ -450,9 +450,9 @@ tr.me td{font-weight:900;color:var(--salmon)}
 <script src="assets/pack/s4.js?v=34182154"></script>
 <script src="assets/pack/s5.js?v=3fc50a80"></script>
 <script src="assets/pack/s6.js?v=a1e5fd3e"></script>
-<script src="assets/pack/s7.js?v=06571568"></script>
-<script src="assets/pack/s8.js?v=7e2e7c9b"></script>
-<script src="assets/pack/s9.js?v=c85dff76"></script>
+<script src="assets/pack/s7.js?v=54e0f1a3"></script>
+<script src="assets/pack/s8.js?v=4b5c7be4"></script>
+<script src="assets/pack/s9.js?v=2918ff4a"></script>
 <script>document.getElementById('boot').remove()</script>
 <!-- /packs -->
 <script>
@@ -1161,16 +1161,18 @@ const axisY=i=>BK(i.k)==='booth'?!(rot(i)%2):!!(rot(i)%2);
 // the sake station is long: two squares, running across the way it faces; its middle is where it is drawn
 // the two-chef counters: two squares, two chefs
 const isDuo=k=>k==='kcounter4'||k==='kcounter6'||k==='kcounter7';
+// the sake bar is a block of four squares: shelves at the back, the counter in front, and whoever works there stands in the middle
+const isSq=k=>BK(k)==='dcounter';
 const isWide=k=>isBn(k)||isLT(k)||BK(k)==='dcounter'||k==='fridge4'||k==='tropical'||k==='goldkoi'||isDuo(k),midOf=i=>{const L=isWide(i.k)?cellsOf(i):[[i.x,i.y]];return{x:L.reduce((a,c)=>a+c[0],0)/L.length+.5,y:L.reduce((a,c)=>a+c[1],0)/L.length+.5}};
 // one-off: stations placed while they took one square. Turn or slide them to fit; with no room they go to storage
 function ebonyMig(){const all=[S].flatMap(o=>o.items||[]).concat(S.store||[]).filter(i=>i.k==='kcounter5');if(!all.length)return;all.forEach(i=>i.k='kcounter3');S.money+=34000*all.length}
 // two models are gone: anyone who had them gets the regular one and the difference back
 function bathMig(){const M={wtoilet:['etoilet',2500],asink:['ssink',500]};for(const i of [S].flatMap(o=>o.items||[]).concat(S.store||[]))if(M[i.k]){S.money+=M[i.k][1];i.k=M[i.k][0]}}
-function barFit(){ebonyMig();bathMig();if(!S.mbar){S.mbar=1;wideFit(i=>BK(i.k)==='dcounter')}if(!S.mkc4){S.mkc4=1;wideFit(i=>i.k==='kcounter4')}if(!S.mfr4){S.mfr4=1;wideFit(i=>i.k==='fridge4')}if(!S.mtk2){S.mtk2=1;wideFit(i=>i.k==='tropical'||i.k==='goldkoi')}}
+function barFit(){ebonyMig();bathMig();if(!S.mbar){S.mbar=1;wideFit(i=>BK(i.k)==='dcounter')}if(!S.mkc4){S.mkc4=1;wideFit(i=>i.k==='kcounter4')}if(!S.mfr4){S.mfr4=1;wideFit(i=>i.k==='fridge4')}if(!S.mtk2){S.mtk2=1;wideFit(i=>i.k==='tropical'||i.k==='goldkoi')}if(!S.msq){S.msq=1;wideFit(i=>isSq(i.k))}}
 function wideFit(pick){for(const it of S.items.filter(pick)){S.items.splice(S.items.indexOf(it),1);const x=it.x,y=it.y,r0=rot(it);let ok=false;
-  for(let k=0;k<4&&!ok;k++){const r=(r0+k)%4,o=r%2?[1,0]:[0,1];for(const s of [0,1])if(!ok&&canPlace(x-s*o[0],y-s*o[1],null,it.k,r)){it.x=x-s*o[0];it.y=y-s*o[1];it.r=r;S.items.push(it);ok=true}}
+  for(let k=0;k<4&&!ok;k++){const r=(r0+k)%4,O=isSq(it.k)?[[0,0],[1,0],[0,1],[1,1]]:r%2?[[0,0],[1,0]]:[[0,0],[0,1]];for(const [a,b] of O)if(!ok&&canPlace(x-a,y-b,null,it.k,r)){it.x=x-a;it.y=y-b;it.r=r;S.items.push(it);ok=true}}
   if(!ok){const e={...it};delete e.x;delete e.y;delete e.id;(S.store=S.store||[]).push(e)}}}
-function cellsOf(i){if(isWide(i.k))return[[i.x,i.y],rot(i)%2?[i.x+1,i.y]:[i.x,i.y+1]];const n=seatKind(i.k);if(!n)return[[i.x,i.y]];
+function cellsOf(i){if(isSq(i.k))return[[i.x,i.y],[i.x+1,i.y],[i.x,i.y+1],[i.x+1,i.y+1]];if(isWide(i.k))return[[i.x,i.y],rot(i)%2?[i.x+1,i.y]:[i.x,i.y+1]];const n=seatKind(i.k);if(!n)return[[i.x,i.y]];
  if(n===1){const f=DV4[rot(i)];return[[i.x,i.y],[i.x+f[0],i.y+f[1]]]}
  if(n===3)return[[i.x,i.y],[i.x+1,i.y],[i.x,i.y+1],[i.x+1,i.y+1]];// a booth is a 2×2 block, (x,y) its far corner
  const f=DV4[rot(i)];return[[i.x,i.y],[i.x+f[0],i.y+f[1]],[i.x+2*f[0],i.y+2*f[1]]]}
@@ -1224,7 +1226,7 @@ const standsOf=i=>{const f=DV[rot(i)];return cellsOf(i).map(([x,y])=>[x-f[0],y-f
 const isSink=k=>ITEM[k].fac==='sink',frontOf=i=>{const f=DV[rot(i)];return[i.x+f[0],i.y+f[1]]};
 function okWay(i,s,L,D=DOOR()){if(isSink(i.k)){const [x,y]=frontOf(i);return x>=0&&y>=0&&x<COLS()&&y<ROWS()&&s.has(y*COLS()+x)}
  if(seatKind(i.k))return seatCells(i).every(([x,y])=>nearSet(s,x,y));
- if(isBn(i.k))return cellsOf(i).some(([x,y])=>nearSet(s,x,y));// one free square anywhere round the bench is enough
+ if(isBn(i.k)||isLong(i.k))return cellsOf(i).some(([x,y])=>nearSet(s,x,y));// one free square anywhere round a long piece is enough
  if(!isKC(i.k))return nearSet(s,i.x,i.y);
  return standsOf(i).every(([x,y])=>x>=0&&y>=0&&x<COLS()&&y<ROWS()&&s.has(y*COLS()+x)&&!(x===D.x&&y===D.y)&&!L.some(o=>o!==i&&isKC(o.k)&&o.id<i.id&&standsOf(o).some(([a,b])=>a===x&&b===y)))}
 const itemOK=i=>(reachSet(),okWay(i,reachS,S.items));
@@ -2054,7 +2056,7 @@ function seatDefs(it){if(isBn(it.k))return benchCells(it).map((q,n)=>({dx:q.x-it
  for(const [a,f] of [[ends[0],ay?1:0],[ends[1],ay?3:2]])for(const w of ws)L.push(ay?{dx:w+ox,dy:a+oy,f,z}:{dx:a+ox,dy:w+oy,f,z});
  return L}
 // the wooden set drawn from sprites: a chair faces the table it touches (the first one found, starting from the way it was turned)
-const FSC=.72,FSCC=.9,FT_H=22,CH_BACK=40,CH_X={3:[0,35],5:[30,34]},CH_POST={3:[29,7],5:[28,7]},CH_POST_Y=53,CH_SIDE={3:[35,7],5:[22,7]},FNS={1:.67,7:.67,5:.57,3:.57},FWT=.62,FN_KEEP=31,FN_KEEP5=25,FN_POST=[23,31],FN_PY=22,FN_ANC={1:[28,46],7:[28,46],5:[28,46],3:[28,46]},FF1_ANC={1:[22,80],7:[22,80],5:[22,80],3:[22,80]},DC_ANC={1:[48,90],7:[48,90],5:[48,90],3:[48,90]},DC_S=1,FF5_ANC={1:[22,80],7:[22,80],5:[22,80],3:[22,80]},FF4_ANC=[42,90],FSK_S=1,FSK_ANC={1:[32,53],7:[31,53],5:[30,52],3:[32,52]},FSK_TAP={1:[33,19],7:[29,19],5:[31,18],3:[30,18]},FWC_S=1,FW2_ANC={1:[31,51],7:[33,51],5:[31,50],3:[29,50]},FWL_ANC={1:[31,51],7:[32,51],5:[31,51],3:[32,51]},FSL_ANC={1:[34,51],7:[33,51],5:[33,51],3:[34,51]},FBS_ANC={1:[34,56],7:[34,56],5:[34,54],3:[34,54]},FWR_ANC={1:[33,53],7:[30,53],5:[30,52],3:[32,52]},FSR_ANC={1:[32,48],7:[31,48],5:[31,48],3:[32,48]},FWV_ANC={1:[31,53],7:[32,53],5:[31,52],3:[32,52]},FSV_ANC={1:[34,51],7:[34,51],5:[34,51],3:[34,51]},BATH={wcluxg:FWL_ANC,wcroyg:FWR_ANC,wcfivew:FWV_ANC,sinkluxg:FSL_ANC,sinkroyg:FSR_ANC,sinkfivew:FSV_ANC,wcfive:FWV_ANC,wcfiveb:FWV_ANC,wcfiver:FWV_ANC,wcfivey:FWV_ANC,sinkfive:FSV_ANC,sinkfiveb:FSV_ANC,sinkfiver:FSV_ANC,sinkfivey:FSV_ANC,wclux:FWL_ANC,wcluxb:FWL_ANC,wcluxr:FWL_ANC,wcluxy:FWL_ANC,sinkluxb:FSL_ANC,sinkluxr:FSL_ANC,sinkluxy:FSL_ANC,wcroy:FWR_ANC,wcroyw:FWR_ANC,wcroyy:FWR_ANC,sinklux:FSL_ANC,sinkroy:FSR_ANC,sinkroyw:FSR_ANC,sinkroyy:FSR_ANC},FWC_ANC={1:[31,52],7:[32,52],5:[32,48],3:[31,48]},FKC_S=1,FKC_ANC={1:[34,50],7:[35,50],5:[35,50],3:[34,50]},FKC2_ANC={1:[32,44],7:[32,44],5:[32,44],3:[32,44]},FKC3_ANC={1:[32.5,46],7:[31.5,46],5:[32,46],3:[32,46]},FKC4_ANC={1:[64,73],7:[62,73],5:[62.5,74],3:[64,74]},FKC6_ANC={1:[63.5,80],7:[64.5,80],5:[63.5,80],3:[64.5,80]},SEAT_PZ=-3,FPS=.72,FP_ANC={1:[31.5,47],7:[31.5,47],5:[31.5,47],3:[31.5,47]},MC_ANC={1:[31.5,44],7:[31,44],5:[30.5,44],3:[32,44]},FQ_ANC={1:[32,45],7:[31,45],5:[30.5,45],3:[32,45]},FO_H=19,FO_ANC={1:[32,46],7:[31,46],5:[31,46],3:[31,46]},FT_ANC={1:[34,52],7:[34,52],5:[34,50],3:[34,50]},FC_ANC={1:[33,45],7:[30,45],5:[30,45],3:[32,45]};
+const FSC=.72,FSCC=.9,FT_H=22,CH_BACK=40,CH_X={3:[0,35],5:[30,34]},CH_POST={3:[29,7],5:[28,7]},CH_POST_Y=53,CH_SIDE={3:[35,7],5:[22,7]},FNS={1:.67,7:.67,5:.57,3:.57},FWT=.62,FN_KEEP=31,FN_KEEP5=25,FN_POST=[23,31],FN_PY=22,FN_ANC={1:[28,46],7:[28,46],5:[28,46],3:[28,46]},FF1_ANC={1:[22,80],7:[22,80],5:[22,80],3:[22,80]},DC_ANC={1:[64,96],7:[64,96],5:[64,96],3:[64,96]},DC_S=1,FF5_ANC={1:[22,80],7:[22,80],5:[22,80],3:[22,80]},FF4_ANC=[42,90],FSK_S=1,FSK_ANC={1:[32,53],7:[31,53],5:[30,52],3:[32,52]},FSK_TAP={1:[33,19],7:[29,19],5:[31,18],3:[30,18]},FWC_S=1,FW2_ANC={1:[31,51],7:[33,51],5:[31,50],3:[29,50]},FWL_ANC={1:[31,51],7:[32,51],5:[31,51],3:[32,51]},FSL_ANC={1:[34,51],7:[33,51],5:[33,51],3:[34,51]},FBS_ANC={1:[34,56],7:[34,56],5:[34,54],3:[34,54]},FWR_ANC={1:[33,53],7:[30,53],5:[30,52],3:[32,52]},FSR_ANC={1:[32,48],7:[31,48],5:[31,48],3:[32,48]},FWV_ANC={1:[31,53],7:[32,53],5:[31,52],3:[32,52]},FSV_ANC={1:[34,51],7:[34,51],5:[34,51],3:[34,51]},BATH={wcluxg:FWL_ANC,wcroyg:FWR_ANC,wcfivew:FWV_ANC,sinkluxg:FSL_ANC,sinkroyg:FSR_ANC,sinkfivew:FSV_ANC,wcfive:FWV_ANC,wcfiveb:FWV_ANC,wcfiver:FWV_ANC,wcfivey:FWV_ANC,sinkfive:FSV_ANC,sinkfiveb:FSV_ANC,sinkfiver:FSV_ANC,sinkfivey:FSV_ANC,wclux:FWL_ANC,wcluxb:FWL_ANC,wcluxr:FWL_ANC,wcluxy:FWL_ANC,sinkluxb:FSL_ANC,sinkluxr:FSL_ANC,sinkluxy:FSL_ANC,wcroy:FWR_ANC,wcroyw:FWR_ANC,wcroyy:FWR_ANC,sinklux:FSL_ANC,sinkroy:FSR_ANC,sinkroyw:FSR_ANC,sinkroyy:FSR_ANC},FWC_ANC={1:[31,52],7:[32,52],5:[32,48],3:[31,48]},FKC_S=1,FKC_ANC={1:[34,50],7:[35,50],5:[35,50],3:[34,50]},FKC2_ANC={1:[32,44],7:[32,44],5:[32,44],3:[32,44]},FKC3_ANC={1:[32.5,46],7:[31.5,46],5:[32,46],3:[32,46]},FKC4_ANC={1:[64,73],7:[62,73],5:[62.5,74],3:[64,74]},FKC6_ANC={1:[63.5,80],7:[64.5,80],5:[63.5,80],3:[64.5,80]},SEAT_PZ=-3,FPS=.72,FP_ANC={1:[31.5,47],7:[31.5,47],5:[31.5,47],3:[31.5,47]},MC_ANC={1:[31.5,44],7:[31,44],5:[30.5,44],3:[32,44]},FQ_ANC={1:[32,45],7:[31,45],5:[30.5,45],3:[32,45]},FO_H=19,FO_ANC={1:[32,46],7:[31,46],5:[31,46],3:[31,46]},FT_ANC={1:[34,52],7:[34,52],5:[34,50],3:[34,50]},FC_ANC={1:[33,45],7:[30,45],5:[30,45],3:[32,45]};
 // a chair turned by the player (tn) keeps that direction; otherwise it faces whichever table is beside it
 const chairFace=it=>{const f=chairDir(it);return f<0?rot(it):f};
 function chairDir(it){const r=rot(it);for(let n=0;n<(it.tn?1:4);n++){const f=(r+n)%4,t=itemAt(it.x+DV4[f][0],it.y+DV4[f][1]);if(t&&isTb(t.k)&&t!==it)return f}return-1}
@@ -2198,7 +2200,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/31 11:14';
+const GAMEV='v238',BUILD='12/31 13:20';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2248,13 +2250,13 @@ function syncStaff(){
 const dkOwn=d=>has('b_'+d.k),dkFr=()=>dkFr0().filter(i=>!i.leak),dkFr0=()=>S.items.filter(i=>i.k==='dfridge'&&i!==moving&&itemOK(i)),dkCt=()=>S.items.filter(i=>i.k==='dcounter'&&i!==moving&&itemOK(i));
 const dkCan=d=>dkOwn(d)&&(d.b==='f'?dkFr().length>0:bars.some(a=>a.H&&a.H.it&&S.items.includes(a.H.it)));
 // the free square next to a piece, trying its sides in the given order (0 front, 2 back)
-function sideSpot(it,ord){const R=reachSet(),C=COLS(),cs=isWide(it.k)?cellsOf(it):[[it.x,it.y]],m=midOf(it);for(const o of ord){const v=DV[(rot(it)+o)%4],ok=cs.filter(([a,b])=>{const x=a+v[0],y=b+v[1];return x>=0&&x<C&&y>=0&&y<ROWS()&&R.has(y*C+x)});if(ok.length){const c=ok.length===cs.length?m:{x:ok[0][0]+.5,y:ok[0][1]+.5};return{x:c.x+v[0]*.7,y:c.y+v[1]*.7,cx:c.x,cy:c.y,dir:DV.findIndex(w=>w[0]===-v[0]&&w[1]===-v[1]),it}}}return null}
+function sideSpot(it,ord){const R=reachSet(),C=COLS(),CS=isWide(it.k)?cellsOf(it):[[it.x,it.y]];for(const o of ord){const v=DV[(rot(it)+o)%4],cs=CS.filter(([a,b])=>!CS.some(c=>c[0]===a+v[0]&&c[1]===b+v[1])),m={x:cs.reduce((n,c)=>n+c[0],0)/cs.length+.5,y:cs.reduce((n,c)=>n+c[1],0)/cs.length+.5},ok=cs.filter(([a,b])=>{const x=a+v[0],y=b+v[1];return x>=0&&x<C&&y>=0&&y<ROWS()&&R.has(y*C+x)});if(ok.length){const c=ok.length===cs.length?m:{x:ok[0][0]+.5,y:ok[0][1]+.5};return{x:c.x+v[0]*.7,y:c.y+v[1]*.7,cx:c.x,cy:c.y,dir:DV.findIndex(w=>w[0]===-v[0]&&w[1]===-v[1]),it}}}return null}
 // the bar has an aisle between shelves and counter; drinks staff walk in from a free end and work inside, facing the guests. With both ends blocked they work on the floor in front of it, at one end
 function barEnds(it){const R=reachSet(),C=COLS(),r=rot(it),v=DV[r],n=r%2?0:1;return cellsOf(it).filter(([a,b])=>{const x=a+v[0],y=b+v[1];return x>=0&&x<C&&y>=0&&y<ROWS()&&R.has(y*C+x)}).sort((a,b)=>a[n]-b[n]).map(([a,b],i,L)=>({x:a+.5+v[0]*.84-(n||i||L.length<2?0:.14),y:b+.5+v[1]*.84-(!n||i||L.length<2?0:.14),cx:a+.5,cy:b+.5,dir:(r+2)%4,it}))}
 function barSpot(i){const L=dkCt().sort((a,b)=>a.id-b.id),it=L[i],e=it&&sideSpot(it,[1,3]);if(e){const m=midOf(it);return{x:m.x,y:m.y,ex:e.x,ey:e.y,din:e.dir,dir:rot(it),it,ins:1}}const s=it&&(barEnds(it)[0]||sideSpot(it,[2]));if(s)return s;const w={};waiterHome(w,ROWS()-3+i);return{x:w.hx,y:w.hy,dir:1,it:null}}
 // where someone collects from: a finished drink at the free end of the bar, or a drink in the fridge
 const barIns=it=>!!sideSpot(it,[1,3]);
-const dkSpot=it=>{if(it.k==='dcounter'){const E=barEnds(it);if(E.length>1)return E[1];return sideSpot(it,E.length&&!barIns(it)?[3,1,0]:[0,3,1,2])}return sideSpot(it,[0,1,3,2])};
+const dkSpot=it=>{if(it.k==='dcounter'){const E=barEnds(it);if(E.length>1)return E[barIns(it)&&rot(it)<2?0:1];return sideSpot(it,E.length&&!barIns(it)?[3,1,0]:[0,3,1,2])}return sideSpot(it,[0,1,3,2])};
 const dkRate=()=>S.month>=6&&S.month<=8?.6:S.month===12||S.month<=2?.4:.5;
 const dining=c=>['eat','dWait','drink'].includes(c.st);
 // true when the guest stays for a drink; false when there is nothing (more) to wait for
@@ -2402,15 +2404,16 @@ function barHands(t,K){if(BHC.has(t.im))return BHC.get(t.im);const w=t.im.width,
  const r=n>5?{x:sx/n-cx,y:sy/n-t.by}:{x:8*s,y:-26},hx=r.x+cx,hy=r.y+t.by,keep=new Uint8Array(w*h);for(let j=1;j<h-1;j++)for(let i=1;i<w-1;i++)if(In(i,j)&&Math.abs(i-hx)<6&&Math.abs(j-hy)<5&&skin((j*w+i)*4))keep[j*w+i]=1;
  for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(!keep[j*w+i])d[(j*w+i)*4+3]=0;x.putImageData(I,0,0);r.cut=k;BHC.set(t.im,r);return r}
 // the station's origin on screen, and a dot of its picture (given for the side that faces right)
-const dcO=it=>{const m=midOf(it),f=DV[rot(it)],c=P(m.x-f[0]/16,m.y-f[1]/16);return{x:Math.round(c.x),y:Math.round(c.y)}},dcAt=(it,x,y)=>{const o=dcO(it),K=SPR_DIR[rot(it)];return{x:o.x+(K===7||K===3?47-x:x-48),y:o.y+y-90}},DC_SLOT=[[36,80],[71,62]],DC_SLO=[[39,78],[60,67]],DC_MIX=[75,61];
+const dcO=it=>{const m=midOf(it),c=P(m.x,m.y);return{x:Math.round(c.x),y:Math.round(c.y)}},dcAt=(it,x,y)=>{const o=dcO(it),K=SPR_DIR[rot(it)];return{x:o.x+(K===7||K===3?63-x:x-64),y:o.y+y-96}},DC_SLOT=[[98,75],[64,92]],DC_SLO=[[62,93],[82,83]],DC_MIX=[101,73];
 // a member of the drinks staff inside the bar: they stand in the aisle, and the half in front of them (counter, or the back of the shelves) is drawn over them
-function barDraw(g,w,tags){const it=w.at,K=SPR_DIR[rot(it)],bk=K===5||K===3,go=w.go==null?1:w.go,q1=dcAt(it,bk?26:44,bk?103:88),q0=P(w.H.ex,w.H.ey),q={x:Math.round(q0.x+(q1.x-q0.x)*go),y:Math.round(q0.y+(q1.y-q0.y)*go)},mv=go<1,mix=!mv&&w.st==='mix'&&w.o,u=mix?clamp(1-w.mix/(w.mx||3.4),0,1):0,d=mix&&w.o.d,shk=d&&DR_SHK[d.k],pour=u>.58,F=[4,5,6,7,6,5],mk=mix?(pour?4:F[Math.floor(clock*(shk?11:5))%6]):null,s=K===7?-1:1,cr=dkCarry(w);
+function barDraw(g,w,tags){const it=w.at,K=SPR_DIR[rot(it)],bk=K===5||K===3,go=w.go==null?1:w.go,q1=dcAt(it,bk?46:69,bk?97:101),q0=P(w.H.ex,w.H.ey),q={x:Math.round(q0.x+(q1.x-q0.x)*go),y:Math.round(q0.y+(q1.y-q0.y)*go)},mv=go<1,mix=!mv&&w.st==='mix'&&w.o,u=mix?clamp(1-w.mix/(w.mx||3.4),0,1):0,d=mix&&w.o.d,shk=d&&DR_SHK[d.k],pour=u>.58,F=[4,5,6,7,6,5],mk=mix?(pour?4:F[Math.floor(clock*(shk?11:5))%6]):null,s=K===7?-1:1,cr=dkCarry(w);
+ if(mix&&bk){const a=dcAt(it,37,60),b=dcAt(it,28,65),im=barTool(shk?'shaker':'bottle',DRB[d.k]||'#5f8a3a');g.save();g.imageSmoothingEnabled=false;g.drawImage(im,a.x-3,a.y-im.height+1);g.restore();pxDrink(g,b.x,b.y,d,clamp((u-.3)/.6,0,1))}
  personW(g,q.x,q.y,{key:w,...staffLook(w.s),eye:EYES[(w.s.c+3)%6],dir:w.dir,moving:mv,ph:clock*12,carry:cr,cook:mix?.8:null,mk});if(cr)dkHand(g,w,q);
  const t=mix&&!bk&&w._sl&&w._sl.t.ok?w._sl.t:null;
  if(t){const H=barHands(t,K),hx=q.x+Math.round(H.x),hy=q.y+Math.round(H.y),A=DRB[d.k]||'#5f8a3a',im=barTool((shk?'shaker':'bottle')+(pour?'T':''),A);g.save();g.imageSmoothingEnabled=false;
   const jig=shk&&!pour?[0,-1,-2,-1][Math.floor(clock*14)%4]:0;g.translate(hx,hy+jig);if(s<0)g.scale(-1,1);g.drawImage(im,pour?-4:-3,pour?-7:-8);g.restore();g.drawImage(H.cut,q.x-Math.round(t.cx),q.y-t.by)}
- const h=spr('furn_dcounter_f'+K,DC_ANC[K]),o=dcO(it);if(h.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(h.im,o.x-48,o.y-90);g.restore()}
- if(t){const G=dcAt(it,59,68),lv=pour?clamp((u-.62)/.3,0,1):0;pxDrink(g,G.x,G.y,d,lv);if(pour&&u>.62&&u<.94){const H=barHands(t,K),x=G.x,y0=q.y+Math.round(H.y)-1,y1=G.y-3;g.fillStyle=hexUp((DRQ[d.k]||[0,d.c])[1],.25);if(y1>y0)g.fillRect(x,y0,1,y1-y0)}}
+ const h=spr('furn_dcounter_f'+K,DC_ANC[K]),o=dcO(it);if(h.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(h.im,o.x-64,o.y-96);g.restore()}
+ if(t){const G=dcAt(it,84,81),lv=pour?clamp((u-.62)/.3,0,1):0;pxDrink(g,G.x,G.y,d,lv);if(pour&&u>.62&&u<.94){const H=barHands(t,K),x=G.x,y0=q.y+Math.round(H.y)-1,y1=G.y-3;g.fillStyle=hexUp((DRQ[d.k]||[0,d.c])[1],.25);if(y1>y0)g.fillRect(x,y0,1,y1-y0)}}
  if(mix)pxBar(g,q.x,q.y-76,u);if(tags)nameTag(g,q.x,q.y-64,sName(w.s))}
 // the glass being filled, on the counter right beside whoever is making it
 function barGlass(g,w){const q=dcAt(w.H.it,DC_MIX[0],DC_MIX[1]),u=clamp(1-w.mix/(w.mx||3.4),0,1);pxDrink(g,q.x,q.y,w.o.d,clamp((u-.25)/.65,0,1))}
@@ -5132,7 +5135,7 @@ function kitDraw(g,it){const {x,y}=it,k=BK(it.k),V=ITEM[it.k],r=rot(it),fr=r<2;
  else if(k==='dfridge'){// the glass-door drinks fridge
   const K=SPR_DIR[r%4],cc=wallAt(16),op=dfDoor(it),so=op?spr('furn_fridgeo_'+K+'_'+op,[54,80]):null,s=so&&so.ok?so:spr('furn_fridge_'+K,FF1_ANC[K]);boxShade(.86,.62);if(op){poly(g,[Q(.2,.5),Q(.8,.5),Q(.8+op*.03,.55+op*.13),Q(.2-op*.03,.55+op*.13)],'rgba(214,240,255,.3)')}if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx),Math.round(cc.y-s.by));g.restore()}}
  else if(k==='dcounter'){// the sake station: shelves of bottles, lanterns and a wooden counter
-  const K=SPR_DIR[r%4],md=midOf(it),fw=DV[r],cc=P(md.x-fw[0]/16,md.y-fw[1]/16),s=spr('furn_dcounter_'+K,DC_ANC[K]);/* a shadow with the shape of the station, just past its lower edges */{const L=[[md.x+(fw[0]?-.46:-.96),md.y+(fw[0]?-.96:-.46)],[md.x+(fw[0]?.56:1.06),md.y+(fw[0]?-.96:-.46)],[md.x+(fw[0]?.56:1.06),md.y+(fw[0]?1.06:.56)],[md.x+(fw[0]?-.46:-.96),md.y+(fw[0]?1.06:.56)]].map(p=>P(...p));poly(g,L.map(p=>[p.x,p.y]),'rgba(0,0,0,.16)',0)}if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx*DC_S),Math.round(cc.y-s.by*DC_S),Math.round(s.im.width*DC_S),Math.round(s.im.height*DC_S));g.restore()}}
+  const K=SPR_DIR[r%4],md=midOf(it),cc=P(md.x,md.y),s=spr('furn_dcounter_'+K,DC_ANC[K]);/* a shadow with the shape of the station, just past its lower edges */{const L=[[md.x-.96,md.y-.96],[md.x+1.02,md.y-.96],[md.x+1.02,md.y+1.02],[md.x-.96,md.y+1.02]].map(p=>P(...p));poly(g,L.map(p=>[p.x,p.y]),'rgba(0,0,0,.16)',0)}if(s.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round(cc.x-s.cx*DC_S),Math.round(cc.y-s.by*DC_S),Math.round(s.im.width*DC_S),Math.round(s.im.height*DC_S));g.restore()}}
  else if(it.k==='prep'){const q=Q(.5,.17),t=spr('furn_prep_'+r%4,PREP_ANC);ell(g,q[0],q[1],19,7,'rgba(0,0,0,.16)');if(t.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(t.im,Math.round(q[0]-t.cx),Math.round(q[1]-t.by));g.restore()}}
  else if(isKL(it.k))klDraw(g,it);
  else if(k==='freezer'){// a white chest freezer with a blue band and a glass lid over the frozen seafood
@@ -5261,7 +5264,7 @@ function partIm(pat,A,J){const key='pw|'+pat+'|'+A.join('')+'|'+J.join('');if(PX
  g.putImageData(im,0,0);return PXC[key]=c}
 
 function itemParts(g,it,tm){
- const {x,y}=it,k=BK(it.k),V=ITEM[it.k],r=rot(it),ax=r%2,l=Math.min(5,it.l||1),c=P(x+.5,y+.5),b=isDuo(it.k)?kcD(it):x+y+1+(isWide(it.k)?.5+wideD(it):0),out=[];
+ const {x,y}=it,k=BK(it.k),V=ITEM[it.k],r=rot(it),ax=r%2,l=Math.min(5,it.l||1),c=P(x+.5,y+.5),b=isDuo(it.k)?kcD(it):x+y+1+(isSq(it.k)?1+wideD(it):isWide(it.k)?.5+wideD(it):0),out=[];
  const add=(d,f)=>out.push({d,f});
  const pad=V.pad||TIER.pad[l-1],wood=TIER.wood[l-1],tbw=V.tb||TIER.table[l-1],pl=TIER.plastic[l-1];
  if(V.wall){const RW=y===0,Wp=(t,z)=>{const p=RW?P(x+t,y):P(x,y+t);return[p.x,p.y-z]};
@@ -5743,7 +5746,7 @@ function draw(){
   personW(g,q.x,q.y,{key:w,...staffLook(w.s),eye:EYES[(w.s.c+1)%6],dir:w.dir,moving:mv,ph:clock*12});
   if(tags)nameTag(g,q.x,q.y-64,sName(w.s))}});
  // finished drinks wait on the counter for a waiter; seen from behind, the shelves hide them
- [...dup,...[...waiters,...bars,...chefs].filter(a=>a.dk&&a.dkS!=='go').map(a=>a.dk)].forEach((o,i)=>{if(!o.it||o.it.k!=='dcounter'||rot(o.it)>1&&o.sl||!S.items.includes(o.it)||o.it===moving)return;const m=midOf(o.it),bk=rot(o.it)>1,L=barIns(o.it)?DC_SLOT:DC_SLO,s=L[o.sl||0]||L[0];parts.push({d:m.x+m.y+(bk?.02:.05)+wideD(o.it),f:()=>{const q=bk?dcAt(o.it,15,70):dcAt(o.it,s[0],s[1]);pxPlate(g,q.x,q.y-1,1);pxDrink(g,q.x,q.y,o.d)}})});
+ [...dup,...[...waiters,...bars,...chefs].filter(a=>a.dk&&a.dkS!=='go').map(a=>a.dk)].forEach((o,i)=>{if(!o.it||o.it.k!=='dcounter'||rot(o.it)>1&&o.sl||!S.items.includes(o.it)||o.it===moving)return;const m=midOf(o.it),bk=rot(o.it)>1,L=barIns(o.it)?DC_SLOT:DC_SLO,s=L[o.sl||0]||L[0];parts.push({d:m.x+m.y+(bk?.02:.05)+wideD(o.it),f:()=>{const q=bk?dcAt(o.it,13,71):dcAt(o.it,s[0],s[1]);pxPlate(g,q.x,q.y-1,1);pxDrink(g,q.x,q.y,o.d)}})});
  for(const w of bars){if(w.at&&S.items.includes(w.at)&&w.at!==moving){const m=midOf(w.at);parts.push({d:m.x+m.y+.03+wideD(w.at),f:()=>barDraw(g,w,tags)});continue}
   const mix=w.st==='mix'&&w.o&&w.H&&w.H.it;if(mix&&w.H.it.k==='dcounter'&&rot(w.H.it)<2&&w.H.it!==moving&&barEnds(w.H.it).length){const m=midOf(w.H.it);parts.push({d:m.x+m.y+.05+wideD(w.H.it),f:()=>barGlass(g,w)})}
   parts.push({d:w.x+w.y+.005,f:()=>{const q=P(w.x,w.y),mv=w.path.length>0;
@@ -5940,7 +5943,7 @@ function firstSpot(){for(const r of [1,0,2,3])for(let y=0;y<ROWS();y++)for(let x
 function ghostCheck(){placeMsg='';if(ghost&&!canPlace(ghost.x,ghost.y,moving))whyNot(ghost.x,ghost.y,moving);else render()}
 function whyNot(x,y,mv){const key=(mv&&mv.k)||placing,D=DOOR();placeMsg='';if(!key||ITEM[key].wall||!inRoom(x,y))return;const cs=isWide(key)?cellsOf({k:key,x,y,r:isKC(key)||!mv?placeRot:rot(mv)}):[[x,y]],it=cs.map(([a,b])=>itemAt(a,b)).find(o=>o&&o!==mv);
  if(it&&it!==mv)placeMsg=T('這個格子已經有傢俬。','There is already furniture on this square.');
- else if(cs.some(([a,b])=>!inRoom(a,b)))placeMsg=T('這件傢俬佔兩格，這裏放不下。請按「轉向」或另選格子。','This piece takes two squares and does not fit here. Tap "Turn" or pick another square.');
+ else if(cs.some(([a,b])=>!inRoom(a,b)))placeMsg=isSq(key)?T('這件傢俬佔 2×2 格，這裏放不下。請另選格子。','This piece takes 2×2 squares and does not fit here. Pick another square.'):T('這件傢俬佔兩格，這裏放不下。請按「轉向」或另選格子。','This piece takes two squares and does not fit here. Tap "Turn" or pick another square.');
  else if(cs.some(([a,b])=>a===D.x&&b===D.y))placeMsg=T('這裏是門口，要留空讓客人出入。','This is the door. Keep it clear so guests can come in.');
  else{const s=seals(x,y,key,mv),o=s.filter(i=>S.items.includes(i)&&i!==mv);if(!s.length)return;
   const ch=o.find(i=>isKC(i.k)&&standsOf(i).some(([a,b])=>a===x&&b===y));
@@ -6190,7 +6193,7 @@ function render(){
   const eff=d=>[d.seats?T(`座位 ${d.seats}`,`Seats ${d.seats}`):'',d.cm?T(`氣氛 ${d.cm>0?'+':''}${d.cm}`,`atmosphere ${d.cm>0?'+':''}${d.cm}`):'',d.cap?T(`每 ${d.cap} 人次後要清潔`,`needs cleaning every ${d.cap} uses`):''].filter(Boolean).join(T('｜',' · '));
   const SC=[],grp=k=>({kcounter:0,prep:1,cabinet:1,ksink:1,fridge:2,freezer:2,dfridge:3,dcounter:3})[BK(k)]??1;// seating and the kitchen are slim lists, one group under each heading
   for(const k of Object.keys(ITEM).sort((a,b)=>ITEM[a].cost-ITEM[b].cost)){if(catOf(k)!==bcat||ITEM[k].uq||ITEM[k].old||ITEM[k].of||(isDk(k)&&!(k==='dcounter'?alcOpen():dkOpen())))continue;const d=ITEM[k],ok=itemOk(k),rs=RES.find(r=>r.k==='i_'+(d.of||k));if(!ok&&(d.seats||isLT(k))&&d.xt>Math.min(...Object.values(ITEM).filter(x=>x.seats&&!x.old&&x.xt>extTot()).map(x=>x.xt)))continue;const why=!ok&&(d.seats||isLT(k))?`<span class="unl">🔒 ${T(`再擴建 ${Math.ceil(d.xt/2)-extTot()} 次後有售`,`On sale after ${Math.ceil(d.xt/2)-extTot()} more extension(s)`)}</span>`:S.shop<d.ms?need(SHOP[d.ms]):`<span class="unl">🔒 ${T(`在「研究」學習「${rs?rs.n:d.n}」後解鎖`,`Unlocks after researching "${rs?rs.e:d.e}" in "Lab"`)}</span>`,full=kFull(k);
-   if(bcat==='seat'||bcat==='kit'){const b=BK(k),g=bcat==='seat'?(d.seats?1:0):grp(k),tag=bcat==='seat'?(d.seats?(isBn(k)?T(`2 位客人｜氣氛 +${d.cm}`,`2 guests · mood +${d.cm}`):d.cm?T(`氣氛 +${d.cm}`,`Atmosphere +${d.cm}`):T('基本款','Basic')):isLT(k)?T('4 位客人','4 guests'):isPT(k)?T('2 位客人','2 guests'):T('1 位客人','1 guest')):AURA[k]?auTxt(auraOf({k,l:1})):d.ksp?(kSize(k)>1?T('2 位廚師・','2 chefs · '):'')+T(`製作速度 +${Math.round(d.ksp*100)}%`,`Making speed +${Math.round(d.ksp*100)}%`):b==='kcounter'?T('每位廚師一張','One per chef'):b==='dfridge'?T('存放飲品','Keeps drinks'):b==='dcounter'?T('飲品員使用','For drinks staff'):'';
+   if(bcat==='seat'||bcat==='kit'){const b=BK(k),g=bcat==='seat'?(d.seats?1:0):grp(k),tag=bcat==='seat'?(d.seats?(isBn(k)?T(`2 位客人｜氣氛 +${d.cm}`,`2 guests · mood +${d.cm}`):d.cm?T(`氣氛 +${d.cm}`,`Atmosphere +${d.cm}`):T('基本款','Basic')):isLT(k)?T('4 位客人','4 guests'):isPT(k)?T('2 位客人','2 guests'):T('1 位客人','1 guest')):AURA[k]?auTxt(auraOf({k,l:1})):d.ksp?(kSize(k)>1?T('2 位廚師・','2 chefs · '):'')+T(`製作速度 +${Math.round(d.ksp*100)}%`,`Making speed +${Math.round(d.ksp*100)}%`):b==='kcounter'?T('每位廚師一張','One per chef'):b==='dfridge'?T('存放飲品','Keeps drinks'):b==='dcounter'?T('佔 2×2 格｜一位飲品員','2×2 squares · one drinks staff'):'';
     const vs=d.clr&&ok?Object.keys(ITEM).filter(q=>q===k||ITEM[q].of===k):null,pk=vs&&clrPick[k]||k;(SC[g]=SC[g]||[]).push(`<div class="scard ${ok?'':'lock'} ${vs?'hasc':''}">${icon('item',pk)}<div class="nm">${d.gn?T(...d.gn):NM(d)}</div>${vs?clrRow(vs,pk):''}<div class="stag">${ok?tag:why}</div>${ok?(full?`<span class="done">${T('已達上限','At limit')}</span>`:btn('place','¥'+fmt(d.cost),d.cost,`data-k="${pk}"`)):''}</div>`);continue}
    const vs=d.clr?Object.keys(ITEM).filter(q=>q===k||ITEM[q].of===k):null,pk=vs&&clrPick[k]||k;
    h+=`<div class="row ${ok?'':'lock'}">${icon('item',pk)}<div><div class="nm">${d.gn?T(...d.gn):NM(d)}</div>${vs&&ok?clrRow(vs,pk):''}<div class="ds">${DS(d)}</div><div class="ds"><b>${[eff(d),auraTxt({k,l:1})].filter(Boolean).join('<br>')}</b></div>${ok?'':why}</div>${ok?(full?`<span class="done">${T('已達上限','At limit')}</span>`:btn('place','¥'+fmt(d.cost),d.cost,`data-k="${pk}"`)):''}</div>`}
@@ -6297,7 +6300,7 @@ const nextRot=(k,r)=>(r+1)%(ROTATES[k]||1);
 // turn an item; guests already sitting on it turn with it
 // a seat on the floor only turns to a side where its table still fits
 // a piece on two squares may pivot on either of them, so it can also turn beside a wall
-const longAt=(x,y,mv,k,r)=>[[x,y],r%2?[x-1,y]:[x,y-1]].find(([a,b])=>canPlace(a,b,mv,k,r));
+const longAt=(x,y,mv,k,r)=>(isSq(k)?[[x,y],[x-1,y],[x,y-1],[x-1,y-1]]:[[x,y],r%2?[x-1,y]:[x,y-1]]).find(([a,b])=>canPlace(a,b,mv,k,r));
 function wideTurn(it){for(let k=1;k<4;k++){const r=(rot(it)+k)%(ROTATES[it.k]||1);if(r===rot(it))continue;for(const [x,y] of cellsOf(it)){const q=longAt(x,y,it,it.k,r);if(q){it.x=q[0];it.y=q[1];return r}}}
  toast('',T('這裏沒有位置轉向','No room to turn here'),T('旁邊要有一格空位。','It needs one free square beside it.'),'',MENTORW());return rot(it)}
 function seatTurn(it){if(isWide(it.k))return wideTurn(it);const N=ROTATES[it.k]||1;for(let k=1;k<N;k++){const r=(rot(it)+k)%N;if(canPlace(it.x,it.y,it,it.k,r))return r}return rot(it)}
