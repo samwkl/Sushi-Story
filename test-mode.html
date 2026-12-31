@@ -450,7 +450,7 @@ tr.me td{font-weight:900;color:var(--salmon)}
 <script src="assets/pack/s4.js?v=34182154"></script>
 <script src="assets/pack/s5.js?v=3fc50a80"></script>
 <script src="assets/pack/s6.js?v=a1e5fd3e"></script>
-<script src="assets/pack/s7.js?v=42338493"></script>
+<script src="assets/pack/s7.js?v=019a7dac"></script>
 <script src="assets/pack/s8.js?v=14948634"></script>
 <script src="assets/pack/s9.js?v=187d4345"></script>
 <script>document.getElementById('boot').remove()</script>
@@ -2198,7 +2198,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/31 10:13';
+const GAMEV='v238',BUILD='12/31 11:08';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2240,7 +2240,7 @@ function syncStaff(){
   if(s.r==='clean'&&!cleaners.find(a=>a.s===s))cleaners.push({s,x:1.5,y:2.6,path:[],dir:1,rest:0});
   if(s.r==='bar'&&!bars.find(a=>a.s===s)){const H=barSpot(bars.length);bars.push({s,x:H.x,y:H.y,dir:H.dir,st:'idle',path:[],mix:0,o:null})}
  });
- bars.forEach((a,i)=>{const H=barSpot(i);a.H=H;if(a.st==='idle'||a.st==='mix'){a.x=H.x;a.y=H.y;a.at=H.it;a.path=[];a.dir=H.dir}});
+ bars.forEach((a,i)=>{const H=barSpot(i);a.H=H;if(a.st==='idle'||a.st==='mix'){a.x=H.x;a.y=H.y;a.path=[];a.dir=H.dir}});
  chefs.forEach((a,i)=>{const H=chefSpot(i);a.H=H;if(a.st==='idle'||a.st==='cook'){a.x=H.x;a.y=H.y;a.path=[];a.dir=H.dir}});
  waiters.forEach((a,i)=>{a.hx=.5;a.hy=2.5+i*.8;a.hk=''});
 }
@@ -2249,8 +2249,11 @@ const dkOwn=d=>has('b_'+d.k),dkFr=()=>dkFr0().filter(i=>!i.leak),dkFr0=()=>S.ite
 const dkCan=d=>dkOwn(d)&&(d.b==='f'?dkFr().length>0:bars.some(a=>a.H&&a.H.it&&S.items.includes(a.H.it)));
 // the free square next to a piece, trying its sides in the given order (0 front, 2 back)
 function sideSpot(it,ord){const R=reachSet(),C=COLS(),cs=isWide(it.k)?cellsOf(it):[[it.x,it.y]],m=midOf(it);for(const o of ord){const v=DV[(rot(it)+o)%4],ok=cs.filter(([a,b])=>{const x=a+v[0],y=b+v[1];return x>=0&&x<C&&y>=0&&y<ROWS()&&R.has(y*C+x)});if(ok.length){const c=ok.length===cs.length?m:{x:ok[0][0]+.5,y:ok[0][1]+.5};return{x:c.x+v[0]*.7,y:c.y+v[1]*.7,cx:c.x,cy:c.y,dir:DV.findIndex(w=>w[0]===-v[0]&&w[1]===-v[1]),it}}}return null}
-// drinks staff stand inside the bar, between the shelves and the counter, facing the guests; (ex,ey) is the free square beside it from which they step in and out
-function barSpot(i){const L=dkCt().sort((a,b)=>a.id-b.id),s=L[i]&&sideSpot(L[i],[1,3,0,2]);if(s){const m=midOf(L[i]);return{x:m.x,y:m.y,ex:s.x,ey:s.y,dir:rot(L[i]),it:L[i]}}const w={};waiterHome(w,ROWS()-3+i);return{x:w.hx,y:w.hy,dir:1,it:null}}
+// drinks staff stand on the floor in front of the bar, facing it, at one end; the other end is left for whoever collects the drinks
+function barEnds(it){const R=reachSet(),C=COLS(),r=rot(it),v=DV[r],n=r%2?0:1;return cellsOf(it).filter(([a,b])=>{const x=a+v[0],y=b+v[1];return x>=0&&x<C&&y>=0&&y<ROWS()&&R.has(y*C+x)}).sort((a,b)=>a[n]-b[n]).map(([a,b],i,L)=>({x:a+.5+v[0]*.84-(n||i||L.length<2?0:.14),y:b+.5+v[1]*.84-(!n||i||L.length<2?0:.14),cx:a+.5,cy:b+.5,dir:(r+2)%4,it}))}
+function barSpot(i){const L=dkCt().sort((a,b)=>a.id-b.id),s=L[i]&&(barEnds(L[i])[0]||sideSpot(L[i],[1,3,2]));if(s)return s;const w={};waiterHome(w,ROWS()-3+i);return{x:w.hx,y:w.hy,dir:1,it:null}}
+// where someone collects from: a finished drink at the free end of the bar, or a drink in the fridge
+const dkSpot=it=>{if(it.k==='dcounter'){const E=barEnds(it);if(E.length>1)return E[1];return sideSpot(it,E.length?[3,1,0]:[3,1,2])}return sideSpot(it,[0,1,3,2])};
 const dkRate=()=>S.month>=6&&S.month<=8?.6:S.month===12||S.month<=2?.4:.5;
 const dining=c=>['eat','dWait','drink'].includes(c.st);
 // true when the guest stays for a drink; false when there is nothing (more) to wait for
@@ -2276,7 +2279,7 @@ function dkServe(c,d,m){c.drink=d;c.dkM=m;c.st='drink';c.dt=8}
 function dkFail(c){dord=dord.filter(o=>o.c!==c);dup=dup.filter(o=>o.c!==c);c.dk=null;dkMiss(c);mealEnd(c)}
 // staff bring every drink: waiters first; without any, drinks staff do it, and failing that the chefs. a.dk = the drink in hand or being fetched
 const dkWant=(t=6)=>dup.length&&dup[0].c.dw>t;// a guest has waited long enough to go ahead of the next dish
-function dkTake(a){while(dup.length){const o=dup.shift();if(o.c.gone||o.c.st!=='dWait')continue;const s=S.items.includes(o.it)&&sideSpot(o.it,[0,1,3,2]);if(!s){dkFail(o.c);continue}
+function dkTake(a){while(dup.length){const o=dup.shift();if(o.c.gone||o.c.st!=='dWait')continue;const s=S.items.includes(o.it)&&dkSpot(o.it);if(!s){dkFail(o.c);continue}
   if(o.it.k==='dfridge'&&rot(o.it)<2&&s.dir===(rot(o.it)+2)%4){const k=rot(o.it);s[k?'x':'y']-=.28;s[k?'y':'x']+=.1}// a step to the side, past the end of the door, so the open door and the shelves are in view
   a.dk={...o,s};a.dkS='to';a.st='dk';a.path=route(a.x,a.y,s.x,s.y);return true}return false}
 function dkRun(a,spd,dt){const o=a.dk,c=o.c;if(c.gone||c.st!=='dWait'){a.dk=null;a.path=[];return false}
@@ -2293,14 +2296,12 @@ function drinkStep(c,dt){
  if(c.st==='dWait'){c.dw+=dt;if(c.dw>30)dkFail(c)}
  else if(c.st==='drink'){c.dt-=dt;if(c.dt<=0)mealEnd(c)}}
 function barStep(a,i,dt){const H=barSpot(i),hk=H.x+','+H.y,spd=2.2*(1+abw(a.s,'speed')*.006)*(skOn(a.s,'swift')?1.5:1);a.H=H;
- if(H.it){if(a.st==='idle'&&(a.at!==H.it||a.x!==H.x||a.y!==H.y)){a.at=null;if(Math.hypot(a.x-H.ex,a.y-H.ey)>.05){if(a.hk!==hk||!a.path.length){a.hk=hk;a.path=route(a.x,a.y,H.ex,H.ey)}if(!move(a,spd,dt))return}a.path=[];a.x=H.x;a.y=H.y;a.dir=H.dir;a.at=H.it;return}}else a.at=null;
- const out=()=>{if(a.at){a.at=null;a.x=H.ex;a.y=H.ey;a.path=[];a.hk=''}};
  if(a.st==='idle'){if(Math.abs(a.x-H.x)>.02||Math.abs(a.y-H.y)>.02){if(a.hk!==hk||!a.path.length){a.hk=hk;a.path=route(a.x,a.y,H.x,H.y)}if(move(a,spd,dt)){a.x=H.x;a.y=H.y;a.dir=H.dir}return}
-  a.dir=H.dir;if(H.it)while(dord.length&&!a.o){const o=dord.shift();if(!o.c.gone&&o.c.st==='dWait')a.o=o}
-  if(a.o){a.st='mix';a.mx=a.mix=3.4/(1+abw(a.s,'cook')*.004+abw(a.s,'speed')*.003)}else if(!waiters.length&&dup.length){out();dkTake(a)}}
+  a.dir=H.dir;if(H.it&&dup.filter(o=>o.it===H.it).length<DC_SLOT.length)while(dord.length&&!a.o){const o=dord.shift();if(!o.c.gone&&o.c.st==='dWait')a.o=o}
+  if(a.o){a.st='mix';a.mx=a.mix=3.4/(1+abw(a.s,'cook')*.004+abw(a.s,'speed')*.003)}else if(!waiters.length&&dup.length)dkTake(a)}
  else if(a.st==='mix'){a.mix-=dt;if(a.mix<=0){const o=a.o;a.mix=0;a.o=null;a.st='idle';if(o.c.gone||o.c.st!=='dWait')return;
-  grow(a.s,'serve',.06);grow(a.s,'cook',.06);const k={...o,it:H.it,sl:[0,1,2].find(n=>!dup.some(p=>p.it===H.it&&p.sl===n))||0,m:dkUp(H.it&&H.it.l)*(1+(abw(a.s,'serve')+abw(a.s,'cook'))/300)*(skOn(a.s,'drink')?1.15:1)};
-  if(waiters.length)dup.push(k);else{out();a.dk=k;dkGo(a)}}}
+  grow(a.s,'serve',.06);grow(a.s,'cook',.06);const k={...o,it:H.it,sl:[0,1].find(n=>!dup.some(p=>p.it===H.it&&p.sl===n))||0,m:dkUp(H.it&&H.it.l)*(1+(abw(a.s,'serve')+abw(a.s,'cook'))/300)*(skOn(a.s,'drink')?1.15:1)};
+  if(waiters.length)dup.push(k);else{a.dk=k;dkGo(a)}}}
  else if(a.st==='dk'){if(!dkRun(a,spd,dt)){a.st='idle';a.hk=''}}}
 // the drinks as they look in the lists: 32 squares wide, placed square by square like the sushi icons
 const DK32={};
@@ -2377,38 +2378,11 @@ function pxDrink(g,x,y,d,lv){const c=drS(d,lv),q=DRQ[d.k];g.save();g.imageSmooth
 // a sake set comes apart: the guest lifts the little cup and the flask stays on the table
 const isTok=d=>(DRQ[d.k]||[])[0]==='tok';
 function pxTok(g,x,y,d,cup){const c=drS(d);g.save();g.imageSmoothingEnabled=false;if(cup)g.drawImage(c,5,5,8,6,Math.round(x)-4,Math.round(y)-5,8,6);else g.drawImage(c,0,0,6,11,Math.round(x)-6,Math.round(y)-10,6,11);g.restore()}
-// what the drinks staff hold: a steel shaker, or the bottle, upright or tipped towards the glass (faces right; mirrored for the other side)
-const DRT={shaker:['..KKK..','..KWK..','.KKKKK.','.KWGSK.','KKKKKKK','KWWGGSK','KWWGGSK','KWWGGSK','.KWGSK.','.KWGSK.','..KKK..'],
- bottle:['..KKK..','..KTK..','..KMK..','..KMK..','.KLMDK.','KLWMMDK','KTTTTtK','KTBBTtK','KTTTTtK','KLMMMDK','KLMMDDK','.KKKKK.'],
- shakerT:['...KK........','..KWWKK......','.KWWGGGKK....','KWWGGGGSKKK..','KWGGGGSKWGGK.','.KGGGSSKGGSK.','..KKSSKKKKK..','....KK.......'],
- bottleT:['...KK.........','..KLMKK.......','.KLWTTTKK.....','KLWMTBTMMKKK..','KMMMTBTMDMMTK.','.KMMTTTDKKKK..','..KKDDKK......','....KK........']};
-const DRTC={};
-function barTool(k,A){const key=k+A;if(DRTC[key])return DRTC[key];const m=DRT[k],c=document.createElement('canvas');c.width=m[0].length;c.height=m.length;const g=c.getContext('2d'),P={K:'#2a160c',W:'#ffffff',G:'#c2ccd4',S:'#84919c',L:hexUp(A,.35),M:A,D:hexUp(A,-.25),T:'#fff6e2',t:'#dccfb0',B:'#c8402e'};m.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(P[r[x]]){g.fillStyle=P[r[x]];g.fillRect(x,y,1,1)}});return DRTC[key]=c}
-// the glass bottle each drink is poured from
-const DRB={sake:'#9fc4d8',nigori:'#8fc0a8',daigin:'#33639c',kan:'#a5643a',koshu:'#6a3420',awamori:'#4a8f9a',shochu:'#7a5a3a',ume:'#5f8a3a',pear:'#a8b04a',yshu:'#e0a02a',momo:'#e8908a',wwine:'#7fa05a',whisky:'#b86a24',spark:'#3f7a5a',beer:'#8a4a1c',craft:'#5a3020'},DR_SHK={highball:1,ysour:1,grape:1,mcock:1,sakura:1};
-// where the closed hands are in one frame of the making motion, and those hands cut out, so that they lie over what they hold
-const BHC=new WeakMap();
-function barHands(t,K){if(BHC.has(t.im))return BHC.get(t.im);const w=t.im.width,h=t.im.height,k=document.createElement('canvas');k.width=w;k.height=h;const x=k.getContext('2d',{willReadFrequently:true});x.drawImage(t.im,0,0);const I=x.getImageData(0,0,w,h),d=I.data,cx=Math.round(t.cx),s=K===7||K===5?-1:1,skin=(i)=>d[i+3]>120&&d[i]>150&&d[i]-d[i+2]>38&&d[i]>d[i+1]&&d[i+1]>d[i+2];
- const face=new Uint8Array(w*h),st=[];for(let j=Math.max(0,t.by-46);j<t.by-34;j++)for(let i=0;i<w;i++)if(skin((j*w+i)*4))st.push(j*w+i);while(st.length){const p=st.pop();if(face[p])continue;face[p]=1;for(const o of[p-1,p+1,p-w,p+w])if(o>=0&&o<w*h&&!face[o]&&skin(o*4))st.push(o)}
- let n=0,sx=0,sy=0;const In=(i,j)=>{const u=(i-cx)*s;return u>=-1&&u<=16&&j>=t.by-33&&j<=t.by-19&&!face[j*w+i]};for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(In(i,j)&&skin((j*w+i)*4)){n++;sx+=i;sy+=j}
- const r=n>5?{x:sx/n-cx,y:sy/n-t.by}:{x:8*s,y:-26},hx=r.x+cx,hy=r.y+t.by,keep=new Uint8Array(w*h);for(let j=1;j<h-1;j++)for(let i=1;i<w-1;i++)if(In(i,j)&&Math.abs(i-hx)<6&&Math.abs(j-hy)<5&&skin((j*w+i)*4))keep[j*w+i]=1;
- for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(!keep[j*w+i])d[(j*w+i)*4+3]=0;x.putImageData(I,0,0);r.cut=k;BHC.set(t.im,r);return r}
-// the sake bar has two halves, shelves and counter, and the staff member stands between them: this is the half in front of them
-const DCH={};
-function dcHalf(K){if(DCH[K])return DCH[K];const s=spr('furn_dcounter_'+K,DC_ANC[K]);if(!s.ok)return null;const c=document.createElement('canvas'),w=c.width=s.im.width,x0=c.getContext('2d');c.height=s.im.height;if(K===7||K===3){x0.translate(w,0);x0.scale(-1,1)}x0.fillStyle='#000';x0.beginPath();
- for(const L of K===1||K===7?[[17,78,31,71,71,51,85,51,94,55,94,87,34,117,16,109],[31,70,42,70,42,78,31,78],[33,66,40,66,40,71,33,71],[72,48,84,48,84,60,72,60],[74,45,82,45,82,50,74,50]]:[[22,0,96,0,96,116,22,116]]){x0.moveTo(L[0],L[1]);for(let i=2;i<L.length;i+=2)x0.lineTo(L[i],L[i+1]);x0.closePath()}
- x0.fill();x0.setTransform(1,0,0,1,0,0);const I=x0.getImageData(0,0,w,c.height);for(let i=3;i<I.data.length;i+=4)I.data[i]=I.data[i]>127?255:0;x0.putImageData(I,0,0);x0.globalCompositeOperation='source-in';x0.imageSmoothingEnabled=false;x0.drawImage(s.im,0,0);return DCH[K]=c}
 // the station's origin on screen, and a dot of its picture (given for the side that faces right)
-const dcO=it=>{const m=midOf(it),f=DV[rot(it)],c=P(m.x-f[0]/16,m.y-f[1]/16);return{x:Math.round(c.x),y:Math.round(c.y)}},dcAt=(it,x,y)=>{const o=dcO(it),K=SPR_DIR[rot(it)];return{x:o.x+(K===7||K===3?47-x:x-48),y:o.y+y-90}},DC_SLOT=[[45,81],[59,74],[73,67]];
-// a member of the drinks staff at work between the shelves and the counter
-function barDraw(g,w){const it=w.at,K=SPR_DIR[rot(it)],bk=K===5||K===3,q=dcAt(it,bk?21:46,bk?98:79),mix=w.st==='mix'&&w.o,u=mix?clamp(1-w.mix/(w.mx||2.6),0,1):0,d=mix&&w.o.d,shk=d&&DR_SHK[d.k],pour=u>.58,F=[4,5,6,7,6,5],mk=mix?(pour?4:F[Math.floor(clock*(shk?11:5))%6]):null,s=K===7?-1:1;
- personW(g,q.x,q.y,{key:w,...staffLook(w.s),eye:EYES[(w.s.c+3)%6],dir:w.dir,moving:false,ph:clock*12,cook:mix?.8:null,mk});
- const t=mix&&!bk&&w._sl&&w._sl.t.ok?w._sl.t:null;
- if(t){const H=barHands(t,K),hx=q.x+Math.round(H.x),hy=q.y+Math.round(H.y),A=DRB[d.k]||'#5f8a3a',im=barTool((shk?'shaker':'bottle')+(pour?'T':''),A);g.save();g.imageSmoothingEnabled=false;
-  const jig=shk&&!pour?[0,-1,-2,-1][Math.floor(clock*14)%4]:0;g.translate(hx,hy+jig);if(s<0)g.scale(-1,1);g.drawImage(im,pour?-4:-3,pour?-7:-8);g.restore();g.drawImage(H.cut,q.x-Math.round(t.cx),q.y-t.by)}
- const h=dcHalf(K),o=dcO(it);if(h){g.save();g.imageSmoothingEnabled=false;g.drawImage(h,o.x-48,o.y-90);g.restore()}
- if(t){const G=dcAt(it,61,64),lv=pour?clamp((u-.62)/.3,0,1):0;pxDrink(g,G.x,G.y,d,lv);if(pour&&u>.62&&u<.94){const H=barHands(t,K),x=G.x,y0=q.y+Math.round(H.y)-1,y1=G.y-3;g.fillStyle=hexUp((DRQ[d.k]||[0,d.c])[1],.25);if(y1>y0)g.fillRect(x,y0,1,y1-y0)}}
- if(mix)pxBar(g,bk?dcAt(it,58,0).x:q.x,bk?o.y-90:q.y-76,u)}
+const dcO=it=>{const m=midOf(it),f=DV[rot(it)],c=P(m.x-f[0]/16,m.y-f[1]/16);return{x:Math.round(c.x),y:Math.round(c.y)}},dcAt=(it,x,y)=>{const o=dcO(it),K=SPR_DIR[rot(it)];return{x:o.x+(K===7||K===3?47-x:x-48),y:o.y+y-90}},DC_SLOT=[[61,66],[39,77]],DC_MIX=[75,61];
+const DR_SHK={highball:1,ysour:1,grape:1,mcock:1,sakura:1};// these are shaken, the rest poured
+// the glass being filled, on the counter right beside whoever is making it
+function barGlass(g,w){const q=dcAt(w.H.it,DC_MIX[0],DC_MIX[1]),u=clamp(1-w.mix/(w.mx||3.4),0,1);pxDrink(g,q.x,q.y,w.o.d,clamp((u-.25)/.65,0,1))}
 // waiters rest by the left wall; if furniture stands there (or seals it off), they use the nearest open square
 function waiterHome(w,i){const R=reachSet(),C=COLS(),k=reachK+i;if(w.hk===k)return;w.hk=k;const x=.5,y=2.5+i*.8;w.hx=x;w.hy=y;if(R.has(Math.floor(y)*C+Math.floor(x)))return;
  let bd=Infinity;for(const t of R){const tx=t%C+.5,ty=Math.floor(t/C)+.5,d=Math.hypot(tx-x,ty-y);if(d<bd){bd=d;w.hx=tx;w.hy=ty}}}
@@ -4561,13 +4535,14 @@ function achGet(k){const a=ACH.find(x=>x[0]===k);if(!a||!achReady(a))return;S.ac
  celebrate(`<img src="${achSrc(k)}" alt="" style="image-rendering:pixelated;zoom:2">`,T('成就解鎖','Achievement unlocked'),`<span style="display:block;text-align:center"><b>${achN(a)}</b><br>${achD(a)}<br><br>${T('獎勵：','Reward: ')}<b>${rw}</b>${ik?`<br><span class="ds">${T('飾物已放入「建設」的「倉庫」','The piece is in "Storage" under "Shop"')}</span>`:''}</span>`);log(T(`成就解鎖：「${a[1]}」`,`Achievement unlocked: "${achN(a)}"`));achDot();save();render()}
 
 // heat cools by HEAT_DAY a day once the Ads tab is there to answer it; it never drops below HEAT_MIN
+const HEATMSG=['熱度低了，客人少了，到「廣告」頁宣傳吧','Heat is low and guests are thinning out: advertise in the Ads tab'];
 function heatStep(dt){const t=S.trend||0;if(!S.tabs.ad){S.trend=Math.max(t,100);return}
  if(!ADS.some(a=>adOn(a.k)))S.trend=Math.max(Math.min(t,HEAT_MIN),t-dt*HEAT_DAY/DAY);
  // a campaign lifts the heat gradually over its first half, then holds it until the campaign ends
  for(const a of ADS)if(adOn(a.k)&&S.ads[a.k]-gDay()>a.dy/2)S.trend=Math.min(100,(S.trend||0)+a.g/(a.dy/2*DAY)*dt);
  if((S.ivHold||0)>gDay())S.trend=100;// a full interview bar: heat stays at 100% for 20 days
  if(S.trend<HEAT_MIN)S.trend=HEAT_MIN;
- const low=heatLow();if(low&&!S.heatWarn)log(T(`熱度只剩 ${Math.round(S.trend)}%，客人少了，到「廣告」頁宣傳吧`,`Heat is down to ${Math.round(S.trend)}% and guests are thinning out: advertise in the Ads tab`));S.heatWarn=low?1:0}
+ const low=heatLow();if(low&&!S.heatWarn)log(T(HEATMSG[0],HEATMSG[1]));if(!low&&logs.some(m=>HEATMSG.includes(m))){logs=logs.filter(m=>!HEATMSG.includes(m));$('#log').innerHTML=deco(logs[0]||'')}/* the warning goes once the heat is back */S.heatWarn=low?1:0}
 const heatLow=()=>!!S.tabs.ad&&Math.round((S.trend||0)*100)<=HEAT_LOW*100;
 // the heat gauge in the money card: green above 80, yellow from 40 to 80, red below 40; the notch marks 80
 // the gauge is redrawn every 10 seconds so the figure does not flicker; a jump of 5 or more (an ad, an event) shows at once
@@ -5737,13 +5712,14 @@ function draw(){
   personW(g,q.x,q.y,{key:w,...staffLook(w.s),eye:EYES[(w.s.c+1)%6],dir:w.dir,moving:mv,ph:clock*12});
   if(tags)nameTag(g,q.x,q.y-64,sName(w.s))}});
  // finished drinks wait on the counter for a waiter; seen from behind, the shelves hide them
- [...dup,...[...waiters,...bars,...chefs].filter(a=>a.dk&&a.dkS!=='go').map(a=>a.dk)].forEach((o,i)=>{if(!o.it||o.it.k!=='dcounter'||rot(o.it)>1||!S.items.includes(o.it)||o.it===moving)return;const m=midOf(o.it),s=DC_SLOT[o.sl||0];parts.push({d:m.x+m.y+.05+wideD(o.it),f:()=>{const q=dcAt(o.it,s[0],s[1]);pxPlate(g,q.x,q.y-1,1);pxDrink(g,q.x,q.y,o.d)}})});
- for(const w of bars)if(w.at&&S.items.includes(w.at)&&w.at!==moving)parts.push({d:w.x+w.y+.03+wideD(w.at),f:()=>{barDraw(g,w);if(tags){const o=dcO(w.at),b=rot(w.at)>1;nameTag(g,b?dcAt(w.at,58,0).x:P(w.x,w.y).x,b?o.y-100:dcAt(w.at,46,79).y-90,sName(w.s))}}});
- else parts.push({d:w.x+w.y+.005,f:()=>{const q=P(w.x,w.y),mv=w.path.length>0;
-  personW(g,q.x,q.y,{key:w,...staffLook(w.s),eye:EYES[(w.s.c+3)%6],dir:w.dir,moving:mv,ph:clock*12,carry:dkCarry(w)});
+ [...dup,...[...waiters,...bars,...chefs].filter(a=>a.dk&&a.dkS!=='go').map(a=>a.dk)].forEach((o,i)=>{if(!o.it||o.it.k!=='dcounter'||rot(o.it)>1||!S.items.includes(o.it)||o.it===moving)return;const m=midOf(o.it),s=DC_SLOT[o.sl||0]||DC_SLOT[0];parts.push({d:m.x+m.y+.05+wideD(o.it),f:()=>{const q=dcAt(o.it,s[0],s[1]);pxPlate(g,q.x,q.y-1,1);pxDrink(g,q.x,q.y,o.d)}})});
+ for(const w of bars){const mix=w.st==='mix'&&w.o&&w.H&&w.H.it;if(mix&&w.H.it.k==='dcounter'&&rot(w.H.it)<2&&w.H.it!==moving&&barEnds(w.H.it).length){const m=midOf(w.H.it);parts.push({d:m.x+m.y+.05+wideD(w.H.it),f:()=>barGlass(g,w)})}
+  parts.push({d:w.x+w.y+.005,f:()=>{const q=P(w.x,w.y),mv=w.path.length>0;
+  personW(g,q.x,q.y,{key:w,...staffLook(w.s),eye:EYES[(w.s.c+3)%6],dir:w.dir,moving:mv,ph:clock*12,carry:dkCarry(w),cook:mix&&!mv?.8:null,mk:mix&&!mv?[4,5,6,7,6,5][Math.floor(clock*(DR_SHK[w.o.d.k]?11:6))%6]:null});
+  if(mix)pxBar(g,q.x,q.y-76,1-w.mix/(w.mx||3.4));
   if(dkCarry(w))dkHand(g,w,q);
   if(w.H&&!w.H.it){const by=q.y-58+Math.sin(clock*3)*1.5,bx=q.x+15;pxAsk(g,bx,by+8)}
-  if(tags)nameTag(g,q.x,q.y-64,sName(w.s))}});
+  if(tags)nameTag(g,q.x,q.y-64,sName(w.s))}})}
  if(layM)parts.splice(pp0);
  const D=DOOR();
  parts.push({d:-9,f:()=>doorMat(g)});// lies on the floor, under everyone
@@ -6424,7 +6400,7 @@ const GUIDES=[
   {t:TG('點擊「酒類」。','Tap "Alcohol".'),lb:['酒類','Alcohol'],sel:['[data-act="rcat"][data-k="alc"]'],ok:()=>rcat==='alc'&&shOpen('res')||itemOk('dcounter')&&DRINK.some(d=>d.b==='c'&&dkOwn(d))},
   {t:TG('學習「清酒吧枱」和一款酒。研究點不夠的話，儲夠了再回來學。','Learn the "Sake Bar" and one kind of alcohol. If you are short of research points, come back once you have saved enough.'),sel:['[data-act="res"][data-k="i_dcounter"]','[data-act="res"][data-k^="b_"]'],btn:GOT,ok:()=>itemOk('dcounter')&&DRINK.some(d=>d.b==='c'&&dkOwn(d))},
   {t:TG('然後到「建設」的「廚房」購買清酒吧枱，放在店內。','Then buy the Sake Bar in "Shop", under "Kitchen", and put it in the shop.'),lb:['清酒吧枱','Sake Bar'],sel:['[data-act="place"][data-k="dcounter"]','[data-act="bcat"][data-k="kit"]',TT('build')],btn:GOT,ok:()=>S.items.some(i=>i.k==='dcounter')},
-  {t:TG('最後到「員工」，聘請一位飲品員，或者替現有員工轉職。飲品員會站在吧枱後調酒，侍應再端給客人。','Last, go to "Staff": hire drinks staff, or change the role of someone you have. They mix drinks behind the bar, and waiters carry them to the guests.'),lb:['點擊「員工」','Tap "Staff"'],sel:[TT('staff')],btn:GOT,ok:()=>roleCount('bar')>0,end:1}]},
+  {t:TG('最後到「員工」，聘請一位飲品員，或者替現有員工轉職。飲品員會站在吧枱前調酒，侍應再端給客人。','Last, go to "Staff": hire drinks staff, or change the role of someone you have. They mix drinks at the bar, and waiters carry them to the guests.'),lb:['點擊「員工」','Tap "Staff"'],sel:[TT('staff')],btn:GOT,ok:()=>roleCount('bar')>0,end:1}]},
  {k:'store',ok:()=>S.items.filter(i=>!ITEM[i.k].wall).length>=9,s:[
   {t:TG('老闆，店內的傢俬越來越多，想重新擺放也沒有位置。我替你準備了一個倉庫！','Boss, the shop is filling up and there is no room to rearrange things. I have set up a storage room for you!'),btn:TEACH},
   {t:TG('先到「裝修」，倉庫就在下面。','First, go to "Decor". The storage is at the bottom.'),lb:['點擊「裝修」','Tap "Decor"'],sel:[TT('deco')],ok:()=>shOpen('deco')},
