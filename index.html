@@ -450,9 +450,9 @@ tr.me td{font-weight:900;color:var(--salmon)}
 <script src="assets/pack/s4.js?v=34182154"></script>
 <script src="assets/pack/s5.js?v=3fc50a80"></script>
 <script src="assets/pack/s6.js?v=a1e5fd3e"></script>
-<script src="assets/pack/s7.js?v=019a7dac"></script>
-<script src="assets/pack/s8.js?v=14948634"></script>
-<script src="assets/pack/s9.js?v=187d4345"></script>
+<script src="assets/pack/s7.js?v=06571568"></script>
+<script src="assets/pack/s8.js?v=7e2e7c9b"></script>
+<script src="assets/pack/s9.js?v=c85dff76"></script>
 <script>document.getElementById('boot').remove()</script>
 <!-- /packs -->
 <script>
@@ -2198,7 +2198,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='12/31 11:08';
+const GAMEV='v238',BUILD='12/31 11:14';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2240,7 +2240,7 @@ function syncStaff(){
   if(s.r==='clean'&&!cleaners.find(a=>a.s===s))cleaners.push({s,x:1.5,y:2.6,path:[],dir:1,rest:0});
   if(s.r==='bar'&&!bars.find(a=>a.s===s)){const H=barSpot(bars.length);bars.push({s,x:H.x,y:H.y,dir:H.dir,st:'idle',path:[],mix:0,o:null})}
  });
- bars.forEach((a,i)=>{const H=barSpot(i);a.H=H;if(a.st==='idle'||a.st==='mix'){a.x=H.x;a.y=H.y;a.path=[];a.dir=H.dir}});
+ bars.forEach((a,i)=>{const H=barSpot(i);a.H=H;if(a.st==='idle'||a.st==='mix'){a.x=H.x;a.y=H.y;a.at=H.ins?H.it:null;a.go=1;a.path=[];a.dir=H.dir}});
  chefs.forEach((a,i)=>{const H=chefSpot(i);a.H=H;if(a.st==='idle'||a.st==='cook'){a.x=H.x;a.y=H.y;a.path=[];a.dir=H.dir}});
  waiters.forEach((a,i)=>{a.hx=.5;a.hy=2.5+i*.8;a.hk=''});
 }
@@ -2249,11 +2249,12 @@ const dkOwn=d=>has('b_'+d.k),dkFr=()=>dkFr0().filter(i=>!i.leak),dkFr0=()=>S.ite
 const dkCan=d=>dkOwn(d)&&(d.b==='f'?dkFr().length>0:bars.some(a=>a.H&&a.H.it&&S.items.includes(a.H.it)));
 // the free square next to a piece, trying its sides in the given order (0 front, 2 back)
 function sideSpot(it,ord){const R=reachSet(),C=COLS(),cs=isWide(it.k)?cellsOf(it):[[it.x,it.y]],m=midOf(it);for(const o of ord){const v=DV[(rot(it)+o)%4],ok=cs.filter(([a,b])=>{const x=a+v[0],y=b+v[1];return x>=0&&x<C&&y>=0&&y<ROWS()&&R.has(y*C+x)});if(ok.length){const c=ok.length===cs.length?m:{x:ok[0][0]+.5,y:ok[0][1]+.5};return{x:c.x+v[0]*.7,y:c.y+v[1]*.7,cx:c.x,cy:c.y,dir:DV.findIndex(w=>w[0]===-v[0]&&w[1]===-v[1]),it}}}return null}
-// drinks staff stand on the floor in front of the bar, facing it, at one end; the other end is left for whoever collects the drinks
+// the bar has an aisle between shelves and counter; drinks staff walk in from a free end and work inside, facing the guests. With both ends blocked they work on the floor in front of it, at one end
 function barEnds(it){const R=reachSet(),C=COLS(),r=rot(it),v=DV[r],n=r%2?0:1;return cellsOf(it).filter(([a,b])=>{const x=a+v[0],y=b+v[1];return x>=0&&x<C&&y>=0&&y<ROWS()&&R.has(y*C+x)}).sort((a,b)=>a[n]-b[n]).map(([a,b],i,L)=>({x:a+.5+v[0]*.84-(n||i||L.length<2?0:.14),y:b+.5+v[1]*.84-(!n||i||L.length<2?0:.14),cx:a+.5,cy:b+.5,dir:(r+2)%4,it}))}
-function barSpot(i){const L=dkCt().sort((a,b)=>a.id-b.id),s=L[i]&&(barEnds(L[i])[0]||sideSpot(L[i],[1,3,2]));if(s)return s;const w={};waiterHome(w,ROWS()-3+i);return{x:w.hx,y:w.hy,dir:1,it:null}}
+function barSpot(i){const L=dkCt().sort((a,b)=>a.id-b.id),it=L[i],e=it&&sideSpot(it,[1,3]);if(e){const m=midOf(it);return{x:m.x,y:m.y,ex:e.x,ey:e.y,din:e.dir,dir:rot(it),it,ins:1}}const s=it&&(barEnds(it)[0]||sideSpot(it,[2]));if(s)return s;const w={};waiterHome(w,ROWS()-3+i);return{x:w.hx,y:w.hy,dir:1,it:null}}
 // where someone collects from: a finished drink at the free end of the bar, or a drink in the fridge
-const dkSpot=it=>{if(it.k==='dcounter'){const E=barEnds(it);if(E.length>1)return E[1];return sideSpot(it,E.length?[3,1,0]:[3,1,2])}return sideSpot(it,[0,1,3,2])};
+const barIns=it=>!!sideSpot(it,[1,3]);
+const dkSpot=it=>{if(it.k==='dcounter'){const E=barEnds(it);if(E.length>1)return E[1];return sideSpot(it,E.length&&!barIns(it)?[3,1,0]:[0,3,1,2])}return sideSpot(it,[0,1,3,2])};
 const dkRate=()=>S.month>=6&&S.month<=8?.6:S.month===12||S.month<=2?.4:.5;
 const dining=c=>['eat','dWait','drink'].includes(c.st);
 // true when the guest stays for a drink; false when there is nothing (more) to wait for
@@ -2296,6 +2297,12 @@ function drinkStep(c,dt){
  if(c.st==='dWait'){c.dw+=dt;if(c.dw>30)dkFail(c)}
  else if(c.st==='drink'){c.dt-=dt;if(c.dt<=0)mealEnd(c)}}
 function barStep(a,i,dt){const H=barSpot(i),hk=H.x+','+H.y,spd=2.2*(1+abw(a.s,'speed')*.006)*(skOn(a.s,'swift')?1.5:1);a.H=H;
+ if(a.at&&(a.at!==H.it||!H.ins))a.at=null;
+ if(a.at&&a.st==='dk'){a.go-=dt*spd/1.4;a.dir=(H.din+2)%4;if(a.go>0)return;/* out by the end of the bar, then on to the guest */a.at=null;a.x=H.ex;a.y=H.ey;const o=a.dk;a.path=a.dkS==='go'?srvTo(a,o.c):route(a.x,a.y,o.s.x,o.s.y)}
+ if(H.ins&&a.st==='idle'){const ik=H.ex+','+H.ey;
+  if(!a.at){if(Math.hypot(a.x-H.ex,a.y-H.ey)>.05){if(a.hk!==ik||!a.path.length){a.hk=ik;a.path=route(a.x,a.y,H.ex,H.ey)}if(!move(a,spd,dt))return}a.at=H.it;a.go=0;a.path=[]}
+  if(a.go<1){a.go=Math.min(1,a.go+dt*spd/1.4);a.dir=H.din;if(a.go<1)return}
+  a.x=H.x;a.y=H.y;a.dir=H.dir}
  if(a.st==='idle'){if(Math.abs(a.x-H.x)>.02||Math.abs(a.y-H.y)>.02){if(a.hk!==hk||!a.path.length){a.hk=hk;a.path=route(a.x,a.y,H.x,H.y)}if(move(a,spd,dt)){a.x=H.x;a.y=H.y;a.dir=H.dir}return}
   a.dir=H.dir;if(H.it&&dup.filter(o=>o.it===H.it).length<DC_SLOT.length)while(dord.length&&!a.o){const o=dord.shift();if(!o.c.gone&&o.c.st==='dWait')a.o=o}
   if(a.o){a.st='mix';a.mx=a.mix=3.4/(1+abw(a.s,'cook')*.004+abw(a.s,'speed')*.003)}else if(!waiters.length&&dup.length)dkTake(a)}
@@ -2378,9 +2385,33 @@ function pxDrink(g,x,y,d,lv){const c=drS(d,lv),q=DRQ[d.k];g.save();g.imageSmooth
 // a sake set comes apart: the guest lifts the little cup and the flask stays on the table
 const isTok=d=>(DRQ[d.k]||[])[0]==='tok';
 function pxTok(g,x,y,d,cup){const c=drS(d);g.save();g.imageSmoothingEnabled=false;if(cup)g.drawImage(c,5,5,8,6,Math.round(x)-4,Math.round(y)-5,8,6);else g.drawImage(c,0,0,6,11,Math.round(x)-6,Math.round(y)-10,6,11);g.restore()}
+// what the drinks staff hold: a steel shaker, or the bottle, upright or tipped towards the glass (faces right; mirrored for the other side)
+const DRT={shaker:['..KKK..','..KWK..','.KKKKK.','.KWGSK.','KKKKKKK','KWWGGSK','KWWGGSK','KWWGGSK','.KWGSK.','.KWGSK.','..KKK..'],
+ bottle:['..KKK..','..KTK..','..KMK..','..KMK..','.KLMDK.','KLWMMDK','KTTTTtK','KTBBTtK','KTTTTtK','KLMMMDK','KLMMDDK','.KKKKK.'],
+ shakerT:['...KK........','..KWWKK......','.KWWGGGKK....','KWWGGGGSKKK..','KWGGGGSKWGGK.','.KGGGSSKGGSK.','..KKSSKKKKK..','....KK.......'],
+ bottleT:['...KK.........','..KLMKK.......','.KLWTTTKK.....','KLWMTBTMMKKK..','KMMMTBTMDMMTK.','.KMMTTTDKKKK..','..KKDDKK......','....KK........']};
+const DRTC={};
+function barTool(k,A){const key=k+A;if(DRTC[key])return DRTC[key];const m=DRT[k],c=document.createElement('canvas');c.width=m[0].length;c.height=m.length;const g=c.getContext('2d'),P={K:'#2a160c',W:'#ffffff',G:'#c2ccd4',S:'#84919c',L:hexUp(A,.35),M:A,D:hexUp(A,-.25),T:'#fff6e2',t:'#dccfb0',B:'#c8402e'};m.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(P[r[x]]){g.fillStyle=P[r[x]];g.fillRect(x,y,1,1)}});return DRTC[key]=c}
+// the glass bottle each drink is poured from
+const DRB={sake:'#9fc4d8',nigori:'#8fc0a8',daigin:'#33639c',kan:'#a5643a',koshu:'#6a3420',awamori:'#4a8f9a',shochu:'#7a5a3a',ume:'#5f8a3a',pear:'#a8b04a',yshu:'#e0a02a',momo:'#e8908a',wwine:'#7fa05a',whisky:'#b86a24',spark:'#3f7a5a',beer:'#8a4a1c',craft:'#5a3020'},DR_SHK={highball:1,ysour:1,grape:1,mcock:1,sakura:1};
+// where the closed hands are in one frame of the making motion, and those hands cut out, so that they lie over what they hold
+const BHC=new WeakMap();
+function barHands(t,K){if(BHC.has(t.im))return BHC.get(t.im);const w=t.im.width,h=t.im.height,k=document.createElement('canvas');k.width=w;k.height=h;const x=k.getContext('2d',{willReadFrequently:true});x.drawImage(t.im,0,0);const I=x.getImageData(0,0,w,h),d=I.data,cx=Math.round(t.cx),s=K===7||K===5?-1:1,skin=(i)=>d[i+3]>120&&d[i]>150&&d[i]-d[i+2]>38&&d[i]>d[i+1]&&d[i+1]>d[i+2];
+ const face=new Uint8Array(w*h),st=[];for(let j=Math.max(0,t.by-46);j<t.by-34;j++)for(let i=0;i<w;i++)if(skin((j*w+i)*4))st.push(j*w+i);while(st.length){const p=st.pop();if(face[p])continue;face[p]=1;for(const o of[p-1,p+1,p-w,p+w])if(o>=0&&o<w*h&&!face[o]&&skin(o*4))st.push(o)}
+ let n=0,sx=0,sy=0;const In=(i,j)=>{const u=(i-cx)*s;return u>=-1&&u<=16&&j>=t.by-33&&j<=t.by-19&&!face[j*w+i]};for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(In(i,j)&&skin((j*w+i)*4)){n++;sx+=i;sy+=j}
+ const r=n>5?{x:sx/n-cx,y:sy/n-t.by}:{x:8*s,y:-26},hx=r.x+cx,hy=r.y+t.by,keep=new Uint8Array(w*h);for(let j=1;j<h-1;j++)for(let i=1;i<w-1;i++)if(In(i,j)&&Math.abs(i-hx)<6&&Math.abs(j-hy)<5&&skin((j*w+i)*4))keep[j*w+i]=1;
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(!keep[j*w+i])d[(j*w+i)*4+3]=0;x.putImageData(I,0,0);r.cut=k;BHC.set(t.im,r);return r}
 // the station's origin on screen, and a dot of its picture (given for the side that faces right)
-const dcO=it=>{const m=midOf(it),f=DV[rot(it)],c=P(m.x-f[0]/16,m.y-f[1]/16);return{x:Math.round(c.x),y:Math.round(c.y)}},dcAt=(it,x,y)=>{const o=dcO(it),K=SPR_DIR[rot(it)];return{x:o.x+(K===7||K===3?47-x:x-48),y:o.y+y-90}},DC_SLOT=[[61,66],[39,77]],DC_MIX=[75,61];
-const DR_SHK={highball:1,ysour:1,grape:1,mcock:1,sakura:1};// these are shaken, the rest poured
+const dcO=it=>{const m=midOf(it),f=DV[rot(it)],c=P(m.x-f[0]/16,m.y-f[1]/16);return{x:Math.round(c.x),y:Math.round(c.y)}},dcAt=(it,x,y)=>{const o=dcO(it),K=SPR_DIR[rot(it)];return{x:o.x+(K===7||K===3?47-x:x-48),y:o.y+y-90}},DC_SLOT=[[36,80],[71,62]],DC_SLO=[[39,78],[60,67]],DC_MIX=[75,61];
+// a member of the drinks staff inside the bar: they stand in the aisle, and the half in front of them (counter, or the back of the shelves) is drawn over them
+function barDraw(g,w,tags){const it=w.at,K=SPR_DIR[rot(it)],bk=K===5||K===3,go=w.go==null?1:w.go,q1=dcAt(it,bk?26:44,bk?103:88),q0=P(w.H.ex,w.H.ey),q={x:Math.round(q0.x+(q1.x-q0.x)*go),y:Math.round(q0.y+(q1.y-q0.y)*go)},mv=go<1,mix=!mv&&w.st==='mix'&&w.o,u=mix?clamp(1-w.mix/(w.mx||3.4),0,1):0,d=mix&&w.o.d,shk=d&&DR_SHK[d.k],pour=u>.58,F=[4,5,6,7,6,5],mk=mix?(pour?4:F[Math.floor(clock*(shk?11:5))%6]):null,s=K===7?-1:1,cr=dkCarry(w);
+ personW(g,q.x,q.y,{key:w,...staffLook(w.s),eye:EYES[(w.s.c+3)%6],dir:w.dir,moving:mv,ph:clock*12,carry:cr,cook:mix?.8:null,mk});if(cr)dkHand(g,w,q);
+ const t=mix&&!bk&&w._sl&&w._sl.t.ok?w._sl.t:null;
+ if(t){const H=barHands(t,K),hx=q.x+Math.round(H.x),hy=q.y+Math.round(H.y),A=DRB[d.k]||'#5f8a3a',im=barTool((shk?'shaker':'bottle')+(pour?'T':''),A);g.save();g.imageSmoothingEnabled=false;
+  const jig=shk&&!pour?[0,-1,-2,-1][Math.floor(clock*14)%4]:0;g.translate(hx,hy+jig);if(s<0)g.scale(-1,1);g.drawImage(im,pour?-4:-3,pour?-7:-8);g.restore();g.drawImage(H.cut,q.x-Math.round(t.cx),q.y-t.by)}
+ const h=spr('furn_dcounter_f'+K,DC_ANC[K]),o=dcO(it);if(h.ok){g.save();g.imageSmoothingEnabled=false;g.drawImage(h.im,o.x-48,o.y-90);g.restore()}
+ if(t){const G=dcAt(it,59,68),lv=pour?clamp((u-.62)/.3,0,1):0;pxDrink(g,G.x,G.y,d,lv);if(pour&&u>.62&&u<.94){const H=barHands(t,K),x=G.x,y0=q.y+Math.round(H.y)-1,y1=G.y-3;g.fillStyle=hexUp((DRQ[d.k]||[0,d.c])[1],.25);if(y1>y0)g.fillRect(x,y0,1,y1-y0)}}
+ if(mix)pxBar(g,q.x,q.y-76,u);if(tags)nameTag(g,q.x,q.y-64,sName(w.s))}
 // the glass being filled, on the counter right beside whoever is making it
 function barGlass(g,w){const q=dcAt(w.H.it,DC_MIX[0],DC_MIX[1]),u=clamp(1-w.mix/(w.mx||3.4),0,1);pxDrink(g,q.x,q.y,w.o.d,clamp((u-.25)/.65,0,1))}
 // waiters rest by the left wall; if furniture stands there (or seals it off), they use the nearest open square
@@ -4848,7 +4879,7 @@ function chefSpr(o,k,sx,sy,hold){const K=SPR_DIR[o.dir??1];
 for(const k of[1,7,5,3])for(let i=1;i<4;i++)spr('furn_fridgeo_'+k+'_'+i,[54,80]);
 // everything that hangs on a wall: [sprite, width, height of the flat picture, height of its lower edge above the floor]
 const WPIC={wpaint:['fuji',30,43,25],wsunset:['wsunset',30,30,32],wwave:['wwave',30,32,31],wsakura:['wsakura',24,46,24],wscroll:['wcall',22,56,17],wbamboo:['winkb',22,54,18],wfuku:['wfuku',26,42,26],usign:['wsign',28,30,32],wnoren:['wnoren',30,38,30],wclock:['wclock',28,30,38],owclock:['wclocko',28,30,38],bwclock:['wclockb',28,30,38],wwclock:['wclockw',28,30,38],wgclock:['wclockg',28,30,38],wfan:['wfan',30,30,34],wrfan:['wfanr',30,30,34],wnfan:['wfann',30,30,34],wkfan:['wfank',30,30,34]};
-for(let i=0;i<8;i++)spr('char_idle_dir'+i);for(const k of SPR_DIR){spr('furn_magstand_'+k,[21,60]);for(let i=0;i<8;i++){spr('char_walk_'+k+'_'+i,WALK_ANC[k]);spr('char_chefwalk_'+k+'_'+i,CHEF_ANC[k])}spr('char_ws_'+k+'_8',EAT_ANC[k]);for(let i=0;i<8;i++)spr('char2_walk_'+k+'_'+i,CH_WALK[k]);spr('char2_ws_'+k+'_8',CH_EAT[k]);spr('char3_ws_'+k+'_8',HG_EAT[k]);spr('char4_ws_'+k+'_8',EM_EAT[k]);spr('char5_ws_'+k+'_8',HG_EAT[k]);spr('char5_stand_'+k,RG_STAND[k]);for(let i=0;i<8;i++)spr('char5_walk_'+k+'_'+i,RG_WALK[k]);for(let i=0;i<9;i++){spr('char5_eat_'+k+'_'+i,HG_EAT[k]);spr('char5_chew_'+k+'_'+i,HG_EAT[k])}for(let i=0;i<8;i++)spr('char4_walk_'+k+'_'+i,EM_WALK[k]);for(let i=0;i<9;i++){spr('char4_eat_'+k+'_'+i,EM_EAT[k]);spr('char4_chew_'+k+'_'+i,EM_EAT[k])}for(let i=0;i<8;i++)spr('char3_walk_'+k+'_'+i,HG_WALK[k]);for(let i=0;i<9;i++){spr('char3_eat_'+k+'_'+i,HG_EAT[k]);spr('char3_chew_'+k+'_'+i,HG_EAT[k])}for(let i=0;i<9;i++){spr('char2_eat_'+k+'_'+i,CH_EAT[k]);spr('char2_chew_'+k+'_'+i,CH_EAT[k])}}for(const k of SPR_DIR){for(let i=0;i<(k===1||k===7?11:9);i++)spr('char_eat_'+k+'_'+i,EAT_ANC[k]);for(let i=0;i<9;i++)spr('char_chew_'+k+'_'+i,EAT_ANC[k])}for(const k of SPR_DIR){for(let i=0;i<9;i++)spr('char_make_'+k+'_'+i,[50,80]);for(let i=0;i<9;i++)spr('char_slice_'+k+'_'+i,CHEF_ANC2[k]);for(let i=0;i<9;i++)spr('char_hold_'+k+'_'+i,CHEF_ANC2[k])}for(const k of SPR_DIR){spr('furn_otable_'+k,FO_ANC[k]);spr('furn_ptable_'+k,FP_ANC[k]);spr('furn_pchair_'+k,FQ_ANC[k]);spr('furn_mchair_'+k,MC_ANC[k]);spr('furn_echair_'+k,MC_ANC[k]);spr('furn_etable_'+k,FP_ANC[k]);spr('furn_kc_'+k,FKC_ANC[k]);spr('furn_kc4_'+k,FKC4_ANC[k]);spr('furn_toilet_'+k,FWC_ANC[k]);for(const q of ['wc2','wc2b','wc2r','wc2y'])spr('furn_'+q+'_'+k,FW2_ANC[k]);for(const q of ['wclux','wcluxb','wcluxr','wcluxy','wcfive','wcfiveb','wcfiver','wcfivey','wcluxg','wcroyg','wcfivew','wcroy','wcroyw','wcroyy'])spr('furn_'+q+'_'+k,BATH[q][k]);for(const q of ['bsink','bsinkb','bsinkr','bsinky','sinklux','sinkluxb','sinkluxr','sinkluxy','sinkfive','sinkfiveb','sinkfiver','sinkfivey','sinkluxg','sinkroyg','sinkfivew','sinkroy','sinkroyw','sinkroyy']){const A=(BATH[q]||FBS_ANC)[k];spr('furn_'+q+'_'+k,A);for(let i=3;i<8;i++)spr('furn_'+q+'w_'+k+'_'+i,A)}if(k===1||k===3)for(const q in WPIC){const A=[WPIC[q][1]>>1,WPIC[q][2]];spr('furn_'+WPIC[q][0]+'_'+k,A);spr('furn_'+WPIC[q][0]+'_0',A)}spr('furn_sink_'+k,FSK_ANC[k]);spr('furn_fridge4_'+k,FF4_ANC);spr('furn_fridge_'+k,FF1_ANC[k]);spr('furn_dcounter_'+k,DC_ANC[k]);spr('furn_fridge5_'+k,FF5_ANC[k]);spr('furn_duosofa_'+k,[k===1||k===5?66:34,46]);spr('furn_duotable_'+k,[k===1||k===5?66:34,46]);if(k===5||k===3)spr('furn_duosofab_'+k,[k===5?66:34,46]);spr('furn_nchair_'+k,FN_ANC[k]);spr('furn_table_'+k,FT_ANC[k]);spr('furn_chair_'+k,FC_ANC[k])}
+for(let i=0;i<8;i++)spr('char_idle_dir'+i);for(const k of SPR_DIR){spr('furn_magstand_'+k,[21,60]);spr('furn_dcounter_f'+k,DC_ANC[k]);for(let i=0;i<8;i++){spr('char_walk_'+k+'_'+i,WALK_ANC[k]);spr('char_chefwalk_'+k+'_'+i,CHEF_ANC[k])}spr('char_ws_'+k+'_8',EAT_ANC[k]);for(let i=0;i<8;i++)spr('char2_walk_'+k+'_'+i,CH_WALK[k]);spr('char2_ws_'+k+'_8',CH_EAT[k]);spr('char3_ws_'+k+'_8',HG_EAT[k]);spr('char4_ws_'+k+'_8',EM_EAT[k]);spr('char5_ws_'+k+'_8',HG_EAT[k]);spr('char5_stand_'+k,RG_STAND[k]);for(let i=0;i<8;i++)spr('char5_walk_'+k+'_'+i,RG_WALK[k]);for(let i=0;i<9;i++){spr('char5_eat_'+k+'_'+i,HG_EAT[k]);spr('char5_chew_'+k+'_'+i,HG_EAT[k])}for(let i=0;i<8;i++)spr('char4_walk_'+k+'_'+i,EM_WALK[k]);for(let i=0;i<9;i++){spr('char4_eat_'+k+'_'+i,EM_EAT[k]);spr('char4_chew_'+k+'_'+i,EM_EAT[k])}for(let i=0;i<8;i++)spr('char3_walk_'+k+'_'+i,HG_WALK[k]);for(let i=0;i<9;i++){spr('char3_eat_'+k+'_'+i,HG_EAT[k]);spr('char3_chew_'+k+'_'+i,HG_EAT[k])}for(let i=0;i<9;i++){spr('char2_eat_'+k+'_'+i,CH_EAT[k]);spr('char2_chew_'+k+'_'+i,CH_EAT[k])}}for(const k of SPR_DIR){for(let i=0;i<(k===1||k===7?11:9);i++)spr('char_eat_'+k+'_'+i,EAT_ANC[k]);for(let i=0;i<9;i++)spr('char_chew_'+k+'_'+i,EAT_ANC[k])}for(const k of SPR_DIR){for(let i=0;i<9;i++)spr('char_make_'+k+'_'+i,[50,80]);for(let i=0;i<9;i++)spr('char_slice_'+k+'_'+i,CHEF_ANC2[k]);for(let i=0;i<9;i++)spr('char_hold_'+k+'_'+i,CHEF_ANC2[k])}for(const k of SPR_DIR){spr('furn_otable_'+k,FO_ANC[k]);spr('furn_ptable_'+k,FP_ANC[k]);spr('furn_pchair_'+k,FQ_ANC[k]);spr('furn_mchair_'+k,MC_ANC[k]);spr('furn_echair_'+k,MC_ANC[k]);spr('furn_etable_'+k,FP_ANC[k]);spr('furn_kc_'+k,FKC_ANC[k]);spr('furn_kc4_'+k,FKC4_ANC[k]);spr('furn_toilet_'+k,FWC_ANC[k]);for(const q of ['wc2','wc2b','wc2r','wc2y'])spr('furn_'+q+'_'+k,FW2_ANC[k]);for(const q of ['wclux','wcluxb','wcluxr','wcluxy','wcfive','wcfiveb','wcfiver','wcfivey','wcluxg','wcroyg','wcfivew','wcroy','wcroyw','wcroyy'])spr('furn_'+q+'_'+k,BATH[q][k]);for(const q of ['bsink','bsinkb','bsinkr','bsinky','sinklux','sinkluxb','sinkluxr','sinkluxy','sinkfive','sinkfiveb','sinkfiver','sinkfivey','sinkluxg','sinkroyg','sinkfivew','sinkroy','sinkroyw','sinkroyy']){const A=(BATH[q]||FBS_ANC)[k];spr('furn_'+q+'_'+k,A);for(let i=3;i<8;i++)spr('furn_'+q+'w_'+k+'_'+i,A)}if(k===1||k===3)for(const q in WPIC){const A=[WPIC[q][1]>>1,WPIC[q][2]];spr('furn_'+WPIC[q][0]+'_'+k,A);spr('furn_'+WPIC[q][0]+'_0',A)}spr('furn_sink_'+k,FSK_ANC[k]);spr('furn_fridge4_'+k,FF4_ANC);spr('furn_fridge_'+k,FF1_ANC[k]);spr('furn_dcounter_'+k,DC_ANC[k]);spr('furn_fridge5_'+k,FF5_ANC[k]);spr('furn_duosofa_'+k,[k===1||k===5?66:34,46]);spr('furn_duotable_'+k,[k===1||k===5?66:34,46]);if(k===5||k===3)spr('furn_duosofab_'+k,[k===5?66:34,46]);spr('furn_nchair_'+k,FN_ANC[k]);spr('furn_table_'+k,FT_ANC[k]);spr('furn_chair_'+k,FC_ANC[k])}
 // hand washing: bending at the sink, nine frames per direction. Roger has no front-facing portrait yet
 // Mary as a chef (her own nine-frame make, slice and plate-carrying sets and an eight-frame walk): feet anchor per direction
 const MARY_ANC={make:{1:[48.4,80],7:[51.6,80],5:[51.4,80],3:[48.6,80]},hold:{1:[49.8,80],7:[50.2,80],5:[51,81],3:[46.9,80]},slice:{1:[49.4,80],7:[50.6,80],5:[51.9,80],3:[48.1,80]},walk:{1:[48.9,81],7:[51.1,81],5:[51.8,80],3:[48.2,80]},mop:{1:[57.6,90.5],7:[54.4,90.5],5:[51.4,85.5],3:[60.5,85.5]}};
@@ -5712,8 +5743,9 @@ function draw(){
   personW(g,q.x,q.y,{key:w,...staffLook(w.s),eye:EYES[(w.s.c+1)%6],dir:w.dir,moving:mv,ph:clock*12});
   if(tags)nameTag(g,q.x,q.y-64,sName(w.s))}});
  // finished drinks wait on the counter for a waiter; seen from behind, the shelves hide them
- [...dup,...[...waiters,...bars,...chefs].filter(a=>a.dk&&a.dkS!=='go').map(a=>a.dk)].forEach((o,i)=>{if(!o.it||o.it.k!=='dcounter'||rot(o.it)>1||!S.items.includes(o.it)||o.it===moving)return;const m=midOf(o.it),s=DC_SLOT[o.sl||0]||DC_SLOT[0];parts.push({d:m.x+m.y+.05+wideD(o.it),f:()=>{const q=dcAt(o.it,s[0],s[1]);pxPlate(g,q.x,q.y-1,1);pxDrink(g,q.x,q.y,o.d)}})});
- for(const w of bars){const mix=w.st==='mix'&&w.o&&w.H&&w.H.it;if(mix&&w.H.it.k==='dcounter'&&rot(w.H.it)<2&&w.H.it!==moving&&barEnds(w.H.it).length){const m=midOf(w.H.it);parts.push({d:m.x+m.y+.05+wideD(w.H.it),f:()=>barGlass(g,w)})}
+ [...dup,...[...waiters,...bars,...chefs].filter(a=>a.dk&&a.dkS!=='go').map(a=>a.dk)].forEach((o,i)=>{if(!o.it||o.it.k!=='dcounter'||rot(o.it)>1&&o.sl||!S.items.includes(o.it)||o.it===moving)return;const m=midOf(o.it),bk=rot(o.it)>1,L=barIns(o.it)?DC_SLOT:DC_SLO,s=L[o.sl||0]||L[0];parts.push({d:m.x+m.y+(bk?.02:.05)+wideD(o.it),f:()=>{const q=bk?dcAt(o.it,15,70):dcAt(o.it,s[0],s[1]);pxPlate(g,q.x,q.y-1,1);pxDrink(g,q.x,q.y,o.d)}})});
+ for(const w of bars){if(w.at&&S.items.includes(w.at)&&w.at!==moving){const m=midOf(w.at);parts.push({d:m.x+m.y+.03+wideD(w.at),f:()=>barDraw(g,w,tags)});continue}
+  const mix=w.st==='mix'&&w.o&&w.H&&w.H.it;if(mix&&w.H.it.k==='dcounter'&&rot(w.H.it)<2&&w.H.it!==moving&&barEnds(w.H.it).length){const m=midOf(w.H.it);parts.push({d:m.x+m.y+.05+wideD(w.H.it),f:()=>barGlass(g,w)})}
   parts.push({d:w.x+w.y+.005,f:()=>{const q=P(w.x,w.y),mv=w.path.length>0;
   personW(g,q.x,q.y,{key:w,...staffLook(w.s),eye:EYES[(w.s.c+3)%6],dir:w.dir,moving:mv,ph:clock*12,carry:dkCarry(w),cook:mix&&!mv?.8:null,mk:mix&&!mv?[4,5,6,7,6,5][Math.floor(clock*(DR_SHK[w.o.d.k]?11:6))%6]:null});
   if(mix)pxBar(g,q.x,q.y-76,1-w.mix/(w.mx||3.4));
@@ -6400,7 +6432,7 @@ const GUIDES=[
   {t:TG('點擊「酒類」。','Tap "Alcohol".'),lb:['酒類','Alcohol'],sel:['[data-act="rcat"][data-k="alc"]'],ok:()=>rcat==='alc'&&shOpen('res')||itemOk('dcounter')&&DRINK.some(d=>d.b==='c'&&dkOwn(d))},
   {t:TG('學習「清酒吧枱」和一款酒。研究點不夠的話，儲夠了再回來學。','Learn the "Sake Bar" and one kind of alcohol. If you are short of research points, come back once you have saved enough.'),sel:['[data-act="res"][data-k="i_dcounter"]','[data-act="res"][data-k^="b_"]'],btn:GOT,ok:()=>itemOk('dcounter')&&DRINK.some(d=>d.b==='c'&&dkOwn(d))},
   {t:TG('然後到「建設」的「廚房」購買清酒吧枱，放在店內。','Then buy the Sake Bar in "Shop", under "Kitchen", and put it in the shop.'),lb:['清酒吧枱','Sake Bar'],sel:['[data-act="place"][data-k="dcounter"]','[data-act="bcat"][data-k="kit"]',TT('build')],btn:GOT,ok:()=>S.items.some(i=>i.k==='dcounter')},
-  {t:TG('最後到「員工」，聘請一位飲品員，或者替現有員工轉職。飲品員會站在吧枱前調酒，侍應再端給客人。','Last, go to "Staff": hire drinks staff, or change the role of someone you have. They mix drinks at the bar, and waiters carry them to the guests.'),lb:['點擊「員工」','Tap "Staff"'],sel:[TT('staff')],btn:GOT,ok:()=>roleCount('bar')>0,end:1}]},
+  {t:TG('最後到「員工」，聘請一位飲品員，或者替現有員工轉職。飲品員會走進吧枱裏面調酒，侍應再端給客人。','Last, go to "Staff": hire drinks staff, or change the role of someone you have. They go inside the bar to mix drinks, and waiters carry them to the guests.'),lb:['點擊「員工」','Tap "Staff"'],sel:[TT('staff')],btn:GOT,ok:()=>roleCount('bar')>0,end:1}]},
  {k:'store',ok:()=>S.items.filter(i=>!ITEM[i.k].wall).length>=9,s:[
   {t:TG('老闆，店內的傢俬越來越多，想重新擺放也沒有位置。我替你準備了一個倉庫！','Boss, the shop is filling up and there is no room to rearrange things. I have set up a storage room for you!'),btn:TEACH},
   {t:TG('先到「裝修」，倉庫就在下面。','First, go to "Decor". The storage is at the bottom.'),lb:['點擊「裝修」','Tap "Decor"'],sel:[TT('deco')],ok:()=>shOpen('deco')},
