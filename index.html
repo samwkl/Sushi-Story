@@ -2224,7 +2224,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='01/01 23:57';
+const GAMEV='v238',BUILD='01/02 00:24';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){if(/<b>(老師傅|Old Master)<\/b>/.test(html))html=byName(html);/* he calls the player by name */
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3427,22 +3427,26 @@ const IVQ={
  start:['您為甚麼想開一間壽司店？','Why did you want to open a sushi shop?',[['因為我熱愛壽司，也想讓客人吃得開心。','I love sushi, and I want guests to leave happy.',12,'heart','love'],['機緣巧合，就做起來了。','It just happened, and I went with it.',5,'people'],['這一行賺錢比較快。','This line of work pays quickly.',-8,'money','money']]],
  proud:['店裏最讓您自豪的是甚麼？','What are you proudest of in the shop?',[['每位客人都能吃到新鮮的魚。','Every guest eats fresh fish.',12,'heart'],['我們的價錢相當實惠。','Our prices are very fair.',5,'people','cheap'],['我們是全城最好的，沒有人比得上。','We are the best in town and nobody comes close.',-4,'pride','boast']]],
  wait:['有客人說等得太久，您怎麼看？','Some guests say they waited too long. What do you think?',[['我們會努力改進，也歡迎客人提出意見。','We will keep improving, and we welcome the feedback.',12,'people'],['客人多的時候，等一等也是正常的。','When it is busy, a short wait is normal.',5,'heart'],['不想等的話，可以不來。','If they do not want to wait, they need not come.',-8,'pride','cold']]],
- hard:['經營上最大的困難是甚麼？','What is the hardest part of running the shop?',[['人手和成本，但有員工一起撐着，就不那麼難了。','Staff and costs, but with my team beside me it is not so hard.',12,'people','team'],['資金一直都很緊張。','Money has always been tight.',5,'money','money'],['同行太多，競爭太煩人了。','Too many rivals. The competition is a nuisance.',-8,'pride','boast']]],
+ hard:['經營上最大的困難是甚麼？','What is the hardest part of running the shop?',[['人手和成本，但有員工一起撐着，就不那麼難了。','Staff and costs, but with my team beside me it is not so hard.',12,'people','team'],['資金一直都很緊張。','Money has always been tight.',5,'money'],['同行太多，競爭太煩人了。','Too many rivals. The competition is a nuisance.',-8,'pride','rival']]],
  staff:['您怎樣看待​店裏的員工？','How do you see the people who work for you?',[['他們是店裏最重要的夥伴。','They are the most important partners the shop has.',12,'people','team'],['做好自己的工作就可以了。','As long as they do their jobs.',5,'money'],['人手很容易找，走了一個再請就是。','Staff are easy to find. If one leaves, I hire another.',-8,'money','staffLow']]],
  young:['對想入行的年輕人，您有甚麼建議？','Any advice for young people who want to join this trade?',[['先學好基本功，不要怕辛苦。','Learn the basics first, and do not fear hard work.',12,'heart','teach'],['先想清楚自己是不是真的喜歡。','First be sure you truly like it.',5,'people'],['不要入行，太辛苦了。','Do not. It is far too hard.',-8,'money']]],
- critic:['食評家有時會批評您的壽司，您怎麼面對？','Critics sometimes pick on your sushi. How do you take it?',[['好的壞的，都是進步的機會。','Praise or criticism, both help me improve.',12,'heart'],['有些意見我不太同意，但會聽一聽。','I do not agree with all of it, but I listen.',5,'people'],['他們根本不懂壽司。','They simply do not understand sushi.',-8,'pride','boast']]],
- fish:['今天的魚不夠新鮮的話，您會怎樣做？','What if today\'s fish is not fresh enough?',[['寧願不賣，也要向客人說明。','I would rather not sell it, and I would tell the guests why.',12,'heart','love'],['煮熟了再用，不要浪費。','Cook it through, so none is wasted.',5,'money'],['調味重一點，客人吃不出來。','Season it heavily. Guests will not notice.',-8,'money','money']]],
- town:['您覺得這條街對您有甚麼意義？','What does this street mean to you?',[['街坊看着我長大，店也是大家的。','The neighbours watched me grow. The shop is theirs too.',12,'people','local'],['租金合理，人流也不錯。','The rent is fair and the foot traffic is good.',5,'money'],['只是暫時的，做大了就搬走。','Only for now. Once I am big I will move away.',-4,'pride','grow']]],
+ critic:['食評家有時會批評您的壽司，您怎麼面對？','Critics sometimes pick on your sushi. How do you take it?',[['好的壞的，都是進步的機會。','Praise or criticism, both help me improve.',12,'heart'],['有些意見我不太同意，但會聽一聽。','I do not agree with all of it, but I listen.',5,'people'],['他們根本不懂壽司。','They simply do not understand sushi.',-8,'pride','crit']]],
+ fish:['今天的魚不夠新鮮的話，您會怎樣做？','What if today\'s fish is not fresh enough?',[['寧願不賣，也要向客人說明。','I would rather not sell it, and I would tell the guests why.',12,'heart','love',1],['煮熟了再用，不要浪費。','Cook it through, so none is wasted.',5,'money'],['調味重一點，客人吃不出來。','Season it heavily. Guests will not notice.',-8,'money','money',1]]],
+ town:['您覺得這條街對您有甚麼意義？','What does this street mean to you?',[['街坊看着我長大，店也是大家的。','The neighbours watched me grow. The shop is theirs too.',12,'people','local'],['租金合理，人流也不錯。','The rent is fair and the foot traffic is good.',5,'money'],['只是暫時的，做大了就搬走。','Only for now. Once I am big I will move away.',-4,'pride']]],
  // these come back only because of something said earlier
  eLove:['您說熱愛壽司。最難忘的一件事是甚麼？','You said you love sushi. What moment do you remember most?',[['第一次看見客人吃完笑了。','The first time a guest finished and smiled.',12,'heart','love'],['第一天開門，一個人忙到深夜。','Opening day, working alone until midnight.',5,'people'],['第一次賺到很多錢。','The first time I made a lot of money.',-4,'money','money']]],
- eMoney:['您提到錢。要是有大公司出高價買下這間店呢？','You mentioned money. Would you sell this shop for a fortune?',[['不賣。這間店不只是生意。','No sale. This shop is more than a business.',12,'heart','love'],['要看他們怎樣對待員工。','It depends on how they would treat my people.',8,'people','team'],['價錢合適就賣。','If the price is right, I sell.',-8,'money','sell']]],
- eBoast:['隔壁老店的師傅聽說您自認比他好，您想對他說甚麼？','The old chef next door heard you think you are better. Anything to say to him?',[['說得太快了，改天一定登門請教。','I spoke too soon. I will call on him and learn.',12,'people','humble'],['大家各有各的味道。','We each have our own taste.',5,'heart'],['歡迎比一比。','Let us have a contest, any day.',-4,'pride','duel']]],
+ eMoney:['您提到錢。要是有大公司出高價買下這間店呢？','You mentioned money. Would you sell this shop for a fortune?',[['不賣。這間店不只是生意。','No sale. This shop is more than a business.',12,'heart','love',1],['要看他們怎樣對待員工。','It depends on how they would treat my people.',8,'people','team'],['價錢合適就賣。','If the price is right, I sell.',-8,'money','sell']]],
+ eBoast:['隔壁老店的師傅聽說您自認比他好，您想對他​說甚麼？','The old chef next door heard you think you are better. Anything to say to him?',[['說得太快了，改天一定登門請教。','I spoke too soon. I will call on him and learn.',12,'people','humble'],['大家各有各的味道。','We each have our own taste.',5,'heart'],['歡迎比一比。','Let us have a contest, any day.',-4,'pride','duel']]],
+ eRival:['附近壽司店的老闆聽到您嫌同行太多，不太高興。您想對這位同行說甚麼？','The owner of a sushi shop nearby heard you call rivals a nuisance and is not pleased. Anything to say?',[['是我失言，改天一定登門請教。','That was careless of me. I will pay a visit and learn.',12,'people','humble'],['街上店多，才會熱鬧。','A street is livelier with more shops.',5,'heart'],['不服氣的話，歡迎比一比。','If anyone minds, let us have a contest.',-4,'pride','duel']]],
+ eCrit:['有位食評家聽說您覺得他們不懂壽司。您有甚麼回應？','A critic heard you say critics do not understand sushi. What is your reply?',[['請再來一次，我也想聽您的意見。','Please come again. I want to hear what you think.',12,'people'],['我會用壽司來回答。','My sushi will answer for me.',5,'heart'],['懂的人自然會懂。','Those who know, know.',-8,'pride']]],
  eCold:['剛才門外有位客人聽到您的話，臉色不太好看……','A guest at the door heard what you said and looks upset…',[['我出去道歉，請他進來喝杯茶。','I will go out, apologise and offer tea.',12,'people','humble'],['我不是那個意思，請他見諒。','That is not what I meant. I hope they understand.',5,'heart'],['他聽到就聽到吧。','Well, now they have heard it.',-8,'pride','cold']]],
- eLow:['您的員工剛好聽到了剛才的話。您想對他們說甚麼？','Your staff heard what you just said. What will you tell them?',[['對不起，沒有你們就沒有這間店。','I am sorry. Without you there is no shop.',12,'people','team'],['大家繼續努力就好。','Let us all just keep working.',2,'money'],['我說的是事實。','What I said is true.',-8,'pride','cold']]],
+ eLow:['您的員工剛好聽到了剛才的話。您想對他們說甚麼？','Your staff heard what you just said. What will you tell them?',[['對不起，沒有你們就沒有這間店。','I am sorry. Without you there is no shop.',12,'people','team'],['大家繼續努力就好。','Let us all just keep working.',2,'money'],['我說的是事實。','What I said is true.',-8,'pride','staffLow']]],
  eTeam:['您很看重夥伴。生意好的時候，您會怎樣回報他們？','You value your team. When business is good, how will you repay them?',[['加薪，也給他們休息的日子。','Better pay, and proper days off.',12,'people','team'],['請大家好好吃一頓。','A good dinner for everyone.',5,'heart'],['有工作做，已經是回報。','Having a job is reward enough.',-8,'money','staffLow']]],
- eTeach:['有年輕人聽說您在受訪，跑來想跟您學師。您收嗎？','A youngster heard about the interview and wants to train under you. Will you take them?',[['收。由洗米學起。','Yes. We start with washing rice.',12,'heart','teach'],['先試一個月看看。','Let us try for a month.',5,'people'],['我沒有時間教人。','I have no time to teach.',-8,'pride']]],
+ eTeach:['有年輕人聽說您在受訪，跑來想跟您學師。您收嗎？','A youngster heard about the interview and wants to train under you. Will you take them?',[['收。由洗米學起。','Yes. We start with washing rice.',12,'heart','teach'],['先試一個月看看。','Let us try for a month.',5,'people'],['我沒有時間教人。','I have no time to teach.',-8,'pride','noTeach']]],
  end:['最後，您將來有甚麼計劃？','Finally, what are your plans for the future?',[['繼續把店做好，讓更多人認識壽司的好。','Keep improving the shop so more people can enjoy good sushi.',12,'heart'],['想把店面再擴大一點。','I would like to make the shop a little bigger.',5,'money','grow'],['賺夠了就收工退休。','Earn enough, then retire.',-8,'money','sell']]]};
-const IV_HAPPY=70,IV_N=8,IVECHO={eLove:'love',eMoney:'money',eBoast:'boast',eCold:'cold',eLow:'staffLow',eTeam:'team',eTeach:'teach'};
+const IV_HAPPY=70,IV_N=8,IVECHO={eLove:'love',eMoney:'money',eBoast:'boast',eRival:'rival',eCrit:'crit',eCold:'cold',eLow:'staffLow',eTeam:'team',eTeach:'teach'};
+// saying the opposite later takes the first words back, so that what people remember never contradicts itself
+const IVOFF={team:['staffLow'],staffLow:['team'],humble:['cold','boast','rival'],noTeach:['teach'],grow:['sell'],sell:['grow'],love:['money'],money:['love']};
 // what each remembered flag does once the article is out: [fame share, heat, zh, en]
 const BFLY={love:[.04,4,'觀眾說您是真心喜歡壽司的人，有人特地從遠處來吃。','Viewers say you truly love sushi. Some travel far to eat here.'],
  team:[.03,4,'員工看到節目很高興，工作特別起勁。','Your team loved the show and works with new spirit.'],
@@ -3456,7 +3460,7 @@ const BFLY={love:[.04,4,'觀眾說您是真心喜歡壽司的人，有人特地�
  staffLow:[-.02,-5,'店裏的氣氛冷了，客人也感覺得到。','The mood in the shop cooled, and guests can feel it.'],
  money:[-.01,-3,'有觀眾覺得您只顧賺錢。','Some viewers think you only care about money.'],
  grow:[.02,2,'有人期待您開更大的店。','People look forward to a bigger shop.'],
- sell:[-.02,-4,'傳出您想賣店的消息，熟客有點擔心。','Rumour says you may sell. Regulars are a little worried.']};
+ sell:[-.02,-4,'傳出您可能不做下去的消息，熟客有點擔心。','Rumour says you may give up the shop. Regulars are a little worried.']};
 // the call: once only, after half a year. Saying no, or missing it, just means she asks again a month later
 function ivAsk(){S.ivNext=gDay()+MDAYS;
  modal(`${spkBlock(who('reporter'))}<p class="bub">${T('老闆您好，我是報館的記者蘿拉。您的店開了半年，街坊都在談論。我們想在 10 日後到店裏做一個採訪，大約會佔用您半日的時間，店裏的客人會少一半左右。方便嗎？','Hello, I am Lara, a reporter. Your shop is half a year old and the street is talking. We would like to interview you in 10 days. It takes about half a day, and about half your guests would be away. Is that all right?')}</p>`,
@@ -3493,11 +3497,13 @@ function ivStand(R){const [a,b]=R.seats,mx=(a.x+b.x)/2,my=(a.y+b.y)/2,C=COLS(),R
  for(let ty=Math.floor(my)-2;ty<=Math.floor(my)+2;ty++)for(let tx=Math.floor(mx)-2;tx<=Math.floor(mx)+2;tx++){if(!walkT(tx,ty)||!RS.has(ty*C+tx)||st.has(ty*C+tx))continue;const d=Math.hypot(tx+.5-mx,ty+.5-my);if(d>=.9&&d<bd){bd=d;best=[tx+.5,ty+.5]}}
  return best}
 // the reporter and the owner sit side by side, so the interview needs a double stool (any "stool" kind seat for two) with both seats reachable
-function ivPair(){const by={};for(const s of useSeats()){if(BK(s.it.k)==='stool')(by[s.it.id]=by[s.it.id]||[]).push(s);else if(isCh(s.it.k)){const tb=tableOf(s.it);if(tb&&isPT(tb.k))(by['t'+tb.id]=by['t'+tb.id]||[]).push(s)}}const ow=ivOwner(),p=ow?ow.a:{x:0,y:0};
+function ivPair(){const by={};for(const s of useSeats()){if(BK(s.it.k)==='stool')(by[s.it.id]=by[s.it.id]||[]).push(s);else{const tb=seatTbl(s);if(tb&&(isPT(tb.k)||isLT(tb.k)))(by['t'+tb.id]=by['t'+tb.id]||[]).push(s)}}
+ // at a long table the two people who face each other, or else two neighbours
+ for(const k in by){let b=null,bd=99;for(const a of by[k])for(const c of by[k])if(a!==c){const d=Math.hypot(a.x-c.x,a.y-c.y)+((a.f+2)%4===c.f||k[0]!=='t'?0:5);if(d<bd){bd=d;b=[a,c]}}by[k]=b||[]}const ow=ivOwner(),p=ow?ow.a:{x:0,y:0};
  return Object.values(by).filter(a=>a.length>=2).sort((a,b)=>Math.hypot(a[0].x-p.x,a[0].y-p.y)-Math.hypot(b[0].x-p.x,b[0].y-p.y))[0]||null}
 function ivAskReady(){const R=ivRun;if(!R)return;
  if(ivPair()){R.ph='ask';modal(ivPanel(T('老闆，我們來了！可以坐下，開始訪問了嗎？','Boss, we are here! May we sit down and begin the interview?')),[{t:T('請坐，開始訪問','Please sit, let us begin'),fn:()=>{if(ivRun&&ivRun.ph==='ask'){ivRun.ph='clear';ivRun.t=0}}}])}
- else{R.ph='asknone';modal(ivPanel(T('老闆，我們來了！訪問想和您坐在同一張餐枱慢慢談，可是店裏沒有配上兩張椅子的餐枱。可以先準備一張嗎？我們等您三天。','Boss, we are here! We would like to talk at one dining table with you, but the shop has no dining table with two chairs. Could you set one up first? We can wait three days.')),
+ else{R.ph='asknone';modal(ivPanel(T('老闆，我們來了！訪問想和您坐在同一張餐枱慢慢談，可是店裏沒有可以坐兩個人的餐枱。可以先準備一張嗎？我們等您三天。','Boss, we are here! We would like to talk at one dining table with you, but the shop has no dining table that seats two. Could you set one up first? We can wait three days.')),
   [{t:T('我去準備','I will set it up'),fn:()=>{if(ivRun){ivRun.ph='prep';ivRun.t=0;ivRun.day=gDay()}}},{t:T('取消訪問','Cancel the interview'),ghost:1,fn:()=>{ivRun=null;S.iv=null;S.ivNext=gDay()+MDAYS;log(T('你婉拒了今天的採訪，記者下個月再來。完成訪問後才可以做廣告。','You turned down today\'s interview. The reporter will ask again next month; ads open after it.'))}}])}}
 function ivStart(){ivRun={ph:'ask',t:0,ord:[]};ivAskReady()}
 // waiting for the player to place a double stool: the shop keeps running meanwhile
@@ -3508,7 +3514,7 @@ function ivStop(){document.getElementById('cs')?.remove();if(!ivRun)return;ivOwn
 function ivStep(dt){const R=ivRun;if(R.ph==='ask'||R.ph==='asknone'||R.ph==='q')return;R.t+=dt;
  if(R.ph==='clear'){const pr=ivPair();if(!pr){ivStop();return}R.seats=pr;
   const L=cust.filter(c=>!c.gone&&!c.iv).sort(()=>Math.random()-.5),go=c=>{if(!c.gone){if(dining(c))pay(c);leave(c)}};
-  for(const c of L)if(pr.some(s=>s.id===c.seat.id))go(c);// whoever sits on the double stool gives it up first
+  for(const c of L)if(pr.some(s=>s.id===c.seat.id||seatTbl(s)&&seatTbl(s)===seatTbl(c.seat)))go(c);// whoever sits on the double stool gives it up first
   L.filter(c=>!c.gone).forEach((c,i,A)=>{if(i<Math.floor(A.length/2))go(c)});R.ph='come';R.cd=.6}
  else if(R.ph==='come'){R.cd-=dt;if(R.cd>0)return;
   if(!R.ow&&!R.ownSkip){R.ow=ivOwner();R.wait=0}
@@ -3561,36 +3567,35 @@ function ivScene(n,txt,opt){csStyle();const [li,P]=opt&&opt.P?[opt.li??3,opt.P]:
  const big=li===2?0:null,sp=li===0?0:li===1?2:null;// first layout: the first panel is wide; second: the last is wide; third: the first is tall
  const css=(i)=>li===0&&i===0?'grid-column:1/3':li===1&&i===2?'grid-column:1/3':li===2&&i===0?'grid-row:1/3':'';
  const nm=opt&&opt.nm||T('記者蘿拉','Reporter Lara');
- const html=P.map((p,i)=>{const q=p.endsWith('*'),a=p==='bossa',k=a?'boss':p.replace('*',''),cap=!a&&IVCAP[k]?T(...IVCAP[k]):'';return `<div class="cs-pn" data-t="${k}" data-v="${k==='wide'?(ivWv=(ivWv+1)%2):0}" data-a="${a?1:''}" data-b="${(n+i)%IVBG.length}" style="${css(i)}"><canvas></canvas>${q||a?`<div class="cs-bub" style="font-size:15px;padding:7px 11px;max-width:54%;left:8px;right:auto;${cmBr(q?txt:ans)}">${zb(q?txt:ans)}</div><div class="cs-nm">${q?nm:T('你','You')}</div>`:cap?`<div class="cs-cap" style="font-size:11.5px;padding:3px 8px;${cmBr(cap)}">${zb(cap)}</div>`:''}</div>`}).join('');
+ const html=P.map((p,i)=>{const q=p.endsWith('*'),a=p==='bossa',k=a?'boss':p.replace('*',''),cap=!a&&IVCAP[k]?T(...IVCAP[k]):'';return `<div class="cs-pn" data-t="${k}" data-v="${k==='wide'?(ivWv=(ivWv+1)%2):0}" data-a="${a?1:''}" data-b="${(n+i)%IVBG.length}" style="${css(i)}"><canvas></canvas>${a?cmBub(['',ans,'b'],'pa','')+`<div class="cs-nm">${T('你','You')}</div>`:q?`<div class="cs-bub" style="font-size:15px;padding:7px 11px;max-width:${li===3?60:54}%;left:8px;right:auto;${cmBr(txt)}">${zb(txt)}</div><div class="cs-nm">${nm}</div>`:cap?`<div class="cs-cap" style="font-size:11.5px;padding:3px 8px;${cmBr(cap)}">${zb(cap)}</div>`:''}</div>`}).join('');
  setTimeout(ivScenePaint,40);
  return `<div class="ivpg" style="display:grid;${IVL[li]};gap:8px;height:100%">${html}</div>`}
+// Lara and the boss at one of the player's own tables, and the chair they use (none when it is a booth)
+// (the test panel can replay it in a shop that has no table for two yet: then one stands in an empty corner)
+const ivSetIt=()=>ivRun&&ivRun.seats||ivPair()?{bg:'shop',it:cmSet(3,3,[0,1])}:{bg:[S.floor,S.wall],it:[['ptable',3,3,0],['pchair',4,3,2],['pchair',2,3,0]]};
+const ivWide=()=>({...ivSetIt(),must:['l','o','c'],v:[3.35,2.75,168,70,30],cast:[{id:'l',p:12,sit:[1]},{id:'o',p:'leo',sit:[2]},{id:'c',p:15,x:4.4,y:2,d:1,spr:(t,A)=>{const k=SPR_DIR[A.d];return['char16_film_'+k,NEWC[15].w[k]]}}]});
+const ivBoss=a=>({...ivSetIt(),v:[2.5,3.5,70,50,12],cast:[{id:'b',p:'leo',sit:[2],talk:a?1:0}],cu:1,over:a?null:(g,w,h,t,k)=>{const p=k.at('b');if(!p)return;/* thought bubbles rise beside his head, on the free side */g.fillStyle='#fff';g.strokeStyle='#111';g.lineWidth=2;const n=Math.floor(t*1.6)%4,x=Math.min(p[0]+19*p[2],w-40),y=p[1]-44*p[2];for(let i=0;i<3;i++)if(n>i||n===3||t<.1){g.beginPath();g.arc(x+i*12,Math.max(8,y-i*9),3+i*1.5,0,7);g.fill();g.stroke()}}});
+function ivChair(){const R=ivRun&&ivRun.seats||ivPair(),k=R&&R[0]&&R[0].it.k||(S.items.find(i=>isCh(i.k))||{}).k;return k?isCh(k)?k:null:S.items.some(i=>isBn(i.k))?null:'wchair'}
 function ivScenePaint(){cancelAnimationFrame(ivRaf);const pg=document.querySelector('.ivpg');if(!pg)return;const ps=[...pg.querySelectorAll('.cs-pn')],dpr=Math.min(3,Math.max(1,window.devicePixelRatio||1));
  ps.forEach((p,i)=>{const cv=p.querySelector('canvas');cv.width=Math.round(Math.max(60,p.clientWidth)*dpr);cv.height=Math.round(Math.max(60,p.clientHeight)*dpr);setTimeout(()=>{p.classList.add('on');p.querySelectorAll('.cs-bub,.cs-cap').forEach(b=>b.style.display='block')},180+i*520)});
  const t0=performance.now();
  const put=(g,nm,an,x,y,q)=>{const s=spr(nm,an);if(!s.ok)return;g.save();g.imageSmoothingEnabled=false;g.translate(Math.round(x),Math.round(y));g.scale(q,q);g.drawImage(s.raw||s.im,-Math.round(s.cx),-s.by);g.restore()};
  const pp=(i,n)=>{i%=2*n-2;return i<n?i:2*n-2-i};
- const lara=(t)=>'char13_eat_1_'+Math.min(8,Math.floor(t*8));// plays once and holds the mic out
+ const ck=ivChair(),lara=(t)=>'char13_eat_1_'+Math.min(8,Math.floor(t*8));// plays once and holds the mic out
  const boss=(t,K)=>'char_chew_'+K+'_'+pp(Math.floor(t*9),9);
  const draw={
   // the game's diagonal seating on real squares of the shop: table on (2,2), the reporter on (2,3) with her back to us, the boss on (2,1), the cameraman on the table's third side
-  wide:(g,w,h,t,c,a,p)=>{const v=+p.dataset.v,top=under(p)+4,q=Math.min((h-top)/122,w/165)*(v?1:.8),cx=w*.5+8*q,cy=top+85*q+(h-top-122*q)*.6,at=(x,y)=>[cx+(x-y)*HW*q,cy+(x+y-4)*HH*q];ivRoom(g,w,h,cx,cy,q,2.5,2.5);
-   const lk='char13_eat_3_'+Math.min(8,Math.floor(t*8)),sh=(x,y,r)=>{g.fillStyle='rgba(0,0,0,.16)';g.beginPath();g.ellipse(x,y,r*q,r*.42*q,0,0,7);g.fill()},B=at(2,1),C=at(1,2.05),L=at(2,3);
-   sh(...B,14);sh(...C,13);sh(cx,cy,20);sh(...L,14);
-   put(g,'furn_pchair_7',FQ_ANC[7],B[0],B[1],q*.9);put(g,'leo_sit_7',LEO_SIT[7],B[0],B[1]+4*q,q);
-   put(g,'char16_film_1',NEWC[15].w[1],C[0]-6*q,C[1],q);
-   put(g,'furn_ptable_1',FP_ANC[1],cx,cy,q*FPS);
-   {const [x,y]=L,ch=()=>put(g,'furn_pchair_3',FQ_ANC[3],x,y,q*.9);ch();put(g,lk,NEWC[12].e[3],x+8*q,y+3*q,q);g.save();g.beginPath();for(const P of[[15,12,23,12,23,54,15,54],[22,15,31,19,31,26,22,21],[22,23,31,27,31,36,22,29],[29.5,19,37,19,37,55,29.5,55],[22,32,31,37,31,44,22,39]]){for(let i=0;i<P.length;i+=2)g[i?'lineTo':'moveTo'](x+(P[i]-32)*.9*q,y+(P[i+1]-45)*.9*q);g.closePath()}g.clip();ch();g.restore()}},// she sits on the seat; the chair's back and near edge are drawn again in front of her
-  lara:(g,w,h,t,c,a,p)=>{if(h>w*1.5)return draw.mic(g,w,h,t,c,a,p);fit(g,FRONT_ART[12],null,[43,68,24,h<w*1.4?60:86],w,h,.5,wide(p)+12,w*.94,[1.4,1.5+c%3*.7])},
+  wide:(g,w,h,t,c,a,p)=>stDraw(g,w,h,t,p._o||(p._o=ivWide()),p,dpr),
+  lara:(g,w,h,t,c,a,p)=>{if(h>w*1.5&&ck)return draw.mic(g,w,h,t,c,a,p);fit(g,FRONT_ART[12],null,[43,68,24,h<w*1.4?60:86],w,h,.5,wide(p)+12,w*.94,[1.4,1.5+c%3*.7])},
   lily:(g,w,h,t,c,a,p)=>{fit(g,'char17_front',null,[34,65,17,81],w,h,.5,wide(p)+12,w*.94,[1.4,1.5+c%3*.7])},
   lilyeat:(g,w,h,t,c,a,p)=>{fit(g,'char17_eat_1_'+pp(Math.floor(t*7),9),NEWC[16].e[1],[31,65,17,83],w,h,.5,wide(p)+12,w*.94,[1.4,1.5+c%3*.7],1)},
-  mic:(g,w,h,t,c,a,p)=>{const b=h>w*1.5&&p.querySelector('.cs-bub'),u=wide(p),y=fit(g,lara(t),NEWC[12].e[1],[41,71,25,h<w*1.4?64:85],w,h,.55,(b?b.offsetHeight+8:u)+12,w*.94,[1.4,1.5+c%3*.7],1);/* in a tall picture the balloon comes down to her head */if(b)b.style.top=Math.max(8,Math.round(y-b.offsetHeight-16))+'px'},
-  boss:(g,w,h,t,c,a,p)=>{{const q=h/80,x=a?w*.76:w*.5,y=h-4;ivRoom(g,w,h,x,y,q,2.2+c%3*.8,1.4);put(g,'furn_pchair_7',FQ_ANC[7],x,y-6*q,q*.9);put(g,a?'leo_talk_7_'+Math.min(8,Math.floor(t*7)):'leo_sit_7',LEO_SIT[7],x,y,q);// the talking motion plays once and holds; the bubble sits beside his head
-   const b=a&&p.querySelector('.cs-bub');if(b&&w>=220){const r=Math.round(w-(x-14*q));b.classList.add('tr');b.style.left='auto';b.style.right=r+'px';b.style.maxWidth=(w-r-8)+'px';b.style.top=Math.max(8,Math.round(y-50*q-b.offsetHeight))+'px'}}g.fillStyle='#fff';g.strokeStyle='#111';g.lineWidth=2;if(!a)for(let i=0;i<3;i++){g.beginPath();g.arc(w*.2+i*14,h*.4,3+i*1.2,0,7);g.fill();g.stroke()}},
+  mic:(g,w,h,t,c,a,p)=>{if(!ck){fit(g,FRONT_ART[12],null,[43,68,24,h<w*1.4?60:86],w,h,.5,wide(p)+12,w*.94,[1.4,1.5+c%3*.7]);return}const b=h>w*1.5&&p.querySelector('.cs-bub'),u=wide(p),y=fit(g,lara(t),NEWC[12].e[1],[41,71,25,h<w*1.4?64:85],w,h,.55,(b?b.offsetHeight+8:u)+12,w*.94,[1.4,1.5+c%3*.7],1);/* in a tall picture the balloon comes down to her head */if(b)b.style.top=Math.max(8,Math.round(y-b.offsetHeight-16))+'px'},
+  boss:(g,w,h,t,c,a,p)=>stDraw(g,w,h,t,p._o||(p._o=ivBoss(a)),p,dpr),
   cam:(g,w,h,t,c,a,p)=>{fit(g,'char16_film_7',NEWC[15].w[7],[22,68,17,85],w,h,.5,under(p)+4,w*.9,[1.5,2.6]);g.fillStyle='#e0402a';g.beginPath();g.arc(w-12,h-12,5,0,7);g.fill();g.fillStyle='#111';g.font='bold 11px "Noto Sans HK",sans-serif';g.fillText('REC',w-42,h-8)}};
  // fit a figure (bb = its drawn pixels inside the sprite) under the caption or bubble without cutting it off; at = where its middle goes (0 to 1), pushed in from the edges
- function wide(p){const b=p.querySelector('.cs-bub');if(b){b.style.maxWidth='calc(100% - 16px)';if(!p._fs){p._fs=p.clientWidth<200?'13.5px':'15px';b.style.fontSize=p._fs;if(b.offsetHeight>p.clientHeight*.5)p._fs='13px'}b.style.fontSize=p._fs}return under(p)}
+ function wide(p){const b=p.querySelector('.cs-bub');if(b){b.style.maxWidth='calc(100% - 16px)';if(!p._fs){p._fs=p.clientWidth<200?'13.5px':'15px';b.style.fontSize=p._fs;if(b.offsetHeight>p.clientHeight*.5)p._fs='13px'}b.style.fontSize=p._fs;b.style.setProperty('--t',Math.max(14,Math.min(b.offsetWidth-34,Math.round(p.clientWidth*.52-b.offsetLeft-11)))+'px')/* the tail points at the one who speaks */}return under(p)}
  function under(p){const b=p.querySelector('.cs-bub,.cs-cap');return b?b.offsetTop+b.offsetHeight:0}
- function fit(g,nm,an,bb,w,h,at,top,maxW,bg,chair){const s=spr(nm,an);if(!s.ok)return;const [x0,x1,y0,y1]=bb,q=Math.min((h-top)/(y1+1-y0),maxW/(x1+1-x0)),fw=(x1+1-x0)*q,mid=Math.max(fw/2+3,Math.min(w-fw/2-3,w*(at===.5?.5:at)));const y=h-(y1+1-s.by)*q;ivRoom(g,w,h,mid,y,q,...bg);const X=mid-((x0+x1+1)/2-s.cx)*q;if(chair)put(g,'furn_pchair_1',FQ_ANC[1],X,y-6*q,q*.9);put(g,nm,an,X,y,q);return y+(y0-s.by)*q}
+ function fit(g,nm,an,bb,w,h,at,top,maxW,bg,chair){const s=spr(nm,an);if(!s.ok)return;const [x0,x1,y0,y1]=bb,q=Math.min((h-top)/(y1+1-y0),maxW/(x1+1-x0)),fw=(x1+1-x0)*q,mid=Math.max(fw/2+3,Math.min(w-fw/2-3,w*(at===.5?.5:at)));const y=h-(y1+1-s.by)*q;ivRoom(g,w,h,mid,y,q,...bg);const X=mid-((x0+x1+1)/2-s.cx)*q;if(chair&&ck){const C=chairPic({k:ck},SPR_DIR.indexOf(1));if(C.s.ok){g.save();g.translate(Math.round(X),Math.round(y-6*q));g.scale(q*C.q,q*C.q);g.drawImage(C.s.raw||C.s.im,-Math.round(C.s.cx),-C.s.by);g.restore()}}put(g,nm,an,X,y,q);return y+(y0-s.by)*q}
  const loop=()=>{const pg2=document.querySelector('.ivpg');if(!pg2)return;const t=(performance.now()-t0)/1000;ps.forEach(p=>{if(!p.classList.contains('on'))return;const cv=p.querySelector('canvas'),g=cv.getContext('2d');cvFit(cv,p,dpr);g.setTransform(dpr,0,0,dpr,0,0);draw[p.dataset.t](g,cv.width/dpr,cv.height/dpr,t,+p.dataset.b,p.dataset.a,p)});ivRaf=requestAnimationFrame(loop)};
  ivRaf=requestAnimationFrame(loop)}
 // a full-screen comic page like the opening one: the panels fill the page, the answers sit underneath
@@ -3612,15 +3617,15 @@ function ivIntro(step){const R=ivRun;if(!R)return;const o=S.staff.find(s=>s.owne
  ivFull(head,ivScene(1,T(`${nm}您好，謝謝您抽出時間。那麼我們開始吧！第一條問題……`,`Hi ${nm}, thank you for your time. So, let us start! The first question…`),{P:['lara*','wide']}),[{t:T('開始訪問','Start the interview'),fn:()=>ivQ(0,20)}],2)}
 // the next question: often one that something said earlier brings back, otherwise any of the others, in no set order
 function ivPick(R,n){if(n===0)return'start';if(n===IV_N-1)return'end';
- const used=new Set(R.qs),rnd=a=>a[Math.floor(Math.random()*a.length)],echo=Object.keys(IVECHO).filter(k=>(!/eTeam|eLow/.test(k)||S.staff.some(s=>!s.owner))&&!used.has(k)&&R.flags.includes(IVECHO[k]));
+ const used=new Set(R.qs),rnd=a=>a[Math.floor(Math.random()*a.length)],echo=Object.keys(IVECHO).filter(k=>(!/eTeam|eLow/.test(k)||S.staff.some(s=>!s.owner))&&!used.has(k)&&R.flags.includes(IVECHO[k])&&R.said.includes(IVECHO[k]));
  if(echo.length&&Math.random()<.7)return rnd(echo);
  const rest=Object.keys(IVQ).filter(k=>k!=='start'&&k!=='end'&&(k!=='staff'||S.staff.some(s=>!s.owner))&&!IVECHO[k]&&!used.has(k));return rest.length?rnd(rest):rnd(echo)}
 function ivQ(n,bar,d){const R=ivRun;if(!R)return;if(n>=IV_N){ivDone(bar);return}
- if(!R.qs){R.qs=[];R.flags=[];R.tags={};R.lay=[0,1,2,3,4,5,6,7].sort(()=>Math.random()-.5)}
- const id=R.qs[n]||(R.qs[n]=ivPick(R,n)),q=IVQ[id],ord=R.ord[n]||(R.ord[n]=[0,1,2].sort(()=>Math.random()-.5)),prev=R.shown==null?bar:R.shown;R.shown=bar;
+ if(!R.qs){R.qs=[];R.flags=[];R.said=[];/* said: her next question may quote it */R.tags={};R.lay=[0,1,2,3,4,5,6,7].sort(()=>Math.random()-.5)}
+ const id=R.qs[n]||(R.qs[n]=ivPick(R,n)),q=IVQ[id],ord=R.ord[n]||(R.ord[n]=[0,1,2].sort(()=>Math.random()-.5)),prev=R.shown==null?bar:R.shown;R.shown=bar;const sm=innerHeight<740;/* a short phone: two wide pictures, so that the question never covers her face */
  const back=IVECHO[id]?`<div style="margin:3px 0 0;font-size:12.5px;color:#a8431f">${BUTTERFLY}${T('你剛才說過的話，有回響了！','Something you said has come back!')}</div>`:'';
- ivFull(`<div style="display:flex;justify-content:space-between"><b>${T(`第 ${n+1}／${IV_N} 題`,`Question ${n+1} of ${IV_N}`)}</b><span>${T('熱度','Heat')} ${Math.round(bar)}%${d?` （${d>0?'+':'−'}${Math.abs(d)}）`:''}</span></div>${back}<div class="ivbar" style="margin:4px 0 0"><i style="width:${Math.round(prev)}%"></i></div>`,ivScene(R.lay[n],T(q[0],q[1])),
-  ord.map(i=>({t:T(q[2][i][0],q[2][i][1]),ghost:1,fn:()=>{const a=q[2][i];if(i===0)R.top=(R.top||0)+1;R.tags[a[3]]=(R.tags[a[3]]||0)+1;if(a[4]&&!R.flags.includes(a[4]))R.flags.push(a[4]);ivReact(n,bar,i,T(a[0],a[1]))}})),3);
+ ivFull(`<div style="display:flex;justify-content:space-between"><b>${T(`第 ${n+1}／${IV_N} 題`,`Question ${n+1} of ${IV_N}`)}</b><span>${T('熱度','Heat')} ${Math.round(bar)}%${d?` （${d>0?'+':'−'}${Math.abs(d)}）`:''}</span></div>${back}<div class="ivbar" style="margin:4px 0 0"><i style="width:${Math.round(prev)}%"></i></div>`,ivScene(R.lay[n],T(q[0],q[1]),sm?{P:[IVS[R.lay[n]][1].find(p=>p.endsWith('*')),['wide','boss','cam'][n%3]]}:null),
+  ord.map(i=>({t:T(q[2][i][0],q[2][i][1]),ghost:1,fn:()=>{const a=q[2][i];if(i===0)R.top=(R.top||0)+1;R.tags[a[3]]=(R.tags[a[3]]||0)+1;if(a[4]){R.flags=R.flags.filter(f=>f!==a[4]&&!(IVOFF[a[4]]||[]).includes(f)).concat(a[4]);if(!a[5])R.said.push(a[4])}ivReact(n,bar,i,T(a[0],a[1]))}})),sm?2:3);
  setTimeout(()=>{const e=document.querySelector('#cs .ivbar i');if(e)e.style.width=Math.round(bar)+'%'},60)}
 // the end of the interview: a headline, then Lara becomes a friend, and Ads and the heat bar open
 function ivDone(bar){const R=ivRun;if(!R)return;
@@ -3628,7 +3633,7 @@ function ivDone(bar){const R=ivRun;if(!R)return;
  S.ivEver=1;S.laraHappy=bar>=IV_HAPPY?1:0;S.tabs.ad=1;applyTabs();fitView();S.trend=bar>=100?100:Math.round(45+bar*.45);if(bar>=100)S.ivHold=gDay()+20;boost(f,0);
  const perfect=(R.top||0)>=IV_N&&!(S.uq||[]).includes('magstand');if(perfect){(S.uq=S.uq||[]).push('magstand');(S.store=S.store||[]).push({k:'magstand',l:1,r:1})}
  S.laraBlog=0;S.laraAsk=0;S.laraVisit=S.laraHappy?gDay()+1:0;// a happy Lara comes to eat the next day, and offers her blog after the meal
- const list=(R.flags||[]).slice().sort((a,b)=>Math.abs(BFLY[b][1])-Math.abs(BFLY[a][1])).slice(0,3);if(list.length)S.bfly={at:gDay()+12,list};
+ const list=(R.flags||[]).filter(k=>BFLY[k]).sort((a,b)=>Math.abs(BFLY[b][1])-Math.abs(BFLY[a][1])).slice(0,3);if(list.length)S.bfly={at:gDay()+12,list};
  R.ph='end';ivOwnerBack(R);if(R.rep)leave(R.rep);if(R.cam)leave(R.cam);R.shown=null;save();
  const tx=T('老闆，謝謝您抽時間接受訪問！這次訪問很快就會在電視上播出。','Thank you for taking the time for this interview, Boss! It will be on TV soon.');
  modal(`<div class="ds" style="margin:0 0 6px"><b>${T('熱度','Heat')} ${Math.round(bar)}%</b></div><div class="ivbar"><i style="width:${Math.round(bar)}%"></i></div>${ivPanel(tx)}`,[{t:T('好的','OK'),fn:()=>laraFriend(perfect)}]);heatAt=0;heatSeen=-1;heatBar()}
@@ -4686,7 +4691,7 @@ function stReal(o,must){
  // the camera takes in everybody
  const p=out.filter(a=>!a.fill).map(a=>[(a.at[0]-a.at[1])*HW,(a.at[0]+a.at[1])*HH]);if(o.tb&&ST[0]){const m=plateAt(ST[0].s);p.push([(m[0]-m[1])*HW,(m[0]+m[1])*HH])}if((byI||o.tb&&!ST[0]&&K.length)&&!a1&&!b1)p.push([(A1[0]-A1[1])*HW,(A1[0]+A1[1])*HH]);if(!p.length)p.push([(A1[0]-A1[1])*HW,(A1[0]+A1[1])*HH]);
  const x0=Math.min(...p.map(q=>q[0])),x1=Math.max(...p.map(q=>q[0])),y0=Math.min(...p.map(q=>q[1])),y1=Math.max(...p.map(q=>q[1])),X=(x0+x1)/2,Y=(y0+y1)/2,wide=o.v[2]>180;
- const v=[(X/HW+Y/HH)/2,(Y/HH-X/HW)/2,Math.max(x1-x0+74,wide?0:Math.min(o.v[2],140)),(y1-y0)/2+(o.emo&&o.emo.length?74:66),(y1-y0)/2+(cook.some(a=>put[a.id])?30:sit.length||o.tb?22:12)];
+ const v=[(X/HW+Y/HH)/2,(Y/HH-X/HW)/2,Math.max(x1-x0+74,wide?0:Math.min(o.v[2],140)),(y1-y0)/2+(o.emo&&o.emo.length?74:66),(y1-y0)/2+(cook.some(a=>put[a.id])?30:sit.length||o.tb?22:12)];if(o.cu){v[2]=70;v[3]=50;v[4]=12}/* a close-up of one person */
  return{...o,it:[],cast:out,v,set:keep,real:1,K:null,parts,room:{dx:0,dy:0,C,R,items:[]}}}
 // ---- where a balloon goes: right above the head of whoever speaks, never over a face, never over the other balloon ----
 // dots from the feet to the highest dot of a picture
@@ -4734,7 +4739,7 @@ const ST_FLOOR={line:96,garden:88,harbour:96,hall:62};
 function stFeet(o,set,y0,q){let m=1e9;for(const a of o.cast||[]){if(a.sit||a.off)continue;let L=[[a.x,a.y],...(a.go||[])];if(a.cook){const kc=set[a.cook[0]],H=kSpot(kc,cellsOf(kc)[a.cook[1]||0]);L=[[H.x,H.y]]}for(const c of L)m=Math.min(m,y0+P(c[0],c[1]).y*q)}return m}
 function stDraw(g,w,h,t,o,e,dpr){
  // every scene inside the shop is filmed on the player's own furniture
- if(o.bg==='shop'){const own=o;o=own._r||(own._r=stReal(own,e?[...e.querySelectorAll('.cs-bub')].map(b=>b.dataset.w):[]))}
+ if(o.bg==='shop'){const own=o;o=own._r||(own._r=stReal(own,e?[...e.querySelectorAll('.cs-bub')].map(b=>b.dataset.w).concat(own.must||[]):[]))}
  const under=bubUnder(e);
  const top=under+(e&&e.querySelector('.cs-bub')?16:6),wide=o.it&&o.it.two?1:0,[fx,fy,wd,up0,dn]=wide?[o.v[0]+.1,o.v[1]-.35,o.v[2]+26,o.v[3]+8,o.v[4]+4]:o.v,up=up0+(o.emo&&o.emo.length?e&&e.querySelector('.cs-bub')?20:11:0),flat=typeof o.bg==='string'&&o.bg!=='shop',q0=Math.min((h-top-2)/(up+dn),w/wd),q=Math.max(1,dpr>=2&&q0*dpr>=((o.cast||[]).length<4?1.15:1.4)&&q0*dpr<1.85?1.5/* between one dot and two: people half the size could not be read */:Math.floor(q0*dpr+.15)/* a hair too big is better than a whole step smaller */,flat?0:Math.round(w/560*dpr))/dpr,ex=Math.max(0,h-top-(up+dn)*q),cy=Math.min(e&&e._rf?Math.round(e._rf*.75):0,Math.round(dn*q*.45))/* two balloons one above the other need room: the picture moves down, people keep their size */+(flat?h-dn*q:Math.round((h-dn*q-ex*.42)*dpr)/dpr+(o._dh===h?o._dy:0))-(o._th===h?o._tu:0),cx=Math.round(w/2*dpr)/dpr;
  g.imageSmoothingEnabled=false;g.fillStyle='#2a1c14';g.fillRect(0,0,w,h);
@@ -4784,7 +4789,7 @@ function stDraw(g,w,h,t,o,e,dpr){
   // nobody's head is cut by the top edge or hidden behind the caption: the picture moves down while there is room for the feet
   if(!flat&&e&&(t<1.2||o._dh!==h)){const c=e.querySelector('.cs-cap'),cr=c&&c.offsetWidth?[c.offsetLeft+c.offsetWidth,c.offsetTop+c.offsetHeight]:null;let need=0,room=h;for(const a of o.cast||[]){const p=pos[a.id];if(!p||a.go&&!a.sit)continue;const X=cx+(p.x-F.x)*q,Y=cy+(p.y-F.y)*q;if(X<0||X>w)continue;need=Math.max(need,(cr&&X-9*q<cr[0]?cr[1]+2:3)-(Y-p.h*q));room=Math.min(room,h-3*q-Y)}const d=Math.floor(Math.min(need,room)*dpr)/dpr;o._dy=(o._dh===h?o._dy:0)+(d>=1?d:0);o._dh=h}
   if(e&&e._bb){// the balloons: above the place where the speaker ends up, clear of everybody who passes below
-   if(!e._hd||e._hd.q!==q||t<1.2||e._hd.cy!==cy){const at=(a,T)=>{const A=stActor(a,T,o),Q=P(A.x,A.y);return[cx+(Q.x-F.x)*q,cy+(Q.y-F.y)*q]},sp={},ft={},hd=[];for(const a of o.cast||[]){const p=pos[a.id];if(!p)continue;const hh=p.h*q,still=!a.go||a.sit||a.cook,L=still?[[cx+(p.x-F.x)*q,cy+(p.y-F.y)*q]]:[1.6,2.4,3.4,5,8].map(T=>at(a,T)),E=a.leave||a.t0>1?L[0]:L[L.length-1],em=(o.emo||[]).some(m=>m[0]===a.id)?25*q:0;if(!a.off&&still&&(o.cast.length>2)&&typeof a.p==='number'&&!e._bb.L.some(b=>b.b.dataset.w===a.id)&&L[0][1]-hh<(e._bb.cap||0)-4*q)a.off=1;if(!a.off)for(const c of e._bb.L.some(b=>b.b.dataset.w===a.id)?[E]:L)hd.push([c[0],14*q,c[1]-hh-em,c[1]-hh]);for(const b of e._bb.L)if(b.b.dataset.w===a.id){sp[b.c]=[E[0],E[1]-hh-em];ft[b.c]=[E[0],E[1]]}}e._hd={cy,q,sp,hd,ft}}
+   if(!e._hd||e._hd.q!==q||t<1.2||e._hd.cy!==cy){const at=(a,T)=>{const A=stActor(a,T,o),Q=P(A.x,A.y);return[cx+(Q.x-F.x)*q,cy+(Q.y-F.y)*q]},sp={},ft={},hd=[];for(const a of o.cast||[]){const p=pos[a.id];if(!p)continue;const hh=p.h*q,still=!a.go||a.sit||a.cook,L=still?[[cx+(p.x-F.x)*q,cy+(p.y-F.y)*q]]:[1.6,2.4,3.4,5,8].map(T=>at(a,T)),E=a.leave||a.t0>1?L[0]:L[L.length-1],em=(o.emo||[]).some(m=>m[0]===a.id)?25*q:0;if(!a.off&&still&&!(o.must&&o.must.includes(a.id))&&(o.cast.length>2)&&typeof a.p==='number'&&!e._bb.L.some(b=>b.b.dataset.w===a.id)&&L[0][1]-hh<(e._bb.cap||0)-4*q)a.off=1;if(!a.off)for(const c of e._bb.L.some(b=>b.b.dataset.w===a.id)?[E]:L)hd.push([c[0],14*q,c[1]-hh-em,c[1]-hh]);for(const b of e._bb.L)if(b.b.dataset.w===a.id){sp[b.c]=[E[0],E[1]-hh-em];ft[b.c]=[E[0],E[1]]}}e._hd={cy,q,sp,hd,ft}}
    bubSit(e,e._hd.sp,e._hd.hd,e.dataset.yx);
    if(o._th!==h&&t>.05&&(o.cast||[]).length>2){const N=[...e.querySelectorAll('.cs-nm')].filter(n=>n.offsetWidth),L=e._bb.L.filter(b=>b.t!=null);let need=0;for(const n of N)for(const c in e._hd.ft){const s=e._hd.ft[c];if(s&&Math.abs(n.offsetLeft+n.offsetWidth/2-s[0])<n.offsetWidth/2+8*q)need=Math.max(need,s[1]+2*q-n.offsetTop)}const room=Math.min(99,...L.map(b=>b.t))-(e._bb.cap?e._bb.cap+5:5);o._tu=Math.max(0,Math.floor(Math.min(need,room)*dpr)/dpr);o._th=h}}
  }finally{stOn=0;S=S0;[chefs,waiters,cleaners,bars,cust,ready,dup,moving,placing,sel,layM,OX,OY]=G0}}
