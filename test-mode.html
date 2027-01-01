@@ -243,7 +243,7 @@ h3{margin:16px 0 4px;font-size:17px}
 .popb{animation:popb .45s ease-out}@keyframes popb{40%{transform:scale(1.15);box-shadow:0 0 0 6px rgba(242,193,78,.5)}}
 .btn.shine{position:relative;overflow:hidden;box-shadow:0 0 14px rgba(242,193,78,.75)}.btn.shine::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);animation:shn 1.6s ease-in-out infinite}@keyframes shn{to{left:130%}}
 .rpv{float:left;width:64px;height:64px;margin:0 10px 4px 0}.hag{margin:12px 0 4px;text-align:center}.hagv{font-size:22px;font-weight:900}.hag input{width:100%;accent-color:#f2c14e;margin:10px 0 2px}.hagl{display:flex;justify-content:center;font-size:12px;color:var(--muted)}.hagc{margin-top:8px;font-weight:700}
-.radar{display:block;width:100%;max-width:340px;margin:4px auto 0}.rleg{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;font-size:14px;font-weight:800;color:#2a1c10;margin-bottom:6px}.rleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}body.en #tabs button{font-size:11.5px!important;padding-left:0!important;padding-right:0!important;letter-spacing:-.2px}.dbt .btn{padding-left:10px!important;padding-right:10px!important}.trow{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff8ec;color:inherit;font:inherit;text-align:left;cursor:pointer}.rrow{padding:6px 14px 6px 8px}.rrow>canvas{width:52px;height:52px;flex:none}.rrow>canvas+span{flex:1;min-width:0}.trow:disabled{opacity:.5;cursor:default}.trow b{display:block}.trow small{opacity:.75}.trow>span:last-child{font-weight:700;white-space:nowrap}
+.radar{display:block;width:100%;max-width:340px;margin:4px auto 0}.rleg{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;font-size:14px;font-weight:800;color:#2a1c10;margin-bottom:6px}.rleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}body.en #tabs button{font-size:clamp(9.5px,3vw,11.5px)!important;padding-left:0!important;padding-right:0!important;letter-spacing:-.2px}.dbt .btn{padding-left:10px!important;padding-right:10px!important}.trow{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff8ec;color:inherit;font:inherit;text-align:left;cursor:pointer}.rrow{padding:6px 14px 6px 8px}.rrow>canvas{width:52px;height:52px;flex:none}.rrow>canvas+span{flex:1;min-width:0}.trow:disabled{opacity:.5;cursor:default}.trow b{display:block}.trow small{opacity:.75}.trow>span:last-child{font-weight:700;white-space:nowrap}
 .trow{color:#2a1c10}.trow small{color:#6a5640}.trow .nd{font-style:normal;white-space:nowrap;font-weight:800;color:#2a7a35;margin-left:8px}.trow .inc{color:#2a7a35!important}.trow .cost{color:#b23a2a!important}
 .mbox,.card{position:relative}.xcl{position:absolute;right:4px;top:4px;z-index:2}.mbox:has(>.xcl)>h2:first-of-type,.card:has(.xcl) .nm{padding-right:40px}
 .pcard{border:0;background:none;padding:0;cursor:pointer;display:block;line-height:0}.pcard canvas{display:block}
@@ -2202,7 +2202,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='01/01 16:30';
+const GAMEV='v238',BUILD='01/01 16:56';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -4879,9 +4879,9 @@ Object.assign(CM,{
   {g:cmOne,p:[{x:[O,T(`由今天起，${n}就是店長。`,`From today, ${n} is the manager.`),'o'],s:{bg:'shop',v:[3.6,3.1,196,74,16],cast:[{id:'o',p:'leo',x:2,y:3.9,d:0},{id:'s',p:me,x:3.3,y:2.7,d:1},...R.map((x,i)=>({id:'r'+i,p:x.mary?'mary':x,x:4.5+i*.95,y:2.3-i*.6,d:1}))],emo:[['s','!',.8,2.6],['r0','h',2],['r1','n',2.4]]}},
    {cap:T('從此，老闆可以專心捏壽司了。','Now the boss can give his whole mind to sushi.'),s:{bg:'shop',v:[3.5,3.5,226,88,34],it:[cmKC(4,2),...cmSet(3,5,[0,1])],cast:[{id:'o',p:'leo',cook:[0]},{id:'s',p:me,x:3.2,y:2.6,d:1},{id:'g0',p:G[0],sit:[2],eat:proDish()},{id:'g1',p:G[1],sit:[3],eat:proDish(),ph:4}],emo:[['s','b',1],['o','n',1.6],['g1','h',2]]}}]}]}},
  // a rival sounds out one of the staff; the choice itself follows in the usual window
- poach(s){const B=pick([44,46,50,55]),me=s.mary?'mary':s,n=sName(s),G=cmG(2);return{t:T('可靠消息','A tip-off'),p:[
+ poach(s){const B=pick([44,46,50,55]),RI=RPROF.findIndex(r=>r.l.ch===B),me=s.mary?'mary':s,n=sName(s),G=cmG(2);return{t:T('可靠消息','A tip-off'),p:[
   {g:cmOne,p:[{cap:T(`最近，${n}總是一個人留到最後。`,`Lately ${n} is always the last to leave.`),s:{bg:'shop',v:[3.5,2.5,130,70,22],it:[cmKC()],cast:[{id:'s',p:me,cook:[0]}],emo:[['s','s',.8]],over:cmNight(.34)}},
-   {x:[T(...RPROF.find(r=>r.l.ch===B).b),T('你的手藝，不只值這點薪水。來我的店吧。','You are worth more than they pay you. Come to my shop.'),'a'],y:[n,T('讓我想想……','Let me think…'),'b'],s:cmStreet('dusk',B,me,{emo:[['b','.',1.2]]})}]},
+   {x:[T(RIVALS[RI][0]+'老闆 ',EN_TXT.rival[RI]+': ')+T(...RPROF[RI].b),T('你的手藝，不只值這點薪水。來我的店吧。','You are worth more than they pay you. Come to my shop.'),'a'],y:[n,T('讓我想想……','Let me think…'),'b'],s:cmStreet('dusk',B,me,{emo:[['b','.',1.2]]})}]},
   {g:cmOne,p:[{x:[stNm(G[0]),T(`老闆，昨晚我看見${n}，​跟別店的老闆說話。`,`Boss, last night I saw ${n} talking to the owner of another shop.`),'a'],y:[stNm('leo'),T('……是嗎。','…I see.'),'b'],s:cmTalk(G[0],'leo',{m:'kc',emo:[['b','!',.8,2.4]]})},
    {cap:T(`老闆想起，${n}已經很久沒有笑過。`,`The boss realises ${n} has not smiled for a long while.`),s:{bg:'shop',v:[3,3,112,64,-8],cast:[{id:'o',p:'leo',x:3,y:3,d:1}],emo:[['o','.',.6]],over:cmNight(.2)}}]}]}},
  poachA(o){const s=o.s,me=s.mary?'mary':s,n=sName(s),O=stNm('leo');return{t:n,p:[o.r==='raise'?{g:cmOne,p:[{x:[O,T('你每晚留到最後，我都看見。這是你應得的。','I saw you stay late every night. You have earned this.'),'a'],y:[n,T('老闆……原來你知道。','Boss… so you knew.'),'b'],s:{...cmTalk('leo',me,{emo:[['b','!',.8,2.4]]})}},{x:[n,T('我不走了！','I am staying!'),'s'],s:{bg:'shop',v:[4.1,2.4,170,74,28],it:[cmKC()],cast:[{id:'s',p:me,cook:[0]},{id:'o',p:'leo',x:5.05,y:1.8,d:1}],emo:[['s','h',.8],['o','n',1.6]]}}]}
@@ -5442,11 +5442,31 @@ function breathIm(im,art,row,at){let c=BR.get(im);if(c)return c;const w=im.width
  for(let j=h-1;j>=0;j--)for(let i=0;i<w;i++){const n=j*w+i,o=n*4;if(j&&m[n-w])for(let k=0;k<4;k++)a[o+k]=src[o-w*4+k];else if(m[n]&&(!j||src[o-w*4+3]<40))a[o+3]=0}
  x.putImageData(out,0,0);BR.set(im,c);return c}
 // while forming sushi only the pictures with both hands together in front are used: in the others the arms hang down
-const MK_F={leo:[3,4,5,6,7,6,5,4],mary:[0,1,2,3,4,5,6,7,8],tiana:[3,4,5,6,5,4],sophie:[4,5,6,5],olivia:[4,5,6,5]},mkFrame=a=>{const L=MK_F[a]||[4,5,6,7,6,5];return L[Math.floor(clock*7)%L.length]};
-function artSpr(o,k,sx,sy,hold,K,wd){const f=o.moving?Math.floor(wd/(WALK_PX/8))%8:0,busy=!o.moving&&o.cook!=null,set=busy?(o.cook>=.5?1:3):o.moving?(hold?2:0):1,col=o.mk!=null?o.mk:busy?(set===1?mkFrame(o.art):Math.floor(clock*10)%8):f,t=staffFrame(o.art,col,ART_ROW[K]*4+set);
+const MK_T={
+ mary:{1:'3/1/0 4 5/-1/0 6/-1/-1 7/-1/-1 8',7:'3/-1/0 4 5/1/0 6/1/-1 7/1/-1 8',3:'3 4 5 6 7',5:'3 4 5 6 7 8'},
+ leo:{1:'4/-1/-1 5 6/1/1 7/0/-1',7:'4/1/-1 5 6/-1/1 7/0/-1',3:'4 5 6 7',5:'4 5 6 7'},
+ bonnie:{1:'4 5 6 7/-1/-1',7:'4 5 6',3:'4 5 6 7',5:'4 5 6 7'},
+ megan:{1:'4 5 6 7/0/-1',7:'4 5 6 7/0/-1',3:'4 5 6 7',5:'4 5 6 7'},
+ molly:{1:'4 5 6 7/-1/-1',7:'4 5 6 7/1/-1',3:'4 5 6 7',5:'4 5 6 7'},
+ alice:{1:'4 5',7:'4 5',3:'4 5 6',5:'4 5 6 7'},
+ olivia:{1:'4 5 6/0/-1',7:'4 5 6/0/-1',3:'4 5 6',5:'4 5 6'},
+ sophie:{1:'4 5 6/1/1',7:'4 5 6/-1/1',3:'4 5 6',5:'4 5 6'},
+ sarah:{1:'4 5 6 7/-1/-1',7:'4 5 6 7/1/-1',3:'4 5 6',5:'5 6'},
+ coco:{1:'4 5 6/0/-1 7/0/-1',7:'4 5 6/0/-1 7/0/-1',3:'4 6 7',5:'4 5 6 7'},
+ chloe:{1:'4 5 6/0/-1',7:'4 5 6/1/-1',3:'4 5 6 7',5:'4 5 6 7'},
+ mia:{1:'4 5 6 7',7:'4 5 6 7',3:'4 5 6 7',5:'4 5 6 7'},
+ tiana:{1:'4 5 6',7:'4 5 6',3:'3 4',5:'3 4'},
+ rachel:{1:'4 5 6/-1/-1 7',7:'4 5 6/0/-1 7',3:'4 5 6',5:'4 5 6'},
+ lee:{1:'4 5 6/0/-1 7/0/-1',7:'4 5 6/0/-1 7/0/-1',3:'4 5 6 7',5:'4 5 6 7'}},
+ // "4/-1/0" is picture 4 with its head one pixel off: the drawings sway from one to the next, which made the whole body rock over the sushi.
+ // Only pictures whose heads lie within a pixel of each other are played (to and fro), and seen from the front they are lined up by the head, so only the hands work
+ MK_S={},mkSeq=(a,K)=>{const k=a+K;if(!MK_S[k]){const L=((MK_T[a]||{})[K]||'4 5 6').split(' ').map(s=>s.split('/').map(Number));MK_S[k]=L.concat(L.slice(1,-1).reverse())}return MK_S[k]},
+ mkFrame=(a,K)=>{const L=mkSeq(a,K);return L[Math.floor(clock*6)%L.length]},MKC={};
+function mkStill(t,a,q){if(!t.ok||!q[1]&&!q[2])return t;const k=a+'|'+q;return MKC[k]&&MKC[k].im===t.im?MKC[k]:MKC[k]={...t,cx:t.cx+q[1],by:t.by+q[2]}}
+function artSpr(o,k,sx,sy,hold,K,wd){const f=o.moving?Math.floor(wd/(WALK_PX/8))%8:0,busy=!o.moving&&o.cook!=null,set=busy?(o.cook>=.5?1:3):o.moving?(hold?2:0):1,mq0=busy&&set===1&&o.mk==null?mkFrame(o.art,K):null,col=o.mk!=null?o.mk:mq0?mq0[0]:busy?Math.floor(clock*10)%8:f;let t=staffFrame(o.art,col,ART_ROW[K]*4+set);if(mq0)t=mkStill(t,o.art+K,mq0);
  ell(gx,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(gx,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');
  if(k){if(o.moving&&hold){const h=artPlate(o.art,K,f);if(h){k._hx=sx+h[0];k._hy=sy+h[1]-2;k._hw=h[2]}}if(busy&&o.cook<.5){const h=CHEF_SH[K][0];k._kx=sx+h[0];k._ky=sy+h[1]}k._sl=busy?{mk:o.cook>=.5,t,K,x:Math.round(sx),y:Math.round(sy)}:null}
- if(!t.ok)return;gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(!o.moving&&!busy&&BREATH[o.art]&&Math.floor(clock*1.25)%2?breathIm(t.im,o.art,ART_ROW[K]):t.im,-54,-86);gx.restore()}
+ if(!t.ok)return;gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(!o.moving&&!busy&&BREATH[o.art]&&Math.floor(clock*1.25)%2?breathIm(t.im,o.art,ART_ROW[K]):t.im,-t.cx,-t.by);gx.restore()}
 // cleaners' own drawn mop: 8 columns of 128px cells, rows walking with the mop (SE, SW, NW, NE) then mopping; feet at (64,100)
 const MF={};
 function mopFrame(a,col,row){const key=a+col+'_'+row;if(MF[key])return MF[key];const sh=spr('mop_'+a);if(!sh.ok)return{ok:0};const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.drawImage(sh.im,col*128,row*128,128,128,0,0,128,128);
@@ -5465,7 +5485,7 @@ function chefSpr(o,k,sx,sy,hold){const K=SPR_DIR[o.dir??1];
  let wd=0;if(o.moving){const d=k&&k._lx!=null?Math.hypot(sx-k._lx,sy-k._ly):0;if(k){if(d<80)k._wd=(k._wd||0)+d;wd=k._wd||0}}
  if(k){k._lx=sx;k._ly=sy;k._hx=null}
  if(o.art)return artSpr(o,k,sx,sy,hold,K,wd);
- const n=o.moving?(hold?9:8):1,f=o.moving?Math.floor(wd/(WALK_PX/n))%n:0,mk=!o.moving&&o.cook!=null&&o.cook>=.5,sf=Math.floor(clock*10)%9,PF=o.mary?'mary_':'char_',nm=mk?PF+'make_'+K+'_'+(o.mk!=null?o.mk:mkFrame(o.mary?'mary':'leo')):o.moving&&hold?PF+'hold_'+K+'_'+f:!o.moving&&o.cook!=null?PF+'slice_'+K+'_'+sf:!o.moving&&o.mary&&o.kind!=='cleaner'?'mary_idle_'+K+'_'+(Math.abs(Math.floor(clock*7))%13):!o.mary&&!o.moving?'leo_idle_'+K+'_'+(Math.abs(Math.floor(clock*7))%LIDN[K]):!o.mary?'leo_walk_'+K+'_'+(o.moving?f:LEO_STAND[K]):PF+(o.mary&&o.kind==='cleaner'?'mopwalk_':'chefwalk_')+K+'_'+(o.moving?f:CHEF_STAND[K]),MS=mk?'make':o.moving&&hold?'hold':!o.moving&&o.cook!=null?'slice':'walk',t=spr(nm,o.mary?(nm[5]==='i'?MIDL[K]:MARY_ANC[MS][K]):nm[4]==='i'?LIDL[K]:MS==='walk'?LEO_ANC[K]:mk||(o.moving&&hold)||o.cook!=null?CHEF_ANC2[K]:CHEF_ANC[K]);// second half of cooking: forming the sushi, 9 frames
+ const n=o.moving?(hold?9:8):1,f=o.moving?Math.floor(wd/(WALK_PX/n))%n:0,mk=!o.moving&&o.cook!=null&&o.cook>=.5,sf=Math.floor(clock*10)%9,PF=o.mary?'mary_':'char_',mq0=mk&&o.mk==null?mkFrame(o.mary?'mary':'leo',K):null,nm=mk?PF+'make_'+K+'_'+(o.mk!=null?o.mk:mq0[0]):o.moving&&hold?PF+'hold_'+K+'_'+f:!o.moving&&o.cook!=null?PF+'slice_'+K+'_'+sf:!o.moving&&o.mary&&o.kind!=='cleaner'?'mary_idle_'+K+'_'+(Math.abs(Math.floor(clock*7))%13):!o.mary&&!o.moving?'leo_idle_'+K+'_'+(Math.abs(Math.floor(clock*7))%LIDN[K]):!o.mary?'leo_walk_'+K+'_'+(o.moving?f:LEO_STAND[K]):PF+(o.mary&&o.kind==='cleaner'?'mopwalk_':'chefwalk_')+K+'_'+(o.moving?f:CHEF_STAND[K]),MS=mk?'make':o.moving&&hold?'hold':!o.moving&&o.cook!=null?'slice':'walk',t0=spr(nm,o.mary?(nm[5]==='i'?MIDL[K]:MARY_ANC[MS][K]):nm[4]==='i'?LIDL[K]:MS==='walk'?LEO_ANC[K]:mk||(o.moving&&hold)||o.cook!=null?CHEF_ANC2[K]:CHEF_ANC[K]),t=mq0?mkStill(t0,(o.mary?'mary':'leo')+K,mq0):t0;// second half of cooking: forming the sushi, 9 frames
  ell(gx,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(gx,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');if(o.moving&&hold&&k){const h=!o.mary&&(K===3||K===5)?[(K===3?1:-1)*LEO_BACK[f][0],LEO_BACK[f][1],0]:(o.mary?MARY_PL:LEO_PL)[K];k._hx=sx+h[0];k._hy=sy+h[1]-2;k._hw=h[2]}if(!o.moving&&o.cook!=null&&o.cook<.5&&k){const h=CHEF_SH[K][0];k._kx=sx+h[0];k._ky=sy+h[1]}
  if(k)k._sl=!o.moving&&o.cook!=null?{mk:o.cook>=.5,t,K,x:Math.round(sx),y:Math.round(sy)}:null;// remembered so the overlay can draw the fish under the chef's arms and knife
  if(!t.ok)return;gx.save();gx.translate(Math.round(sx),Math.round(sy));gx.imageSmoothingEnabled=false;gx.drawImage(o.mary&&o.kind==='cleaner'&&!o.moving&&Math.floor(clock*1.25)%2?breathIm(t.im,'mary',0):t.im,-t.cx,-t.by);gx.restore()}
@@ -6433,14 +6453,14 @@ let OVC=null;
 const KTOP=new WeakMap();
 function kcTop(p,x){let a=KTOP.get(p.im);if(!a){const w=p.w,h=p.h,c=document.createElement('canvas');c.width=w;c.height=h;const t=c.getContext('2d',{willReadFrequently:true});t.imageSmoothingEnabled=false;t.drawImage(p.im,0,0,w,h);const d=t.getImageData(0,0,w,h).data;a=[];for(let i=0;i<w;i++){let j=0;while(j<h&&d[(j*w+i)*4+3]<200)j++;a.push(j)}KTOP.set(p.im,a)}const v=a[Math.round(x)-p.x];return v==null||v>=p.h?null:p.y+v}
 // Seen from the front the chef stands behind the counter, and the counter hides everything below its edge: nothing of the body is ever drawn on top of it.
-// So that both hands show, he takes a small step back from the counter while forming the sushi, just far enough for them to clear the edge; the feet stay on the floor
+// So that both hands show, he stands a little back from the counter, just far enough for them to clear the edge. He keeps that place for the whole job: stepping back for every plate looked like rocking
 const HNDB={};
-function handLow(a,K){const s=a.s,key=(s.owner?'leo':s.mary?'mary':sArt(s))+K;if(HNDB[key])return HNDB[key];const L=[],leo=s.owner||s.mary,F=[...new Set(MK_F[leo?(s.owner?'leo':'mary'):sArt(s)]||[4,5,6,7])],sd=K===1?1:-1;
+function handLow(a,K){const s=a.s,key=(s.owner?'leo':s.mary?'mary':sArt(s))+K;if(HNDB[key])return HNDB[key];const L=[],leo=s.owner||s.mary,F=[...new Set(mkSeq(leo?(s.owner?'leo':'mary'):sArt(s),K).map(q=>q[0]))],sd=K===1?1:-1;
  for(const f of F){const t=leo?spr((s.owner?'char_':'mary_')+'make_'+K+'_'+f,s.owner?CHEF_ANC2[K]:MARY_ANC.make[K]):staffFrame(sArt(s),f,ART_ROW[K]*4+1);if(!t.ok)return null;const c=document.createElement('canvas');c.width=100;c.height=90;const x=c.getContext('2d');x.drawImage(t.im,50-t.cx,100-t.by);const d=x.getImageData(0,0,100,90).data;
   for(let j=66;j<88;j++)for(let i=30;i<71;i++){const p=(j*100+i)*4,e=(i-50)*sd;if(e<-4||e>=ARM_X||d[p+3]<60)continue;if(d[p]>120&&d[p]>d[p+1]+14&&d[p+1]>d[p+2]&&d[p]-d[p+2]>35)L[i]=Math.max(L[i]||0,j)}}
  return HNDB[key]=L}
 const ARM_X=13;
-function chefLift(a){const kc=a.H&&a.H.kc;if(!kc||rot(kc)>1||a.st!=='cook'||a.path.length)return 0;const K=SPR_DIR[a.dir],p=kcPic(kc);if(!p||a.t/a.T>.5)return 0;const L=handLow(a,K);if(!L)return 0;const q=P(a.x,a.y),x=Math.round(q.x),y=Math.round(q.y);let m=0;L.forEach((j,i)=>{const t=kcTop(p,x+i-50);if(t!=null)m=Math.max(m,y+j-100-t)});return Math.min(10,m)}
+function chefLift(a){const kc=a.H&&a.H.kc;if(!kc||rot(kc)>1||a.path.length||a.st!=='cook'&&a.st!=='idle'||Math.hypot(a.x-a.H.x,a.y-a.H.y)>.1)return 0;const K=SPR_DIR[a.H.dir],p=kcPic(kc);if(!p)return 0;const L=handLow(a,K);if(!L)return 0;const q=P(a.x,a.y),x=Math.round(q.x),y=Math.round(q.y);let m=0;L.forEach((j,i)=>{const t=kcTop(p,x+i-50);if(t!=null)m=Math.max(m,y+j-100-t)});return Math.min(10,m)}
 // the chef over the food on the counter. Seen from the front his body stays behind the counter and only the hands reach over it
 const RCHL=new WeakMap();
 function reachLayer(t,K){let c=RCHL.get(t);if(c)return c;c=document.createElement('canvas');c.width=100;c.height=90;const x=c.getContext('2d');x.drawImage(t.im,50-t.cx,100-t.by);if(K===1)x.clearRect(0,0,50+ARM_X,90);else x.clearRect(51-ARM_X,0,100,90);x.clearRect(0,0,100,60);x.clearRect(0,82,100,8);RCHL.set(t,c);return c}
