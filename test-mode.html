@@ -448,16 +448,16 @@ tr.me td{font-weight:900;color:var(--salmon)}
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <!-- packs -->
 <div id="boot" style="position:fixed;inset:0;z-index:99999;background:#1c1412;color:#fff6e2;display:flex;align-items:center;justify-content:center;font:16px sans-serif">&#36617;&#20837;&#20013;&#8230; Loading</div>
-<script src="assets/pack/s0.js?v=276c3271"></script>
-<script src="assets/pack/s1.js?v=c0804ad9"></script>
-<script src="assets/pack/s2.js?v=bdc8d5f6"></script>
-<script src="assets/pack/s3.js?v=e64f4c1d"></script>
-<script src="assets/pack/s4.js?v=34182154"></script>
-<script src="assets/pack/s5.js?v=3fc50a80"></script>
-<script src="assets/pack/s6.js?v=a1e5fd3e"></script>
-<script src="assets/pack/s7.js?v=63f3fa32"></script>
-<script src="assets/pack/s8.js?v=c2fda002"></script>
-<script src="assets/pack/s9.js?v=6466eafb"></script>
+<script src="assets/pack/s0.js?v=f4608748"></script>
+<script src="assets/pack/s1.js?v=bd5f14fd"></script>
+<script src="assets/pack/s2.js?v=b9d30b34"></script>
+<script src="assets/pack/s3.js?v=2bd7feac"></script>
+<script src="assets/pack/s4.js?v=8db7a948"></script>
+<script src="assets/pack/s5.js?v=623b2940"></script>
+<script src="assets/pack/s6.js?v=6b4b4b5f"></script>
+<script src="assets/pack/s7.js?v=b04d3ee9"></script>
+<script src="assets/pack/s8.js?v=2493750d"></script>
+<script src="assets/pack/s9.js?v=b174489e"></script>
 <script>document.getElementById('boot').remove()</script>
 <!-- /packs -->
 <script>
@@ -1078,7 +1078,7 @@ const ONAMES=['Ming','Mei','Keung','Kayan','Chiwai','Wingsze','Kaho','Hiulam','C
 // English version: ordinary first name + last name, not a romanised Chinese name
 const ESUR='Abbott,Bramwell,Bennett,Brooks,Carver,Chambers,Colby,Crawford,Dawson,Dixon,Doyle,Ellis,Everett,Finch,Fletcher,Foster,Garrett,Grover,Griffin,Harper,Hartley,Harvey,Hayes,Hughes,Ingram,Jennings,Keller,Kerr,Lambert,Lawson,Lowell,Marsh,Mercer,Monroe,Osborne,Palmer,Parrish,Pearce,Porter,Quinn,Ramsey,Reed,Sawyer,Spencer,Sullivan,Thornton,Underwood,Vaughn,Walsh,Warren,Webb,Whitaker,Winslow,Wyatt,York,Barlow,Cooke'.split(',');
 const EGM='Oliver,James,Henry,Daniel,Lucas,Nathan,Owen,Samuel,Adam,Isaac,Leo,Marcus,Simon,Toby,Victor,Aaron,Caleb,Dylan,Felix,George,Hugo,Ian,Jacob,Kevin,Liam,Martin,Noah,Oscar,Patrick,Robert,Sean,Theo,William,Andrew,Colin,Edward,Frank,Graham,Joel,Max'.split(',');
-const EGF='Emily,Olivia,Sophie,Hannah,Lucy,Clara,Daisy,Ella,Fiona,Georgia,Holly,Ivy,Julia,Kate,Laura,Molly,Nina,Paige,Rachel,Stella,Tessa,Violet,Wendy,Zoe,Anna,Bella,Claire,Diana,Eva,Freya,Heather,Jane,Leah,Maya,Natalie,Phoebe,Rose,Samantha,Tina,Vera'.split(',');
+const EGF='Emily,Olivia,Sophie,Hannah,Lucy,Clara,Daisy,Ella,Fiona,Georgia,Holly,Ivy,Julia,Kate,Laura,Molly,Nina,Paige,Rachel,Stella,Tessa,Violet,Yvonne,Zoe,Anna,Bella,Claire,Diana,Eva,Freya,Heather,Jane,Leah,Maya,Natalie,Phoebe,Rose,Samantha,Tina,Vera'.split(',');
 const NAMES=['阿明','小美','阿強','嘉欣','志偉','詠詩','家豪','曉琳','俊傑','美玲','子軒','慧敏','偉業','凱琪','國華','雅婷','浩然','靜儀'];
 const BODY=['#e76f51','#2a9d8f','#e9c46a','#8ab17d','#6d597a','#457b9d','#f4a261','#b56576','#f2f2f2','#3d5a80'];
 const PANTS=['#3a3a4a','#2f4a6e','#5a4a3a','#4a3a5a','#2a2a2a','#7a3b3b'];
@@ -1548,7 +1548,7 @@ function aucBoom(A){if(A)A.gasp=performance.now();const e=$('#aucW');if(!e)retur
 const aucCaller=()=>T('拍賣員 芬恩','Finn, auctioneer'),aucPr=t=>(String(t).match(/¥[\d,]+/)||[''])[0],aucSp=(A,k,txt,bid,hit)=>{A.sp={k,txt,bid:!!bid,hit:!!hit,t:performance.now()}};
 const sayCo=(A,txt)=>{const h=/成交|Sold/.test(txt)?T('成交！','Sold!'):(txt.match(/第.次|going (once|twice|three times)/i)||[''])[0];aucSp(A,'co',h||aucPr(txt)||'！',0,h);aucSay(A,aucCaller(),txt,0,bossIc('auction'))},sayRv=(A,r,txt)=>{const p=r.out?'':aucPr(txt);aucSp(A,r,r.out?T('退出','Out'):p||'！',p);aucSay(A,aucN(r.n),txt,0,aucIc(r.n))},sayStf=(A,s,txt)=>{aucSp(A,'st','！');aucSay(A,sName(s),txt,0,stfIc(s))};
 function auction(){const lots=aucLots();if(!lots.length)return;const i=pick(lots),h=S.hist||[],inc=h.length?h[h.length-1].inc:0;
- const nR=2+Math.floor(Math.random()*3),base=Math.max(200,Math.round(inc*.09/50)*50),step=Math.max(50,Math.round(base*.25/50)*50),rv=['deep',...Object.keys(BOSS).filter(k=>k!=='deep'&&k!=='auction').sort(()=>Math.random()-.5).slice(0,nR-1)].map(rvOf);// Chi never misses an auction
+ const nR=2+Math.floor(Math.random()*3),base=Math.max(200,Math.round(inc*.09/50)*50),step=Math.max(50,Math.round(base*.25/50)*50),rv=['deep',...Object.keys(BOSS).filter(k=>k!=='deep'&&k!=='auction').sort(()=>Math.random()-.5).slice(0,nR-1).sort((a,b)=>(b==='kingf')-(a==='kingf'))].map(rvOf);// Chi never misses an auction
  // 5 to 10 rounds; sometimes one rival is only there to push the price up, and bids past what it would really pay
  const mR=5+Math.floor(Math.random()*6),A={co:pick(AUC_CO),i,P:base,step,round:1,mR,lead:null,rv:rv.map((r,j)=>({n:r,max:base*(1.3+Math.random()*2.7),sh:j===0&&Math.random()<.35})),log:[],sz:inSeason(i),base};
  // most auctions have one rival who will pay a really high price
@@ -1636,21 +1636,20 @@ const aucWait=ms=>new Promise(r=>setTimeout(r,ms));
 // if another window popped up meanwhile (a month report, a review...), wait for it to close: a queued auction window would open empty
 // the auction happens live on the market floor: the hall with everyone in it on top, the talk running underneath.
 // All places are in the hall picture's own pixels (192 wide); the floor is shown from y0 down to y1
-const LVY=288,LVH=150,LVS={2:[[27,232,-1],[165,232,1]],3:[[32,216,-1],[165,232,1],[20,266,-1]],4:[[32,216,-1],[160,216,1],[20,266,-1],[172,266,1]]};
+const LVY=288,LVH=150,LVS={2:[[32,216,-1],[160,216,1]],3:[[32,216,-1],[160,216,1],[20,266,-1]],4:[[32,216,-1],[160,216,1],[20,266,-1],[172,266,1]]};
 const bidMk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d',{willReadFrequently:true})]};
 // clear a hanging arm (columns from x on, in direction d) and close the edge of the body with a line
 function armOff(g,w,x,d,y0,y1,line){const a=g.getImageData(0,0,w,y1+1).data,at=(X,Y)=>{const i=(Y*w+X)*4;return a[i+3]>100?a[i]+a[i+1]+a[i+2]:-1};g.clearRect(d>0?x:0,y0,d>0?w-x:x+1,y1-y0+1);g.fillStyle=line;for(let y=y0;y<=y1;y++)if(at(x-d,y)>120)g.fillRect(x,y,1,1)}
 const bidC=new Map();
 // the fishers with their own picture of a closed fist (bd_*): where that fist is, what has to go when the arm moves, and how the arm is built.
 // [picture, fist x,y,w,h, first column of the arm, its rows, shoulder x,y, sleeve: 0 none 1 short 2 long, sleeve colour, line colour]; pictures with the arm on the left are mirrored for the other side
-const BIDR={'13_1':['13_1',66,46,8,9,60,46,58,'#0a0808'],'13_7':['13_7',26,46,8,9,39,46,58,'#0a0808'],'14_1':['14_1',66,48,8,9,61,47,59,'#08080a'],'14_7':['14_7',25,48,8,9,38,47,59,'#08080a'],
- '37_1':['37_1',66,48,7,8,60,47,57,57,49,1,[92,116,182],'#1c1010'],'37_7':['37_7',27,48,7,8,39,47,57,42,49,1,[92,116,182],'#1c1010'],36:['36_7',30,51,7,7,41,51,57,42,49,1,[46,44,44],'#2a100c'],
+const BIDR={'37_1':['37_1',66,48,7,8,60,47,57,57,49,1,[92,116,182],'#1c1010'],'37_7':['37_7',27,48,7,8,39,47,57,42,49,1,[92,116,182],'#1c1010'],36:['36_7',30,51,7,7,41,51,57,42,49,1,[46,44,44],'#2a100c'],
  '38_1':['38_1',63,46,7,8,59,46,56,56,49,2,[56,76,118],'#1a1218'],'38_7':['38_7',29,46,7,8,40,46,56,43,49,2,[56,76,118],'#1a1218'],39:['39_7',26,44,8,9,38,44,56,42,49,2,[236,220,180],'#2a120c'],40:['40_7',26,44,9,9,39,44,57,42,49,0,[94,55,33],'#150d09'],
  41:['41_1',63,47,7,8,58,46,55,55,48,2,[46,86,56],'#1c1410'],'42_1':['42_1',64,45,8,7,61,45,57,58,48,1,[228,58,54],'#28100c'],'42_7':['42_7',26,45,8,7,37,45,57,41,48,1,[228,58,54],'#28100c'],
  '43_1':['43_1',62,46,7,8,58,46,56,55,49,1,[240,232,206],'#28140c'],'43_7':['43_7',28,46,7,8,40,46,56,43,49,1,[240,232,206],'#28140c'],35:['35_0',30,47,8,9,39,46,59,42,49,1,[238,238,238],'#28100c']};
 const RIGC=new Map();
-// everyone's arm is their own picture. To bid, the whole arm is lifted from the shoulder and the sign swings upright; nothing is drawn as a line
-const BUP=[[0,7],[-1,5],[-2,3],[-4,1],[-3,1]];// [arm lifted by, how far the sign leans out]
+// everyone's arm is their own picture. To bid, the whole arm is lifted from the shoulder; the stick stands straight through the closed fist
+const BUP=[0,-1,-2,-4,-3];
 function rigArm(k,my,flip){const R=BIDR[k],[f,fx,fy,fw,fh,X,y0,y1]=R,line=R[R.length-1],t=spr('bd_'+f);if(!t.ok)return null;const key=[f,my,flip].join();let o=RIGC.get(key);if(o)return o;
  const w=t.im.width,h=t.im.height,d=/_1$/.test(f)||k==='leo'?1:-1,[C,G]=bidMk(w,h),[F,P]=bidMk(fw,fh);P.drawImage(t.im,-fx,-fy);if(flip){G.translate(w,0);G.scale(-1,1)}
  if(!my)G.drawImage(t.im,0,0);else{const [B,Q]=bidMk(w,h),x=d>0?X:0,n=d>0?w-X:X+1;Q.drawImage(t.im,0,0);armOff(Q,w,X,d,y0-6,y1,line);G.drawImage(B,0,0);G.drawImage(t.im,x,y0-6,n,y1-y0+7,x,y0-6+my,n,y1-y0+7)}
@@ -1658,17 +1657,21 @@ function rigArm(k,my,flip){const R=BIDR[k],[f,fx,fy,fw,fh,X,y0,y1]=R,line=R[R.le
  o.fist=g=>{g.save();if(flip){g.translate(bx+fw,fy+my);g.scale(-1,1);g.drawImage(F,0,0)}else g.drawImage(F,bx,fy+my);g.restore()};RIGC.set(key,o);return o}
 const DIG=['111101101101111','010110010010111','111001111100111','111001111001111','101101111001001'];
 const mixC=(c,f)=>'#'+[1,3,5].map(i=>{const v=parseInt(c.slice(i,i+2),16);return Math.round(clamp(f<0?v*(1+f):v+(255-v)*f,0,255)).toString(16).padStart(2,'0')}).join('');
-// the numbered sign on its wooden stick, held at (x,y), leaning lean dots to side d
-function signPx(G,x,y,d,lean,n,col){const R=(c,a,b,w,h)=>{G.fillStyle=c;G.fillRect(Math.round(a),Math.round(b),w,h)},K='#24120c',at=j=>Math.round((6-j)/18*lean)*d;
- for(let j=6;j>=-12;j--)R(K,x-2+at(j),y+j,4,1);R(K,x-1+at(7),y+7,2,1);for(let j=6;j>=-12;j--){R(j%5===0?'#c98d50':'#e2ac6c',x-1+at(j),y+j,1,1);R(j%7===0?'#7d4a22':'#a4662f',x+at(j),y+j,1,1)}
- const q=x+at(-13)-8,t=y-27,W=16,H=16;R(K,q+1,t,W-2,H);R(K,q,t+1,W,H-2);R(col,q+1,t+1,W-2,H-2);R(mixC(col,.38),q+1,t+1,W-2,1);R(mixC(col,.22),q+1,t+2,1,H-4);R(mixC(col,-.35),q+1,t+H-2,W-2,1);R(mixC(col,-.25),q+W-2,t+2,1,H-4);
+// the numbered sign on its straight wooden stick, held at (x,y); out moves the board a little away from the face
+function signPx(G,x,y,n,col,out=0){const R=(c,a,b,w,h)=>{G.fillStyle=c;G.fillRect(Math.round(a),Math.round(b),w,h)},K='#24120c';
+ for(let j=6;j>=-12;j--)R(K,x-2,y+j,4,1);R(K,x-1,y+7,2,1);for(let j=6;j>=-12;j--){R(j%5===0?'#c98d50':'#e2ac6c',x-1,y+j,1,1);R(j%7===0?'#7d4a22':'#a4662f',x,y+j,1,1)}
+ const q=x-8+out,t=y-27,W=16,H=16;R(K,q+1,t,W-2,H);R(K,q,t+1,W,H-2);R(col,q+1,t+1,W-2,H-2);R(mixC(col,.38),q+1,t+1,W-2,1);R(mixC(col,.22),q+1,t+2,1,H-4);R(mixC(col,-.35),q+1,t+H-2,W-2,1);R(mixC(col,-.25),q+W-2,t+2,1,H-4);
  R(mixC(col,-.5),q+3,t+2,W-6,1);R(mixC(col,-.5),q+2,t+3,1,H-6);R('#f6e9cb',q+3,t+3,W-6,H-6);R('#fffaf0',q+3,t+3,W-7,1);R('#fffaf0',q+3,t+4,1,H-8);R('#d9c39a',q+3,t+H-4,W-6,1);R('#e6d3ae',q+W-4,t+4,1,H-8);
  for(const [a,b] of[[1,1],[W-2,1],[1,H-2],[W-2,H-2]])R('#ffe59a',q+a,t+b,1,1);for(let i=0;i<15;i++)if(DIG[n][i]==='1'){const a=q+5+i%3*2,b=t+3+Math.floor(i/3)*2;R('#2a1410',a,b,2,2);if(i%3===0||DIG[n][i-1]!=='1')R('#5a3326',a,b,1,1)}}
 function rigBid(ch,s,n,col,up){const own=BIDR[ch+'_'+(s<0?1:7)],k=own?ch+'_'+(s<0?1:7):ch;if(!BIDR[k])return null;const flip=!own&&BIDR[k][0].endsWith('_1')!==(s<0),key=['r',ch,s<0,n,col,up].join();if(bidC.has(key))return bidC.get(key);
- const r=rigArm(k,BUP[up][0],flip);if(!r)return{ok:0};const [C,G]=bidMk(r.w,r.h);G.drawImage(r.C,0,0);signPx(G,r.hx,r.hy,r.d,BUP[up][1],n,col);r.fist(G);const o={ok:1,im:C,cx:flip?r.w-r.cx:r.cx,by:r.foot};bidC.set(key,o);return o}
-// a bidder with sign n; up: -1 sign put away, 0 at rest, 1 and 2 on the way, 3 and 4 held up. The boss, seen from behind, has a picture of his own for each
-function bidder(ch,s,n,col,up){if(ch==='leo'){const hi=up>1,t=spr('bd_leo_'+(hi?1:0));if(!t.ok)return t;const key=['leo',n,up].join();if(bidC.has(key))return bidC.get(key);const [C,G]=bidMk(t.im.width,t.im.height),[x,y,w,h]=hi?[70,37,8,9]:[70,46,10,7];G.drawImage(t.im,0,0);signPx(G,x+3,y+4,1,hi?1:4,n,col);G.drawImage(t.im,x,y,w,h,x,y,w,h);const o={ok:1,im:C,cx:t.cx,by:t.by};bidC.set(key,o);return o}
- return up<0?spr('fd_'+ch+'_'+(s<0?1:7)):rigBid(ch,s,n,col,up)||spr('fd_'+ch+'_'+(s<0?1:7))}
+ const r=rigArm(k,BUP[up],flip);if(!r)return{ok:0};const [C,G]=bidMk(r.w,r.h);G.drawImage(r.C,0,0);signPx(G,r.hx,r.hy,n,col,r.d*4);r.fist(G);const o={ok:1,im:C,cx:flip?r.w-r.cx:r.cx,by:r.foot};bidC.set(key,o);return o}
+// Chi and Hiro have no drawn picture of holding anything, so their sign stands on the floor beside them, in a wooden foot
+function standBid(ch,s,n,col){const key=['s',ch,s<0,n,col].join();if(bidC.has(key))return bidC.get(key);const cx=50,by=94,[C,G]=bidMk(100,100),x=cx+(s<0?25:-25),R=(c,a,b,w,h)=>{G.fillStyle=c;G.fillRect(a,b,w,h)};
+ ell(G,x,by,9,3,'rgba(20,26,34,.3)');signPx(G,x,by-11,n,col);R('#24120c',x-6,by-5,12,6);R('#a4662f',x-5,by-4,10,4);R('#e2ac6c',x-5,by-4,10,1);R('#7d4a22',x-5,by-1,10,1);
+ const o={ok:1,im:C,cx,by};bidC.set(key,o);return o}
+// a bidder with sign n; up: -1 out (the same picture, the sign turned grey), 0 at rest, 1 and 2 on the way, 3 and 4 held up. The boss, seen from behind, has a picture of his own for each
+function bidder(ch,s,n,col,up){if(ch==='leo'){const hi=up>1,t=spr('bd_leo_'+(hi?1:0));if(!t.ok)return t;const key=['leo',n,up].join();if(bidC.has(key))return bidC.get(key);const [C,G]=bidMk(t.im.width,t.im.height),[x,y,w,h]=hi?[70,37,8,9]:[70,46,10,7];G.drawImage(t.im,0,0);signPx(G,x+3,y+4,n,col,3);G.drawImage(t.im,x,y,w,h,x,y,w,h);const o={ok:1,im:C,cx:t.cx,by:t.by};bidC.set(key,o);return o}
+ if(up<0){up=0;col='#8b9097'}return BIDR[ch]||BIDR[ch+'_1']?rigBid(ch,s,n,col,up):spr('fd_'+ch+'_'+(s<0?1:7))}
 // the auctioneer rings a brass hand bell, as at a real fish market (0 at rest, 1 lifted, 2 and 3 swinging)
 const BELL=['...ott...','...tdt...','...oro...','..oghdo..','.oghhgdo.','.oghggdo.','.oghggdo.','.oghggdo.','oghhgggdo','oghggggdo','oLLLLLLDo','ogggdddDo','.oooooooo'],BELLC={o:'#2c1408',t:'#b87840',r:'#e0a83c',h:'#fff0a8',g:'#f0c048',d:'#b87820',L:'#ffe07a',D:'#7c4a14'};
 function caller(st){const key='call'+st;if(bidC.has(key))return bidC.get(key);const r=rigArm(35,[0,-4,-3,-3][st],false);if(!r)return{ok:0};const [C,G]=bidMk(r.w,r.h),x=r.hx,y=r.hy,tl=st===2?-1:st===3?1:0;G.drawImage(r.C,0,0);
@@ -1698,7 +1701,7 @@ function aucStage(A,d){const c=d.querySelector('canvas'),box=d.querySelector('.l
   for(let i=0;i<9;i++){const u=(t*.22+i*.37)%1,x=70+(i*23)%54+Math.sin(t+i)*3;g.globalAlpha=.42*(1-u);px("#eef8fd",x,250-u*34,5-u*3,2);px('#eef8fd',x+1,245-u*34,3,4)}g.globalAlpha=1;
   for(const [x,y,p] of [[84,221,0],[111,226,2.1],[99,213,4.2]]){const s=Math.sin(t*2.2+p);if(s>.6){px('#fffbe0',x,y,1,1);if(s>.8){px('#fff3b0',x-2,y,5,1);px('#fff3b0',x,y-2,1,5)}}}
   // the other bidders: they face the lot, hold up a paddle when they bid, and keep watching once they are out: only the name tag turns grey
-  A.rv.map((v,i)=>[v,seats[i],i]).sort((a,b)=>a[1][1]-b[1][1]).forEach(([v,[x,y,s],i])=>{const me=sp&&sp.k===v,ld=A.lead===v.n,ch=BOSS[v.n[3]].l.ch;shade(x,y);body(bidder(ch,s,i+1,v.n[2],v.out?-1:me&&sp.bid?upN():0),x,y,t*1.5+i*1.9,me?hop:0);
+  A.rv.map((v,i)=>[v,seats[i],i]).sort((a,b)=>a[1][1]-b[1][1]).forEach(([v,[x,y,s],i])=>{const me=sp&&sp.k===v,ld=A.lead===v.n,ch=BOSS[v.n[3]].l.ch;shade(x,y);if(!BIDR[ch]&&!BIDR[ch+'_1']&&spr('fd_'+ch+'_'+(s<0?1:7)).ok)body(standBid(ch,s,i+1,v.out?'#8b9097':v.n[2]),x,y,0,0);body(bidder(ch,s,i+1,v.n[2],v.out?-1:me&&sp.bid?upN():0),x,y,t*1.5+i*1.9,me?hop:0);
    const tx=me?sp.txt:A.gasp&&now-A.gasp<1500&&!v.out?'！':A.ty&&A.ty.rv&&!v.out?'…':'';if(y>250||!tx)say(aucS(v.n)+(v.out?T(' 退出',' out'):''),x,y>250?y+15:y-64,s||-1,v.out?'nm out':ld?'nm ld':'nm');/* in the back row the words take the place of the name */if(tx)say(tx,x,y-64,s,me&&sp.bid)});
   // you and your companion in front, seen from behind
   const you=sp&&sp.k==='you';body(bidder('leo',-1,0,'#c4452f',you&&sp.bid?upN():0),62,316,t*1.4,you?hop:0);if(you&&sp.txt)say(sp.txt,48,247,0,sp.bid);
@@ -1910,13 +1913,13 @@ const SPK={
  helper:{n:['店員','Staff']},guest:{n:['食客','Guest']},
  neighbour:{n:['街坊','Neighbour'],l:{body:'#a8b8c8',pants:'#4a4a5a',hair:'#8a8a8a',hs:4,skirt:1}},
  reporter:{n:['記者蘿拉','Reporter Lara'],l:{ch:12,body:'#28304a',pants:'#28304a',hair:'#3a2a1a',hs:2,glasses:1,top:1,tie:'#b8323a',mic:1}},
- tv:{n:['電視台監製','TV producer'],l:{body:'#2f2f3a',pants:'#22222a',hair:'#1a1410',hs:3,glasses:1}},
- influencer:{n:['美食網紅','Food influencer'],l:{body:'#ff8fb1',pants:'#3a3a5a',hair:'#c98a4a',hs:1,skirt:1}},
- community:{n:['社區中心幹事','Community officer'],l:{body:'#4a8a5a',pants:'#3a3a3a',hair:'#2b2118',hs:0}},
- teacher:{n:['小學老師','Teacher'],l:{body:'#c9a25a',pants:'#4a3a2a',hair:'#3a2a1a',hs:4,glasses:1,skirt:1}},
- charity:{n:['慈善團體義工','Charity volunteer'],l:{body:'#e07a3a',pants:'#3a3a4a',hair:'#2b2118',hs:2}},
- tour:{n:['導遊','Tour guide'],l:{body:'#f2c14e',pants:'#2a3a5a',hair:'#1a1410',hs:0}},
- agent:{n:['經理人','Manager'],l:{body:'#1f2430',pants:'#151820',hair:'#111111',hs:3,glasses:1}},
+ tv:{n:['電視台監製維羅妮卡','TV producer Veronica'],l:{ch:59,body:'#2f2f3a',pants:'#22222a',hair:'#1a1410',hs:3,glasses:1}},
+ influencer:{n:['美食網紅琪琪','Food influencer Kiki'],l:{ch:56,body:'#ff8fb1',pants:'#3a3a5a',hair:'#c98a4a',hs:1,skirt:1}},
+ community:{n:['社區中心幹事瑪莎','Community officer Martha'],l:{ch:57,body:'#4a8a5a',pants:'#3a3a3a',hair:'#2b2118',hs:0}},
+ teacher:{n:['小學老師安妮','Teacher Annie'],l:{ch:58,body:'#c9a25a',pants:'#4a3a2a',hair:'#3a2a1a',hs:4,glasses:1,skirt:1}},
+ charity:{n:['慈善團體義工喬伊','Charity volunteer Joy'],l:{ch:60,body:'#e07a3a',pants:'#3a3a4a',hair:'#2b2118',hs:2}},
+ tour:{n:['導遊溫蒂','Tour guide Wendy'],l:{ch:61,body:'#f2c14e',pants:'#2a3a5a',hair:'#1a1410',hs:0}},
+ agent:{n:['經理人碧安卡','Manager Bianca'],l:{ch:62,body:'#1f2430',pants:'#151820',hair:'#111111',hs:3,glasses:1}},
  critic:{n:['食評家羅傑','Food critic Roger'],l:{body:'#222222',pants:'#222222',hair:'#9a9a9a',hs:0,glasses:1,ch:4}},
  supplier:{n:['供應商','Supplier'],l:{body:'#6a8a4a',pants:'#3a3a3a',hair:'#5a5a5a',hs:0}},
  recruiter:{n:['招聘顧問','Recruiter'],l:{body:'#3a5a8a',pants:'#2a2a3a',hair:'#2b2118',hs:1,skirt:1}},
@@ -1944,7 +1947,7 @@ function faceIc(g,cw,o,vec,cv){if(cv){const w=Math.round(cv.clientWidth*(window.
  // every portrait shows the same FACE_W art pixels, so each head is whole and the same size
  if(USE_SPRITES&&o.art){const t=staffFrame(o.art,o.kind?1:0,16);/* hired: in uniform, with the hat */if(t.ok){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,cw);g.imageSmoothingEnabled=false;g.drawImage(t.im,54-FACE_W/2,Math.max(0,t.top-1),FACE_W,FACE_W,/* the top of the hat or hair sits just under the frame, whatever the height */0,0,cw,cw);g.restore()}return}
  // [art pixels shown, height of the middle above the feet]: closer for Scott's small head, wider for Caitlyn's sun hat
- const FV={7:[42,53],11:[30,58],36:[36,48],37:[44,46]}[o.ch]||[FACE_W,49],s=cw/FV[0];g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,cw);g.imageSmoothingEnabled=false;
+ const FV={7:[42,53],11:[30,58],36:[36,48],37:[44,46],56:[38,49],57:[36,49],61:[38,49]}[o.ch]||[FACE_W,49],s=cw/FV[0];g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,cw);g.imageSmoothingEnabled=false;
  // the owner (Leo) and Mary have their own front-facing artwork
  if(USE_SPRITES){const own=o.body==='#5f7588'&&o.kind,mary=!own&&(o.mary||(!o.kind&&!o.staff&&o.ch===0));
   if(own){const t=spr('leo_front');if(t.ok){g.drawImage(t.im,50-FACE_W/2,19,FACE_W,FACE_W,0,0,cw,cw);g.restore();return}}
@@ -2202,7 +2205,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='01/01 16:56';
+const GAMEV='v238',BUILD='01/01 17:08';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -2493,7 +2496,7 @@ function spawn(opt={}){
  if(c.critic&&usedCh.has(4))c.critic=false;/* the critic has Roger's face: they wait until Roger is off the screen */
  if(critic&&!usedCh.has(4)&&!opt.star&&!S.tour&&!opt.iv&&!opt.lara&&!opt.judge){critic=false;c.critic=true;c.look={body:'#222',pants:'#222',hair:'#9a9a9a',hs:0,skin:SKIN[0],glasses:1,ch:4};log(T('食評家來了！要好好招待。','A food critic walked in! Treat them well.'))}
  if(opt.star!=null){const r=REG[opt.star];c.reg=r.id;c.star=1;c.look=regLook(r);regSt(r).seen=1;
-  toast('⭐',T('包場貴賓到店','The VIP has arrived'),T(`老闆你好，${r.n}已經到了。在${r.n}吃完之前，全店只招待這位客人，拜託各位了！`,`Hello! ${r.ne} has arrived. The whole shop is theirs until the meal is over, so please look after them!`)+(LILY_NEED(r)?T(' 悄悄告訴你：莉莉出道前就住在這條街，最近一直為第一場個人演唱會做準備。吃飯時最喜歡安安靜靜的。',' Between us: Lily lived on this street before her debut, is preparing for her first solo concert, and likes to eat in peace.'):''),'',who('agent',{n:T(`${r.n}的經理人`,`${r.ne}'s manager`)}))}
+  toast('⭐',T('包場貴賓到店','The VIP has arrived'),T(`老闆你好，${r.n}已經到了。在${r.n}吃完之前，全店只招待這位客人，拜託各位了！`,`Hello! ${r.ne} has arrived. The whole shop is theirs until the meal is over, so please look after them!`)+(LILY_NEED(r)?T(' 悄悄告訴你：莉莉出道前就住在這條街，最近一直為第一場個人演唱會做準備。吃飯時最喜歡安安靜靜的。',' Between us: Lily lived on this street before her debut, is preparing for her first solo concert, and likes to eat in peace.'):''),'',who('agent',{n:T(`${r.n}的經理人碧安卡`,`Bianca, ${r.ne}'s manager`)}))}
  else if(opt.lara){const r=REG.find(r=>r.ch===12);regArrive(c,r);c.laraChat=1;c.nm=['蘿拉','Lara'];c.job=[r.zh,r.en]}
  else if(regPend&&!c.critic&&!opt.iv&&!opt.judge){const r=pickReg();if(r){regPend=false;regArrive(c,r)}}
  if(opt.iv){c.iv=opt.iv;c.look={...c.look,ch:-1,...(opt.iv==='rep'?SPK.reporter.l:{ch:15,body:'#3a6a4a',pants:'#2a2a30',hair:'#1e1610',hs:1,hat:{t:'C',c:'#2a2a30'}}),skirt:false};c.nm=opt.iv==='rep'?['蘿拉','Lara']:['史提芬','Stephen'];c.job=opt.iv==='rep'?['報館記者','Newspaper reporter']:['報館攝影師','Newspaper photographer']}else if(opt.judge){c.judge=1;c.needLoo=false;c.look={...c.look,...judgeW().l,ch:24,skirt:false};c.nm=['鮨星評審員','Sushi Star assessor'];c.job=['到店評核中','Here to assess the shop']}else if(c.reg==null&&!c.critic&&!opt.lara)gstName(c);
@@ -2910,7 +2913,7 @@ function mkCast(loc,o){const R=[];let si=0,mi=o+3,fi=o+3,km=o+2,kf=o+2,em=o+5,ef
  const fp=FAVS[loc][st];R.push({id:i,st,zh,en,u,g,n,ne,full,fe,nick,kz:!!kz,lk:L,why:[wz,we],loc,fav:fp[(i*7)%fp.length]})}));return R}
 const CASTS={home:mkCast('home',0),biz:mkCast('biz',7),sub:mkCast('sub',14),res:mkCast('res',21),sea:mkCast('sea',28)};
 // every piece of character art belongs to exactly one person (index = look.ch). Anyone without art shows a blank portrait
-const CHN=[['瑪麗','Mary'],['查莉','Charlie'],['雨果','Hugo'],['艾瑪','Emma'],['羅傑','Roger'],['約翰','John'],['潔西卡','Jessica'],['凱特琳','Caitlyn'],['班尼','Benny'],['洛奇','Rocky'],['馬丁','Martin'],['史葛','Scott'],['蘿拉','Lara'],['阿志','Chi'],['阿宏','Hiro'],['史提芬','Stephen'],['莉莉','Lily'],['阿森','Sam'],['阿健','Ken'],['阿斌','Ben'],['凱蒂','Kate'],['小玉','Jade'],['阿美','May'],['伊芙','Eve']];CHN[26]=['艾琳','Irene'];CHN[27]=['露比','Ruby'];CHN[28]=['維多利亞','Victoria'];CHN[29]=['海瑟','Hazel'];CHN[30]=['珍妮佛','Jennifer'];CHN[31]=['積克','Jack'];CHN[32]=['麥斯','Max'];CHN[33]=['維克多','Victor'];CHN[34]=['亨利','Henry'];[['菲力士','Felix'],['米羅','Milo'],['貝蒂','Betty'],['露娜','Luna'],['奧斯卡','Oscar'],['瑪雅','Maya'],['休伊','Huey'],['奧黛麗','Audrey'],['伊莉絲','Iris'],['貝拉','Bella'],['薇洛','Willow'],['西蒙','Simon']].forEach((n,i)=>CHN[44+i]=n);
+const CHN=[['瑪麗','Mary'],['查莉','Charlie'],['雨果','Hugo'],['艾瑪','Emma'],['羅傑','Roger'],['約翰','John'],['潔西卡','Jessica'],['凱特琳','Caitlyn'],['班尼','Benny'],['洛奇','Rocky'],['馬丁','Martin'],['史葛','Scott'],['蘿拉','Lara'],['阿志','Chi'],['阿宏','Hiro'],['史提芬','Stephen'],['莉莉','Lily'],['阿森','Sam'],['阿健','Ken'],['阿斌','Ben'],['凱蒂','Kate'],['小玉','Jade'],['阿美','May'],['伊芙','Eve']];Object.assign(CHN,{56:["琪琪","Kiki"],57:["瑪莎","Martha"],58:["安妮","Annie"],59:["維羅妮卡","Veronica"],60:["喬伊","Joy"],61:["溫蒂","Wendy"],62:["碧安卡","Bianca"]});CHN[26]=['艾琳','Irene'];CHN[27]=['露比','Ruby'];CHN[28]=['維多利亞','Victoria'];CHN[29]=['海瑟','Hazel'];CHN[30]=['珍妮佛','Jennifer'];CHN[31]=['積克','Jack'];CHN[32]=['麥斯','Max'];CHN[33]=['維克多','Victor'];CHN[34]=['亨利','Henry'];[['菲力士','Felix'],['米羅','Milo'],['貝蒂','Betty'],['露娜','Luna'],['奧斯卡','Oscar'],['瑪雅','Maya'],['休伊','Huey'],['奧黛麗','Audrey'],['伊莉絲','Iris'],['貝拉','Bella'],['薇洛','Willow'],['西蒙','Simon']].forEach((n,i)=>CHN[44+i]=n);
 // slot in the home cast, art, then the person: job, age, looks-of-life tags, why they like the shop, dream
 for(const [id,ch,zh,en,age,lk,why,dream] of [
  [19,1,'中三學生、舞蹈學徒','Secondary 3 student and trainee dancer',15,['f','yg'],['喜歡一邊吃壽司，一邊談現場音樂和韓國流行曲','they love chatting about live music and K-pop over sushi'],['成為一名職業舞者','become a professional dancer']],
@@ -3349,12 +3352,12 @@ const ccost=b=>Math.round(b*(1+S.shop*2.5)/10)*10;
 const CHOICES=[
  {ok:()=>false},// the place of an invitation that was dropped; the others keep their numbers
  {ok:()=>S.shop>=1&&!!lockedReg('s'),pre:()=>lockedReg('s'),ic:'⭐',t:['明星包場請求','Celebrity buy-out request'],
-  who:r=>who('agent',{n:T(`${r.n}的經理人`,`${r.ne}'s manager`)}),
+  who:r=>who('agent',{n:T(`${r.n}的經理人碧安卡`,`Bianca, ${r.ne}'s manager`)}),
   b:r=>T(`你好，${r.n}明天想包場，慢慢品嘗最少十款壽司，費用絕對不會令你失望。可以安排嗎？`,`Hello, ${r.ne} would like the whole shop from tomorrow, for an unhurried meal of at least ten kinds of sushi. The bill will not disappoint. Can you arrange it?`),
   hint:r=>LILY_NEED(r)?T('接受：明天只招待莉莉一位，帳單非常可觀。用餐後她會考考你，通過才成為熟客｜拒絕：照常營業','Accept: Lily only tomorrow, a very big bill. After the meal she tests you; pass and she becomes a regular · Decline: business as usual'):T('接受：明天只有一位客人，但帳單非常可觀，對方更會成為熟客｜拒絕：照常營業','Accept: one guest tomorrow, a very big bill, and they become a regular · Decline: business as usual'),
-  yes:r=>{S.buyout={reg:r.id,wait:1};toast('⭐',T('已接受包場','Buy-out accepted'),T(`太好了！明天${r.n}會準時到，麻煩你們了。`,`Wonderful! ${r.ne} will be there tomorrow. Thank you!`),'',who('agent',{n:T(`${r.n}的經理人`,`${r.ne}'s manager`)}))}},
+  yes:r=>{S.buyout={reg:r.id,wait:1};toast('⭐',T('已接受包場','Buy-out accepted'),T(`太好了！明天${r.n}會準時到，麻煩你們了。`,`Wonderful! ${r.ne} will be there tomorrow. Thank you!`),'',who('agent',{n:T(`${r.n}的經理人碧安卡`,`Bianca, ${r.ne}'s manager`)}))}},
  {ok:()=>S.fame>=20&&fameWorth(),cost:()=>ccost(150),ic:'📱',t:['網紅試食邀請','Influencer tasting'],
-  w:'influencer',b:c=>T(`老闆你好！我是美食網紅，想來免費試食並拍片介紹你的店，招待費用大約 ¥${fmt(c)}。可以嗎？`,`Hi! I'm a food influencer. I'd love a free tasting to film a video about your shop. Hosting would cost about ¥${fmt(c)}. Is that OK?`),
+  w:'influencer',b:c=>T(`老闆你好！我是美食網紅琪琪，想來免費試食並拍片介紹你的店，招待費用大約 ¥${fmt(c)}。可以嗎？`,`Hi! I'm Kiki, a food influencer. I'd love a free tasting to film a video about your shop. Hosting would cost about ¥${fmt(c)}. Is that OK?`),
   hint:c=>heatOn()?T(`接受：支付 ¥${fmt(c)}，熱度大幅上升｜拒絕：沒有變化`,`Accept: pay ¥${fmt(c)} for a big trend boost · Decline: nothing changes`):T(`接受：支付 ¥${fmt(c)}，客人會增加｜拒絕：沒有變化`,`Accept: pay ¥${fmt(c)} for more guests · Decline: nothing changes`),
   yes:c=>{S.money-=c;boost(4,35);toast('📱',T('影片爆紅','Video goes viral'),T('我的試食影片爆紅了！大家都在留言問你的店在哪裏～','My tasting video went viral! Everyone is asking where your shop is~'),fxTxt(4,35))}},
  {ok:()=>S.shop>=1&&fameWorth(),cost:()=>ccost(300),ic:'🎆',t:['街坊節贊助','Neighbourhood festival'],
@@ -3362,7 +3365,7 @@ const CHOICES=[
   hint:c=>heatOn()?T(`接受：支付 ¥${fmt(c)}，人氣及熱度上升｜拒絕：沒有變化`,`Accept: pay ¥${fmt(c)}, fame and trend rise · Decline: nothing changes`):T(`接受：支付 ¥${fmt(c)}，人氣上升｜拒絕：沒有變化`,`Accept: pay ¥${fmt(c)}, fame rises · Decline: nothing changes`),
   yes:c=>{S.money-=c;const f=8+S.shop*4;boost(f,15);toast('🎆',T('街坊節','Festival'),T('多謝你的贊助！今年街坊節辦得很成功，街坊都認識你的店了。','Thank you for sponsoring! The festival was a big success, and now the whole neighbourhood knows your shop.'),fxTxt(f,15))}},
  {ok:()=>true,ic:'💡',t:['學校參觀','School visit'],
-  w:'teacher',b:()=>T('你好，我是附近小學的老師。我們想帶學生參觀你的廚房，認識壽司文化，請問方便嗎？','Hello, I teach at the primary school nearby. Could we bring our pupils to see your kitchen and learn about sushi?'),
+  w:'teacher',b:()=>T('你好，我是附近小學的老師安妮。我們想帶學生參觀你的廚房，認識壽司文化，請問方便嗎？','Hello, I am Annie. I teach at the primary school nearby. Could we bring our pupils to see your kitchen and learn about sushi?'),
   hint:()=>T('接受：獲得研究點，人氣略升｜拒絕：沒有變化','Accept: research points and a little fame · Decline: nothing changes'),
   yes:()=>{const p=15+S.shop*12;S.rp+=p;boost(3,4);toast('💡',T('學校參觀','School visit'),T(`同學們今天學到很多，謝謝你！他們的提問也帶給你不少靈感吧？（研究點 +${p}）`,`The pupils learned so much today, thank you! I hope their questions gave you some ideas too. (Research points +${p})`),fxTxt(3,4))}},
  {ok:()=>S.shop>=2&&fameWorth(),cost:()=>ccost(800),ic:'📺',t:['電視節目邀請','TV show invitation'],
@@ -3374,7 +3377,7 @@ const CHOICES=[
   hint:c=>T(`接受：支付 ¥${fmt(c)}，人氣上升｜拒絕：沒有變化`,`Accept: pay ¥${fmt(c)}, fame rises · Decline: nothing changes`),
   yes:c=>{S.money-=c;const f=6+S.shop*3;boost(f,6);toast('🍣',T('善舉','Good deed'),T('長者們收到壽司都很開心，十分感謝你的心意！','The elderly were so happy with the sushi. Thank you for your kindness!'),fxTxt(f,6))}},
  {ok:()=>S.shop>=2&&!S.buyout&&!S.tour,ic:'🚚',t:['旅行團訂座','Tour group booking'],
-  w:'tour',b:()=>T('老闆你好，我是導遊！我正帶著一團旅客，想立即過來用餐，不過希望可以打個八折，可以嗎？','Hello, I\'m a tour guide! I have a group with me who want to eat right now, but we\'d like 20% off. Is that OK?'),
+  w:'tour',b:()=>T('老闆你好，我是導遊溫蒂！我正帶著一團旅客，想立即過來用餐，不過希望可以打個八折，可以嗎？','Hello, I\'m Wendy, a tour guide! I have a group with me who want to eat right now, but we\'d like 20% off. Is that OK?'),
   hint:()=>T('接受：店內客人先結帳離開，然後 10 至 15 位團友包下全店，每位八折，臨走時另付小費｜拒絕：沒有變化','Accept: the guests inside pay and leave, then 10 to 15 tourists take the whole shop at 80% each, and leave a tip · Decline: nothing changes'),
   yes:()=>{const n=10+Math.floor(Math.random()*6);S.tour={n,left:n,cd:0};toast('🚚',T('旅行團訂座','Tour group booking'),T(`謝謝老闆！我們一共 ${n} 位，麻煩先讓店裏的客人結帳，我們馬上就到！`,`Thank you! There are ${n} of us. Please let your guests settle up first; we are on our way!`),'',who('tour'))}},
 ];
@@ -3859,7 +3862,7 @@ const HAPS=[
  {k:'l_biz',lc:'biz',g:1,t:['公司大額訂單','A big office order'],run:()=>{const f=hapGain(.4);return{w:{n:T('行政秘書方小姐','Miss Fong, executive secretary'),l:{body:'#3a4a6a',pants:'#23283a',hair:'#2b2118',hs:4,skirt:1,glasses:1}},b:T(`你好，我們公司想要五十份外賣，今天就要！`,`Hello, our office wants fifty boxes, today!`),f:[f]}}},
  {k:'l_res',lc:'res',g:1,t:['社區生日會','A birthday in the neighbourhood'],run:()=>{const f=hapGain(.2);hapSet(3,1.35,['街坊互相介紹','Neighbours spreading the word']);return{w:{n:T('區太太','Mrs Au'),l:{body:'#c86a9a',pants:'#4a3a4a',hair:'#4a3626',hs:1}},b:T(`老闆，我女兒今天生日，一家十六口都來了！`,`Boss, it is my daughter's birthday. All sixteen of us are here!`),f:[f,T('未來 3 日，客人會增加','More guests for 3 days')]}}},
  {k:'l_sub',lc:'sub',g:1,t:['村民送來收成','A gift from the harvest'],run:()=>{const p=30+S.shop*25,f=hapGain(.15);S.rp+=p;return{w:{n:T('農夫何伯','Old Ho the farmer'),l:{body:'#6a8a5a',pants:'#4a3f2f',hair:'#d8d8d8',hs:0,hat:{t:'H',c:'#d9b86a'}}},b:T(`今年大豐收！這些青瓜和雞蛋送給你。`,`A bumper harvest! These cucumbers and eggs are for you.`),f:[f,T(`研究點 +${p}`,`Research points +${p}`)]}}},
- {k:'l_sea',lc:'sea',g:1,t:['郵輪泊岸','A cruise ship docks'],run:()=>{hapSet(4,1.7,['郵輪旅客上岸中','Cruise passengers ashore']);boost(10,25);return{w:{n:T('導遊小美','May the tour guide'),l:{body:'#e0554a',pants:'#2a3a5a',hair:'#2b2118',hs:4,hat:{t:'C',c:'#f2c12e'}}},b:T(`老闆，郵輪泊岸了！我帶第一團旅客過來了！`,`Boss, the cruise ship is in! Here comes the first group!`),f:[T('未來 4 日，客人會大增','Far more guests for 4 days'),fxTxt(10,25)]}}},
+ {k:'l_sea',lc:'sea',g:1,t:['郵輪泊岸','A cruise ship docks'],run:()=>{hapSet(4,1.7,['郵輪旅客上岸中','Cruise passengers ashore']);boost(10,25);return{w:who('tour'),b:T(`老闆，郵輪泊岸了！我帶第一團旅客過來了！`,`Boss, the cruise ship is in! Here comes the first group!`),f:[T('未來 4 日，客人會大增','Far more guests for 4 days'),fxTxt(10,25)]}}},
  {k:'lotto',g:1,t:['彩票中獎','A winning lottery ticket'],run:()=>({w:{n:T('常客陳伯','Old Mr Porter'),l:{body:'#8a6a4a',pants:'#3a3a3a',hair:'#d8d8d8',hs:0}},b:T(`老闆，我吃完你的壽司就中了彩票！這份給你！`,`Boss, I ate your sushi and won the lottery! This is for you!`),f:[hapGain(.35)]})},
  {k:'gift',g:1,t:['神秘禮物','A mysterious gift'],ok:()=>Object.keys(ITEM).some(k=>ITEM[k].uq&&!(S.uq||[]).includes(k)),run:()=>{const L=Object.keys(ITEM).filter(k=>ITEM[k].uq&&!(S.uq||[]).includes(k)),k=pick(L.length?L:Object.keys(ITEM).filter(k=>ITEM[k].uq)),n=NM(ITEM[k]);(S.uq=S.uq||[]).push(k);(S.store=S.store||[]).push({k,l:1,r:1});
   return{it:k,w:{n:T('神秘老人','Mysterious old man'),l:{body:'#4a4a6a',pants:'#2a2a3a',hair:'#f0f0f0',hs:0,glasses:1}},b:T(`我走遍天下，很久沒有吃過這麼有心思的壽司了。這件「${n}」陪了我大半生，世上只有一件。我想把它送給你，請好好珍惜。`,`I have travelled the world, and it is a long time since I had sushi made with such care. This "${n}" has been with me most of my life, and there is only one. I want you to have it.`),f:[T(`得到獨一無二的「${n}」`,`Received the one and only "${n}"`),T('已放入「建設」的「倉庫」，可以隨時取出擺放','It is in "Storage" under "Shop", ready to be placed')]}}},
@@ -3992,7 +3995,7 @@ function newDay(){
  if(!quiet())S.newsCd=(S.newsCd||0)+1;
  if(!quiet()&&(S.newsCd>=8||Math.random()<.1+(S.trend>40?.05:0))){newsEvent();S.newsCd=0}
  if(S.lilyQ&&!lilyRun)lilyStart();
- if(S.buyout){if(S.buyout.on){if(S.buyout.done&&!cust.some(c=>c.star&&!c.gone))S.buyout=null}else if(--S.buyout.wait<=0){S.buyout.on=1;const r=REG[S.buyout.reg];toast('⭐',T('今日包場','Buy-out today'),T(`早晨！${r.n}今天包場，會吃最少十款壽司，請好好招待！`,`Good morning! ${r.ne} has the shop today and will try at least ten kinds of sushi!`),'',who('agent',{n:T(`${r.n}的經理人`,`${r.ne}'s manager`)}))}}
+ if(S.buyout){if(S.buyout.on){if(S.buyout.done&&!cust.some(c=>c.star&&!c.gone))S.buyout=null}else if(--S.buyout.wait<=0){S.buyout.on=1;const r=REG[S.buyout.reg];toast('⭐',T('今日包場','Buy-out today'),T(`早晨！${r.n}今天包場，會吃最少十款壽司，請好好招待！`,`Good morning! ${r.ne} has the shop today and will try at least ten kinds of sushi!`),'',who('agent',{n:T(`${r.n}的經理人碧安卡`,`Bianca, ${r.ne}'s manager`)}))}}
  for(const s of SUP)if(!quiet()&&!S.supSeen[s.k]&&supOpen(s)){S.supSeen[s.k]=1;dirty=1;
   celebrate('🏪',T('新供應商出現！','A new supplier appears!'),T(`你好，我們是「${s.n}」。我們可以供應${s.ings.map(ingName).join('、')}，想合作的話，請到「市場」${negS(s)?'打電話給我們談價錢':'找我們簽約'}！`,`Hello, we're ${s.e}. We can supply ${s.ings.map(ingName).join(', ')}. If you'd like to work together, ${negS(s)?'give us a call from the "Market" and let\'s talk prices':'come and sign with us at the "Market"'}!`),supWhy(s),who('supplier',BOSS[s.k]?{n:T(...BOSS[s.k].n),l:BOSS[s.k].l}:{n:T(s.n,s.e)}))}
  if(S.ev&&--S.ev.days<=0)S.ev=null;
@@ -4715,7 +4718,7 @@ function stDraw(g,w,h,t,o,e,dpr){
    else if(p==='oldm'){parts.push({d:X+Y+.005,f:()=>{const Q=P(X,Y),n=A.d===0?1:A.d===1?7:A.d===2?5:3,s=a.act==='pledge'?spr('oldm_pledge_'+Math.floor(t*5)%15):a.act==='wave'?spr('oldm_wave_'+(A.d===2?5:3)+'_'+Math.floor(t*7)%8,A.d===2?[55,86]:[57,86]):spr('oldm_front_'+n);ell(g,Q.x,Q.y,11,4.5,'rgba(0,0,0,.16)');ell(g,Q.x,Q.y+.3,7.2,3,'rgba(0,0,0,.16)');if(s.ok)stBob(g,s,Q.x,Q.y+(a.act?0:0),!a.act&&Math.sin(t*2.2+X)>.3?1:0)}})}
    else if(A.mv){Object.assign(k,{x:X,y:Y,dir:A.d});parts.push({d:X+Y+.005,f:()=>{const Q=P(X,Y);personW(g,Q.x,Q.y,{key:k,ch:p,dir:A.d,moving:true})}})}
    else{const W1=NEWC[p]?NEWC[p].p:p===6?'char7_':p===5?'char6_':p?`char${p+1}_`:'char_',z=SPR_DIR[A.d],an=NEWC[p]?NEWC[p].h:WASH_ANC[W1];k._lx=null;
-     parts.push({d:X+Y+.005,f:()=>{const Q=P(X,Y),s=an?spr(W1+'wash_'+z+'_'+(a.wash?Math.floor(t*8)%9:0),an[z]):spr(W1+'walk_'+z+'_0',NEWC[p].w[z]);ell(g,Q.x,Q.y,11,4.5,'rgba(0,0,0,.16)');ell(g,Q.x,Q.y+.3,7.2,3,'rgba(0,0,0,.16)');if(s.ok)stBob(g,s,Q.x,Q.y,!a.wash&&Math.sin(t*(a.say?6:2.2)+X*3)>.3?1:0)}})}
+     parts.push({d:X+Y+.005,f:()=>{const Q=P(X,Y),s=p>=56?spr(W1+'st_'+z):an?spr(W1+'wash_'+z+'_'+(a.wash?Math.floor(t*8)%9:0),an[z]):spr(W1+'walk_'+z+'_0',NEWC[p].w[z]);ell(g,Q.x,Q.y,11,4.5,'rgba(0,0,0,.16)');ell(g,Q.x,Q.y+.3,7.2,3,'rgba(0,0,0,.16)');if(s.ok)stBob(g,s,Q.x,Q.y,!a.wash&&Math.sin(t*(a.say?6:2.2)+X*3)>.3?1:0)}})}
    const Q=P(X,Y);pos[a.id]={x:Q.x,y:Q.y,h:hh}}
   folkParts(g,parts,false);if(o.hap)hapDraw(g,parts);if(o.parts)o.parts(g,parts,t,pos);
   parts.sort((a,b)=>a.d-b.d).forEach(p=>p.f());
@@ -4936,12 +4939,12 @@ const CMI={
  1:r=>{const G=cmG(3),s=r&&r.ch>=0?r.ch:16,O=stNm('leo');return{t:T('明星包場','The buy-out'),p:[{g:cmOne,p:[{cap:T('打烊前，一個熟悉的身影停在門外。','Just before closing, a familiar figure stops outside.'),s:{bg:'dusk',v:[0,0,180,66,10],cast:[cmOn('s',s,-120,0,0,{to:[[0,0]],sp:1.3}),cmOn('a',G[0],52,-4,1),cmOn('b',G[1],82,3,1)],emo:[['a','!',2],['b','h',2.6],['s','s',3]]}},{x:[stNm(s),T('每次坐下，總有人來拍照……','Whenever I sit down, someone wants a photo…'),'a'],y:[O,T('辛苦您了。','That must be tiring.'),'b'],s:cmStreet('dusk',s,'leo',{emo:[['a','s',.6]]})}]},
   {g:cmOne,p:[{x:[stNm(s),T('我只想安靜吃一頓飯。','I only want one quiet meal.'),'a'],y:[O,T('明天，整間店只為您而開。','Tomorrow the shop opens only for you.'),'b'],s:cmStreet('dusk',s,'leo',{emo:[['a','h',1.8]]})},{cap:T('明天的訂座簿上，只寫了一個名字。','In tomorrow\'s book there is a single name.'),s:cmGet('book',{e:'h'})}]}]}},
  2:()=>{const G=cmG(4),k=over=>({bg:'shop',v:[3.3,2.75,118,70,22],it:[cmKC()],cast:[{id:'o',p:'leo',cook:[0]}],emo:[['o',over?'s':'h',1.2]],over});return{t:T('網紅試食','The tasting video'),p:[{g:cmOne,p:[{cap:T('網紅說：「每間店，我只拍三分鐘。」','"Three minutes per shop," says the influencer.'),s:k(cmPhone)},{cap:T('嚐了第一口之後，手機放下了。','After the first bite, the phone goes down.'),s:k(null)}]},{g:cmOne,p:[{x:[stNm(G[0]),T('影片最後，竟然只有​吃東西的聲音！','The video ends with nothing but eating!'),'a'],y:[stNm(G[1]),T('到底有多好吃？我們也去！','Is it that good? Let us go!'),'b'],s:cmStreet('dusk',G[0],G[1],{emo:[['a','!',.4,2]]})},{cap:T('第二天還沒開門，門外已經站滿了人。','Next day, a crowd is waiting before the shop opens.'),s:{bg:'street',v:[0,0,190,66,10],cast:cmWalkers(G,4,52,30,-60),emo:[['g0','h',3],['g2','n',3.6]]}}]}]}},
- 3:()=>{const G=cmG(4),O=stNm('leo');return{t:T('街坊節','The neighbourhood festival'),p:[{g:cmOne,p:[{x:[stNm(G[0]),T('沒有人贊助，今年的​街坊節​辦不成了……','Without a sponsor there is no festival this year…'),'a'],y:[O,T('這條街照顧了我，讓我來吧。','This street looked after me. Let me.'),'b'],s:cmStreet('street',G[0],'leo',{emo:[['a','s',.5],['b','a',1.6]]})},{cap:T('接下來三個晚上，店裏的燈都沒有關。','For three nights, the shop light stays on.'),s:{bg:'shop',v:[3.2,2.8,140,72,24],it:[cmKC()],cast:[{id:'o',p:'leo',cook:[0]}],emo:[['o','a',1]],over:cmNight(.34)}}]},{g:cmOne,p:[{k:'queue',b:'dusk',lan:1,cap:T('街坊節那晚，整條街亮起來了。','On the night, the whole street lights up.')},{x:[stNm(G[0]),T('全靠你，孩子們才看得到燈籠！','Thanks to you, the children have their lanterns!'),'a'],y:[O,T('明年，也一起辦吧。','Let us do it together next year too.'),'b'],s:cmStreet('dusk',G[0],'leo',{emo:[['a','h',1.4]],over:cmConf(14)})}]}]}},
+ 3:()=>{const G=cmG(4),O=stNm('leo');return{t:T('街坊節','The neighbourhood festival'),p:[{g:cmOne,p:[{x:[stNm(57),T('沒有人贊助，今年的​街坊節​辦不成了……','Without a sponsor there is no festival this year…'),'a'],y:[O,T('這條街照顧了我，讓我來吧。','This street looked after me. Let me.'),'b'],s:cmStreet('street',57,'leo',{emo:[['a','s',.5],['b','a',1.6]]})},{cap:T('接下來三個晚上，店裏的燈都沒有關。','For three nights, the shop light stays on.'),s:{bg:'shop',v:[3.2,2.8,140,72,24],it:[cmKC()],cast:[{id:'o',p:'leo',cook:[0]}],emo:[['o','a',1]],over:cmNight(.34)}}]},{g:cmOne,p:[{k:'queue',b:'dusk',lan:1,cap:T('街坊節那晚，整條街亮起來了。','On the night, the whole street lights up.')},{x:[stNm(57),T('全靠你，孩子們才看得到燈籠！','Thanks to you, the children have their lanterns!'),'a'],y:[O,T('明年，也一起辦吧。','Let us do it together next year too.'),'b'],s:cmStreet('dusk',57,'leo',{emo:[['a','h',1.4]],over:cmConf(14)})}]}]}},
  4:()=>{const O=stNm('leo'),m=cmMate();return{t:T('學校參觀','The school visit'),p:[{g:cmOne,p:[{cap:T('老師寫信來：「孩子們都不肯吃魚。」','A letter from the teacher: "The children refuse to eat fish."'),s:cmGet('cash',{e:'.'})},{cap:T('參觀當天，三十雙小眼睛盯着老闆的手。','On the day, thirty pairs of small eyes watch the boss\'s hands.'),s:{bg:'shop',v:[3.9,2.5,140,70,28],it:[cmKC()],cast:[{id:'o',p:'leo',cook:[0]},{id:'m',p:m,x:5,y:1.8,d:1}],emo:[['o','s',.8,2.6],['m','n',2]]}}]},
    {g:'grid-template-rows:1fr',H:330,p:[{cap:T('「老闆，魚不是很腥嗎？」有人小聲問。','"But is fish not smelly?" a small voice asks.'),s:{bg:'shop',v:[3,3,112,64,-8],cast:[{id:'o',p:'leo',x:3,y:3,d:1}],emo:[['o','?',.5]]}}],b:cmAsk('school',[['make','讓每人親手捏一件','Let each of them make one',7],['tale','講一條魚的故事','Tell the story of a fish',7],['look','帶大家看看廚房','Show them round the kitchen',7]],v=>cmSchool(v,m))}]}},
  5:()=>{const G=cmG(3),O=stNm('leo'),A={c:'leo',nm:O},L={c:12,nm:stNm(12)};return{t:T('上電視了','On television'),p:[{g:cmOne,p:[{k:'talk',b:'stage',film:1,desk:1,a:A,b2:L,x:[O,T('壽司最難的，是捏飯。','The hardest part of sushi is the rice.'),''],y:[L.nm,T('真的嗎？讓我試試！','Really? Let me try!'),'']},{k:'talk',b:'stage',film:1,desk:2,a:A,b2:L,x:[O,T('要像握住一隻小鳥。','Hold it like a small bird.'),''],y:[L.nm,T('散開了……原來這麼難！','It fell apart… This is hard!'),'']}]},{g:cmOne,p:[{x:[stNm(G[0]),T('主持人捏了十次，才成功一件！','It took the host ten tries to make one!'),'a'],y:[stNm(G[1]),T('明天，去吃真正的。','Tomorrow we go for the real thing.'),'b'],s:cmTalk(G[0],G[1],{m:'sit',emo:[['a','!',.6,2.4],['b','h',1.6]]})},{x:[stNm(G[2]),T('昨晚我也試着捏，全散了。','I tried it last night. They all fell apart.'),'a'],y:[O,T('再捏一百次，就會了。','A hundred more, and you will have it.'),'b'],s:cmTalk(G[2],'leo',{m:'kc',emo:[['a','s',.6],['b','n',1.6]]})}]}]}},
- 6:()=>{const O=stNm('leo'),m=cmMate(),G=cmG(2);return{t:T('送給長者的壽司','Sushi for the elderly'),p:[{g:cmOne,p:[{x:[stNm(G[0]),T('有些長者走不動，很久沒吃過壽司了。','Some of the elderly cannot walk far. They have not had sushi for years.'),'a'],y:[O,T('那就由我們送去。','Then we will take it to them.'),'b'],s:cmTalk(G[0],'leo',{emo:[['a','s',.6]]})},{cap:T('天還沒亮，廚房已經忙起來。','The kitchen is busy before dawn.'),s:{bg:'shop',v:[4.4,3,250,92,34],it:[cmKC(3,2),cmKC(5,2),[stSet()[1],2,4,0]],cast:[{id:'o',p:'leo',cook:[0]},m==='oldm'?{id:'m',p:m,x:6.9,y:2.2,d:2}:{id:'m',p:m,cook:[1],ph:3}],parts:cmOnTb('bento',2,4),emo:[['m','n',1]],over:cmNight(.22)}}]},{g:cmOne,p:[{cap:T('第二天中午，兩個人一起出發。','At noon the two set off together.'),s:{bg:'street',v:[0,0,190,66,10],cast:[cmOn('o','leo',-70,0,0,{to:[[170,0]],sp:.4}),cmOn('m',m,-112,-5,0,{to:[[128,-5]],sp:.4})],emo:[['o','n',1.5]]}},{x:[stNm(m),T('有位婆婆說，跟年輕時吃過的一樣。','One of them said it tastes as it did when she was young.'),'a'],y:[O,T('下星期，再送一次。','Next week, we go again.'),'b'],s:cmStreet('street',m,'leo',{emo:[['a','h',1.2]]})}]}]}},
- 7:()=>{const G=cmG(8),O=stNm('leo');return{t:T('旅行團來了','The tour group'),p:[{g:cmOne,p:[{x:[stNm(G[0]),T('訂好的餐廳突然關門，大家都餓壞了！','Our restaurant has shut, and everyone is starving!'),'g0'],y:[O,T('全部進來吧！','All of you, come in!'),'o'],s:{bg:'street',v:[0,0,200,66,10],cast:[...cmWalkers(G,5,14,26,-150),cmOn('o','leo',70,-2,1)],emo:[['g0','s',3],['o','!',2.4]]}},{cap:T('十多人同時坐下，廚房像打仗一樣。','A dozen people sit down at once. The kitchen is a battlefield.'),s:cmWork(cmMate(),G.slice(5))}]},{g:cmOne,p:[{cap:T('壽司一件一件端上枱，說話聲漸漸變成笑聲。','Piece by piece the sushi arrives, and the talk turns to laughter.'),s:(o=>({...o,cast:o.cast.slice(0,6)}))(cmParty(G,'oldm'))},{x:[stNm(G[0]),T('本來是倒霉的一天，竟成了最好的一餐！','A day of bad luck became our best meal!'),'a'],y:[O,T('下次來，記得先訂座！','Next time, do book ahead!'),'b'],s:cmStreet('dusk',G[0],'leo',{emo:[['a','h',1],['b','n',1.8]]})}]}]}},
+ 6:()=>{const O=stNm('leo'),m=cmMate(),G=cmG(2);return{t:T('送給長者的壽司','Sushi for the elderly'),p:[{g:cmOne,p:[{x:[stNm(60),T('有些長者走不動，很久沒吃過壽司了。','Some of the elderly cannot walk far. They have not had sushi for years.'),'a'],y:[O,T('那就由我們送去。','Then we will take it to them.'),'b'],s:cmTalk(60,'leo',{emo:[['a','s',.6]]})},{cap:T('天還沒亮，廚房已經忙起來。','The kitchen is busy before dawn.'),s:{bg:'shop',v:[4.4,3,250,92,34],it:[cmKC(3,2),cmKC(5,2),[stSet()[1],2,4,0]],cast:[{id:'o',p:'leo',cook:[0]},m==='oldm'?{id:'m',p:m,x:6.9,y:2.2,d:2}:{id:'m',p:m,cook:[1],ph:3}],parts:cmOnTb('bento',2,4),emo:[['m','n',1]],over:cmNight(.22)}}]},{g:cmOne,p:[{cap:T('第二天中午，兩個人一起出發。','At noon the two set off together.'),s:{bg:'street',v:[0,0,190,66,10],cast:[cmOn('o','leo',-70,0,0,{to:[[170,0]],sp:.4}),cmOn('m',m,-112,-5,0,{to:[[128,-5]],sp:.4})],emo:[['o','n',1.5]]}},{x:[stNm(m),T('有位婆婆說，跟年輕時吃過的一樣。','One of them said it tastes as it did when she was young.'),'a'],y:[O,T('下星期，再送一次。','Next week, we go again.'),'b'],s:cmStreet('street',m,'leo',{emo:[['a','h',1.2]]})}]}]}},
+ 7:()=>{const G=cmG(8),O=stNm('leo');return{t:T('旅行團來了','The tour group'),p:[{g:cmOne,p:[{x:[stNm(61),T('訂好的餐廳突然關門，大家都餓壞了！','Our restaurant has shut, and everyone is starving!'),'w'],y:[O,T('全部進來吧！','All of you, come in!'),'o'],s:{bg:'street',v:[0,0,200,66,10],cast:[cmOn('w',61,24,-2,0),...cmWalkers(G,4,-10,26,-150),cmOn('o','leo',74,-2,1)],emo:[['w','s',1.2],['o','!',2.4]]}},{cap:T('十多人同時坐下，廚房像打仗一樣。','A dozen people sit down at once. The kitchen is a battlefield.'),s:cmWork(cmMate(),G.slice(5))}]},{g:cmOne,p:[{cap:T('壽司一件一件端上枱，說話聲漸漸變成笑聲。','Piece by piece the sushi arrives, and the talk turns to laughter.'),s:(o=>({...o,cast:o.cast.slice(0,6)}))(cmParty(G,'oldm'))},{x:[stNm(61),T('本來是倒霉的一天，竟成了最好的一餐！','A day of bad luck became our best meal!'),'a'],y:[O,T('下次來，記得先訂座！','Next time, do book ahead!'),'b'],s:cmStreet('dusk',61,'leo',{emo:[['a','h',1],['b','n',1.8]]})}]}]}},
 };
 // a thing on the table and the boss looking at it
 const cmGet=(k,o={})=>({bg:'shop',v:[3.1,3.2,130,62,20],it:[[stSet()[1],3,3,0]],cast:[{id:'o',p:'leo',x:2.4,y:3.5,d:0}],emo:[['o',o.e||'!',.5]],parts:cmOnTb(k,3,3)});
@@ -5390,7 +5393,7 @@ const LIDL={1:[55.5,86],3:[56,86],5:[56,86],7:[56.5,86]},LIDN={1:8,3:10,5:10,7:8
 const MIDL={1:[54.5,86],3:[53,87],5:[59,87],7:[57.5,86]};
 const GUEST_CH=[1,2,3,5,6,7,8,9,10,11,17,18,19,20,21,22,23,26,27,28,29,30,31,32,33,34,47,48,49,51,52,53,54];// 44, 46, 50 and 55 run the four rival shops and 45 heads the contest jury, so they are never ordinary guests
 // characters with their own front-facing picture, used for portraits (look number -> sprite)
-const FRONT_ART={leo:'leo_front',1:'char2_front',2:'char3_front',3:'char4_front',4:'char5_front',5:'char6_front',6:'char7_front',7:'char8_front',8:'char9_front',9:'char10_front',10:'char11_front',11:'char12_front',12:'char13_front',13:'char14_front',14:'char15_front',15:'char16_front',16:'char17_front',17:'char18_front',18:'char19_front',19:'char20_front',20:'char21_front',21:'char22_front',22:'char23_front',23:'char24_front',25:'char26_front',26:'char27_front',27:'char28_front',28:'char29_front',29:'char30_front',30:'char31_front',31:'char32_front',32:'char33_front',33:'char34_front',34:'char35_front',35:'char36_front',36:'char37_front',37:'char38_front',38:'char39_front',39:'char40_front',40:'char41_front',41:'char42_front',42:'char43_front',43:'char44_front',44:'char45_front',45:'char46_front',46:'char47_front',47:'char48_front',48:'char49_front',49:'char50_front',50:'char51_front',51:'char52_front',52:'char53_front',53:'char54_front',54:'char55_front',55:'char56_front'};
+const FRONT_ART={leo:'leo_front',1:'char2_front',2:'char3_front',3:'char4_front',4:'char5_front',5:'char6_front',6:'char7_front',7:'char8_front',8:'char9_front',9:'char10_front',10:'char11_front',11:'char12_front',12:'char13_front',13:'char14_front',14:'char15_front',15:'char16_front',16:'char17_front',17:'char18_front',18:'char19_front',19:'char20_front',20:'char21_front',21:'char22_front',22:'char23_front',23:'char24_front',25:'char26_front',26:'char27_front',27:'char28_front',28:'char29_front',29:'char30_front',30:'char31_front',31:'char32_front',32:'char33_front',33:'char34_front',34:'char35_front',35:'char36_front',36:'char37_front',37:'char38_front',38:'char39_front',39:'char40_front',40:'char41_front',41:'char42_front',42:'char43_front',43:'char44_front',44:'char45_front',45:'char46_front',46:'char47_front',47:'char48_front',48:'char49_front',49:'char50_front',50:'char51_front',51:'char52_front',52:'char53_front',53:'char54_front',54:'char55_front',55:'char56_front',56:'char57_front',57:'char58_front',58:'char59_front',59:'char60_front',60:'char61_front',61:'char62_front',62:'char63_front'};
 let sprT=0;
 function spr(n,fix){let s=SPR[n];if(s)return s;const im=new Image();s=SPR[n]={im,ok:0,cx:0,by:0};
  im.onload=()=>{const w=im.width,h=im.height,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,w,h).data;let x0=w,x1=-1,y1=-1,y0=h;
@@ -5544,7 +5547,7 @@ function personW(g,sx,sy,o){
  if(!o.sit&&!o.moving&&o.key&&o.key.st==='wash'&&(!NEWC[o.ch]||NEWC[o.ch].h)){const WP=NEWC[o.ch]?NEWC[o.ch].p:o.ch===6?'char7_':o.ch===5?'char6_':o.ch===4?'char5_':o.ch===3?'char4_':o.ch===2?'char3_':o.ch?'char2_':'char_',K=SPR_DIR[dir],w=spr(WP+'wash_'+K+'_'+Math.floor(clock*8)%9,(NEWC[o.ch]?NEWC[o.ch].h:WASH_ANC[WP])[K]);ell(g,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(g,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');if(w.ok){g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(w.im,-Math.round(w.cx),-w.by);g.restore();return}}
  if(o.ch===15&&o.key&&o.key.st==='ivCam'&&!o.moving){const t=spr('char16_film_'+SPR_DIR[dir]);ell(g,sx,sy,11,4.5,'rgba(0,0,0,.16)');if(t.ok){g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(t.im,-Math.round(t.cx),-t.by);g.restore()}return}
  if(o.front&&FRONT_ART[o.ch]){const t=spr(FRONT_ART[o.ch]);ell(g,sx,sy,11,4.5,'rgba(0,0,0,.16)');if(t.ok){g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(t.im,-Math.round(t.cx),-t.by);g.restore()}return}
- const s=NEWC[o.ch]?spr(NEWC[o.ch].p+'walk_'+SPR_DIR[dir]+'_0',NEWC[o.ch].w[SPR_DIR[dir]]):o.ch===6?spr('char7_walk_'+SPR_DIR[dir]+'_0',JS_WALK[SPR_DIR[dir]]):o.ch===5?spr('char6_walk_'+SPR_DIR[dir]+'_0',JN_WALK[SPR_DIR[dir]]):o.ch===4?spr('char5_stand_'+SPR_DIR[dir],RG_STAND[SPR_DIR[dir]]):o.ch===3?spr('char4_walk_'+SPR_DIR[dir]+'_0',EM_WALK[SPR_DIR[dir]]):o.ch===2?spr('char3_walk_'+SPR_DIR[dir]+'_0',HG_WALK[SPR_DIR[dir]]):o.ch?spr('char2_walk_'+SPR_DIR[dir]+'_0',CH_WALK[SPR_DIR[dir]]):spr('char_idle_dir'+(o.front?0:SPR_DIR[dir]));// standing, not walking
+ const s=o.ch>=56?spr('char'+(o.ch+1)+'_st_'+(dir===1?7:1)):NEWC[o.ch]?spr(NEWC[o.ch].p+'walk_'+SPR_DIR[dir]+'_0',NEWC[o.ch].w[SPR_DIR[dir]]):o.ch===6?spr('char7_walk_'+SPR_DIR[dir]+'_0',JS_WALK[SPR_DIR[dir]]):o.ch===5?spr('char6_walk_'+SPR_DIR[dir]+'_0',JN_WALK[SPR_DIR[dir]]):o.ch===4?spr('char5_stand_'+SPR_DIR[dir],RG_STAND[SPR_DIR[dir]]):o.ch===3?spr('char4_walk_'+SPR_DIR[dir]+'_0',EM_WALK[SPR_DIR[dir]]):o.ch===2?spr('char3_walk_'+SPR_DIR[dir]+'_0',HG_WALK[SPR_DIR[dir]]):o.ch?spr('char2_walk_'+SPR_DIR[dir]+'_0',CH_WALK[SPR_DIR[dir]]):spr('char_idle_dir'+(o.front?0:SPR_DIR[dir]));// standing, not walking
  ell(g,sx,sy,11,4.5,'rgba(0,0,0,.16)');ell(g,sx,sy+.3,7.2,3,'rgba(0,0,0,.16)');
  if(!s.ok)return;
  g.save();g.translate(Math.round(sx),Math.round(sy));g.imageSmoothingEnabled=false;g.drawImage(s.im,-Math.round(s.cx),-s.by);g.restore()}
