@@ -219,7 +219,7 @@ h3{margin:16px 0 4px;font-size:17px}
 .rgp{text-align:center;margin:8px 0}#mbox .rgq{font-size:17px;margin:10px 0}.rgp b{font-size:17px}.rgw{text-align:center;font-size:23px;font-weight:900;margin:34px 0;animation:rgin .5s}@keyframes rgin{0%{opacity:0}}
 .cxb{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;margin:4px 6px 2px}.cxb i{display:block;height:100%}
 .rgo{display:grid;gap:8px}.rgo .btn{justify-content:center;text-align:center;min-height:50px;white-space:normal;border-width:2px;opacity:1;font-weight:500}.rgo .btn.dim{opacity:.3}.rgo .btn.good{background:#2e9a48;border-color:#6fd36a;color:#fff}.rgo .btn.bad{background:#a8322a;border-color:#ff7a6a;color:#fff}
-.dlst.rg{font-size:clamp(24px,7.4vw,32px);letter-spacing:1px;margin:18px auto 20px}.en .abs .ab span{font-size:9px;letter-spacing:0}#mbox .rgo .btn{font-weight:500}.dlst.won{color:#ffd65a;border-color:#f2b33d}.rgj canvas{box-shadow:0 0 0 4px #ffd65a,0 0 26px #ffd65a;border-radius:50%}
+.dlst.rg{font-size:clamp(24px,7.4vw,32px);letter-spacing:1px;margin:18px auto 20px}.en .abs .ab span{font-size:9px;letter-spacing:0}#mbox .rgo .btn{font-weight:500}.dlst.won{color:#ffd65a;border-color:#f2b33d}.dlst.rg.won{color:#c0392b;border-color:#c0392b}.rgj canvas{box-shadow:0 0 0 4px #ffd65a,0 0 26px #ffd65a;border-radius:50%}
 @media(prefers-reduced-motion:reduce){.rgc,.rgw{animation:none!important}}
 #mbox .acts.dlp{display:block}#mbox .acts.dlp .trow{padding:8px 12px}#mbox .acts.dlp .trow{margin-bottom:8px}.trow small.inc,.trow small.cost{display:block}
 /* a soft glow, no shaking: shaking chats made the player dizzy */
@@ -1562,7 +1562,7 @@ function auction(){const lots=aucLots();if(!lots.length)return;const i=pick(lots
  S.aucM=monthsNow();save();
  // a member of staff runs in with the news first; the trip to the market starts when you set off
  const go=()=>{if($('#modal').classList.contains('on')||$('#aucFx')){setTimeout(go,500);return}const s=aucCrew(),w=s?{n:sName(s),l:staffLook(s)}:who('helper');
-  modal(`${spkBlock(w)}<h2>${T('魚市場競投','Fish market auction')}</h2><p class="bub">${T(`老闆！${aucN(A.co)}的極上${ingName(A.i)}競投開始了！聽說${A.rv.map(r=>aucS(r.n)).join('、')}都去了，我們快點出發吧！`,`Boss! ${aucN(A.co)} has opened bidding on prime ${ingName(A.i)}! ${A.rv.map(r=>aucS(r.n)).join(', ')} are on their way. Let us hurry!`)}${A.sz?`<br><br><b>${aucSz(A)}</b>`:''}</p><p class="ds">${T('不去的話，對手會投得這批貨，部分客人亦會流向對手。','If we stay away, a rival gets the lot and some guests go to them.')}</p>`,
+  modal(`${spkBlock(w)}<h2>${T('魚市場競投','Fish market auction')}</h2><p class="bub">${T(`老闆！${aucN(A.co)}的極上${ingName(A.i)}競投開始了！聽說${A.rv.map(r=>aucS(r.n)).join('、')}都去了，我們快點出發吧！`,`Boss! ${aucN(A.co)} has opened bidding on prime ${ingName(A.i)}! ${A.rv.map(r=>aucS(r.n)).join(', ').replace(/, ([^,]*)$/,' and $1')} ${A.rv.length>1?'are':'is'} on the way. Let us hurry!`)}${A.sz?`<br><br><b>${aucSz(A)}</b>`:''}</p><p class="ds">${T('不去的話，對手會投得這批貨，部分客人亦會流向對手。','If we stay away, a rival gets the lot and some guests go to them.')}</p>`,
    [{t:T('出發','Set off'),cls:'shine',fn:()=>aucIntro(A,()=>aucShow(A))},{t:T('今次不去','Skip this one'),ghost:1,fn:()=>aucSkip(A)}])};go()}
 function aucSkip(A){const r=A.rv[0].n;S.limL={d:gDay()+LIMD,r:[r[0],r[1]],i:A.i};save();limLostPop(A,r)}
 // auctions come two to five times a year, never within a month of the last one
@@ -2207,7 +2207,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='01/01 17:27';
+const GAMEV='v238',BUILD='01/01 17:40';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -3732,7 +3732,7 @@ function pay(c){
 }
 // ---- reviews, news, TV and social media: pop-up cards that move fame and trend ----
 const heatOn=()=>!!(S&&S.tabs&&S.tabs.ad);
-const fxTxt=(f,t)=>`<span>${IC.star}${f>0?'+':''}${f}</span>${heatOn()?`<span>${IC.flame}${t>0?'+':''}${t}%</span>`:''}`;
+const fxN=n=>n>0?'+'+n:n<0?'−'+-n:'0',fxTxt=(f,t)=>`${f||!t?`<span style="margin-right:10px">${IC.star}${fxN(f)}</span>`:''}${t&&heatOn()?`<span style="margin-right:10px">${IC.flame}${fxN(t)}%</span>`:''}`;
 // ---- the food critic's column: a visit every second month, and what they saw each time ----
 function crDay(){if(quiet()||S.life.served<30)return;if(S.crNext==null)S.crNext=Math.max(3,mIdx());
  if(mIdx()<S.crNext||S.day<3||S.buyout||S.tour||cust.some(c=>c.critic&&!c.gone))return;critic=true;
@@ -3817,7 +3817,7 @@ function revSummary(list){const n={};list.forEach(k=>n[k]=(n[k]||0)+1);const isG
  const top=Object.keys(n).filter(k=>!!isG(k)===pos).sort((a,b)=>n[b]-n[a])[0]||(pos?'tasty':'slow'),C=REV_CAT[top],sh=shopN(),m=pick(MAGS);
  const src=pick([['reporter',T(`《${m[0]}》最新一期提到「${sh}」：`,`The latest "${m[1]}" mentions ${sh}: `),T(`《${m[0]}》記者蘿拉`,`Lara, ${m[1]} reporter`)],['reporter',T(`今天的報紙報道了「${sh}」：`,`Today's paper covers ${sh}: `),T('報館記者蘿拉','Lara, newspaper reporter')]]),nb=Math.random()<.5&&guestCh().filter(c=>FRONT_ART[c]&&![12,13,14,15,16].includes(c));if(nb&&nb.length){const c=pick(nb);src[0]='guest';src[1]=T(`附近的街坊最近都在議論「${sh}」：`,`The neighbours have been talking about ${sh}: `);src[2]=stNm(c);src[3]={ch:c}}
  const f=pos?10:-10,t=pos?8:-8;boost(f,t);
- modal(`${spkBlock(who(src[0],{n:src[2],l:src[3]}))}<h2>${pos?T('最近評價很好','Reviews are glowing'):T('最近評價欠佳','Reviews have soured')}</h2><p class="bub">${src[1]}${T(C[1],C[2])}${T('。','.')}</p><p>${T(`最近 ${list.length} 個評價：好評 ${good} 個，差評 ${bad} 個。`,`Last ${list.length} reviews: ${good} good, ${bad} bad.`)}${pos?T('店舖的口碑因此上升。','Word of mouth is lifting the shop.'):T('店舖的口碑因此下降。','Word of mouth is hurting the shop.')}</p>${!pos&&REV_FIX[top]?`<p class="ds">${T('改善方法：','How to fix it: ')}${T(...REV_FIX[top])}</p>`:''}<p>${fxTxt(f,t)}</p>`,[{t:T('知道了','Understood')}])}
+ modal(`${spkBlock(who(src[0],{n:src[2],l:src[3]}))}<h2>${pos?T('最近評價很好','Reviews are glowing'):T('最近評價欠佳','Reviews have soured')}</h2><p class="bub">${src[1]}${T(C[1],C[2])}${T('。','.')}</p><p>${T(`最近 ${list.length} 個評價：好評 ${good} 個，差評 ${bad} 個。`,`Last ${list.length} reviews: ${good} good, ${bad} bad.`)}${pos?T('店舖的口碑因此上升。',' Word of mouth is lifting the shop.'):T('店舖的口碑因此下降。',' Word of mouth is hurting the shop.')}</p>${!pos&&REV_FIX[top]?`<p class="ds">${T('改善方法：','How to fix it: ')}${T(...REV_FIX[top])}</p>`:''}<p>${fxTxt(f,t)}</p>`,[{t:T('知道了','Understood')}])}
 function newsEvent(){const sh=shopN(),m=pick(MAGS),opts=[['reporter',T('飲食雜誌報道','Magazine feature'),T(`你好，我是《${m[0]}》的記者蘿拉。我們剛刊登了介紹「${sh}」的文章，讀者反應非常熱烈！`,`Hello, I'm Lara, a reporter from "${m[1]}". We just ran a piece on ${sh} and readers love it!`),12,15,T(`《${m[0]}》記者蘿拉`,`Lara, ${m[1]} reporter`)]];
  if(S.fame>=30)opts.push(['influencer',T('網紅打卡','Influencer visit'),T('我昨天在你店裏拍的相片爆紅了！現在很多人都在問地址呢～','The photos I took at your shop yesterday went viral! Everyone is asking for the address~'),8,25]);
  if(S.fame>=150)opts.push(['tv',T('電視節目推介','TV spotlight'),T(`我們的美食節目剛剛介紹了「${sh}」的招牌壽司，收視很不錯！`,`Our food show just featured ${sh}'s signature sushi. The ratings were great!`),tvF(),TVH]);
@@ -4673,7 +4673,7 @@ function bubSit(e,sp,heads,yx){const W=e.clientWidth,ft=document.fonts?document.
  // whoever speaks first is never lower than the answer
  if(L.length>1){const f=L.find(q=>q.c===(yx?'pb':'pa')),s=L.find(q=>q!==f);if(f.x<s.x){if(f.t>s.t+18)f.t=s.t+18}else if(f.t>s.t-16)f.t=Math.max(top,s.t-16);if(f.x>s.x&&f.t>s.t-16)s.t=Math.min(s.t+16,Math.round(sp[s.c][1]-9-s.h))}
  // the name tags stand on the side of their speakers
- {const N=[...e.querySelectorAll('.cs-nm')],P0=['pa','pb'].filter(c=>sp[c]&&B.L.some(q=>q.c===c));if(N.length===P0.length)P0.forEach((c,i)=>{const o=P0[1-i],L0=P0.length>1?sp[c][0]<sp[o][0]:sp[c][0]<W/2;N[i].style.right=L0?'auto':'6px';N[i].style.left=L0?'6px':'auto'})}
+ {const N=[...e.querySelectorAll('.cs-nm')],P0=['pa','pb'].filter(c=>sp[c]&&B.L.some(q=>q.c===c));if(N.length===P0.length)P0.forEach((c,i)=>{const o=P0[1-i],L0=P0.length>1?sp[c][0]<sp[o][0]:sp[c][0]<W/2;N[i].style.right=L0?'auto':'6px';N[i].style.left=L0?'6px':'auto';/* in a crowd the tag stands under its own speaker */if(heads.length>2){N[i].style.right='auto';N[i].style.left=Math.round(Math.max(6,Math.min(W-6-N[i].offsetWidth,sp[c][0]-N[i].offsetWidth/2)))+'px'}});if(heads.length>2&&N.length===2){const [a,b]=[...N].sort((p,q)=>p.offsetLeft-q.offsetLeft),v=a.offsetLeft+a.offsetWidth+6-b.offsetLeft;if(v>0){const k=Math.min(v,Math.max(0,W-6-b.offsetWidth-b.offsetLeft));b.style.left=b.offsetLeft+k+'px';a.style.left=Math.max(6,a.offsetLeft-(v-k))+'px'}}}
  for(const q of L){const s=q.b.style,g=sp[q.c][1]-(q.t+q.h);s.boxSizing='border-box';s.width=q.w+'px';s.maxWidth='none';s.right='auto';s.left=Math.round(q.l)+'px';s.top=q.t+'px';s.setProperty('--t',Math.round(cl(q.x-q.l-10,10,q.w-30))+'px');s.setProperty('--l',cl(Math.round(g)-7,11,64)+'px');q.gap=g;q.far=Math.max(0,q.l+12-q.x,q.x-(q.l+q.w-12))}
  e._fit=L.map(q=>({c:q.c,gap:Math.round(q.gap),far:Math.round(q.far)}))}
 // draw one scene; e = the panel. Returns nothing, but notes where each head is, for the balloons
@@ -4982,7 +4982,7 @@ const ECHO={
 const cmClear=()=>!storyOn&&!ivRun&&!$('#cs')&&!$('#aucFx')&&!placing&&!moving&&!layM&&S.tut===99&&!$('#modal').classList.contains('on');
 // wait until nothing else is on the screen, then go
 function cmWhen(f){if(cmClear())f();else setTimeout(()=>cmWhen(f),700)}
-function echoPlay(k,v,n){const E=ECHO[k],L=E&&E[v];if(!L)return;const e=L[n!=null?n:Math.random()<.6?0:1],f=Math.round(Math.max(40,S.fame)*e[2]),rp=S.rp;if(e[4])e[4]();boost(f,e[3]);save();render();const m=[f||e[3]?fxTxt(f,e[3]):'',S.rp>rp?T(`研究點 +${S.rp-rp}`,`Research +${S.rp-rp}`):''].filter(Boolean).join(T('，',', '));
+function echoPlay(k,v,n){const E=ECHO[k],L=E&&E[v];if(!L)return;const e=L[n!=null?n:Math.random()<.6?0:1],f=Math.round(Math.max(40,S.fame)*e[2]),rp=S.rp;if(e[4])e[4]();boost(f,e[3]);save();render();const m=(f||e[3]?fxTxt(f,e[3]):'')+(S.rp>rp?`<span>${IC.bulb}+${S.rp-rp}</span>`:'');
  // Mary brings the news; the old master does when it is about her
  toast('💬',T(...E.t),T(e[0],e[1]),m,k==='mary'?{n:T(...OLDM.n),l:OLDM.l}:who('helper'))}
 function echoDay(){if(!S.echo||!S.echo.length||S.tour||quiet()||!cmClear())return;const e=S.echo.find(e=>gDay()>=e.at);if(!e)return;if(e.k==='mary'&&!maryStaff()){S.echo=S.echo.filter(x=>x!==e);return}S.echo=S.echo.filter(x=>x!==e);save();echoPlay(e.k,e.v)}
@@ -5122,7 +5122,7 @@ const PRO={
    {k:'master',b:'dusk',lan:1,a:A,b2:M,x:[O,T('師傅，您當年也遇過停電嗎？','Master, did the lights go out in your day too?'),''],y:[stNm('oldm'),r3(['遇過。那晚我一件也沒賣出去。','Once. That night I did not sell a single piece.'],['遇過。有光的地方，就有客人。','Once. Where there is light, there are guests.'],['遇過。可是​沒有這麼多人​留下來！','Once. But never did so many stay!']),'']}]}]}},
  // the magazine: thirty photos, one face
  mag(d,t,G){const O=stNm('leo'),L=stNm(12),m=cmMate(),r3=(...a)=>T(...a[t]),W=NEWC[15].w;spr('char16_film_1',W[1]);spr('char16_film_7',W[7]);return{t:T('美食雜誌專題','Food magazine feature'),p:[
-  {g:cmOne,p:[{x:[L,T('老闆，笑一個！','Smile, boss!'),'l'],y:[O,T('……我已經在笑了。','…I am smiling.'),'o'],s:{bg:'shop',v:[3,3,170,68,14],cast:[{id:'l',p:12,x:2.5,y:3.5,d:0},{id:'o',p:'leo',x:3.5,y:2.5,d:1},{id:'c',p:15,x:1.5,y:4.5,d:0,spr:(t,A)=>{const k=SPR_DIR[A.d];return['char16_film_'+k,W[k]]}}],emo:[['o','s',1]]}},
+  {g:cmOne,p:[{x:[stNm(15),T('老闆，笑一個！','Smile, boss!'),'c'],y:[O,T('……我已經在笑了。','…I am smiling.'),'o'],s:{bg:'shop',v:[3,3,170,68,14],cast:[{id:'l',p:12,x:2.5,y:3.5,d:0},{id:'o',p:'leo',x:3.5,y:2.5,d:1},{id:'c',p:15,x:1.5,y:4.5,d:0,spr:(t,A)=>{const k=SPR_DIR[A.d];return['char16_film_'+k,W[k]]}}],emo:[['o','s',1]]}},
    {k:'prints',cap:T('拍了三十張，張張都是同一個表情。','Thirty photos. The same face in every one.')}]},
   {g:cmTL,p:[{st:cmW,x:[L,T('不如……拍你捏壽司？','How about… we shoot you making sushi?'),'a'],y:[O,T('那我就不緊張了。','That I can do.'),'b'],s:cmTalk(12,'leo',{emo:[['a','b',.6],['b','n',1.6]]})},
    {cap:T('咔嚓！','Click!'),s:{bg:'shop',v:[3.5,2.5,80,68,24],it:[cmKC()],cast:[{id:'o',p:'leo',cook:[0],dish:d}],over:cmView}},{k:'cover',cap:T('新一期出版了！','The new issue is out!')}]},
@@ -8102,8 +8102,8 @@ function testAct(k){const closeP=()=>$('#modal').classList.remove('on');let msg=
  if(k==='heatLow'){S.ivEver=1;S.tabs.ad=1;applyTabs();S.trend=30;S.heatTalk=0;S.heatWarn=0}
  if(k==='day10'){closeP();for(let i=0;i<10;i++)newDay();save();render();return}
  if(k==='reg'){regPend=true;spawn()}
- if(k==='regU'){const l=REG.filter(r=>regArt(r)&&r.st<=S.shop&&!regSt(r).u);if(l.length){closeP();unlockReg(pick(l),pick(['v','m','c']),sName(S.staff[0]));return}}
- if(k==='regAll')REG.filter(regArt).forEach(r=>{const st=regSt(r);st.u=1;st.seen=1;st.why=st.why||r.u;st.x=st.x||sName(S.staff[0])});
+ if(k==='regU'){const l=REG.filter(r=>regArt(r)&&r.st<=S.shop&&!regSt(r).u);if(l.length){closeP();const r=pick(l);unlockReg(r,r.u);return}}
+ if(k==='regAll')REG.filter(regArt).forEach(r=>{const st=regSt(r);st.u=1;st.seen=1;st.why=st.why||r.u});
  if(k==='regReset')S.reg={};
  if(k==='items')S.unAll=1;
  if(k==='revG'||k==='revB'){closeP();const g=k==='revG';revSummary(Array.from({length:20},(_,i)=>g?(i<13?pick(['tasty','fast','prime']):'slow'):(i<14?pick(['loo','slow','loo']):'tasty')));return}
