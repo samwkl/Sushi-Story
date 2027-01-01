@@ -2220,7 +2220,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='01/01 20:52';
+const GAMEV='v238',BUILD='01/01 20:55';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -7046,7 +7046,9 @@ function nextStep(){if(S.tut<99||layM||!S.sname||S.buyout&&S.buyout.on||S.tour)r
   if(S.money<x.cost)return[T(`擴建：儲錢 ${Math.floor(S.money/x.cost*100)}%`,`Extend: saved ${Math.floor(S.money/x.cost*100)}%`),'build','ext'];return[T('看看擴建條件','See what extending needs'),'build','ext']}
  return tb('comp')?[T('準備鮨星大賽','Prepare for the contest'),'comp']:null}
 let nxA=null,nxAt=-9;function nextHtml(){if(Math.abs(clock-nxAt)>1){nxAt=clock;nxA=nextStep()}return nxA?`<i>${T('下一步','Next')}</i><b>${nxA[0]}</b>`:''}
-function goNext(){const a=nextStep();if(!a||!a[1])return;if(a[2]){if(a[1]==='res')rcat=a[2];else bcat=a[2]}const b=document.querySelector(`#tabs [data-t="${a[1]}"]`);if(b&&!shOpen(a[1]))b.click();else render()}
+function goNext(){const a=nextStep();if(!a||!a[1])return;if(a[2]){if(a[1]==='res')rcat=a[2];else bcat=a[2]}else if(a[1]==='res')rcat='dish';const b=document.querySelector(`#tabs [data-t="${a[1]}"]`);if(b&&!shOpen(a[1]))b.click();else render();
+ // bring the row it talks about into view: the page may start with many rows that are already done
+ const q={mkt:'[data-act="supc"]',res:'[data-act="res"]',menu:'[data-act="dish"]'}[a[1]];if(q)setTimeout(()=>{const e=[...document.querySelectorAll('#pane '+q)].find(e=>!e.disabled&&(a[1]!=='mkt'||!S.sup[e.dataset.k]&&S.money>=supCost(SUP.find(s=>s.k===e.dataset.k))*1.5));if(e)e.scrollIntoView({block:'center'})},60)}
 function hud(){
  $('#hMoney').innerHTML=IC.coin+fmt(S.money);$('#hMoney').classList.toggle('neg',S.money<0);
  $('#hFame').innerHTML=IC.star+fmtC(S.fame);$('#hRp').innerHTML=IC.bulb+fmtC(S.rp);wxShow();heatBar();$('#today').innerHTML=T('今日 ','Today ')+`<span class="inc">${IC.coin}+${fmt(S.dayRev||0)}</span>`;
