@@ -816,7 +816,9 @@ RES.forEach(r=>{if(r.k.startsWith('i_'))r.ms=ITEM[r.k.slice(2)].ms});
 const DXE={tea:2,oolong:3,hojicha:3,soda:4,barley:4,lactic:5,peach:5,yuzu:5,genmai:6,apple:6,matcha:7,melon:7,coffee:8,beer:4,sake:4,nigori:4,ume:5,ysour:5,highball:5,craft:6,shochu:6,kan:6,awamori:7,pear:7,sakura:7,momo:8,grape:8,mcock:8,daigin:8,yshu:9,wwine:9,spark:9,whisky:10,koshu:10};DRINK.forEach(d=>{d.xe=DXE[d.k]||10});
 DRINK.forEach(d=>RES.push({k:'b_'+d.k,n:d.n,c:d.rc,ms:d.ms,xe:d.xe,d:d.b==='f'?'飲品雪櫃':'清酒吧枱',en:[d.e,d.b==='f'?'Drinks fridge':'Sake Bar']}));
 // one more staff slot for Every extension (counted across all your shops)
-['I','II','III','IV','V','VI','VII','VIII','IX','X'].forEach((rn,i)=>RES.push({k:'slot'+(i+1),n:'員工名額 '+rn,c:[20,60,150,300,500,800,1200,1700,2400,3200][i],ext:i+1,req:i?'slot'+i:undefined,d:'可以多聘請一位員工',en:['Staff Slot '+rn,'Hire one more staff member']}));
+// every staff slot belongs to one job
+const SLOTR=['waiter','chef','clean','waiter','chef','waiter','chef','clean','waiter','chef'];
+['I','II','III','IV','V','VI','VII','VIII','IX','X'].forEach((rn,i)=>RES.push({k:'slot'+(i+1),n:'員工名額 '+rn,c:[20,60,150,300,500,800,1200,1700,2400,3200][i],ext:i+1,req:i?'slot'+i:undefined,d:{chef:'廚師上限 +1',waiter:'侍應上限 +1',clean:'清潔員上限 +1'}[SLOTR[i]],en:['Staff Slot '+rn,{chef:'Chef limit +1',waiter:'Waiter limit +1',clean:'Cleaner limit +1'}[SLOTR[i]]]}));
 for(let i=RES.length-1;i>=0;i--){const k=RES[i].k;if(k.startsWith('i_')&&ITEM[k.slice(2)]&&(ITEM[k.slice(2)].seats||ITEM[k.slice(2)].v==='duotable'))RES.splice(i,1)}
 RES.forEach(r=>{if(r.k.startsWith('d_'))delete r.req});RES.sort((a,b)=>a.c-b.c);
 RES.forEach(r=>{if(!r.d)r.d='解鎖'+r.n});
@@ -1386,7 +1388,6 @@ const gDay=()=>((S.year-1)*12+(S.month-1))*MDAYS+S.day;
 const courseCost=(s,k)=>Math.round((150+ab(s,k)**1.5*2.2)*(1+S.shop*.4)*(skOn(s,"learn")?.7:1)/10)*10;
 const trainWait=s=>Math.max(0,(s.trd||0)-gDay());
 const roleN=r=>T(ROLES[r][0],ROLES[r][1]);
-const roleCap=r=>r==='chef'?chefCap():genCap();
 const roleCount=r=>S.staff.filter(s=>s.r===r).length;
 const trainCost=s=>Math.round((300+roleMain(s)**1.6*3)/10)*10;
 // monthly wage: the worker's skill and grade, times the going rate for a shop of this size (bigger, busier shops pay more)
@@ -1432,17 +1433,12 @@ if(!free.length)return null;const dm=Math.min(...free.map(p=>Math.abs(p.g-g)));
  const p=pick(free.filter(q=>Math.abs(q.g-g)===dm)),[lo,hi,plo,phi]=GRS[p.g],a={},pt={};
  ABK.forEach(k=>{a[k]=Math.round((lo+Math.random()*(hi-lo))*(k==='mgmt'?.8:1));pt[k]=Math.min(150,Math.max(a[k]+5,Math.round(plo+Math.random()*(phi-plo))))});
  const cd={id:S.nid++,pi:p.i,g:p.g,n:p.n,c:p.i%6,ab:a,pt,ch,l:1,md:62+Math.floor(Math.random()*25)};if(Math.random()<SKP[p.g])cd.sk=pick(Object.keys(SKL));return cd}
-// staff slots: you plus one to start; one more per "Staff Slot" research; a cleaner slot from shop 2 and a drinks slot from shop 3
-const dedClean=()=>S.shop>=1?1:0,dedBar=()=>S.shop>=2?1:0;
-const slotN=()=>RES.filter(r=>r.k.startsWith('slot')&&has(r.k)).length;
-const genCap=()=>1+slotN();
-function slotUseOf(list){const no=r=>list.filter(s=>!s.owner&&!s.mary&&s.r===r).length;return no('chef')+no('waiter')+Math.max(0,no('clean')-dedClean())+Math.max(0,no('bar')-dedBar())}
-const slotUse=()=>slotUseOf(S.staff);
-// how many people this job could have right now: those doing it, plus whoever could still be hired into it (a chef also needs a counter)
-function roleMax(r){const n=roleCount(r),free=Math.max(0,genCap()-slotUse());if(r==='bar'&&S.shop<2)return 0;
- return r==='chef'?Math.max(n,Math.min(n+free,chefCap())):n+free+(r==='clean'?Math.max(0,dedClean()-n):r==='bar'?Math.max(0,dedBar()-n):0)}
-// would this line-up work? at least one chef, one counter per chef, drinks only from shop 3, and enough slots
-function fits(list){const c=r=>list.filter(s=>s.r===r).length;return c('chef')>=1&&!(c('bar')&&S.shop<2)&&slotUseOf(list)<=genCap()}
+// every job has a limit of its own, you and Mary included: two chefs, one waiter and one cleaner to start with; each "Staff Slot" adds one to the job it names; drinks staff come with the third shop, a second with the last
+const roleCap=r=>r==='bar'?(S.shop>=4?2:S.shop>=2?1:0):(r==='chef'?2:1)+SLOTR.filter((k,i)=>k===r&&has('slot'+(i+1))).length;
+// people who were here before the limits keep their jobs, so a job can already hold more than its limit
+const roleMax=r=>Math.max(roleCount(r),roleCap(r));
+// would this line-up work? at least one chef, and nobody added to a job that is full
+function fits(list){const c=r=>list.filter(s=>s.r===r).length;return c('chef')>=1&&Object.keys(ROLES).every(r=>c(r)<=roleMax(r))}
 // mood drifts toward a target set by pay, rank and how clean the shop is
 const moodTarget=s=>clamp(60+((s.wm||1)-1)*80+(cleanPct()-80)*.3+(s.rk||0)*3,10,95);
 // a very happy worker (80+) works 5% to 10% better for as long as the mood lasts
@@ -1884,8 +1880,7 @@ function migrate2(){moneyMig();goneMig();migWood();mdayMig();{const keep=s=>s.ow
   // staff from older saves get a grade from their potential and a profile from the pool; everyone keeps a slot
   for(const s of S.staff.concat(S.cands)){if(s.owner||s.mary||s.pi!=null)continue;const av=s.pt?ABK.reduce((t,k)=>t+potOf(s,k),0)/5:60,g=av>=132?6:av>=114?5:av>=94?4:av>=76?3:av>=60?2:av>=45?1:0;
    const used=new Set(S.staff.concat(S.cands).map(o=>o.pi).filter(v=>v!=null)),fr=staffPool().filter(p=>!used.has(p.i)&&!p.gone).sort((a,b)=>Math.abs(a.g-g)-Math.abs(b.g-g))[0];if(fr){s.pi=fr.i;s.n=fr.n;s.g=g}s.md=s.md??65}
-  if(S.staff.filter(s=>!s.mary).length>1)S.hired=1;
-  let need=slotUse()-genCap();for(let i=1;need>0&&i<=10;i++)if(!has('slot'+i)){S.res['slot'+i]=1;need--}}
+  if(S.staff.filter(s=>!s.mary).length>1)S.hired=1;}
  // v85: kitchen equipment can be turned. Until now it was always drawn facing the front, and chefs picked any open side: keep both as they were, once
  if(!S.m85){S.m85=1;for(const i of S.items)if(ITEM[i.k].cat==='kit'&&!isKC(i.k))i.r=1;
   const D=DOOR(),fs=flood(floorSet(),D.x,D.y);for(const i of S.items)if(isKC(i.k)&&!okWay(i,fs,S.items)){const o=rot(i);i.r=[1,0,2,3].find(r=>okWay({...i,r},fs,S.items.filter(q=>q!==i)))??o}}
@@ -2209,7 +2204,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='01/01 11:31';
+const GAMEV='v238',BUILD='01/01 11:40';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -6895,7 +6890,7 @@ TUT.push(
  {t:()=>['應徵者來了！履歷上有等級、能力和期望月薪。揀一位，按「聘請」，我再教你開價。','Candidates are here! Each CV shows the grade, abilities and wage. Pick one and tap "Hire", and I will show you how to make an offer.'],lb:['聘請','Hire'],sel:['[data-act="hireC"]',TT('staff')],ok:()=>S.hired},
  {t:()=>['做得好！點擊員工頭像，可以看員工卡。','Well done! Tap a staff portrait to see the staff card.'],lb:['員工頭像','Portrait'],sel:['#pane .pcard',TT('staff')],ok:()=>!!S.tutSc},
  {t:()=>['想提升哪項能力，就點擊「培訓」。','Tap "Train" to raise an ability.'],lb:['培訓','Train'],sel:['#pane [data-act="trainM"]',TT('staff')],ok:()=>!!S.tutT2},
- {t:()=>['每完成一次擴建，可以在「研究」的「營運」多開一個員工名額。我先走了，加油！','Every extension you can research one more staff slot in "Lab". I will be off now. Good luck!'],btn:['謝謝師傅！','Thank you, Master!'],end:1});
+ {t:()=>['每完成一次擴建，可以在「研究」的「營運」提高一個崗位的人數上限。我先走了，加油！','Every extension you can research one more staff slot in "Lab". I will be off now. Good luck!'],btn:['謝謝師傅！','Thank you, Master!'],end:1});
 // the hiring lesson only starts with enough for the ad, the signing fee and this month's bills; if the money runs short half-way, it stops and comes back later
 const hireNeed=()=>(S.cands.length||S.pendRec?0:chanCost('news'))+500+rentNow()+POWER[S.shop]+WATER[S.shop];
 const hireShort=()=>S.htut===1&&!S.gOn&&!S.hired&&!S.pendRec&&S.tut>=MAIN_N&&S.tut<HIRE_END-1&&(S.cands.length?S.money<Math.min(...S.cands.map(salary)):S.tut===MAIN_N+4||S.money<chanCost('news'));
@@ -6944,7 +6939,7 @@ const GUIDES=[
   {t:TG('老闆，瑪麗成為你第一位員工了！員工是店裏的好幫手，我教你怎樣照顧他們。','Boss, Mary is your first staff member! Staff are a great help in the shop. Let me show you how to look after them.'),btn:TEACH},
   {t:TG('「員工」頁開放了，先點擊進去。','The "Staff" tab is open now. Tap it.'),lb:['點擊「員工」','Tap "Staff"'],sel:[TT('staff')],ok:()=>shOpen('staff')},
   {t:TG('先看看瑪麗有甚麼本領。點擊瑪麗旁邊的「培訓」。','Let us see what Mary can do. Tap "Train" beside Mary.'),lb:['點擊「培訓」','Tap "Train"'],sel:()=>[`#pane [data-act="trainM"][data-id="${(maryStaff()||{}).id}"]`,TT('staff')],ok:()=>!!S.tutT2},
-  {t:TG('員工每月要發薪金，心情太低還會想離開，所以要多留意。員工名額可以在「研究」的「營運」增加，之後也可以到「員工」登報招聘新人。','Staff are paid every month, and a worker in a low mood may want to leave, so keep an eye on them. You can add staff slots in "Lab" under "Biz", and later hire more people from "Staff".'),btn:GOT,end:1}]},
+  {t:TG('員工每月要發薪金，心情太低還會想離開，所以要多留意。每個崗位都有人數上限，可以在「研究」的「營運」提高，之後也可以到「員工」登報招聘新人。','Staff are paid every month, and a worker in a low mood may want to leave, so keep an eye on them. You can add staff slots in "Lab" under "Biz", and later hire more people from "Staff".'),btn:GOT,end:1}]},
  {k:'goal',ok:()=>!!S.tabs.goal,s:[
   {t:TG('「營運」頁開放了。薪金、食材、舖租等每項支出都有自己的頁面。','The "Biz" tab is open. Wages, groceries, rent and every other cost have their own page.'),lb:['點擊「營運」','Tap "Biz"'],sel:[TT('goal')],ok:()=>shOpen('goal')},
   {t:TG('完成成就可以得到研究點，有空就到「成就」頁看看吧。','Achievements give research points, so drop by "Awards" now and then.'),btn:GOT,end:1}]},
@@ -7055,7 +7050,7 @@ const HELP=[
   ['🔪','員工職位','Roles',['廚師做壽司，侍應送餐，清潔員打掃，飲品員調製飲品。'],['Chefs cook, waiters serve, cleaners tidy, drinks staff mix.']],
   ['🔪','五項能力','Abilities',['廚藝：壽司更好吃。服務：客人更滿意。','速度：做事更快。清潔：清理更快。管理：店長使用。'],['Cooking: better sushi. Service: happier guests.','Speed: faster work. Cleaning: faster tidying. Management: for managers.']],
   ['📰','招聘','Hiring',['等級由 E 到 SS。出價越高，對方越容易答應。'],['Grades run from E to SS. Offer more and they are likelier to accept.']],
-  ['💡','員工名額','Staff slots',['擴建後，在「研究」學習「員工名額」。'],['After extending, learn "Staff Slot" in "Lab".']],
+  ['💡','員工名額','Staff slots',['每個崗位各有人數上限。擴建後，在「研究」學習「員工名額」提高上限。'],['Each job has its own limit. After extending, learn "Staff Slot" in "Lab" to raise it.']],
   ['💡','培訓','Training',['黃色是職位需要的能力，綠色是現在的能力。先培訓黃色突出的那項。'],['Yellow is what the job needs, green is what they have. Train where yellow sticks out.']],
   ['⭐','店長','Manager',['能力總和 400、管理 60、在職滿一年，可升為店長，收入增加。'],['400 total ability, 60 management and a year in the job: promote to manager for more income.']]]],
  ['經營','Running the business',[
@@ -7112,7 +7107,7 @@ function rankCheck(){for(const s of S.staff){if(s.owner)continue;const r=rankOf(
 // letting staff go: a list of everyone but the owner, tap a row, then confirm
 // hiring: tapping Hire goes straight to making an offer, but only if there is room for one more
 const openRoles=()=>Object.keys(ROLES).filter(r=>fits(S.staff.concat([{r}])));
-function noSlots(){modal(`<h2>${T('沒有名額','No open slots')}</h2><p>${T(`員工名額已滿。擴建後到「研究」增加名額，或先辭退一位。`,`Every slot is taken. Extend and research "Staff Slot", or let someone go.`)}</p>`,[{t:T('辭退員工','Let staff go'),fn:fireList},{t:T('確定','OK'),ghost:1}])}
+function noSlots(){modal(`<h2>${T('沒有名額','No open slots')}</h2><p>${T(`每個崗位都滿了。擴建後到「研究」提高上限，或先辭退一位。`,`Every job is full. Extend and research "Staff Slot", or let someone go.`)}</p>`,[{t:T('辭退員工','Let staff go'),fn:fireList},{t:T('確定','OK'),ghost:1}])}
 function hireOffer(s){if(!openRoles().length){noSlots();return}haggle(s)}
 // the offer: a slider from -30% to +30% of the asking wage in 5% steps. The higher the offer, the likelier they accept,
 // topping out at 80%: 60% at the asking wage, 10% at -30%. A refusal means they leave for good.
@@ -7502,7 +7497,7 @@ function upgradeShop(){
  syncStaff();bgC=null;fitCam();log(T('大型擴建完成！','Big extension done!'));
  const newIt=Object.keys(ITEM).filter(k=>!ITEM[k].uq&&ITEM[k].ms===S.shop&&itemOk(k)).map(k=>NM(ITEM[k])),newDeco=[...Object.values(FLOORS),...Object.values(WALLS)].filter(f=>f.ms===S.shop).map(NM);
  cmExt(()=>celebrate('🔨',T('大型擴建完成！','Big extension done!'),
-  (S.shop===1?T('裝修師傅贈送了木地板和木牆。','The builder threw in a wood floor and walls.')+'<br>':'')+T(`店面加了${extAdd(extTot())>1?'兩行兩列':'一行一列'}，現在是 ${COLS()}×${DEP()}，員工名額 ${genCap()}${S.shop===1?'，另設一個清潔專位':S.shop===2?'，另設一個飲品專位':''}。每月租金變為 ¥${fmt(rentNow())}。`,`The floor gained ${extAdd(extTot())>1?'two rows and two columns':'a row and a column'} and is now ${COLS()}×${DEP()}. Staff slots ${genCap()}${S.shop===1?', plus a cleaner slot':S.shop===2?', plus a drinks slot':''}. Rent is now ¥${fmt(rentNow())}/month.`)
+  (S.shop===1?T('裝修師傅贈送了木地板和木牆。','The builder threw in a wood floor and walls.')+'<br>':'')+T(`店面加了${extAdd(extTot())>1?'兩行兩列':'一行一列'}，現在是 ${COLS()}×${DEP()}${S.shop===2?'，可以聘請一位飲品員':S.shop===4?'，飲品員上限是兩位':''}。每月租金變為 ¥${fmt(rentNow())}。`,`The floor gained ${extAdd(extTot())>1?'two rows and two columns':'a row and a column'} and is now ${COLS()}×${DEP()}${S.shop===2?'. You may hire one drinks staff':S.shop===4?'. You may now have two drinks staff':''}. Rent is now ¥${fmt(rentNow())}/month.`)
   +(newIt.length?'<br>'+T('新傢俬：','New furniture: ')+newIt.join(T('、',', ')):'')+(newDeco.length?'<br>'+T('新裝修：','New decor: ')+newDeco.join(T('、',', ')):''),
   [T(`人氣達到 ${x.fame}`,`Reached ${x.fame} fame`),T('距離上次工程已過 2 個月','2 months since the last works'),T('招待了足夠的客人，座位亦已善用','Served enough guests and used the seats well'),T(`支付 ¥${fmt(x.cost)} 工程費`,`Paid ¥${fmt(x.cost)} for the work`)]));
 }function extendShop(){if(extTot()>=10)return;if(isBig()){upgradeShop();return}const x=extInfo();if(S.money<x.cost||!extReq().every(r=>r.ok))return;S.extAt=mIdx();S.extSv=S.life.served;
@@ -7585,7 +7580,7 @@ const onAct=e=>{
  if(a==='promo'){const s=S.staff.find(s=>s.id==b.dataset.id),c=promoCost();if(s&&promoOk(s)&&S.money>=c){S.money-=c;s.mgr=1;save();
   cmGo(()=>CM.mgr(s),()=>celebrate('⭐',T(`${sName(s)} 升為店長！`,`${sName(s)} is now manager!`),T('店長令全店收入增加 5% 至 15%（管理能力越高越多），月薪增加 50%。','A manager adds 5% to 15% income to the shop (more with higher management), and their wage rises 50%.'),[T('能力總和達到 400，管理達到 60','Total ability reached 400 and management 60'),T('在職滿一年','A full year in the job'),T(`支付 ¥${fmt(c)} 晉升費`,`Paid ¥${fmt(c)} promotion fee`)]))}}
  if(a==='fire'){fireAsk(S.staff.find(s=>s.id==b.dataset.id));return}
- if(a==='hire'){const r=b.dataset.r,c=hireCost(r),capN=r==='chef'?chefCap():genCap();if(S.money>=c&&S.staff.filter(s=>s.r===r).length<capN){S.money-=c;const used=S.staff.map(s=>s.n);const s={id:S.nid++,r,n:pick(NAMES.filter(n=>!used.includes(n)))||'新人',l:1,c:Math.floor(Math.random()*6)};S.staff.push(s);syncStaff();upFx(T('新員工！','New hire!'),sName(s),0,b);log(T(`${s.n} 加入成為${r==='chef'?'廚師':'侍應'}！`,`${sName(s)} joined as a ${r==='chef'?'chef':'waiter'}!`));renameStaff(s,1)}}
+ if(a==='hire'){const r=b.dataset.r,c=hireCost(r),capN=roleCap(r);if(S.money>=c&&S.staff.filter(s=>s.r===r).length<capN){S.money-=c;const used=S.staff.map(s=>s.n);const s={id:S.nid++,r,n:pick(NAMES.filter(n=>!used.includes(n)))||'新人',l:1,c:Math.floor(Math.random()*6)};S.staff.push(s);syncStaff();upFx(T('新員工！','New hire!'),sName(s),0,b);log(T(`${s.n} 加入成為${r==='chef'?'廚師':'侍應'}！`,`${sName(s)} joined as a ${r==='chef'?'chef':'waiter'}!`));renameStaff(s,1)}}
  if(a==='ingCard'){ingCard(k);return}
  else if(a==='supc'){const s=SUP.find(s=>s.k===k);if(s&&(S.sup[k]||supOpen(s)))dealRoom(s);return}
  if(a==='sup'){const s=SUP.find(s=>s.k===k),c=supCost(s);if(s&&!negS(s)&&!S.sup[k]&&supOpen(s)&&S.money>=c){S.money-=c;S.sup[k]=1;log(T(`與「${s.n}」達成合作！`,`Signed with ${s.e}!`));const can=DISH.filter(d=>!S.dl[d.k]&&resIngOk('d_'+d.k)).map(NM);toast('🏪',T('新供應商','New supplier'),T(`合作愉快！以後由我們供應${s.ings.map(ingName).join('、')}。`,`A pleasure doing business! From now on we supply ${s.ings.map(ingName).join(', ')}.`)+(can.length?T(`現在可以到「研究」學習：${can.join('、')}。`,` You can now learn in "Lab": ${can.join(', ')}.`):''),'',who('supplier',{n:T(s.n,s.e)}))}}
