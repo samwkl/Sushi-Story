@@ -2216,7 +2216,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v238',BUILD='01/01 20:35';
+const GAMEV='v238',BUILD='01/01 20:44';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function modal(html,btns=[{t:T('確定','OK')}]){
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
@@ -5361,8 +5361,10 @@ function roomBox(){const c=COLS(),r=ROWS();return{x0:P(0,r+1).x-16,x1:P(c,0).x+1
 // free area of the screen between the top tools and the bottom bar
 const insets=()=>{const c=cv.getBoundingClientRect(),t=$('#tools').getBoundingClientRect(),b=$('#bottom').getBoundingClientRect();return{t:Math.max(0,t.bottom-c.top+6),b:Math.max(0,c.bottom-b.top+6)}};
 const fitZ=()=>{const b=roomBox(),v=insets();return Math.min(3,(W-12)/(b.x1-b.x0),Math.max(60,H-v.t-v.b)/(b.y1-b.y0))};
-function fitCam(){const b=roomBox(),v=insets();cam.z=fitZ();cam.x=(b.x0+b.x1)/2;cam.y=(b.y0+b.y1)/2-(v.t-v.b)/2/cam.z}
-function clampCam(){const b=roomBox();cam.z=clamp(cam.z,fitZ()*.8,4);cam.x=clamp(cam.x,b.x0,b.x1);cam.y=clamp(cam.y,b.y0,b.y1)}
+function fitCam(){const b=roomBox(),v=insets();cam.z=fitZ();cam.x=(b.x0+b.x1)/2;cam.y=(b.y0+b.y1)/2-(v.t-v.b)/2/cam.z;camFloor()}
+// the view never goes past the last of the pavement, below or at the sides
+function camFloor(){const m=P(COLS()+12,ROWS()+13).y+278-(H/2-insets().b)/cam.z;if(cam.y>m)cam.y=m;const l=P(-12,ROWS()+13).x+W/2/cam.z+2,h=P(COLS()+12,-10).x-W/2/cam.z-2;cam.x=l<h?clamp(cam.x,l,h):(l+h)/2}
+function clampCam(){const b=roomBox();const fz=fitZ();cam.z=clamp(cam.z,clamp((W+6)/((COLS()+ROWS()+47)*32),fz*.8,fz),4);cam.x=clamp(cam.x,b.x0,b.x1);cam.y=clamp(cam.y,b.y0,b.y1);camFloor()}
 function zoomAt(mx,my,f){const wx=(mx-W/2)/cam.z+cam.x,wy=(my-H/2)/cam.z+cam.y;cam.z*=f;clampCam();cam.x=wx-(mx-W/2)/cam.z;cam.y=wy-(my-H/2)/cam.z;clampCam()}
 const toWorld=(mx,my)=>({x:(mx-W/2)/cam.z+cam.x,y:(my-H/2)/cam.z+cam.y});
 
@@ -6312,18 +6314,18 @@ function streetParts(g,parts){for(const t of streetC.trees)parts.push({d:t.x+t.y
 function carGlow(g,n){if(n<=0)return;g.save();g.globalAlpha=n;for(const c of carPos()){const p=P(c.x+(c.near?1.9:-.1),c.y+.4),gx=p.x+(c.near?14:-14),gy=p.y+(c.near?0:-14),gl=g.createRadialGradient(gx,gy,2,gx,gy,30);gl.addColorStop(0,'rgba(255,245,200,.6)');gl.addColorStop(1,'rgba(255,245,200,0)');g.fillStyle=gl;g.fillRect(gx-32,gy-32,64,64)}g.restore()}
 function buildStreet(){
  const cols=COLS(),rows=ROWS(),X0=-12,X1=cols+12,Y0=-10,Y1=rows+13,road=[rows+2,rows+5],side=[cols+2,cols+5];
- const a=P(X0,Y1),b=P(X1,Y0),c0=P(X0,Y0),d=P(X1,Y1),box={x0:Math.floor(a.x),x1:Math.ceil(b.x),y0:Math.floor(c0.y-360),y1:Math.ceil(d.y)};
+ const a=P(X0,Y1),b=P(X1,Y0),c0=P(X0,Y0),d=P(X1,Y1),box={x0:Math.floor(a.x),x1:Math.ceil(b.x),y0:Math.floor(c0.y-360),y1:Math.ceil(d.y)+280};// a strip of pavement below the last corner, so a tall phone never shows the end of the street
  const bw=box.x1-box.x0,bh=box.y1-box.y0,sc=1;
  const c=document.createElement('canvas');c.width=Math.ceil(bw*sc);c.height=Math.ceil(bh*sc);const g0=c.getContext('2d');g0.setTransform(sc,0,0,sc,-box.x0*sc,-box.y0*sc);const g=hardCtx(g0);
  const lc=document.createElement('canvas');lc.width=c.width;lc.height=c.height;{const q=lc.getContext('2d');q.setTransform(sc,0,0,sc,-box.x0*sc,-box.y0*sc);LG=hardCtx(q)}c.lights=lc;const hide=pts=>{const q=lc.getContext('2d');q.globalCompositeOperation='destination-out';poly(LG,pts,'#000',0);q.globalCompositeOperation='source-over'};
- g.fillStyle='#3a414c';g.fillRect(box.x0,box.y0,bw,bh);
- for(let y=Y0;y<Y1;y++)for(let x=X0;x<X1;x++){const onR=y>=road[0]&&y<road[1],onS=x>=side[0]&&x<side[1]&&y<road[0],n=hash(x,y);tilePath(g,x,y);
+ // nothing is painted past the houses: draw() lays one colour under everything, so no edge can show
+ const far=Math.ceil(bh/32);for(let y=Y0;y<Y1+far;y++)for(let x=X0-far;x<X1+far;x++){if(x<X0&&y<rows-.5||x>=X1&&y<2)continue;{const q=P(x+.5,y+.5);if(q.x<box.x0-40||q.x>box.x1+40||q.y>box.y1+20)continue}const onR=y>=road[0]&&y<road[1],onS=x>=side[0]&&x<side[1]&&y<road[0],n=hash(x,y);tilePath(g,x,y);
   if(onR||onS){g.fillStyle=`hsl(220,6%,${27+n*3}%)`;g.fill()}else{g.fillStyle=`hsl(35,8%,${66+Math.floor(n*3)*2}%)`;g.fill();g.strokeStyle='rgba(0,0,0,.14)';g.lineWidth=1;g.stroke()}}
  // lane markings, crossing and kerbs
- for(let x=X0;x<X1;x+=1)if(x<side[0]||x>=side[1]){const p=P(x+.2,road[0]+1.5),q=P(x+.7,road[0]+1.5);line(g,[[p.x,p.y],[q.x,q.y]],'#e9e3c8',2)}
+ for(let x=X0-far;x<X1+far;x+=1)if(x<side[0]||x>=side[1]){const p=P(x+.2,road[0]+1.5),q=P(x+.7,road[0]+1.5);line(g,[[p.x,p.y],[q.x,q.y]],'#e9e3c8',2)}
  for(let y=Y0;y<road[0];y+=1){const p=P(side[0]+1.5,y+.2),q=P(side[0]+1.5,y+.7);line(g,[[p.x,p.y],[q.x,q.y]],'#e9e3c8',2)}
  for(let k=0;k<6;k++){const u=side[0]+.25+k*.5,p=P(u,road[0]),q=P(u+.25,road[0]),r=P(u+.25,road[1]),s=P(u,road[1]);poly(g,[[p.x,p.y],[q.x,q.y],[r.x,r.y],[s.x,s.y]],'rgba(240,240,235,.85)')}
- line(g,[[P(X0,road[0]).x,P(X0,road[0]).y],[P(side[0],road[0]).x,P(side[0],road[0]).y]],'#c9c3b5',3);line(g,[[P(side[1],road[0]).x,P(side[1],road[0]).y],[P(X1,road[0]).x,P(X1,road[0]).y]],'#c9c3b5',3);
+ line(g,[[P(X0-far,road[0]).x,P(X0-far,road[0]).y],[P(side[0],road[0]).x,P(side[0],road[0]).y]],'#c9c3b5',3);line(g,[[P(side[1],road[0]).x,P(side[1],road[0]).y],[P(X1+far,road[0]).x,P(X1+far,road[0]).y]],'#c9c3b5',3);
  // neighbouring buildings, drawn back to front
  const B=[[0,-8,cols,-1,150,'#b98f6a','#9a7454','#6e5848','#ffd98a'],[-11,-8,-1,2,120,'#8c9bab','#71808f','#59636e','#ffe3a0'],[-11,3,-1,rows-.2,70,'#c8a27a','#a78560','#7a6650','#ffd98a'],
   [side[1]+.3,-8,X1,1,170,'#7d8aa0','#647086','#4f5868','#cfe6ff'],[side[1]+.3,2,X1,road[0]-.3,90,'#d4b48c','#b39470','#8a735c','#ffd98a'],[cols,-8,side[0]-.2,-1,110,'#a9b59a','#8b977c','#6b745f','#ffe3a0']];
@@ -6332,7 +6334,7 @@ function buildStreet(){
  B.sort((p,q)=>(p[0]+p[1])-(q[0]+q[1])).forEach(o=>{const h0=HM[o[4]]||o[4],w=o[2]-o[0],n=Math.max(1,Math.round(w/4.5));for(let i=0;i<n;i++){const a=o[0]+w*i/n,hh=n===1||i%2===0?h0:Math.max(112,Math.round(h0*(.5+hash(a,o[1])*.5)/112)*112),p=[...o];p[0]=a;p[2]=o[0]+w*(i+1)/n;p[4]=hh;{const [bx0,by0,bx1,by1]=p,at=(u,v,z)=>{const q=P(u,v);return[q.x,q.y-z]};hide([at(bx0,by1,0),at(bx1,by1,0),at(bx1,by0,0),at(bx1,by0,hh+8),at(bx0,by0,hh+8),at(bx0,by1,hh+8)]);inked(g0,[at(bx0,by1,0),at(bx1,by0,0),at(bx1,by1,-4),at(bx0,by0,hh+50),at(bx0,by1,hh+50),at(bx1,by0,hh+50)],t=>bldg(t,...p))}}});
  // awnings on the shop fronts next door
  for(const [x0,x1,yy,col] of [[-10,-2,rows-.2,'#c84b3c'],[side[1]+.5,X1-1,road[0]-.3,'#2f7a6b']]){for(let u=x0;u<x1;u+=1){const p=P(u,yy),q=P(u+1,yy);poly(g,[[p.x,p.y-92],[q.x,q.y-92],[q.x,q.y-82],[p.x,p.y-82]],(Math.floor(u)%2?col:'#f3ead2'),.6)}}
- c.trees=[];for(let x=X0+1;x<X1;x+=4)if(x<side[0]-1||x>side[1]+1){const y=road[1]+.6;c.trees.push({x,y,s:sprOf(x,y,140,(h,q)=>tree(h,q,x,y))})}
+ c.trees=[];for(let x=X0-11;x<X1+12;x+=4)if(x<side[0]-1||x>side[1]+1){const y=road[1]+.6,tx=P(x,y).x;if(tx<box.x0+50||tx>box.x1-50)continue;c.trees.push({x,y,s:sprOf(x,y,140,(h,q)=>tree(h,q,x,y))})}
  LG=null;{const pz=(cv,q)=>{const cx=cv.getContext('2d'),im=cx.getImageData(0,0,cv.width,cv.height),a=im.data;for(let i=0;i<a.length;i+=4){a[i+3]=q?Math.round(a[i+3]/64)*64>255?255:Math.round(a[i+3]/64)*64:(a[i+3]>110?255:0);a[i]=Math.min(255,Math.round(a[i]/8)*8);a[i+1]=Math.min(255,Math.round(a[i+1]/8)*8);a[i+2]=Math.min(255,Math.round(a[i+2]/8)*8)}if(!q){const W0=cv.width;for(let i=0;i<a.length;i+=4){const x=(i/4)%W0,y=(i/4/W0)|0,n=hash((x+(y>>1&2))>>2,y>>1),f=n>.86?.93:n<.1?1.07:1;if(f!==1){a[i]=Math.min(255,a[i]*f);a[i+1]=Math.min(255,a[i+1]*f);a[i+2]=Math.min(255,a[i+2]*f)}}}cx.putImageData(im,0,0)};pz(c,0);pz(lc,1)}// the street is drawn at one pixel per unit and posterised, so it reads as pixel art like the shop
  c.box=box;c.key=cols+'x'+rows;return c}
 function buildVig(){const c=document.createElement('canvas');c.width=W*DPR;c.height=H*DPR;const g=c.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);const v=g.createRadialGradient(W/2,H*.55,H*.35,W/2,H*.55,W*.62);v.addColorStop(0,'rgba(10,15,5,0)');v.addColorStop(1,'rgba(10,15,5,.12)');g.fillStyle=v;g.fillRect(0,0,W,H);return c}
@@ -6398,10 +6400,10 @@ function draw(){
  const z=cam.z;g.setTransform(DPR*z,0,0,DPR*z,DPR*(W/2-cam.x*z),DPR*(H/2-cam.y*z));
  if(!streetC||streetC.key!==COLS()+'x'+ROWS())streetC=buildStreet();
  {const sb=streetC.box,n=nightF();
-  g.save();g.setTransform(DPR,0,0,DPR,0,0);g.fillStyle=n>.5?'#0e1424':'#3a414c';g.fillRect(0,0,W,H);g.restore();
+  g.save();g.setTransform(DPR,0,0,DPR,0,0);g.fillStyle='#3a414c';g.fillRect(0,0,W,H);g.restore();const tint=c=>{g.save();g.setTransform(DPR,0,0,DPR,0,0);g.fillStyle=c;g.fillRect(0,0,W,H);g.restore()};
   g.save();g.imageSmoothingEnabled=false;g.drawImage(streetC,sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0);g.restore();
-  if(n>0){g.fillStyle=`rgba(10,16,46,${.62*n})`;g.fillRect(sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0);g.globalAlpha=n;g.save();g.imageSmoothingEnabled=false;g.drawImage(streetC.lights,sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0);g.restore();g.globalAlpha=1}
-  else{const m=Math.sin(Math.PI*S.t/DAY/.55);g.fillStyle=`rgba(255,236,190,${.08*m})`;g.fillRect(sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0)}}
+  if(n>0){tint(`rgba(10,16,46,${.62*n})`);g.globalAlpha=n;g.save();g.imageSmoothingEnabled=false;g.drawImage(streetC.lights,sb.x0,sb.y0,sb.x1-sb.x0,sb.y1-sb.y0);g.restore();g.globalAlpha=1}
+  else{const m=Math.sin(Math.PI*S.t/DAY/.55);tint(`rgba(255,236,190,${.08*m})`)}}
  const bx=bgC.box;g.save();g.imageSmoothingEnabled=false;g.drawImage(bgC,Math.round(bx.x0),Math.round(bx.y0),bgC.width,bgC.height);g.restore();
  paintGhost(g);
 
