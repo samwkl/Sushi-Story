@@ -226,7 +226,7 @@ h3{margin:16px 0 4px;font-size:17px}
 .cxh{display:flex;align-items:center;gap:3px;margin:0 4px}.cxh .cxb{flex:1;margin:4px 0}.cxh canvas,.cxh svg,.cxh img{width:14px!important;height:14px!important;flex:none}.cxb{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;margin:4px 6px 2px}.cxb i{display:block;height:100%}
 .rgo{display:grid;gap:8px}.rgo .btn{justify-content:center;text-align:center;min-height:50px;white-space:normal;border-width:2px;opacity:1;font-weight:500}.rgo .btn.dim{opacity:.3}.rgo .btn.good{background:#2e9a48;border-color:#6fd36a;color:#fff}.rgo .btn.bad{background:#a8322a;border-color:#ff7a6a;color:#fff}
 .dlst.rg{font-size:clamp(24px,7.4vw,32px);letter-spacing:1px;margin:18px auto 20px}.en .abs .ab span{font-size:9px;letter-spacing:0}#mbox .rgo .btn{font-weight:500}.dlst.won{color:#ffd65a;border-color:#f2b33d}.dlst.rg.won{color:#c0392b;border-color:#c0392b}.rgj canvas{box-shadow:0 0 0 4px #ffd65a,0 0 26px #ffd65a;border-radius:50%}
-@media(prefers-reduced-motion:reduce){.rgc,.rgw{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.rgc,.rgw{animation:none!important}}.cx .ds{text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
 #mbox .acts.dlp{display:block}#mbox .acts.dlp .trow{padding:8px 12px}#mbox .acts.dlp .trow{margin-bottom:8px}.trow small.inc,.trow small.cost{display:block}
 /* a soft glow, no shaking: shaking chats made the player dizzy */
 .boom .aucl{animation:aboom .9s}@keyframes aboom{0%{box-shadow:inset 0 0 0 2px #ffd65a}100%{box-shadow:inset 0 0 0 2px transparent}}@media(prefers-reduced-motion:reduce){.boom .aucl{animation:none}}
@@ -2254,7 +2254,7 @@ function deco(s){s=String(s).replace(/¥(\d[\d,.]*[KM]?)/g,`<y-n>${IC.coin}$1</y
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v250',BUILD='01/02 14:35';
+const GAMEV='v251',BUILD='01/02 14:52';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 // a window whose buttons are wired up after it opens waits for its turn and is built only then, so its buttons always work
 function later(f){if(!$('#modal').classList.contains('on'))return false;mq.unshift([null,f]);return true}
@@ -3482,7 +3482,7 @@ const CHOICES=[
   hint:c=>heatOn()?T(`接受：支付 ¥${fmt(c)}，人氣及熱度上升｜拒絕：沒有變化`,`Accept: pay ¥${fmt(c)}, fame and heat rise · Decline: nothing changes`):T(`接受：支付 ¥${fmt(c)}，人氣上升｜拒絕：沒有變化`,`Accept: pay ¥${fmt(c)}, fame rises · Decline: nothing changes`),
   yes:c=>{S.money-=c;const f=8+S.shop*4;boost(f,15);toast('🎆',T('街坊節','Festival'),T('多謝你的贊助！今年街坊節辦得很成功，街坊都認識你的店了。','Thank you for sponsoring! The festival was a big success, and now the whole neighbourhood knows your shop.'),fxTxt(f,15))}},
  {ok:()=>true,ic:'💡',t:['學校參觀','School visit'],
-  w:'teacher',b:(a,met)=>met?T('你好，我是安妮。這次換了另一班學生，也想參觀你的廚房，請問方便嗎？','Hello, it is Annie again. Another class would love to see your kitchen. Could we come?'):T('你好，我是附近小學的老師安妮。我們想帶學生參觀你的廚房，認識壽司文化，請問方便嗎？','Hello, I am Annie. I teach at the primary school nearby. Could we bring our pupils to see your kitchen and learn about sushi?'),
+  w:'teacher',b:(a,met)=>met?T('你好，我是安妮。這次換了另一班學生，也想參觀你的廚房，請問方便嗎？','Hello, it is Annie again. Another class would love to see your kitchen. Could we come?'):T('你好，我是附近小學的老師安妮。可以帶學生參觀你的廚房嗎？','Hello, I am Annie. I teach at the primary school nearby. Could we bring our pupils to see your kitchen?'),
   hint:()=>T('接受：獲得研究點，人氣略升｜拒絕：沒有變化','Accept: research points and a little fame · Decline: nothing changes'),
   yes:()=>{const p=15+S.shop*12;S.rp+=p;boost(3,4);toast('💡',T('學校參觀','School visit'),T(`同學們今天學到很多，謝謝你！他們的提問也帶給你不少靈感吧？（研究點 +${p}）`,`The pupils learned so much today, thank you! I hope their questions gave you some ideas too. (Research points +${p})`),fxTxt(3,4))}},
  {ok:()=>S.shop>=2&&fameWorth(),cost:()=>ccost(800),ic:'📺',t:['電視節目邀請','TV show invitation'],
@@ -3494,7 +3494,7 @@ const CHOICES=[
   hint:c=>T(`接受：支付 ¥${fmt(c)}，人氣上升｜拒絕：沒有變化`,`Accept: pay ¥${fmt(c)}, fame rises · Decline: nothing changes`),
   yes:c=>{S.money-=c;const f=6+S.shop*3;boost(f,6);toast('🍣',T('善舉','Good deed'),T('長者們收到壽司都很開心，十分感謝你的心意！','The elderly were so happy with the sushi. Thank you for your kindness!'),fxTxt(f,6))}},
  {ok:()=>S.shop>=2&&!S.buyout&&!S.tour&&tourGrp().length>=10,ic:'🚚',t:['旅行團想用餐','A tour group needs a table'],
-  w:'tour',b:(a,met)=>met?T('老闆，我是溫蒂，又帶旅客來了！這一團還沒有訂到位子，可以立即過來用餐，同樣打個八折嗎？','Boss, it is Wendy with another group! They have no table yet. May we come right now, with 20% off again?'):T('老闆你好，我是導遊溫蒂！我們訂好的餐廳突然關門，一團旅客都還沒有吃飯。可以立即過來用餐，打個八折嗎？','Hello, I\'m Wendy, a tour guide! The restaurant we booked has shut without warning, and my whole group is hungry. May we come right now, with 20% off?'),
+  w:'tour',b:(a,met)=>met?T('老闆，我是溫蒂，又帶旅客來了！可以立即過來用餐，同樣打個八折嗎？','Boss, it is Wendy with another group! May we come right now, with 20% off again?'):T('老闆你好，我是導遊溫蒂！訂好的餐廳突然關門，可以帶旅客過來用餐，打個八折嗎？','Hello, I\'m Wendy, a tour guide! The restaurant we booked has shut. May we come right now, with 20% off?'),
   hint:()=>T(`接受：店內客人先離開，10 至 15 位團友包場，八折｜拒絕：沒有變化`,`Accept: the guests inside leave, 10 to 15 tourists take the shop at 80% · Decline: nothing changes`),
   yes:(a,met,G)=>{for(const z of SPR_DIR)spr('char62_st_'+z);/* the guide is ready before she is needed */G=G||tourGrp();const n=G.length;S.tour={n,left:n,cd:0,g:[...G],who:G.slice(0,8),film:met?0:1};toast('🚚',T('旅行團出發了','The tour group is on its way'),T(`謝謝老闆！我們一共 ${n} 位，麻煩先讓店裏的客人結帳，我們馬上就到！`,`Thank you! There are ${n} of us. Please let your guests settle up first; we are on our way!`),'',who('tour'))}},
 ];
@@ -3600,7 +3600,7 @@ function ivPair(){const by={};for(const s of useSeats()){if(BK(s.it.k)==='stool'
  return Object.values(by).filter(a=>a.length>=2).sort((a,b)=>Math.hypot(a[0].x-p.x,a[0].y-p.y)-Math.hypot(b[0].x-p.x,b[0].y-p.y))[0]||null}
 function ivAskReady(){const R=ivRun;if(!R)return;
  if(ivPair()){R.ph='ask';modal(ivPanel(T('老闆，我們來了！可以坐下，開始訪問了嗎？','Boss, we are here! May we sit down and begin the interview?')),[{t:T('請坐，開始訪問','Please sit, let us begin'),fn:()=>{if(ivRun&&ivRun.ph==='ask'){ivRun.ph='clear';ivRun.t=0}}}])}
- else{R.ph='asknone';modal(ivPanel(T('老闆，我們來了！訪問想和您坐在同一張餐枱慢慢談，可是店裏沒有可以坐兩個人的餐枱。可以先準備一張嗎？我們等您三天。','Boss, we are here! We would like to talk at one dining table with you, but the shop has no dining table that seats two. Could you set one up first? We can wait three days.')),
+ else{R.ph='asknone';modal(ivPanel(T('老闆，我們來了！可是店裏沒有兩個人坐的餐枱，可以先準備一張嗎？我們等您三天。','Boss, we are here! But the shop has no dining table that seats two. Could you set one up first? We can wait three days.')),
   [{t:T('我去準備','I will set it up'),fn:()=>{if(ivRun){ivRun.ph='prep';ivRun.t=0;ivRun.day=gDay()}}},{t:T('取消訪問','Cancel the interview'),ghost:1,fn:()=>{ivRun=null;S.iv=null;S.ivNext=gDay()+MDAYS;log(T('你婉拒了今天的採訪，記者下個月再來。','You turned down today\'s interview. The reporter will ask again next month.'))}}])}}
 function ivStart(){ivRun={ph:'ask',t:0,ord:[]};ivAskReady()}
 // waiting for the player to place a double stool: the shop keeps running meanwhile
@@ -4000,12 +4000,12 @@ const HAPS=[
  {k:'l_sea',lc:'sea',g:1,t:['郵輪泊岸','A cruise ship docks'],run:()=>{hapSet(4,1.7,['郵輪旅客上岸中','Cruise passengers ashore']);boost(10,25);return{w:who('tour'),b:T(`老闆，郵輪泊岸了！我帶第一團旅客過來了！`,`Boss, the cruise ship is in! Here comes the first group!`),f:[T('未來 4 日，客人會大增','Far more guests for 4 days'),fxTxt(10,25)]}}},
  {k:'lotto',g:1,t:['彩票中獎','A winning lottery ticket'],run:()=>({w:hapGst(),b:T(`老闆，我吃完你的壽司就中了彩票！這份給你！`,`Boss, I ate your sushi and won the lottery! This is for you!`),f:[hapGain(.35)]})},
  {k:'gift',g:1,t:['神秘禮物','A mysterious gift'],ok:()=>Object.keys(ITEM).some(k=>ITEM[k].uq&&!(S.uq||[]).includes(k)),run:()=>{const L=Object.keys(ITEM).filter(k=>ITEM[k].uq&&!(S.uq||[]).includes(k)),k=pick(L.length?L:Object.keys(ITEM).filter(k=>ITEM[k].uq)),n=NM(ITEM[k]);(S.uq=S.uq||[]).push(k);(S.store=S.store||[]).push({k,l:1,r:1});
-  return{it:k,w:{n:T('神秘老人','Mysterious old man'),l:{body:'#4a4a6a',pants:'#2a2a3a',hair:'#f0f0f0',hs:0,glasses:1}},b:T(`我走遍天下，很久沒有吃過這麼有心思的壽司了。這件「${n}」陪了我大半生，世上只有一件。我想把它送給你，請好好珍惜。`,`I have travelled the world, and it is a long time since I had sushi made with such care. This "${n}" has been with me most of my life, and there is only one. I want you to have it.`),f:[T(`得到獨一無二的「${n}」`,`Received the one and only "${n}"`),T('已放入「裝修」的「倉庫」，可以隨時取出擺放','It is in "Storage" under "Decor", ready to be placed')]}}},
+  return{it:k,w:{n:T('神秘老人','Mysterious old man'),l:{body:'#4a4a6a',pants:'#2a2a3a',hair:'#f0f0f0',hs:0,glasses:1}},b:T(`很久沒有吃過這麼有心思的壽司了。這件「${n}」陪了我大半生，送給你，請好好珍惜。`,`It is a long time since I had sushi made with such care. This "${n}" has been with me most of my life. I want you to have it.`),f:[T(`得到獨一無二的「${n}」`,`Received the one and only "${n}"`),T('已放入「裝修」的「倉庫」，可以隨時取出擺放','It is in "Storage" under "Decor", ready to be placed')]}}},
  {k:'chop',g:1,ok:()=>!!S.kk,t:['筷子挑戰爆紅','The chopstick challenge'],run:()=>{hapSet(5,1.8,['筷子挑戰爆紅中','Chopstick challenge craze']);boost(0,50);return{w:who('influencer'),b:T(`老闆，我在這裏拍的筷子挑戰爆紅了！`,`Boss, the chopstick challenge I filmed here went viral!`),f:[(heatOn()?T('熱度大幅上升','Heat soars'):''),T('未來 5 日，客人會多很多','Far more guests for 5 days')]}}},
  {k:'wallet',g:1,t:['失主的謝禮','A grateful owner'],run:()=>({w:hapGst(),b:T(`多謝你們送還我的錢包，這是一點心意。`,`Thank you for returning my wallet. Please accept this.`),f:[hapGain(billAvg()*10/hapInc()),hapFame(5+S.shop*4)]})},
  {k:'notes',g:1,t:['老師傅的筆記','The old master\'s notebook'],run:()=>{const p=20+S.shop*25;S.rp+=p;return{w:{n:T(...OLDM.n),l:OLDM.l},b:T(`年輕人，這本筆記有我五十多年的心得，傳給你吧。`,`Young one, over fifty years of notes. They are yours now.`),f:[T(`研究點 +${p}`,`Research points +${p}`)]}}},
  {k:'wedding',g:1,t:['婚宴大訂單','A wedding order'],run:()=>({w:hapGst(),b:T(`我朋友下個月結婚，婚宴想用你的壽司！`,`A friend of mine is getting married and wants your sushi at the wedding!`),f:[hapGain(.2),hapFame(8+S.shop*6)]})},
- {k:'catch',g:1,t:['漁夫的大豐收','The fisherman\'s big catch'],ok:()=>!limOn()&&aucLots().length>0,run:()=>{const L=aucLots(),i=pick(L.length?L:['salmon']);S.lim={i,d:gDay()+6};return{w:{n:T('漁夫羅伊','Roy the fisherman'),l:{...ROY_L,crate:i}},b:T(`老闆，今天出海滿載而歸！這箱極上${ingName(i)}我自己吃不完，送給你吧。平時你總是請我喝熱茶，這次輪到我了。`,`Boss, what a haul today! I could never finish this crate of prime ${ingName(i)}, so take it. You always give me hot tea. Now it is my turn.`),f:[T(`得到極上${ingName(i)}，可以賣 6 日`,`Prime ${ingName(i)} to sell for 6 days`)]}}},
+ {k:'catch',g:1,t:['漁夫的大豐收','The fisherman\'s big catch'],ok:()=>!limOn()&&aucLots().length>0,run:()=>{const L=aucLots(),i=pick(L.length?L:['salmon']);S.lim={i,d:gDay()+6};return{w:{n:T('漁夫羅伊','Roy the fisherman'),l:{...ROY_L,crate:i}},b:T(`老闆，今天出海滿載而歸！這箱極上${ingName(i)}送給你。平時總是你請我喝熱茶，這次輪到我了。`,`Boss, what a haul today! This crate of prime ${ingName(i)} is for you. You always give me hot tea. Now it is my turn.`),f:[T(`得到極上${ingName(i)}，可以賣 6 日`,`Prime ${ingName(i)} to sell for 6 days`)]}}},
  {k:'cat',g:1,t:['招財小貓','A lucky stray cat'],run:()=>{hapSet(7,1.35,['小貓駐店中','A cat is visiting'],{v:'cat'});return{w:hapCrew(),b:T(`老闆，有隻小貓賴着不肯走，客人都搶着合照！`,`Boss, a kitten moved in, and guests love it!`),f:[T('小貓會在店裏逗留 7 日','The kitten stays for 7 days'),T('客人會比平時多','More guests than usual')]}}},
  {k:'prize',g:1,t:['員工比賽得獎','A prize-winning worker'],run:()=>{const s=aucCrew()||S.staff.find(x=>x.owner)||S.staff[0],own=s.owner;ROLES[s.r][3].forEach(a=>grow(s,a,8));s.md=95;return{s,w:own?who('community'):{n:sName(s),l:staffLook(s)},b:own?T('恭喜老闆！你在社區廚藝比賽中奪得冠軍，評判都讚不絕口，獎盃就擺在社區中心的大堂！','Congratulations! You won the neighbourhood cooking contest. The judges could not stop praising you, and the trophy is on show in the hall!'):T('老闆！我偷偷報名參加了全城餐飲比賽，竟然拿了冠軍！上台領獎時，我第一個感謝的就是你！','Boss! I secretly entered the city catering contest, and I won! You were the first person I thanked on stage!'),f:[T(`${sName(s)}的主要能力提升`,`Job skills up: ${sName(s)}`),hapFame(8+S.shop*5)]}}},
  {k:'rent',g:1,t:['業主免租','A rent-free month'],run:()=>{const n=rentNow();S.money+=n;return{w:{n:T('業主太太','Landlady'),l:{body:'#8a3a6a',pants:'#3a2a3a',hair:'#6a6a6a',hs:4,skirt:1,glasses:1}},b:T(`我孫兒一口氣吃了八件！這個月的租金退回給你。`,`My grandson ate eight pieces! This month's rent is on me.`),f:[T(`退回租金 ¥${fmt(n)}`,`Rent returned: ¥${fmt(n)}`)]}}},
@@ -4935,11 +4935,11 @@ function cmHtml(p){const two=p.x&&p.y;let h=`<div class="cs-pn"${p.yx?' data-yx=
  const nl=p.x&&!p.r?p.x[0]:'',nr=p.y?p.y[0]:p.x&&p.r?p.x[0]:'';if(nl)h+=`<div class="cs-nm" style="right:auto;left:6px">${nl}</div>`;if(nr)h+=`<div class="cs-nm">${nr}</div>`;return h+'</div>'}
 let cmRun=null;
 // play a comic: pages = [{g: grid css, p: panels, b: [{t, f, to: page to show next}]}]
-function cmPlay(ttl,pages,done){for(const b of['street','dusk','table','garden','stage','prize','win','wait','judge','rival','boss','diner','harbour','hall','line'])spr('comp_bg_'+b,[0,0]);
+function cmPlay(ttl,pages,done,on){/* on = another story follows at once, so nobody goes back to the shop yet */for(const b of['street','dusk','table','garden','stage','prize','win','wait','judge','rival','boss','diner','harbour','hall','line'])spr('comp_bg_'+b,[0,0]);
  cmSeed=cmKey(ttl);const sp0=S.speed,was=storyOn;storyOn=true;S.speed=0;sheet(false);
  const end=()=>{cmRun=null;storyOn=was;S.speed=sp0;render();done&&done()};
  const show=i=>{const pg=typeof pages[i]==='function'?pages[i]():pages[i];if(!pg){end();return}const last=i>=pages.length-1&&!pg.b;
-  const bt=pg.b?pg.b.map(b=>({t:b.t,h:b.h,ghost:1,fn:()=>{b.f&&b.f();save();b.to!=null?(typeof b.to==='number'?show(b.to):(pages.splice(i+1,0,b.to),show(i+1))):show(i+1)}})):[{t:last?T('回到店裏','Back to the shop'):T('下一步','Next'),fn:()=>last?end():show(i+1)}];
+  const bt=pg.b?pg.b.map(b=>({t:b.t,h:b.h,ghost:1,fn:()=>{b.f&&b.f();save();b.to!=null?(typeof b.to==='number'?show(b.to):(pages.splice(i+1,0,b.to),show(i+1))):show(i+1)}})):[{t:last&&!on?T('回到店裏','Back to the shop'):T('下一步','Next'),fn:()=>last?end():show(i+1)}];
   const nx=pages.findIndex((p,j)=>j>i&&p&&p.b);if(!last&&!pg.b&&pages.length-i>2)bt.push({t:T('略過','Skip'),ghost:1,fn:()=>nx>0?show(nx):end()});
   ivFull(`<b>${ttl}</b>`+(pg.b&&pg.mark!==0?`<div style="margin:3px 0 0;font-size:12.5px;color:#a8431f">${BUTTERFLY}${T('你的決定，日後會有回響','What you decide will echo later')}</div>`:''),`<div class="cmg cpg" style="display:grid;${pg.g};${pg.H?`grid-template-rows:minmax(0,${Math.round(pg.H*1.2)}px);align-content:center;`:''}gap:8px;height:100%">${pg.p.map(cmHtml).join('')}</div>`,bt,pg.p.length);
   const box=document.querySelector(".cmg");setTimeout(()=>{if(box&&box.isConnected)cmPaint(pg.p)},40)};
@@ -5235,7 +5235,7 @@ function echoPlay(k,v,n){const E=ECHO[k],L=v==='team'&&!S.staff.some(s=>!s.owner
 function echoDay(){if(!S.echo||!S.echo.length||S.tour||quiet()||!cmClear())return;const e=S.echo.find(e=>gDay()>=e.at);if(!e)return;if(e.k==='mary'&&!maryStaff()){S.echo=S.echo.filter(x=>x!==e);return}S.echo=S.echo.filter(x=>x!==e);save();echoPlay(e.k,e.v)}
 // an extension needs no comic: the player watches the shop itself grow, and the new squares shine
 function cmExt(f){extFx={end:clock+6};f()}
-const cmGo=(c,done)=>{const C=typeof c==='function'?c():c;cmPlay(C.t,C.p,done)};
+const cmGo=(c,done)=>{const C=typeof c==='function'?c():c;cmPlay(C.t,C.p,done,C.n)};
 // ---- the contest from the second star on: nine stories. A star tried again gets a short one with another opening ----
 // R = how it went: n stars so far, ids = the rivals (the first one speaks), rank, w = the boss's weakest item
 const conBar=L=>(g,w,h,t,k)=>{const s=spr('comp_bg_counter',[0,0]);if(!s.ok)return;const z=Math.max(k.q,w/s.im.width),H=Math.round(s.im.height*z);g.imageSmoothingEnabled=false;g.drawImage(s.im,Math.round((w-s.im.width*z)/2),h-H,Math.round(s.im.width*z),H);
@@ -5361,7 +5361,7 @@ function conPages0(R){conV=R.n+1;const O=stNm('leo'),m=cmMate(),M=stNm(m),solo=m
 // the whole evening: the comic, the tenth star if it was won, and the word of the one who came along
 function conPlay(R){const win=R.rank===1,star=R.n+1,nf=REG.filter(r=>r.ch>=0&&r.st===star&&!regSt(r).u).length,fin=()=>{delete S.compR;save();const w=maryStaff();compSay(w?{n:sName(w),l:staffLook(w)}:who('accountant'),win?T(`我們取得第 ${star} 顆鮨星了！店名旁邊多了一顆紅星${nf?`，還有 ${nf} 位新客人會慕名而來`:''}。`,`We won Sushi Star number ${star}! There is a red star by our name now${nf?`, and ${nf} new ${nf>1?'guests have':'guest has'} heard of us`:''}.`):T('沒關係，我們回去準備，下次再挑戰！','Never mind. Let us get ready and try again!'))};
  if(!R.n&&!R.again){compComic(R,0,fin);return}
- cmGo(()=>({t:T(`鮨星大賽 · ${compDiv(R.n)}`,`Sushi Star contest · ${compDiv(R.n)}`),p:conPages(R)}),()=>win&&star>=10?cmGo(CM.ten,fin):fin())}
+ cmGo(()=>({t:T(`鮨星大賽 · ${compDiv(R.n)}`,`Sushi Star contest · ${compDiv(R.n)}`),p:conPages(R),n:win&&star>=10}),()=>win&&star>=10?cmGo(CM.ten,fin):fin())}
 // for the test panel: any star, won, lost or tried again
 function conTest(n,win,again){const f=CON_RV[n],ids=[...(f!=null?[f]:[]),...[0,1,2,3].filter(i=>i!==f)].slice(0,3),V=[112,104,98,92],names=ids.map(rivalN),L=names.slice();L.splice(win?0:1,0,0);return{n,ids,names,again,w:T('店面座位','Seats'),rank:win?1:2,rows:L.map((x,i)=>x?{n:x,v:V[i]}:{n:shopN(),v:V[i],me:1})}}
 // ---- the promotions: four stories, each with a place, a turn and an end of its own ----
@@ -7236,6 +7236,9 @@ function nextStep(){if(S.tut<99||layM||!S.sname||S.buyout&&S.buyout.on||S.tour)r
  if(x&&rq.every(r=>r.ok)&&S.money>=x.cost&&monthLeft(x.cost)>=0)return[T('可以擴建了','Ready to extend'),'build','ext'];
  // the money is there and only the floor or the guests are missing: say which, instead of more upgrades
  const rich=x&&fameOk(x)&&S.money>=x.cost*1.2;if(rich&&!rq[3].ok)return slotNeed()||oddStep()||[T(`擴建：加座位 ${rq[3].n[0]}/${rq[3].n[1]}`,`Extend: seats ${rq[3].n[0]}/${rq[3].n[1]}`),'build','seat'];
+ // a full house with staff to spare and floor to spare: one more seat is the cheapest thing that earns
+ // (two days in six only: better sushi must not wait behind it)
+ if(gDay()%6<2&&fullE>.7&&L.every(d=>S.dl[d.k]>=5)&&['waiter','chef','clean'].every(r=>!(lackE[r]>=.3))&&seats().length<COLS()*ROWS()/7&&!kFull('wtable')&&!kFull('wchair')&&monthLeft((ITEM.wtable.cost+ITEM.wchair.cost)*3)>=0&&S.money>=(ITEM.wtable.cost+ITEM.wchair.cost)*3){const k=oddStep();return k||[T('客滿：加一個座位','Full house: add a seat'),'build','seat']}
  if(tb('staff')&&S.rp>=SKCOST&&S.staff.some(skReady))return[T('替員工抽專長','Draw a speciality for your staff'),'staff'];
  if(tb('comp')){const c=compS();if(c.star<10&&!c.day&&!c.visit&&c.ref!==c.star+1&&!compWait(c)&&compQ(c.star).every(qOk)){const V=compV(c.star);// the assessor would turn the shop down: say so before the visit, not after it
    if(!qOk(V[2])&&tb('staff')&&gDay()%6<3)return[T(`培訓員工：${V[2].v}/${V[2].q}`,`Train your staff: ${V[2].v}/${V[2].q}`),'staff']}
