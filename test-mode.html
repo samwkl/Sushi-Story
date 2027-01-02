@@ -310,7 +310,7 @@ tr.me td{font-weight:900;color:var(--salmon)}
 /* POSTER STYLE: cream paper with halftone dots, thick black outlines, hard shadows, red banners, yellow buttons */
 .ing.ingb{font:inherit;font-size:14px;color:#111;cursor:pointer;background:#fff;border:2px solid #111;box-shadow:2px 2px 0 #111}.ing.ingb:active{transform:translate(2px,2px);box-shadow:none}
 /* seating in the shop list: one slim line per item - picture, name, price */
-.sgrp{margin:12px 0 4px;font-size:14px}.sgrid{border:2px solid #111;background:#fff;color:#111}.scard{display:grid;grid-template-columns:56px minmax(0,1fr) 96px;column-gap:8px;align-content:center;align-items:center;min-height:56px;padding:0 8px 0 4px;border-bottom:1px solid #0002;line-height:1.3}.scard:last-child{border-bottom:0}.scard canvas{grid-column:1;grid-row:1/span 2;width:76px;height:76px;margin:-10px;background:none;border:0!important}.scard .nm{grid-column:2;grid-row:1;align-self:end;font-size:15px;font-weight:700}.scard .stag{grid-column:2;grid-row:2;align-self:start;font-size:12px;color:#6a5640}.scard button,.scard>.done{grid-column:3;grid-row:1/span 2;text-align:center}.scard .stag .unl{display:block;font-size:11px}.sgrid.kit .scard canvas{width:56px;height:56px;margin:0}.scard button{width:100%;min-height:0;padding:6px 4px;font-size:14px}.scard.lock canvas{opacity:.45}.scard.hasc{padding-top:8px;padding-bottom:8px}.scard.hasc canvas{grid-row:1/span 3}.scard.hasc .stag{grid-row:3}.scard.hasc>button,.scard.hasc>.done{grid-row:1/span 1}.scard .clrs{grid-column:2/span 2;grid-row:2;flex-wrap:wrap;margin:4px 0}.scard .clrb{width:30px;height:28px;padding:3px}.scard{padding-top:4px;padding-bottom:4px}
+.sgrp{margin:12px 0 4px;font-size:14px}.sgrid{border:2px solid #111;background:#fff;color:#111}.scard{display:grid;grid-template-columns:56px minmax(0,1fr) 96px;column-gap:8px;align-content:center;align-items:center;min-height:56px;padding:0 8px 0 4px;border-bottom:1px solid #0002;line-height:1.3}.scard:last-child{border-bottom:0}.scard canvas{grid-column:1;grid-row:1/span 2;width:76px;height:76px;margin:-10px;background:none;border:0!important}.scard .nm{grid-column:2;grid-row:1;align-self:end;font-size:15px;font-weight:700}.scard .stag{grid-column:2;grid-row:2;align-self:start;font-size:12px;color:#6a5640}.scard button,.scard>.done{grid-column:3;grid-row:1/span 2;text-align:center}.scard .stag .unl{display:block;font-size:11px}.sgrid.kit .scard canvas{width:56px;height:56px;margin:0}.scard button{width:100%;min-height:0;padding:6px 4px;font-size:14px}.scard.lock canvas{opacity:.45}.scard.hasc{padding-top:8px;padding-bottom:8px}.scard.hasc canvas{grid-row:1/span 3}.scard.hasc .stag{grid-row:3}.scard.hasc>button,.scard.hasc>.done{grid-row:1/span 3;align-self:center}@media(max-width:374px){.scard.hasc>button,.scard.hasc>.done{grid-row:1;align-self:center}.scard.hasc .clrs{grid-column:2/-1}}.scard .clrs{grid-column:2/span 2;grid-row:2;flex-wrap:wrap;margin:4px 0}.scard .clrb{width:30px;height:28px;padding:3px}.scard{padding-top:4px;padding-bottom:4px}
 /* market: one card per supplier - stall picture, name and button on top, the ingredients in a full-width row below */
 .row.srow{grid-template-columns:68px minmax(0,1fr) auto;gap:8px;border:2px solid #111;box-shadow:3px 3px 0 #111;background:#fff;color:#111;padding:8px;margin:0 0 12px}.row.srow:last-child{border-bottom:2px solid #111}.row.srow>canvas{grid-column:1;grid-row:1;width:68px;height:68px;box-sizing:border-box}.row.srow .nm{grid-column:2;grid-row:1;line-height:1.3}.row.srow>.done,.row.srow>button{grid-column:3;grid-row:1}.row.srow>button{box-shadow:none;padding:6px 10px;min-height:0}.row.srow .ingl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;grid-column:1/-1;grid-row:2}.row.srow .ingl .ing.ingb{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:center;gap:2px;min-height:52px;padding:3px 2px;white-space:normal;text-align:left;line-height:1.25;font-size:13px;box-shadow:none}.row.srow .ingl .ingb .igt{display:flex;flex-direction:column;align-items:flex-start;min-width:0}.row.srow .ingl .ingb .igp{display:flex;align-items:center;gap:2px;white-space:nowrap}.row.srow .ingl .ingi{width:34px;height:34px;margin:0;flex:none}.row.srow .ingl .ingb .igp{font-size:12px}.row.srow .ingl.en{grid-template-columns:repeat(2,minmax(0,1fr))}
 /* a wide box spreads out: bigger picture and words, with room between them */
@@ -661,7 +661,7 @@ Object.assign(ITEM,{
  freezer:{n:'冷凍櫃',e:'Freezer',cost:400,kz:0,cat:'kit',ms:0,d:'保存急凍海鮮',de:'Keeps seafood frozen.'},
  prep:{n:'備料枱',e:'Prep Counter',cost:500,kz:0,cat:'kit',ms:0,kq:1,d:'切魚備料用的木工作枱，壽司質素 +1',de:'A wooden counter for prepping fish. Sushi quality +1.'},
  cabinet:{n:'廚具櫃',e:'Utensil Cabinet',cost:450,kz:0,cat:'kit',ms:0,kq:1,d:'收納刀具和碗碟的木櫃，壽司質素 +1',de:'A wooden cabinet for knives and dishes. Sushi quality +1.'},
- ksink:{n:'廚房鋅盤',e:'Kitchen Sink',cost:600,kz:0,cat:'kit',ms:0,kq:1,d:'洗菜洗碗用的不銹鋼鋅盤，壽司質素 +1',de:'A steel sink for washing food and dishes. Sushi quality +1.'},
+ ksink:{n:'廚房鋅盤',e:'Kitchen Sink',cost:400,kz:0,cat:'kit',ms:0,kq:1,d:'洗菜洗碗用的不銹鋼鋅盤，壽司質素 +1',de:'A steel sink for washing food and dishes. Sushi quality +1.'},
  bcush:{n:'麻布座墊',e:'Hemp Cushion',v:'pstool',cost:130,seats:1,cm:-1,ms:0,pad:'#a8946a',d:'粗麻布座墊，可以轉向',de:'A rough hemp cushion. Can be turned.'},
  pchair:{n:'膠櫈',e:'Plastic Stool',v:'chair',cost:150,seats:1,cm:-1,ms:0,tb:'#d64545',pad:'#e85a5a',d:'街邊小食攤的紅色膠櫈',de:'The red plastic stool of every street stall.'},
  pcush:{n:'珍珠座墊',e:'Pearl Cushion',v:'pstool',cost:12000,seats:1,cm:7,ms:4,pad:'#f2ece0',d:'綴滿珍珠的座墊，可以轉向',de:'A cushion sewn with pearls. Can be turned.'},
@@ -683,17 +683,17 @@ Object.assign(ITEM,{
  kcounter6:{n:'黑漆雙人壽司吧枱',e:'Black Lacquer Two-chef Counter',v:'kcounter',cost:25000,kz:1,cat:'kit',ms:3,ksp:.2,c1:'#fce6c8',c2:'#1e1e1e',c3:'#141414',d:'佔兩格，兩位廚師並排工作，黑漆金邊配海鮮玻璃櫃，製作速度 +20%',de:'Takes two squares, two chefs side by side. Black lacquer, gold trim and a seafood case. Making speed +20%.'},
  kcounter7:{n:'御用金雀雙人壽司吧枱',e:'Royal Gold Two-chef Counter',v:'kcounter',cost:40000,kz:1,cat:'kit',ms:4,ksp:.22,c1:'#2a2a2c',c2:'#a80f16',c3:'#4a0d0d',d:'佔兩格，兩位廚師並排工作，紅漆金框配金雀紋與玻璃壽司櫃，製作速度 +22%',de:'Takes two squares, two chefs side by side. Red lacquer, gold frame and a glass case. Making speed +22%.'},
  prep3:{n:'石面備料枱',e:'Stone-top Prep Counter',v:'prep',cost:1400,kz:0,cat:'kit',ms:1,kq:1,d:'與石面廚師枱同高，並排時連成一線，壽司質素 +1',de:'As high as the stone chef counter and joins up with it. Sushi quality +1.'},
- ksink4:{n:'石面鋅盤',e:'Stone-top Sink',v:'ksink',cost:2400,kz:0,cat:'kit',ms:1,kq:1,d:'石造枱面配鋼水槽，可與石面系列相連，壽司質素 +1',de:'A stone top with a steel basin; joins up with the stone line. Sushi quality +1.'},
+ ksink4:{n:'石面鋅盤',e:'Stone-top Sink',v:'ksink',cost:1000,kz:0,cat:'kit',ms:1,kq:1,d:'石造枱面配鋼水槽，可與石面系列相連，壽司質素 +1',de:'A stone top with a steel basin; joins up with the stone line. Sushi quality +1.'},
  fridge7:{n:'石面雙門雪櫃',e:'Stone Double-door Fridge',v:'fridge',cost:8000,kz:0,cat:'kit',ms:2,kq:3,d:'石灰色雙門雪櫃，配襯石面系列，壽司質素 +3',de:'A stone-grey fridge that goes with the stone line. Sushi quality +3.'},
  prep4:{n:'黑漆備料枱',e:'Black Lacquer Prep Counter',v:'prep',cost:8000,kz:0,cat:'kit',ms:3,kq:3,d:'與黑漆吧枱同高，並排時連成一線，壽司質素 +3',de:'As high as the black lacquer counter and joins up with it. Sushi quality +3.'},
- ksink5:{n:'黑漆鋅盤',e:'Black Lacquer Sink',v:'ksink',cost:18000,kz:0,cat:'kit',ms:3,kq:3,d:'黑漆櫃身配金色水龍頭，可與黑漆系列相連，壽司質素 +3',de:'Black lacquer with a gold tap; joins up with the black lacquer line. Sushi quality +3.'},
+ ksink5:{n:'黑漆鋅盤',e:'Black Lacquer Sink',v:'ksink',cost:8000,kz:0,cat:'kit',ms:3,kq:3,d:'黑漆櫃身配金色水龍頭，可與黑漆系列相連，壽司質素 +3',de:'Black lacquer with a gold tap; joins up with the black lacquer line. Sushi quality +3.'},
  fridge8:{n:'黑漆雙門雪櫃',e:'Black Lacquer Fridge',v:'fridge',cost:34000,kz:0,cat:'kit',ms:4,kq:5,d:'黑漆金邊雙門雪櫃，配襯黑漆系列，壽司質素 +5',de:'A black and gold fridge that goes with the black lacquer line. Sushi quality +5.'},
  prep5:{n:'御用金雀備料枱',e:'Royal Gold Prep Counter',v:'prep',cost:16000,kz:0,cat:'kit',ms:4,kq:4,d:'與御用金雀吧枱同高，並排時連成一線，壽司質素 +4',de:'As high as the royal gold counter and joins up with it. Sushi quality +4.'},
- ksink6:{n:'御用金雀鋅盤',e:'Royal Gold Sink',v:'ksink',cost:26000,kz:0,cat:'kit',ms:4,kq:4,d:'紅漆金框配金色水槽，可與金雀系列相連，壽司質素 +4',de:'Red lacquer with a golden basin; joins up with the royal gold line. Sushi quality +4.'},
+ ksink6:{n:'御用金雀鋅盤',e:'Royal Gold Sink',v:'ksink',cost:16000,kz:0,cat:'kit',ms:4,kq:4,d:'紅漆金框配金色水槽，可與金雀系列相連，壽司質素 +4',de:'Red lacquer with a golden basin; joins up with the royal gold line. Sushi quality +4.'},
  fridge9:{n:'御用金雀雪櫃',e:'Royal Gold Fridge',v:'fridge',cost:48000,kz:0,cat:'kit',ms:4,kq:6,d:'紅漆金邊雙門雪櫃，配襯金雀系列，壽司質素 +6',de:'A red and gold fridge that goes with the royal gold line. Sushi quality +6.'},
  prep2:{n:'胡桃木雲石備料枱',e:'Walnut Marble Prep Counter',v:'prep',cost:1800,kz:0,cat:'kit',ms:1,kq:2,d:'胡桃木櫃身配雲石面和金邊的工作枱，壽司質素 +2',de:'A walnut counter with a marble top and gold trim. Sushi quality +2.'},
- ksink2:{n:'不銹鋼櫃鋅盤',e:'Steel Cabinet Sink',v:'ksink',cost:3000,kz:0,cat:'kit',ms:2,kq:2,d:'兩門不銹鋼櫃配大水槽，洗得更快，壽司質素 +2',de:'A big basin on a two-door steel cabinet. Sushi quality +2.'},
- ksink3:{n:'胡桃木雲石鋅盤',e:'Walnut Marble Sink',v:'ksink',cost:12000,kz:0,cat:'kit',ms:3,kq:3,d:'胡桃木櫃身配雲石面和銅色水龍頭，壽司質素 +3',de:'Walnut cabinet, marble top and a brass tap. Sushi quality +3.'},
+ ksink2:{n:'不銹鋼櫃鋅盤',e:'Steel Cabinet Sink',v:'ksink',cost:1600,kz:0,cat:'kit',ms:2,kq:2,d:'兩門不銹鋼櫃配大水槽，洗得更快，壽司質素 +2',de:'A big basin on a two-door steel cabinet. Sushi quality +2.'},
+ ksink3:{n:'胡桃木雲石鋅盤',e:'Walnut Marble Sink',v:'ksink',cost:4500,kz:0,cat:'kit',ms:3,kq:3,d:'胡桃木櫃身配雲石面和銅色水龍頭，壽司質素 +3',de:'Walnut cabinet, marble top and a brass tap. Sushi quality +3.'},
  fridge5:{n:'經典雪櫃',e:'Classic Fridge',v:'fridge',cost:6000,kz:0,cat:'kit',ms:2,kq:3,d:'簡單實用的方形雪櫃，壽司質素 +3',de:'A simple, sturdy square fridge. Sushi quality +3.'},
  fridge4:{n:'熟成魚展示櫃',e:'Dry-Aging Fish Cabinet',v:'fridge',cost:40000,kz:0,cat:'kit',ms:4,kq:6,d:'佔兩格，玻璃門內掛着熟成中的鮮魚，壽司質素 +6',de:'Takes two squares. Whole fish age behind its glass doors. Sushi quality +6.'},
  fridge3:{n:'法式雙門雪櫃',e:'French-door Fridge',v:'fridge',cost:12000,kz:0,cat:'kit',ms:3,kq:4,d:'深灰色鋼面雪櫃，上層雙門，下層大抽屜，壽司質素 +4',de:'A dark steel fridge with double doors and a big drawer. Sushi quality +4.'},
@@ -831,7 +831,7 @@ Object.entries({oshinko:6,natto:10,prawn:15,tai:24,iwashi:28,aji:36,kanpachi:48,
 for(const k in ITEM){if(BASE_ITEMS.includes(k)||ITEM[k].uq||ITEM[k].old||ITEM[k].of||RES.some(r=>r.k==='i_'+k))continue;RES.push({k:'i_'+k,n:ITEM[k].n,c:Math.max(3,Math.round(ITEM[k].cost/12))})}
 RES.forEach(r=>{if(r.k.startsWith('i_'))r.ms=ITEM[r.k.slice(2)].ms});
 {const r=RES.find(r=>r.k==='i_etoilet');r.n='普通座廁（四色）';r.en=['Regular Toilet (4 colours)','Unlocks the regular toilet in white, black, red and grey'];const q=RES.find(r=>r.k==='i_ssink');q.n='普通洗手盆（四色）';q.en=['Regular Hand Sink (4 colours)','Unlocks the regular hand sink in white, black, red and grey'];
- for(const [k,n,e,c] of [['stoilet','高級日式座廁（五色）','Premium Japanese Toilet','white, black, red, grey and emerald'],['csink','高級雲石洗手盆（五色）','Premium Marble Sink','walnut, black, red, grey and emerald'],['jtoilet','豪華五星座廁（五色）','Five-star Toilet','emerald, white, black, red and grey'],['jsink','豪華五星洗手盆（五色）','Five-star Sink','emerald, white, black, red and grey']]){const r=RES.find(r=>r.k==='i_'+k);r.n=n;r.en=[e+' (5 colours)','Unlocks the '+e+' in '+c]}
+ for(const [k,n,e,c] of [['stoilet','高級日式座廁（四色）','Premium Japanese Toilet','white, black, red and emerald'],['csink','高級雲石洗手盆（四色）','Premium Marble Sink','walnut, black, red and emerald'],['jtoilet','豪華五星座廁（四色）','Five-star Toilet','emerald, white, black and red'],['jsink','豪華五星洗手盆（四色）','Five-star Sink','emerald, white, black and red']]){const r=RES.find(r=>r.k==='i_'+k);r.n=n;r.en=[e+' (5 colours)','Unlocks the '+e+' in '+c]}
  for(const [k,n,e] of [['gtoilet','至尊皇室座廁（四色）','Supreme Royal Toilet'],['rysink','至尊皇室洗手盆（四色）','Supreme Royal Sink']]){const r=RES.find(r=>r.k==='i_'+k);r.n=n;r.en=[e+' (4 colours)','Unlocks the '+e+' in black, white, grey and emerald']}}
 const DXE={tea:2,oolong:3,hojicha:3,soda:4,barley:4,lactic:5,peach:5,yuzu:5,genmai:6,apple:6,matcha:7,melon:7,coffee:8,beer:4,sake:4,nigori:4,ume:5,ysour:5,highball:5,craft:6,shochu:6,kan:6,awamori:7,pear:7,sakura:7,momo:8,grape:8,mcock:8,daigin:8,yshu:9,wwine:9,spark:9,whisky:10,koshu:10};DRINK.forEach(d=>{d.xe=DXE[d.k]||10});
 DRINK.forEach(d=>RES.push({k:'b_'+d.k,n:d.n,c:d.rc,ms:d.ms,xe:d.xe,d:d.b==='f'?'飲品雪櫃':'清酒吧枱',en:[d.e,d.b==='f'?'Drinks fridge':'Sake Bar']}));
@@ -1893,7 +1893,7 @@ function migrate2(){if(S.maryLeft&&!S.mary&&S.maryOut==null&&!S.maryReg){S.maryR
   for(const d of L){const O=ORG[orgI(s)],m=O&&d.o!=null?Math.max(1,ORGT[O[d.o%O.length].t].q):1;for(const f of ['q','q0','fl','oq','sq'])if(d[f])d[f]/=m;delete d.o}}
  // v125: the suppliers you already work with sell more than before
  if(S.fg&&!S.fg.s125){S.fg.s125=1;if(S.sup&&Object.keys(S.sup).length>1)setTimeout(()=>toast('🏪',T('供應商有新貨','Suppliers have new goods'),T(`老闆，有新食材！到「研究」學新壽司吧。`,`Boss, new ingredients! Learn new sushi in "Lab".`)),1500)}for(const k in TABOK)if(!S.tabs[k]&&TABOK[k]())S.tabs[k]=1;
- delete S.fzR;if(S.brGone!=null){const m=S.brGone;delete S.brGone;setTimeout(()=>toast('',T('分店已經取消','Branches are gone'),T(`老闆，分店已經結束，傢俬全部送回倉庫${m?`，並已退回 ¥${fmt(m)}`:''}。`,`Boss, the branches have closed. Their furniture is in storage${m?`, and ¥${fmt(m)} came back`:''}.`),'','accountant'),2500)}
+ delete S.fzR;if(S.brGone!=null){const m=S.brGone;delete S.brGone;setTimeout(()=>toast('',T('傢俬已送回倉庫','Furniture in storage'),T(`老闆，傢俬已全部送回倉庫${m?`，並已退回 ¥${fmt(m)}`:''}。`,`Boss, the furniture is in storage${m?`, and ¥${fmt(m)} came back`:''}.`),'','accountant'),2500)}
  // older versions could auction curry and the like: swap such a lot for seafood already on the menu, keeping its days
  for(const k of ['lim','limL'])if(S[k]&&!SEAFOOD.includes(S[k].i)){const L=aucLots();if(L.length)S[k].i=pick(L);else S[k]=null}
  if(S.tut==null){S.tut=S.life.served>0?99:0;if(S.tut)S.tutEnd=-99}
@@ -2069,9 +2069,11 @@ const inAura=(it,x,y)=>{const n=auR(it.k);return auSq(it).some(e=>Math.abs(e.x-x
 // everything the equipment around a counter adds to its chef
 const chefAura=(kc,st)=>{const o={cook:0,speed:0};if(kc){const [x,y]=st||standOf(kc);for(const i of S.items)if(AURA[i.k]&&!i.leak&&inAura(i,x,y)){const a=auraOf(i);for(const k in a)o[k]+=a[k]}}return o};
 const N1=v=>String(+v.toFixed(1)),sg=v=>(v>=0?'+':'')+N1(v);
+// what a kitchen piece adds to every sushi of the shop
+const kqT=(k,l)=>ITEM[k].kq?T('壽司質素 ','Sushi quality ')+sg(Math.round(ITEM[k].kq*(1+.25*((l||1)-1))*10)/10):'';
 const auTxt=o=>Object.keys(o).filter(k=>o[k]).map(k=>`${T(...ABN[k])} ${sg(o[k])}`).join(T('、',', '));
 const dkUp=l=>1+.1*((l||1)-1);// each level of the drinks fridge or counter adds 10% to the price of its drinks
-const auraTxt=it=>{const d=ITEM[it.k],a=AURA[it.k];if(d.seats||isTb(it.k)&&!d.ap)return'';if(it.k==='dfridge'||it.k==='dcounter')return(it.l||1)>1?T(`這裏供應的飲品售價 +${Math.round((dkUp(it.l)-1)*100)}%`,`Drinks from here sell for +${Math.round((dkUp(it.l)-1)*100)}%`):'';if(a)return T('周圍八格的廚師：','Chefs within 8 squares: ')+auTxt(auraOf(it));
+const auraTxt=it=>{const d=ITEM[it.k],a=AURA[it.k];if(d.seats||isTb(it.k)&&!d.ap)return'';if(it.k==='dfridge'||it.k==='dcounter')return(it.l||1)>1?T(`這裏供應的飲品售價 +${Math.round((dkUp(it.l)-1)*100)}%`,`Drinks from here sell for +${Math.round((dkUp(it.l)-1)*100)}%`):'';if(a)return [kqT(it.k,it.l),T('周圍八格的廚師：','Chefs within 8 squares: ')+auTxt(auraOf(it))].filter(Boolean).join('<br>');
  if(d.fac==='toilet'&&!d.ap)return T('變髒後氣氛 -3','Mood -3 when dirty');
  const m=decorAp({k:it.k,l:it.l||1})+nearMood(it),p=d.tip?Math.round(d.tip*(1+.2*((it.l||1)-1))*100):0;
  return T(`${auBox(it.k)} 格內氣氛 `,`Mood in ${auBox(it.k)} squares `)+sg(m)+(p?T(`、客人多付 ${p}%`,`, guests pay +${p}%`):'')+(d.tp?'<br>'+T(`客人用後會給小費：消費的 ${Math.round(bathPct(it)*100)}%`,`Guests tip after using it: ${Math.round(bathPct(it)*100)}% of their bill`):'')};
@@ -2252,7 +2254,7 @@ function deco(s){s=String(s).replace(/¥(\d[\d,.]*[KM]?)/g,`<y-n>${IC.coin}$1</y
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v248',BUILD='01/02 14:13';
+const GAMEV='v249',BUILD='01/02 14:24';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 // a window whose buttons are wired up after it opens waits for its turn and is built only then, so its buttons always work
 function later(f){if(!$('#modal').classList.contains('on'))return false;mq.unshift([null,f]);return true}
@@ -4026,8 +4028,10 @@ const PMO=[
  {k:'mag',ms:2,d:4,c:[11000,45000,110000],f:[90,180,350],n:['美食雜誌專題','Food magazine feature'],x:['介紹你的招牌壽司','A feature on your star sushi'],w:['reporter']},
  {k:'fest',ms:3,d:5,c:[0,120000,300000],f:[0,350,800],n:['壽司祭典','Sushi festival'],x:['全城壽司盛會','A sushi party for the whole city'],w:['tv']}];
 const pmOpen=()=>S.shop>=2,pmCost=p=>p.c[Math.min(2,S.shop-2)],pmWait=()=>Math.max(0,2-(mIdx()-(S.pmoM??-99))),pmSea=k=>dishIng(k).some(inSeason);
+// a model is sold in four colours at most; the ones taken off sale stay in the shops that own them
+for(const k of ['ystoilet','yjtoilet','ycsink','yjsink','ysofa','psofa','wsofa','roysofap'])ITEM[k].off=1;
 // what a piece does, in one line
-const itFx=k=>{const d=ITEM[k];return d.seats?T(`${d.seats} 位客人｜氣氛 +${d.cm||0}`,`${d.seats} guest${d.seats>1?'s':''} · mood +${d.cm||0}`):AURA[k]?auTxt(auraOf({k,l:1})):d.ksp?(kSize(k)>1?T('2 位廚師・','2 chefs · '):'')+T(`製作速度 +${Math.round(d.ksp*100)}%`,`Making speed +${Math.round(d.ksp*100)}%`):isLT(k)?T('4 位客人','4 guests')+(d.ap?T(`｜氣氛 +${d.ap}`,` · mood +${d.ap}`):''):BK(k)==='dcounter'?T('供應酒類','Serves alcohol'):BK(k)==='dfridge'?T('供應茶和汽水','Serves tea and soft drinks'):[d.cap?T(`每 ${d.cap} 人次後要清潔`,`Needs cleaning every ${d.cap} uses`):'',d.cap&&!d.ap?'':auraTxt({k,l:1})].filter(Boolean).join('<br>')};
+const itFx=k=>{const d=ITEM[k];return d.seats?T(`${d.seats} 位客人｜氣氛 +${d.cm||0}`,`${d.seats} guest${d.seats>1?'s':''} · mood +${d.cm||0}`):AURA[k]?[kqT(k),auTxt(auraOf({k,l:1}))].filter(Boolean).join('<br>'):d.ksp?(kSize(k)>1?T('2 位廚師・','2 chefs · '):'')+T(`製作速度 +${Math.round(d.ksp*100)}%`,`Making speed +${Math.round(d.ksp*100)}%`):isLT(k)?T('4 位客人','4 guests')+(d.ap?T(`｜氣氛 +${d.ap}`,` · mood +${d.ap}`):''):BK(k)==='dcounter'?T('供應酒類','Serves alcohol'):BK(k)==='dfridge'?T('供應茶和汽水','Serves tea and soft drinks'):[d.cap?T(`每 ${d.cap} 人次後要清潔`,`Needs cleaning every ${d.cap} uses`):'',d.cap&&!d.ap?'':auraTxt({k,l:1})].filter(Boolean).join('<br>')};
 // the lab list: what can be learnt now comes first, what still misses something next, what is done last
 const resRank=r=>resDone(r)?2:resOk(r)&&resIngOk(r.k)?0:1;
 function pmHtml(){
@@ -7058,7 +7062,7 @@ function render(){
  else if(sel){const d=ITEM[sel.k],b=!layM&&busy(sel),bz=T('有客人正在使用','Occupied'),blk=needsWay(sel)&&!itemOK(sel);
   card+=`<div class="card"><div class="nm">${NM(d)}${sel.l>1?` Lv${sel.l}`:""}</div>${blk?`<div class="ds" style="color:#e0322a;font-weight:900">⚠️ ${isKC(sel.k)?turnOK(sel.x,sel.y,sel.k,sel)?T('廚師沒有位置站，請轉向。','No room for the chef. Turn it.'):T('廚師沒有位置站，請移位。','No room for the chef. Move it.'):isSink(sel.k)&&turnOK(sel.x,sel.y,sel.k,sel)?T('正面被擋住，請轉向。','The front is blocked. Turn it.'):T(`被紅色的傢俬圍住了，請留一條通道。`,`Boxed in by the red pieces. Leave a way through.`)}</div>`:''}<div class="ds">${d.seats?T(`座位 ${d.seats}｜客人多付 ${(sel.l-1)*10}%，滿意度 +${(sel.l-1)*3}`,`Seats ${d.seats} · guests pay +${(sel.l-1)*10}%, satisfaction +${(sel.l-1)*3}`)+T(`｜從附近得到氣氛 ${sg(seatNear(sel))}`,` · mood from around ${sg(seatNear(sel))}`):isKC(sel.k)?T('廚師從附近設備得到：','The chef gets from nearby equipment: ')+(auTxt(chefAura(sel))||T('暫時沒有','nothing yet')):''}</div><div class="ds"><b>${auraTxt(sel)}</b>${AURA[sel.k]&&!S.items.some(c=>isKC(c.k)&&inAura(sel,...standOf(c)))?`<br><span style="color:#e8a33a">${T('黃色範圍內沒有廚師。移近廚師站的格子，才會加能力。','No chef stands in the yellow area. Move it next to a chef to get the bonus.')}</span>`:''}</div>
   <div class="acts">${ROTATES[sel.k]?btn('rot',R,null,'','alt'):''}${btn('mv',b?bz:T('移位','Move'),null,b?'disabled':'','alt')}${b?'':btn('stoIn',T('放入倉庫','Store'),null,'','alt')}${layM?btn('gSell',T('賣出 +¥','Sell +¥')+fmt(d.cost/2),null,'','ghost'):btn('sell',b?bz:T('賣出 +¥','Sell +¥')+fmt(d.cost/2),null,b?'disabled':'','ghost')}${btn('desel',T('完成','Done'),null,'','ghost')}</div></div>`}
- if(layM&&(selBox||boxOn))card+=`<div class="card layc"><div class="nm">${selBox?T(`已選 ${boxHas().length} 件`,`${boxHas().length} selected`):T('拖過要選的傢俬','Drag over the pieces')}</div>${selBox?'':`<div class="acts">${btn('gX',T('取消','Cancel'),null,'','ghost')}</div>`}</div>`;
+ if(layM&&(selBox||boxOn))card+=`<div class="card layc"><div class="nm">${selBox?T(`已選 ${boxHas().length} 件`,`${boxHas().length} selected`):T('選取傢俬','Select furniture')}</div>${selBox?'':`<div class="acts">${btn('gX',T('取消','Cancel'),null,'','ghost')}</div>`}</div>`;
  else if(layM&&grp)card+=`<div class="card layc"><div class="nm">${T(`已選 ${grp.length} 件`,`${grp.length} selected`)}${gd?'':grpPics()}</div>${gd?'':(grpMv?``:'')+`<div class="acts">${btn('gMv',T('移位','Move'),null,'',grpMv?'':'alt')}${btn('gSto',T('放入倉庫','Store'),null,'','alt')}${btn('gSell',T('賣出 +¥','Sell +¥')+fmt(grpWorth()),null,'','ghost')}<button class="x xcl" data-act="gX" aria-label="${T('關閉','Close')}">${XSVG}</button></div>`}</div>`;
  else if(layM&&!moving&&!sel&&!placing&&!doorSel)card+=`<div class="card layc"><div class="nm">${T('佈置模式','Layout mode')}</div><div class="ds">${T('時間已暫停','Time is paused')}${layM.gain?`　${T('賣出','Sold')} <b>+¥${fmt(layM.gain)}</b>`:''}</div>${(S.store||[]).length?`<div class="stog lays">${stoBtns()}</div>`:''}${reachBad?`<div class="ds" style="color:#e0322a;font-weight:900">⚠️ ${T(`有 ${reachBad} 件傢俬被圍住，走不進去。`,`${reachBad} pieces are boxed in.`)}</div>`:''}${layKC()?`<div class="ds" style="color:#e0322a;font-weight:900">${T(`還要放置廚師枱（欠 ${layKC()} 個廚師位）`,`Chef places still needed: ${layKC()}`)}</div>`:''}<div class="acts">${btn('laySave',T('儲存','Save'),null,layKC()?'disabled':'')}${btn('layX',T('取消','Cancel'),null,'','ghost')}${btn('boxOn',T('框選','Select area'),null,S.items.length?'':'disabled','alt')}${btn('layClr',T('全部收起','Store all'),null,S.items.length?'':'disabled','alt')}</div></div>`;
  const SKTIP=()=>(placeN?T(`已放置 ${placeN} 件。`,`${placeN} placed. `):'')+T('黃色格子要先轉向','Yellow squares need a turn');
@@ -7084,9 +7088,9 @@ function render(){
   const eff=d=>[d.seats?T(`座位 ${d.seats}`,`Seats ${d.seats}`):'',d.cm?T(`氣氛 ${d.cm>0?'+':''}${d.cm}`,`mood ${d.cm>0?'+':''}${d.cm}`):'',d.cap?T(`每 ${d.cap} 人次後要清潔`,`Needs cleaning every ${d.cap} uses`):''].filter(Boolean).join(T('｜',' · '));
   const SC=[],grp=k=>({kcounter:0,prep:1,cabinet:1,ksink:1,fridge:2,freezer:2,aging:3,dfridge:4,dcounter:4})[kG(k)]??1;// seating and the kitchen are slim lists, one group under each heading
   for(const k of Object.keys(ITEM).sort((a,b)=>ITEM[a].cost-ITEM[b].cost)){if(catOf(k)!==bcat||ITEM[k].uq||ITEM[k].old||ITEM[k].of||(isDk(k)&&!(k==='dcounter'?alcOpen():dkOpen())))continue;const d=ITEM[k],ok=itemOk(k),rs=RES.find(r=>r.k==='i_'+(d.of||k));if(!ok&&(d.seats||isLT(k))&&d.xt>Math.min(...Object.values(ITEM).filter(x=>x.seats&&!x.old&&x.xt>extTot()).map(x=>x.xt)))continue;const why=!ok&&(d.seats||isLT(k))?`<span class="unl">🔒 ${T(`再擴建 ${Math.ceil(d.xt/2)-extTot()} 次後有售`,`On sale after ${Math.ceil(d.xt/2)-extTot()} more extension(s)`)}</span>`:S.shop<d.ms?need(SHOP[d.ms]):`<span class="unl">🔒 ${rs&&!rs.e.startsWith(d.e)?T(`研究：${rs.n}`,`Lab: ${rs.e}`):''}</span>`,full=kFull(k);
-   if(bcat==='seat'||bcat==='kit'){const b=BK(k),g=bcat==='seat'?(d.seats?1:0):grp(k),tag=bcat==='seat'?(d.seats?(isBn(k)?T(`2 位客人｜氣氛 +${d.cm}`,`2 guests · mood +${d.cm}`):d.cm?T(`氣氛 +${d.cm}`,`Mood +${d.cm}`):T('基本款','Basic')):isLT(k)?T('4 位客人','4 guests')+(d.ap?T(`｜氣氛 +${d.ap}`,` · mood +${d.ap}`):''):isPT(k)?T('2 位客人','2 guests'):T('1 位客人','1 guest')):AURA[k]?auTxt(auraOf({k,l:1})):d.ksp?(kSize(k)>1?T('2 位廚師・','2 chefs · '):'')+T(`製作速度 +${Math.round(d.ksp*100)}%`,`Making speed +${Math.round(d.ksp*100)}%`):b==='kcounter'?T('基本款','Basic'):b==='dfridge'?T('供應茶和汽水','Serves tea and soft drinks'):b==='dcounter'?T('供應酒類','Serves alcohol'):'';
-    const vs=d.clr&&ok?Object.keys(ITEM).filter(q=>q===k||ITEM[q].of===k):null,pk=vs&&clrPick[k]||k;(SC[g]=SC[g]||[]).push(`<div class="scard ${ok?'':'lock'} ${vs?'hasc':''}">${icon('item',pk)}<div class="nm">${d.gn?T(...d.gn):NM(d)}</div>${vs?clrRow(vs,pk):''}<div class="stag">${ok?tag:why}</div>${ok?(full?`<span class="done">${T('已達上限','At limit')}</span>`:btn('place','¥'+fmt(d.cost),d.cost,`data-k="${pk}"`)):''}</div>`);continue}
-   const vs=d.clr?Object.keys(ITEM).filter(q=>q===k||ITEM[q].of===k):null,pk=vs&&clrPick[k]||k;
+   if(bcat==='seat'||bcat==='kit'){const b=BK(k),g=bcat==='seat'?(d.seats?1:0):grp(k),tag=bcat==='seat'?(d.seats?(isBn(k)?T(`2 位客人｜氣氛 +${d.cm}`,`2 guests · mood +${d.cm}`):d.cm?T(`氣氛 +${d.cm}`,`Mood +${d.cm}`):T('基本款','Basic')):isLT(k)?T('4 位客人','4 guests')+(d.ap?T(`｜氣氛 +${d.ap}`,` · mood +${d.ap}`):''):isPT(k)?T('2 位客人','2 guests'):T('1 位客人','1 guest')):AURA[k]?[kqT(k),auTxt(auraOf({k,l:1}))].filter(Boolean).join('<br>'):d.ksp?(kSize(k)>1?T('2 位廚師・','2 chefs · '):'')+T(`製作速度 +${Math.round(d.ksp*100)}%`,`Making speed +${Math.round(d.ksp*100)}%`):b==='kcounter'?T('基本款','Basic'):b==='dfridge'?T('供應茶和汽水','Serves tea and soft drinks'):b==='dcounter'?T('供應酒類','Serves alcohol'):'';
+    const vs=d.clr&&ok?Object.keys(ITEM).filter(q=>q===k||ITEM[q].of===k&&!ITEM[q].off):null,pk=vs&&clrPick[k]||k;(SC[g]=SC[g]||[]).push(`<div class="scard ${ok?'':'lock'} ${vs?'hasc':''}">${icon('item',pk)}<div class="nm">${d.gn?T(...d.gn):NM(d)}</div>${vs?clrRow(vs,pk):''}<div class="stag">${ok?tag:why}</div>${ok?(full?`<span class="done">${T('已達上限','At limit')}</span>`:btn('place','¥'+fmt(d.cost),d.cost,`data-k="${pk}"`)):''}</div>`);continue}
+   const vs=d.clr?Object.keys(ITEM).filter(q=>q===k||ITEM[q].of===k&&!ITEM[q].off):null,pk=vs&&clrPick[k]||k;
    h+=`<div class="row ${ok?'':'lock'}">${icon('item',pk)}<div><div class="nm">${d.gn?T(...d.gn):NM(d)}</div>${vs&&ok?clrRow(vs,pk):''}<div class="ds"><b>${[eff(d),auraTxt({k,l:1})].filter(Boolean).join('<br>')}</b></div>${ok?'':why}</div>${ok?(full?`<span class="done">${T('已達上限','At limit')}</span>`:btn('place','¥'+fmt(d.cost),d.cost,`data-k="${pk}"`)):''}</div>`}
   if(bcat==='seat'||bcat==='kit')h+=(bcat==='seat'?[T('餐枱','Tables'),T('椅子','Chairs')]:[T('廚師枱','Chef counters'),T('備料及煮食','Prep and cooking'),T('雪櫃及冷凍','Cold storage'),T('熟成','Ageing'),T('飲品','Drinks')]).map((t,i)=>SC[i]?`<h3 class="sgrp">${t}</h3><div class="sgrid ${bcat}">${SC[i].join('')}</div>`:'').join('');
  }
@@ -7370,13 +7374,13 @@ const GUIDES=[
   {t:TG('放在綠色格子。','Put it on a green square.'),ok:hasToilet},
   {t:TG('用得多會變髒，記得清潔。','It gets dirty with use. Keep it clean.'),btn:GOT,end:1}]},
  {k:'dirty',ok:()=>S.shop>=1&&!S.staff.some(s=>s.r==='clean')&&facs('toilet').some(t=>(t.uses||0)>looCap(t)),s:[
-  {t:TG('洗手間髒了！點擊它清潔，或者聘請清潔員。','The toilet is dirty! Tap it to clean, or hire a cleaner.'),btn:TEACH},
+  {t:TG('洗手間髒了！快去清潔，或者聘請清潔員。','The toilet is dirty! Clean it, or hire a cleaner.'),btn:TEACH},
   {t:TG('到「員工」。','Go to "Staff".'),lb:['員工','Staff'],sel:[TT('staff')],ok:()=>shOpen('staff')},
   {t:TG('替員工轉職，或者招聘新人。','Change someone\'s role, or hire a new person.'),sel:['[data-act="role"]','[data-act="recruit"]'],btn:GOT,end:1}]},
  {k:'ext',ok:()=>extTot()<10&&extReq().every(r=>r.ok)&&S.money>=extInfo().cost,s:[
   {t:TG('老闆，可以擴建了！','Boss, you can extend now!'),btn:TEACH},
   {t:TG('先到「建設」。','First, go to "Shop".'),lb:['建設','Shop'],sel:[TT('build')],ok:()=>shOpen('build')},
-  {t:TG('點擊紅色的「擴建」。','Tap the red "Extend".'),lb:['擴建','Extend'],sel:['[data-act="bcat"][data-k="ext"]'],ok:()=>bcat==='ext'&&shOpen('build')},
+  {t:TG('選「擴建」。','Choose "Extend".'),lb:['擴建','Extend'],sel:['[data-act="bcat"][data-k="ext"]'],ok:()=>bcat==='ext'&&shOpen('build')},
   {t:TG('店面會大一圈，租金亦會增加。','The shop gets bigger, and so does the rent.'),lb:['擴建','Extend'],sel:['[data-act="ext"]','.card.shop'],btn:GOT,end:1}]},
  {k:'mary',ok:()=>!!S.mary&&!!S.tabs.staff,s:[
   {t:TG('瑪麗是你第一位員工了！','Mary is your first staff member!'),btn:TEACH},
@@ -7466,19 +7470,19 @@ const HELP=[
   ['🍣','遊戲目標','The goal',['賣壽司、賺錢、擴建，做成全城最大的壽司店。'],['Sell sushi, earn, extend, and become the biggest sushi house in town.']],
   ['','人氣與熱度','Fame and heat',['人氣：用來擴建和認識新供應商。','熱度：越高，座位越滿。廣告可以提升熱度。'],['Fame: needed to extend and to meet new suppliers.','Heat: the higher, the fuller your seats. Ads raise it.']],
   ['','研究點','Research points',['每賣出一件壽司 +1，用來在「研究」學習。'],['+1 for each sushi sold. Spend them in "Lab".']],
-  ['✏️','操作方法','Controls',['雙指縮放，拖動移位。','點擊傢俬可以轉向、移位。'],['Pinch to zoom, drag to move.','Tap furniture to turn or move it.']],
+  ['✏️','操作方法','Controls',['雙指可以縮放畫面。','每件傢俬都可以轉向和移位。'],['Two fingers zoom the view.','Every piece of furniture can be turned and moved.']],
   ['💾','存檔','Saving',['遊戲會自動儲存。'],['The game saves by itself.']]]],
  ['客人','Guests',[
   ['😠','客人評分','Guest scores',['食物飲品、服務清潔、環境氣氛，各 5 分。','12 分以上：開心，多付 15%。6 分以下：生氣。'],['Food and drink, service and cleanliness, atmosphere: 5 points each.','12 or more: happy, pays 15% extra. 6 or less: angry.']],
   ['💬','熟客','Regulars',['多聊天，把好感度儲滿，客人就會成為熟客。','熟客付款多 15%。','在大賽贏得更多鮨星，會認識更多熟客。'],['Chat, fill the hearts, and a guest becomes a regular.','Regulars pay 15% more.','Win more Sushi Stars to meet more regulars.']]]],
  ['店舖','Your shop',[
   ['🔨','放置傢俬','Placing furniture',['淺綠色格子可以放；黃色要先轉向；紅色不能放。'],['Light green: fine. Yellow: turn it first. Red: not possible.']],
-  ['🏪','倉庫','Storage',['點擊傢俬，按「放入倉庫」就可以收起，不收費。'],['Tap furniture, then "Store". It is free.']],
+  ['🏪','倉庫','Storage',['傢俬可以放入倉庫，不收費。'],['Furniture can go into storage for free.']],
   ['⭐','效果範圍','Effect range',['傢俬的黃色範圍就是它的效果範圍。'],['The yellow area round a piece is what it reaches.']],
   ['🚽','洗手間','Toilets',['擴建 2 次後，客人需要洗手間和洗手盆。記得保持清潔。'],['From 2 extensions, guests need a toilet and a sink. Keep them clean.']],
   ['🔪','廚師枱與廚師','Chef counters',['每位廚師要一張廚師枱，枱後要留一格站立。'],['One counter for each chef, with a free square behind it.']],
   ['🔨','擴建','Extending',['每擴建一次，店面大一圈，租金亦會增加。','每第二次是大型擴建，會有新傢俬和新功能。'],['Each extension makes the shop bigger and raises the rent.','Every second one is big, with new furniture and features.']],
-  ['🔨','門口','The door',['點擊門口可以移位或旋轉。'],['Tap the door to move or turn it.']]]],
+  ['🔨','門口','The door',['門口可以移位或旋轉。'],['The door can be moved or turned.']]]],
  ['菜式與食材','Dishes and ingredients',[
   ['🍣','升級菜式','Upgrading dishes',['在「餐牌」升級，售價更高。Lv10 是 1.5 倍，Lv20 是 2 倍。'],['Upgrade in "Menu" for a better price: x1.5 at Lv10, x2 at Lv20.']],
   ['🐟','新菜式','New dishes',['在「市場」集齊食材，再到「研究」學習。'],['Get the ingredients in "Market", then learn it in "Lab".']],
@@ -8114,7 +8118,7 @@ function holdStart(p){unhold();if(placing||moving||doorMove||(S.tut!==99&&!S.gOn
   const say=(txt,col)=>floats.push({x:it.x+.5,y:it.y+.5,z:44,txt,col,t:1.8});
   if(paintF)return;
   if(!layM&&busy(it)){say(T('有客人坐着，暫時不能移動','Someone is sitting there'),'#ff8f80');drag=null;return}
-  say(T('拿起了，拖去新位置','Picked up: drag it'),'#ffd75a');
+  say(T('已拿起','Picked up'),'#ffd75a');
   const wall=!!ITEM[it.k].wall;const tb=onTable(it.k),f=DV4[rot(it)%4];lift={it,tb,dx:wall||tb?0:it.x-t.x,dy:wall||tb?0:it.y-t.y,from:tb?t.x+','+t.y:it.x+','+it.y,went:false};
   moving=it;sel=null;doorSel=false;placeMsg='';ghost=null;if(isKC(it.k)){placeRot=rot(it);ghost={x:it.x,y:it.y}}
   hover=tb?{x:it.x+f[0],y:it.y+f[1]}:{x:it.x,y:it.y};wallHover=wall?wh:null;cv.classList.add('drag');if(navigator.vibrate)navigator.vibrate(15);render()},HOLD)}
@@ -8216,7 +8220,7 @@ function bakBox(){if(later(bakBox))return;save();modal(`<h2>${T('備份與還原
   [{t:T('還原','Restore'),fn:()=>{const o=bakIn(bkT);if(!o){bakBox();$('#bkTx').value=bkT;$('#bkMs').textContent=T('備份碼不完整，請重新複製整段。','This code is incomplete. Please copy all of it again.');return}
    modal(`<h2>${T('用這份備份取代現在的進度？','Replace your progress with this backup?')}</h2><p>${o.sname?`「${String(o.sname).replace(/[<>&]/g,'')}」・`:''}${T(`第 ${o.year} 年 ${o.month} 月・¥${fmt(o.money)}`,`Year ${o.year}, month ${o.month} · ¥${fmt(o.money)}`)}</p>`,[{t:T('取代','Replace'),fn:()=>{save=()=>{};cloudSave=()=>{};localStorage.setItem(KEY,JSON.stringify({...o,saved:Date.now()}));location.reload()}},{t:T('取消','Cancel')}])}},{t:T('關閉','Close')}]);
  let bkT='';$('#bkTx').oninput=e=>bkT=e.target.value;
- $('#bkCopy').onclick=async e=>{const s=e.currentTarget.querySelector('em'),c=bakOut();try{await navigator.clipboard.writeText(c);s.textContent='✓';$('#bkMs').textContent=T('已複製。','Copied.')}catch(x){const t=$('#bkTx');t.value=c;t.focus();t.select();$('#bkMs').textContent=T('自動複製失敗，請自行複製文字。','Press and hold the text, then choose Copy.')}}}
+ $('#bkCopy').onclick=async e=>{const s=e.currentTarget.querySelector('em'),c=bakOut();try{await navigator.clipboard.writeText(c);s.textContent='✓';$('#bkMs').textContent=T('已複製。','Copied.')}catch(x){const t=$('#bkTx');t.value=c;t.focus();t.select();$('#bkMs').textContent=T('自動複製失敗，請自行複製文字。','Could not copy. Please copy the text yourself.')}}}
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 // turn whatever is being placed or moved
 // on a touch screen nothing hovers, so show the piece see-through on a free square: that way turning it can be seen before it is put down
@@ -8497,7 +8501,7 @@ setInterval(save,5000);
 let cdoc=null,cbusy=false,cLast='';
 const saveSt=t=>{const e=$('#saveSt');if(e)e.textContent=t;if(t.startsWith('⚠️'))log(t)};
 const hm=()=>{const d=new Date();return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
-const localSt=()=>saveSt(window.__lsOK?'💾 存檔：僅存於本機':T('⚠️ 此處無法存檔，關閉後進度會遺失','⚠️ Saving does not work here. Progress is lost when you close it.'));
+const localSt=()=>saveSt(window.__lsOK?T('💾 存檔：僅存於本機','💾 Saved on this device only'):T('⚠️ 此處無法存檔，關閉後進度會遺失','⚠️ Saving does not work here. Progress is lost when you close it.'));
 save();localSt();let cT=0;window.__cs=()=>{if(cdoc){clearTimeout(cT);cT=setTimeout(cloudSave,1500)}};
 async function cloudSave(){if(!cdoc||cbusy)return;const j=saveS();if(j===cLast)return;cbusy=true;
  try{await cdoc.set({json:j,ts:S.saved});cLast=j;saveSt('☁️ 已存上雲端 '+hm())}catch(e){saveSt(T('⚠️ 雲端存檔失敗（','⚠️ Cloud save failed (')+String(e&&e.message||e).slice(0,40)+T('）',')'))}cbusy=false}
@@ -8511,7 +8515,7 @@ setTimeout(async()=>{try{
  let ok=false;for(let i=0;i<150&&!ok;i++){if(window.claude&&typeof window.claude.use==='function')ok=true;else await new Promise(r=>setTimeout(r,100))}
  if(!ok){localSt();return}
  const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
- if(!db||!user){saveSt('💾 未登入 Claude：存檔僅存於本機');return}
+ if(!db||!user){saveSt(T('💾 存檔：僅存於本機','💾 Saved on this device only'));return}
  const id=await user.id();const doc=db.collection('data/users/'+id).doc('save');
  const snap=await Promise.race([doc.get(),new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),10000))]);
  if(!snap.exists&&snap.metadata&&snap.metadata.fromCache){saveSt(T('⚠️ 未能讀取雲端存檔，暫時存於本機','⚠️ Could not read the cloud save. Saving on this device for now.'));return}
