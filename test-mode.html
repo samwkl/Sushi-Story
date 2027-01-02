@@ -2254,7 +2254,7 @@ function deco(s){s=String(s).replace(/¥(\d[\d,.]*[KM]?)/g,`<y-n>${IC.coin}$1</y
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v267',BUILD='01/02 17:32';
+const GAMEV='v268',BUILD='01/02 17:37';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 // a window whose buttons are wired up after it opens waits for its turn and is built only then, so its buttons always work
 function later(f){if(!$('#modal').classList.contains('on'))return false;mq.unshift([null,f]);return true}
@@ -2286,7 +2286,9 @@ function kSpot(kc,at=[kc.x,kc.y]){const f=DV[rot(kc)],st=[-f[0],-f[1]],fa=duoFar
 // a chef without a counter waits on a free square at the back of the shop and cannot cook
 function chefSpot(i){const U=kCounters().filter(itemOK).flatMap(c=>cellsOf(c).map(q=>[c,q])),u=U[i];if(u)return kSpot(...u);let n=i-U.length;const R=reachSet();
  for(let y=0;y<ROWS();y++)for(let x=COLS()-1;x>=0;x--)if(R.has(y*COLS()+x)&&n--<=0)return{x:x+.5,y:y+.5,dir:1,fx:0,fy:1,kd:x+y+1};return{x:.5,y:.5,dir:1,fx:0,fy:1,kd:1}}
-function syncStaff(){
+// the boss only ever works as a chef. Older saves may have traded the boss into another job: put it right, and if the kitchen is full the weakest cook takes that other job
+function bossChef(){const o=S.staff.find(s=>s.owner);if(!o||o.r==='chef')return;const was=o.r,L=S.staff.filter(s=>s!==o&&s.r==='chef');if(ROLES[was]&&L.length&&L.length>=Math.min(roleCap('chef'),chefCap()))L.sort((a,b)=>ab(a,'cook')-ab(b,'cook'))[0].r=was;o.r='chef'}
+function syncStaff(){bossChef();
  for(const [L,r] of [[chefs,'chef'],[waiters,'waiter'],[bars,'bar']])for(const a of L)if(a.dk&&(!S.staff.includes(a.s)||a.s.r!==r)){dup.unshift(a.dk);if(a.dk2)dup.push(a.dk2);a.dk=a.dk2=null}
  chefs=chefs.filter(a=>{if(S.staff.includes(a.s))return true;if(a.o)orders.unshift(a.o);return false});
  waiters=waiters.filter(a=>{if(S.staff.includes(a.s)&&a.s.r==='waiter')return true;if(a.o)ready.unshift(a.o,...(a.q||[]));return false});
@@ -8081,7 +8083,7 @@ const onAct=e=>{
   if(!open.length){noSlots();return}
   hireOffer(s);return}
  if(a==='skPick'){skPick(S.staff.find(s=>s.id==b.dataset.id));return}
- if(a==='role'){const s=S.staff.find(s=>s.id==b.dataset.id);if(!s)return;const opts=[],free=[],swap=[],as=(x,r)=>({r,owner:x.owner});
+ if(a==='role'){const s=S.staff.find(s=>s.id==b.dataset.id);if(!s||s.owner)return;/* the boss is always a chef */const opts=[],free=[],swap=[],as=(x,r)=>({r,owner:x.owner});
   // a free place comes first and needs no swap; swaps show who you would trade with
   const row=(L,pic,a,b,end,fn)=>{L.push(`<button class="trow rrow" data-m="${opts.length}">${pic}<span><b>${a}</b><small>${b}</small></span><span>${end}</span></button>`);opts.push({hide:1,fn})},rn=r=>ROLES[r][2]+' '+roleN(r);
   for(const r of Object.keys(ROLES)){if(r===s.r)continue;
@@ -8089,7 +8091,7 @@ const onAct=e=>{
    const noC=r==='chef'&&roleCount('chef')>=chefCap();
    if(fits(S.staff.map(x=>x===s?as(x,r):x))){row(free,`<canvas width="96" height="96" data-staff="${s.id}" data-asr="${r}"></canvas>`,rn(r),noC?T('有空缺，但要先添置一張廚師枱','Free place, but needs another chef counter'):T('有空缺，可以直接轉職','There is a free place'),`<span class="inc">${T('轉職','Move')}</span>`,()=>{s.r=r;syncStaff();log(T(`${sName(s)}轉職為${ROLES[r][0]}`,`${sName(s)} is now a ${ROLES[r][1]}`));render();if(r==='chef')askCounter(s);if(r==='bar')askBar(s)});if(!noC)continue}
    // the role is full: swap jobs with the person doing it
-   for(const o of S.staff)if(o!==s&&o.r===r&&fits(S.staff.map(x=>x===s?as(x,r):x===o?as(x,s.r):x)))row(swap,icon('staff',o.id),sName(o),`${rn(r)} ⇄ ${rn(s.r)}`,T('交換','Swap'),()=>{const t=s.r;s.r=r;o.r=t;syncStaff();log(T(`${sName(s)}與${sName(o)}交換職位`,`${sName(s)} and ${sName(o)} swapped jobs`));render()})}
+   for(const o of S.staff)if(o!==s&&!o.owner&&o.r===r&&fits(S.staff.map(x=>x===s?as(x,r):x===o?as(x,s.r):x)))row(swap,icon('staff',o.id),sName(o),`${rn(r)} ⇄ ${rn(s.r)}`,T('交換','Swap'),()=>{const t=s.r;s.r=r;o.r=t;syncStaff();log(T(`${sName(s)}與${sName(o)}交換職位`,`${sName(s)} and ${sName(o)} swapped jobs`));render()})}
   if(!opts.length){modal(`<h2>${T('不能轉職','Cannot change role')}</h2><p>${T('沒有可以轉去的職位。','No other job is open.')}</p>`);return}
   modal(`<h2>${T(`${sName(s)}轉職為：`,`Move ${sName(s)} to:`)}</h2>${free.length?`<div class="trows">${free.join('')}</div>`:''}${swap.length?`<p class="ds" style="margin:14px 0 0"><b>${T('與同事交換職位：','Swap jobs with:')}</b></p><div class="trows">${swap.join('')}</div>`:''}`,opts.concat([{t:T('取消','Cancel')}]));paintIcons();return}
  if(a==='promo'){const s=S.staff.find(s=>s.id==b.dataset.id),c=promoCost();if(s&&promoOk(s)&&S.money>=c){S.money-=c;s.mgr=1;save();
