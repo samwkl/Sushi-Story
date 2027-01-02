@@ -267,7 +267,7 @@ h3{margin:16px 0 4px;font-size:17px}
 .coach{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 142px);margin:auto;width:min(94%,440px);display:none;gap:10px;align-items:flex-start;background:#fffaf0;color:#2a1d14;border-radius:14px;padding:10px 12px;border:3px solid #f2a33a;box-shadow:0 8px 22px rgba(0,0,0,.35);z-index:6}
 .coach.on{display:flex}.coach .ct{flex:1;min-width:0}.coach b{display:block;font-size:13px;color:#a8601a}.coach p{margin:3px 0 0;font-size:15px;line-height:1.45}.coach .cst{font-size:12px;opacity:.6;margin-top:4px}
 .coach .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.coach .acts button{border:0;border-radius:10px;padding:7px 12px;font:inherit;font-weight:900;background:var(--salmon);color:#fff;cursor:pointer}.coach .acts button.gh{background:#e8dcc4;color:#2a1d14}
-.coach .cnav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:4px}.coach .cnav button.go{margin-left:auto;min-height:40px;padding:4px 14px;background:#ffd37a;box-shadow:3px 3px 0 #111}.coach .cnav .cst{margin:0}.coach .cnav button,.lnav button{min-width:40px;min-height:34px;padding:2px 10px;background:#fff;color:#111;border:3px solid #111;font:inherit;font-weight:900;cursor:pointer}.coach .cnav button:disabled,.lnav button:disabled{opacity:.3}.lnav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px;font-weight:800}.lnav button{min-width:64px;min-height:44px;font-size:18px}.lnav button.go{background:#ffd37a;font-size:15px}
+.coach .cnav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:4px}.coach .cnav button.go{margin-left:auto;min-height:40px;padding:4px 14px;background:#ffd37a;box-shadow:3px 3px 0 #111}@media(max-width:370px){.coach .cnav{gap:6px 5px}.coach .cnav .cst{font-size:11px}.coach .cnav button{padding:2px 8px}.coach .cnav button.go{padding:4px 9px}}.coach .cnav .cst{margin:0}.coach .cnav button,.lnav button{min-width:40px;min-height:34px;padding:2px 10px;background:#fff;color:#111;border:3px solid #111;font:inherit;font-weight:900;cursor:pointer}.coach .cnav button:disabled,.lnav button:disabled{opacity:.3}.lnav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px;font-weight:800}.lnav button{min-width:64px;min-height:44px;font-size:18px}.lnav button.go{background:#ffd37a;font-size:15px}
 .coach .x{position:absolute;right:6px;top:4px;border:0;background:none;font:inherit;font-size:12px;color:#8a7a6a;cursor:pointer;text-decoration:underline}
 body.tuton .toast{top:var(--cb,calc(env(safe-area-inset-top) + 260px))}
 #app:has(.sheet.on) .coach{top:calc(env(safe-area-inset-top) + 80px);padding:7px 10px}#app:has(.sheet.on) .coach p{font-size:14px;line-height:1.38;margin-top:1px}#app:has(.sheet.on) .coach canvas{width:50px;height:50px}#app:has(.sheet.on) .coach .acts{margin-top:5px}#app:has(.sheet.on) .coach .acts button{padding:6px 12px}#app:has(.sheet.on) .coach .cst{margin-top:2px}#app:has(.sheet.on) .coach .x{top:5px;right:8px;padding:0;min-width:0;min-height:0;line-height:1.3}#app:has(.sheet.on) .coach .acts:not(:has(.gh))+.cst{margin-top:-24px;margin-bottom:6px;pointer-events:none}
@@ -286,7 +286,7 @@ body.tuton #app{--sh:min(78%,760px,calc(100% - var(--bot) - env(safe-area-inset-
 .row:has(>canvas.asdk){grid-template-columns:68px minmax(0,1fr) auto}.row>canvas.asdk{width:68px;height:68px}.sktip{position:fixed;z-index:100000;max-width:min(270px,calc(100vw - 16px));box-sizing:border-box;padding:8px 12px;background:#fff;color:#111;border:2px solid #111;box-shadow:3px 3px 0 #111;font-size:15px;line-height:1.5;pointer-events:none}.rcats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 8px}.rcatb{border:0;border-radius:14px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;font-size:15px;font-weight:900;line-height:1.2;background:#f3e4c9;color:var(--ink);cursor:pointer}.rcatb.on{background:var(--salmon);color:#fff}.rcatb svg{display:block}.rico svg{display:block;width:40px;height:40px}.supc,.aic{image-rendering:pixelated}.aic.nmic{width:34px;height:34px;margin-right:8px;vertical-align:middle;text-shadow:none}.rcatb .adic{margin:-2px 0 0}.adic{display:block;width:64px;height:64px;margin:0;image-rendering:pixelated}
 .pmr{text-align:center}.pmd{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 10px}.pmd canvas{width:72px;height:72px}.pms{display:flex;align-items:center;gap:10px;margin:8px 0;text-align:left;opacity:0;animation:pmIn .45s ease-out forwards}.pms>div{flex:1;min-width:0}.pms small{display:block;font-size:13px;color:#6a5640}.pms p{margin:2px 0 0;font-size:16px;line-height:1.5;color:#2a1c10}.pmf{margin:0 0 4px}.pmh{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:900;font-size:16px;color:#2a1c10}.pmf.taste .pmh,.pmf.fest .pmh{margin-bottom:8px}.pmf.taste .pms{background:#fffaf0;border:2px solid #111;border-top:8px solid #c4452f;padding:8px 10px;margin:8px 4px}.pmf.fest{background:#3b2f63;border:2px solid #111;padding:10px 10px 4px}.pmf.fest .pmh{color:#ffe08a}.pmf.fest .pms>div{background:#fff;border:2px solid #111;border-radius:12px;padding:7px 11px}.pmf.mag{background:#fffdf6;border:2px solid #111}.pmf.mag .pmh{background:#d8322e;color:#fff;padding:6px 10px;justify-content:space-between;border-bottom:2px solid #111}.pmf.mag .pmh b{font-size:19px}.pmf.mag .pms{margin:0 12px;padding:10px 0}.pmf.mag .pms+.pms{border-top:2px dotted #b9a684}.pmt{margin:14px 0 2px;padding:12px;border-radius:14px;background:#2f5a3c;color:#fff;display:grid;gap:2px;opacity:0;animation:pmIn .5s ease-out forwards}.pmt b{font-size:22px}.pmt.t0{background:#4a4f58}.pmt.t2{background:#b8443a}.pmt .inc{color:#fff!important;font-weight:900;font-size:17px}@keyframes pmIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
 .hapl{list-style:none;margin:10px 0 0;padding:10px 12px;border-radius:12px;display:grid;gap:6px;font-weight:700;font-size:15px}.hapl.g{background:#dff3df}.hapl.b{background:#fbe0da}
-.stog{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:8px 0}.stoi{position:relative;border:0;border-radius:14px;padding:8px 4px;font:inherit;color:var(--ink);background:#f3e4c9;cursor:pointer;text-align:center}.stoi canvas{width:64px;height:64px;display:block;margin:0 auto}.stoi b{position:absolute;right:6px;top:6px;background:var(--salmon);color:#fff;border-radius:999px;padding:1px 8px;font-size:15px}.stoi span{display:block;font-size:13px;font-weight:900;line-height:1.25}.stoi small{font-size:12px;opacity:.8}.stoi:disabled{opacity:.5}
+.usd{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.usd canvas{width:48px;height:48px;image-rendering:pixelated}.stog{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:8px 0}.stoi{position:relative;border:0;border-radius:14px;padding:8px 4px;font:inherit;color:var(--ink);background:#f3e4c9;cursor:pointer;text-align:center}.stoi canvas{width:64px;height:64px;display:block;margin:0 auto}.stoi b{position:absolute;right:6px;top:6px;background:var(--salmon);color:#fff;border-radius:999px;padding:1px 8px;font-size:15px}.stoi span{display:block;font-size:13px;font-weight:900;line-height:1.25}.stoi small{font-size:12px;opacity:.8}.stoi:disabled{opacity:.5}
 .cats{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}.cat{border:0;border-radius:999px;padding:7px 13px;font:inherit;font-size:14px;font-weight:900;background:#f3e4c9;color:var(--ink);cursor:pointer}.cat.on{background:var(--salmon);color:#fff}.cat.ext{background:#f2c14e;color:#3a2a10}.cat.ext.on{background:#e8a92e;color:#fff;box-shadow:0 0 0 2px #fff6d8 inset}
 .ab.on span{color:var(--salmon);font-weight:700}.ab.on u{background:var(--salmon)}
 .cele{font-size:52px;text-align:center;line-height:1.1}.cele:has(img){padding-bottom:30px}
@@ -818,7 +818,7 @@ const RES=[
  {k:'knife',n:'名匠刀具',c:280,d:'製作壽司速度 +20%'},{k:'d_unagi',n:'鰻魚壽司',c:350,req:'d_ebi'},{k:'i_screen',n:'屏風',c:400,req:'i_bamboo'},
 
  {k:'i_aquarium',n:'水族箱',c:900,req:'i_bonsai'},
- {k:'d_uni',n:'海膽軍艦',c:1100,req:'d_unagi'},{k:'i_stonelamp',n:'石燈籠',c:1300,req:'i_screen'},{k:'ice',n:'急凍保鮮',c:1500,req:'knife',d:'製作壽司速度 +25%，食材費減一成半'},
+ {k:'d_uni',n:'海膽軍艦',c:1100,req:'d_unagi'},{k:'i_stonelamp',n:'石燈籠',c:1300,req:'i_screen'},{k:'ice',n:'急凍保鮮',c:1500,req:'knife',d:'製作壽司速度 +25%，食材費 -15%'},
  {k:'d_otoro',n:'大拖羅',c:2000,req:'d_uni'},{k:'i_koi',n:'錦鯉池',c:2300,req:'i_aquarium'},
  {k:'d_dragon',n:'龍卷',c:4000,req:'d_otoro'},
  {k:'master',n:'職人之道',c:5500,req:'rice',d:'所有壽司質素 +12'},{k:'d_omakase',n:'廚師發辦',c:8000,req:'d_dragon'},
@@ -954,7 +954,7 @@ const dealRef=d=>d?Math.max(d.q,d.sq??d.oq??d.q0??d.q):1;
 const ingBox=i=>2.5*Math.min(...DISH.filter(d=>dishIng(d.k).includes(i)).map(d=>d.p));
 function bookIng(k,n,b,c,o){const M=S.ingM=S.ingM||{},e=M[k]=M[k]||{n:0,b:0,c:0,o:0};e.n+=n;e.b+=b;e.c+=c;e.o+=o;S.monthIng=(S.monthIng||0)+c;if(o>c)S.life.saved=(S.life.saved||0)+o-c}
 // food is about a third of the menu price: a higher-level dish uses more and better fish, so it needs more boxes per plate
-function bookDish(d){const B=price(d,S.dl[d.k]||1)*(has('ice')?.3:.35),I=dishIng(d.k);if(!I.length){bookIng('_',1,0,B,B);return}
+function bookDish(d){const B=price(d,S.dl[d.k]||1)*(has('ice')?.2975:.35),I=dishIng(d.k);if(!I.length){bookIng('_',1,0,B,B);return}
  const w=i=>negOf(i)?4:1,W=I.reduce((a,i)=>a+w(i),0);for(const i of I){const s=negOf(i),D=s&&S.dlr&&S.dlr[s.k]&&S.dlr[s.k][(S.supD||{})[s.k]],q=D?D.q:1,v=B*w(i)/W;bookIng(i,1,v/ingBox(i),v*q,v*dealRef(D))}}
 // shown as the price of one box (10 servings)
 const boxP=(s,q,i=s.ings[0])=>Math.max(1,Math.round(q*ingBox(i)));
@@ -966,7 +966,7 @@ function ingCard(k){const [sk,i]=k.split(':'),s=SUP.find(s=>s.k===sk);if(!s||!IN
  const D=negS(s)&&S.sup[sk]?dealers(s)[S.supD[sk]]:null,sure=D||(!negS(s)&&S.sup[sk]),used=DISH.filter(d=>S.dl[d.k]&&dishIng(d.k).includes(i));
  modal(`<h2><span class="ing">${ingPic(i,1)}${ingName(i)}</span></h2>
  <p>${sure?T('每箱入貨價','Price per box'):T('每箱參考價','Guide price per box')}<br><b style="font-size:26px">¥${fmt(boxP(s,D?D.q:1,i))}</b></p>
- <p class="ds">${T('供應商','Supplier')}：${D?dealN(s,D):NM(s)}${S.sup[sk]?'':T('（未合作）',' (not signed)')}${inSeason(i)?'<br>'+T('現在當造','In season now'):''}${used.length?'<br>'+T('用於：','Used in: ')+used.map(d=>NM(d)).join(T('、',', ')):''}</p>`,[{t:T('知道了','Got it')}])}
+ <p class="ds">${T('供應商：','Supplier: ')}${D?dealN(s,D):NM(s)}${S.sup[sk]?'':T('（未合作）',' (not signed)')}${inSeason(i)?'<br>'+T('現在當造','In season now'):''}</p>${used.length?`<p class="ds">${T(`用於 ${used.length} 款壽司`,`Used in ${used.length} sushi`)}</p><div class="usd">${used.map(d=>icon('dish',d.k)).join('')}</div>`:''}`,[{t:T('知道了','Got it')}]);paintIcons()}
 const dealFee=(s,d)=>Math.round(supCost(s)*d.fe);
 const supCost=s=>Math.round(s.cost*(S.mktIdx||1)*locF().fm*(S.ev&&S.ev.k==='market'?.7:1));
 const ingName=i=>EN()?ING[i][1]:ING[i][0];
@@ -1090,7 +1090,7 @@ const ACH=[
  ['rg60','半城皆友','認識所有熟客',()=>regN()>=regAllN(),[500,80000]],
  ['y2','開業一週年','經營滿 1 年',()=>S.year>=2,[40,3000]],
  ['y5','五年老店','經營滿 5 年',()=>S.year>=6,[300,40000]],
- ['st6','大家庭','同時擁有 6 名員工',()=>S.staff.length>=6,[60,5000]],
+ ['st6','大家庭','同時擁有 6 名員工',()=>S.staff.filter(s=>!s.owner).length>=6,[60,5000]],
  ['deco','室內設計師','換上木以外的地板和牆身',()=>(!['concrete','wood'].includes(S.floor)||Object.values(S.cells||{}).some(f=>!['concrete','wood'].includes(f)))&&!['shabby','wood'].includes(S.wall),[30,3000]],
  ['all','全餐牌','解鎖所有壽司',()=>DISH.every(d=>S.dl[d.k]),[400,30000]],
 ];
@@ -1163,7 +1163,7 @@ const mIdx=()=>(S.year-1)*12+S.month;
 const EXTMAX=10;
 // each extension also needs: fame, 2 months since the last building work, guests served since then, and a well-used floor
 function extReq(){const x=extInfo(),gone=mIdx()-(S.extAt??-99),sv=S.life.served-(S.extSv??0),needSv=50*x.n,seat=useSeats().length,needSeat=x.n===1?2:Math.min(4+x.n,Math.ceil(COLS()*DEP()*.12)*2);// the very first extension only asks for two seats; the last ones never ask for more than there are guests to fill (26)
- return[{ok:fameOk(x),t:S.fame<x.fame&&fameOk(x)?T(`人氣達到 ${fmt(x.fame)}（已足夠）`,`Fame ${fmt(x.fame)} (done)`):T(`人氣達到 ${fmt(x.fame)}（現在 ${fmt(S.fame)}）`,`Fame ${fmt(x.fame)} (now ${fmt(S.fame)})`)},
+ return[{ok:fameOk(x),t:S.fame<x.fame&&fameOk(x)?T(`人氣達到 ${fmt(x.fame)}（曾經達到）`,`Fame ${fmt(x.fame)} (reached before)`):T(`人氣達到 ${fmt(x.fame)}（現在 ${fmt(S.fame)}）`,`Fame ${fmt(x.fame)} (now ${fmt(S.fame)})`)},
   {ok:gone>=2,t:T(`距離上次工程最少 2 個月（${gone>=2?'已足夠':`還差 ${2-gone} 個月`}）`,`At least 2 months since the last works (${gone>=2?'done':`${2-gone} more`})`)},
   {ok:sv>=needSv,n:[Math.min(sv,needSv),needSv],t:T(`上次工程後招待 ${needSv} 位客人（現在 ${Math.min(sv,needSv)}）`,`Serve ${needSv} guests since the last works (now ${Math.min(sv,needSv)})`)},
   {ok:seat>=needSeat,n:[seat,needSeat],t:T(`店內有 ${needSeat} 個可用座位（現在 ${seat}）`,`Have ${needSeat} usable seats (now ${seat})`)}]}let extFx=null;// new tiles flash after an extension
@@ -1755,7 +1755,7 @@ function aucDraw(A,typing){const w=$('#aucW');if(!w)return;w.innerHTML=aucLogHtm
  e.innerHTML=`${ingPic(A.i,1)}<div class="lvt"><b>${T('極上','Prime ')}${ingName(A.i)}</b>${A.sz?`<span class="pg" style="background:#2e9a48">${T('當造','In season')}</span>`:''}<div class="lvr" role="img" aria-label="${T(`第 ${A.round}／${A.mR} 輪`,`Round ${A.round}/${A.mR}`)}">${pips}</div></div><div class="lvp ${A.lead==='you'?'me':''}"><small>${A.duel?T('最後對決','Final duel'):ldr}</small><strong>¥${fmt(A.P)}</strong></div>`}
 const tyCo=A=>({w:aucCaller(),ic:bossIc('auction')}),tySt=s=>({w:sName(s),ic:stfIc(s)});
 // four ways to raise: the minimum, a firm raise, a big jump and a shock price; the bigger the jump, the more rivals are scared off
-function aucBtns(A){const b=$('#aucB');if(!b)return;const first=A.lead?A.P+A.step:A.P,opts=[[first,T('跟價','Match')],[first+A.step,T('加碼','Raise')],[first+A.step*3,T('大手加價','Big jump')],[first+A.step*8,T("震撼價","Shock")]];
+function aucBtns(A){const b=$('#aucB');if(!b)return;const first=A.lead?A.P+A.step:A.P,opts=[[first,A.lead?T('跟價','Match'):T('出價','Bid')],[first+A.step,T('加碼','Raise')],[first+A.step*3,T('大手加價','Big jump')],[first+A.step*8,T("震撼價","Shock")]];
  aucSay2(aucTip(A));b.innerHTML=opts.map((o,i)=>`<button class="btn ${i?'ghost':'shine'}" data-ab="${o[0]}"${S.money<o[0]?' disabled style="opacity:.4"':''}><span>${o[1]}</span><b>¥${fmt(o[0])}</b></button>`).join('')+(aucCanHold(A)?`<button class="btn ghost" data-ab="hold">${T('先觀望','Wait a round')}</button>`:'')+`<button class="btn ghost" data-ab="0">${T('放棄','Give up')}</button>`;b.className='aucacts'+(aucCanHold(A)?'':' h5');aucBot();
  b.querySelectorAll('[data-ab]').forEach(x=>x.onclick=()=>{const v=x.dataset.ab;if(x.disabled)return;b.innerHTML='';if(v==='hold')aucHold(A);else if(v==='0')aucLose(A,1);else if((+v-A.P>=A.step*3||+v>=A.base*4)&&!A.sure){A.sure=1;aucSay2(T(`老闆，真的要出 ¥${fmt(+v)} 嗎？這個價錢不低……你確定嗎？`,`Boss, are you sure about ¥${fmt(+v)}? That is not a small number.`));b.className='aucacts yn';b.innerHTML=`<button class="btn shine" data-y="1">${T('確定，出價','Yes, bid')}</button><button class="btn ghost" data-y="0">${T('再想想','Let me think')}</button>`;b.querySelector('[data-y="1"]').onclick=()=>{b.innerHTML='';A.sure=0;aucBid(A,+v)};b.querySelector('[data-y="0"]').onclick=()=>{A.sure=0;aucBtns(A)}}else aucBid(A,+v)})}
 // sit a round out: the rivals bid against each other. If nobody else bids, the hammer is about to fall and you must bid or give up
@@ -1817,7 +1817,7 @@ function aucLose(A,quit){if(quit)A.quit=1;const r=A.lead&&A.lead!=='you'?A.lead:
  A.lead=r;S.limL={d:gDay()+LIMD,r:[r[0],r[1]],i:A.i};save();
  aucEnd(T('拍賣結束','Auction over'),A,[{t:T('確定','OK'),fn:()=>limLostPop(A,r)}])}
 function limLostPop(A,r){const nm=ingName(A.i),c=aucCrew();
- modal(`<h2>${T('客人流失','Guests are leaving')}</h2>${c?spkBlock({n:sName(c),l:staffLook(c)})+`<p class="bub">${T(`老闆，${aucN(r)}把極上${nm}轉賣給別的壽司店，好些熟客都跑過去吃了……`,`Boss, ${aucN(r)} sold the prime ${nm} on to other sushi shops, and a lot of our regulars went there…`)}</p>`:''}<p>${T(`客人減少 10%，至 ${gDate(S.limL.d-1)}。`,`10% fewer guests until ${gDate(S.limL.d-1)}.`)}</p>`,[{t:T('知道了','Understood')}])}
+ modal(`<h2>${T('客人減少','Fewer guests')}</h2>${c?spkBlock({n:sName(c),l:staffLook(c)})+`<p class="bub">${T(`老闆，${aucN(r)}把極上${nm}轉賣給別的壽司店，好些熟客都跑過去吃了……`,`Boss, ${aucN(r)} sold the prime ${nm} on to other sushi shops, and a lot of our regulars went there…`)}</p>`:''}<p>${T(`客人減少 10%，至 ${gDate(S.limL.d-1)}。`,`10% fewer guests until ${gDate(S.limL.d-1)}.`)}</p>`,[{t:T('知道了','Understood')}])}
 // the prime lot arrives: a picture of the crate, what it does, for how long, and the new prices
 const LIMP={cal:{p:{o:'#1c0f08',r:'#d8443a',w:'#fff6e2',g:'#8a7a66',y:'#f2b33d'},r:['..o.....o..','.ooooooooo.','orrorrrorro','orrrrrrrrro','ooooooooooo','owgwgwgwgwo','owwwwwwwwwo','owgwyywgwwo','owwwyywwwwo','owwwwwwwwwo','.ooooooooo.']},up:{p:{o:'#1c0f08',g:'#3fa34a',l:'#9be08a'},r:['.....o.....','....olo....','...olggo...','..olggggo..','.olggggggo.','ooooggggooo','...olggo...','...olggo...','...olggo...','...olggo...','...ooooo...']},star:{p:{o:'#1c0f08',y:'#ffc83a',l:'#ffee9a',d:'#d98a1c'},r:['.....o.....','....olo....','....olyo...','oooolyyoooo','olllyyyyydo','.olyyyyydo.','..oyyyyyo..','..oyyyyyo..','.oyydooydo.','.oydo..oddo','.ooo....ooo']}};
 // what a prime lot does, in three pictures, and the dishes it goes into with their new prices
@@ -2253,15 +2253,15 @@ function deco(s){s=String(s).replace(/¥(\d[\d,.]*[KM]?)/g,`<y-n>${IC.coin}$1</y
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v257',BUILD='01/02 15:53';
+const GAMEV='v258',BUILD='01/02 16:17';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 // a window whose buttons are wired up after it opens waits for its turn and is built only then, so its buttons always work
 function later(f){if(!$('#modal').classList.contains('on'))return false;mq.unshift([null,f]);return true}
 function modal(html,btns=[{t:T('確定','OK')}]){if(html===null){btns();return}if(/<b>(老師傅|Old Master)<\/b>/.test(html))html=byName(html);/* he calls the player by name */
  if($('#modal').classList.contains('on')){mq.push([html,btns]);return}
  // a "Cancel" choice becomes the close cross in the top-right corner
- // every window that can simply be closed gets the cross: Cancel moves up there; a Close button is only the cross; a lone notice button that does nothing else keeps its button and gets the cross too
- const isX=b=>b.t===T('取消','Cancel')||b.t===T('關閉','Close'),shown=btns.filter(b=>!b.hide);let xi=btns.findIndex(isX);
+ // every window that can simply be closed gets the cross: Cancel moves up there; a Close button is only the cross; a lone "OK" that does nothing else is only the cross as well, while an answer in words (Goodbye, Great!) keeps its button
+ const shown=btns.filter(b=>!b.hide),okL=[T('確定','OK'),T('知道了','Got it'),T('知道了','Understood'),T('明白','I see')],isX=b=>b.t===T('取消','Cancel')||b.t===T('關閉','Close')||shown.length===1&&!b.fn&&!b.cls&&okL.includes(b.t);let xi=btns.findIndex(isX);
  if(xi<0)xi=btns.findIndex(b=>b.t===T('關閉','Close'));if(xi<0&&shown.length===1&&!shown[0].fn)xi=btns.indexOf(shown[0]);
  $('#mbox').innerHTML=(xi>=0?`<button class="x xcl" data-m="${xi}" aria-label="${T('關閉','Close')}">${XSVG}</button>`:'')+deco(html)+(shown.length&&shown.every(isX)?'':'<div class="acts" style="margin-top:14px">'+btns.map((b,i)=>b.hide||isX(b)?'':`<button class="btn ${(i||b.ghost)&&!b.solid?'ghost':''} ${b.cls||''}" data-m="${i}">${emo(b.t)}</button>`).join('')+'</div>');
  $('#mbox').querySelectorAll('canvas[data-spk]').forEach(paintSpk);
@@ -4174,7 +4174,7 @@ function newDay(){
 const RENT=[200,1600,6000,13000,22000],POWER=[50,200,500,1200,2500],WATER=[30,150,350,800,1600];
 // one bill over the months; the month in progress is drawn lighter
 function costChart(k,B){const L=B.filter(h=>h.tt).slice(-10);if(L.length<2)return'';const W=300,H=100,mx=Math.max(1,...L.map(h=>h.tt[k])),gw=W/10;
- return`<div class="chart"><div class="ds"><b>${T('每月走勢','Month by month')}</b></div><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${T('每月支出圖表','Monthly cost chart')}"><line x1="0" y1="${H-16}" x2="${W}" y2="${H-16}" stroke="currentColor" opacity=".25"/>${L.map((h,i)=>{const v=h.tt[k]/mx*(H-34),x=i*gw+gw*.2;return`<rect x="${x}" y="${H-16-v}" width="${gw*.6}" height="${v}" rx="2" fill="#e0554a" opacity="${h===B[B.length-1]?.45:1}"/><text x="${x+gw*.3}" y="${H-20-v}" font-size="8" text-anchor="middle" fill="currentColor">${h.tt[k]>=10000?(h.tt[k]/1000).toFixed(0)+'k':h.tt[k]}</text><text x="${x+gw*.3}" y="${H-3}" font-size="10" text-anchor="middle" fill="currentColor" opacity=".7">${h.m}${T('月','')}</text>`}).join('')}</svg></div>`}
+ return`<div class="chart"><div class="ds"><b>${T('每月走勢','Month by month')}</b></div><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${T('每月支出圖表','Monthly cost chart')}"><line x1="0" y1="${H-16}" x2="${W}" y2="${H-16}" stroke="currentColor" opacity=".25"/>${L.map((h,i)=>{const v=h.tt[k]/mx*(H-34),x=i*gw+gw*.2;return`<rect x="${x}" y="${H-16-v}" width="${gw*.6}" height="${v}" rx="2" fill="#e0554a" opacity="${h===B[B.length-1]?.45:1}"/><text x="${x+gw*.3}" y="${H-20-v}" font-size="8" text-anchor="middle" fill="currentColor">${fmtC(h.tt[k])}</text><text x="${x+gw*.3}" y="${H-3}" font-size="10" text-anchor="middle" fill="currentColor" opacity=".7">${h.m}${T('月','')}</text>`}).join('')}</svg></div>`}
 // last 10 months: income (green) vs costs (red), plus change from last month
 function salesChart(small,hh){const h=hh||S.hist||[];if(!h.length)return`<p class="ds">${T('第一個月後開始記錄。','Starts after your first month.')}</p>`;
  const W=300,H=small?110:130,mx=Math.max(1,...h.map(r=>Math.max(r.inc,r.cost))),gw=W/10,bw=gw*.34;
@@ -4189,13 +4189,13 @@ function salesChart(small,hh){const h=hh||S.hist||[];if(!h.length)return`<p clas
 // only things that really run on electricity add to the power bill (¥ a month each); cushions, tables and counters do not
 const PWR={fridge:30,freezer:40,dfridge:25,aquarium:15,tropical:18,koi:10,goldkoi:12,stoilet:12,gtoilet:12,lantern:5,wlantern:5,glantern:6};
 const pwrOf=k=>PWR[(ITEM[k]||{}).of||k]??PWR[BK(k)]??0;
-function bookNow(){const r=Math.round,sv=S.monthServed||0,inc=Math.floor(S.monthRev||0),rt=rentNow(),rf=rentFull(),b0=RENT[S.shop],x0=r(b0*.15*(S.ext||0)),it={};
+function bookNow(){const r=Math.round,sv=S.monthServed||0,inc=Math.floor(S.monthRev||0),rt=rentNow(),rf=rentFull(),b0=RENT[S.shop],x0=rf-b0,it={};
  for(const i of S.items)it[i.k]=(it[i.k]||0)+1;
  const ing=r(S.monthIng||0),L=Object.entries(S.ingM||{}).map(([k,e])=>({k,n:e.n,b:+e.b.toFixed(2),p:e.b?r(e.c/e.b):0,q:e.b?r(e.o/e.b):0,v:r(e.c),o:r(e.o)})).sort((a,b)=>b.v-a.v),gap=ing-L.reduce((a,e)=>a+e.v,0);
  // rounding goes to the biggest line; a larger gap is food used before this book existed
  if(L.length&&Math.abs(gap)<=L.length){L[0].v+=gap;L[0].o+=gap}else if(gap)L.push({k:'_',n:0,b:0,v:gap,o:gap});
  const bd={sal:S.staff.filter(s=>!s.owner).map(s=>({s:{pi:s.pi,g:s.g,n:s.n,cn:s.cn,c:s.c,mary:s.mary},r:s.r,m:s.mgr?1:0,v:salary(s)})).sort((a,b)=>b.v-a.v),ing:L,
-  rent:[{k:'base',v:b0},...(x0?[{k:'ext',v:x0}]:[]),...(rf-b0-x0?[{k:'loc',v:rf-b0-x0}]:[]),...(rt-rf?[{k:'rel',v:rt-rf}]:[])],
+  rent:[{k:'base',v:b0},...(x0?[{k:'ext',v:x0}]:[]),...(rt-rf?[{k:'rel',v:rt-rf}]:[])],
   pow:[{k:'base',v:POWER[S.shop]},...Object.entries(it).filter(([k])=>pwrOf(k)).map(([k,n])=>({k,n,p:pwrOf(k),v:n*pwrOf(k)})).sort((a,b)=>b.v-a.v)],
   wat:[{k:'base',v:WATER[S.shop]},...(sv?[{k:'use',n:sv,v:r(WATER[S.shop]+sv*.5)-WATER[S.shop]}]:[])]};
  const tt={};for(const k in bd)tt[k]=bd[k].reduce((a,e)=>a+e.v,0);
@@ -4207,7 +4207,7 @@ const bkSaved=h=>h.bd?h.bd.ing.reduce((a,e)=>a+Math.max(0,e.o-e.v),0):0;
 const boxes=b=>b>=10?Math.round(b):Math.max(.1,b).toFixed(1);
 function bkLine(k,e,h){
  if(k==='sal')return[sName(e.s),(e.m?T('店長','Manager'):roleN(e.r)),e.v];
- if(k==='rent')return[{base:T('基本租金','Basic rent'),ext:T('擴建附加租金','Extra rent for extensions'),loc:T('地區調整','District adjustment'),rel:T('業主減租','Rent cut from the landlord')}[e.k],'',e.v];
+ if(k==='rent')return[{base:T('基本租金','Basic rent'),ext:T('擴建附加租金','Extra rent for extensions'),rel:T('業主減租','Rent cut from the landlord')}[e.k],'',e.v];
  if(k==='pow')return e.k==='base'?[T('基本電費','Basic charge'),'',e.v]:[NM(ITEM[e.k]||{n:e.k,e:e.k}),T(`${e.n} 件 × ¥${e.p||8}`,`${e.n} × ¥${e.p||8}`),e.v];
  if(k==='wat')return e.k==='base'?[T('基本收費','Basic charge'),'',e.v]:[T('按用量計算','By usage'),T(`服務了 ${e.n} 位客人`,`${e.n} guests served`),e.v];
  if(e.k==='_')return[T('其他食材','Other ingredients'),'',e.v];
@@ -4223,7 +4223,9 @@ function bkIcon(k,e){if(k==='sal'){const o=S.staff.find(s=>s.pi!=null&&s.pi===e.
  if(k==='wat')return e.k==='use'?BK_I.use:bkCat('wat');
  if(e.k.startsWith('d:'))return DRINK.some(d=>d.k===e.k.slice(2))?icon('drink',e.k.slice(2)):bkCat('wat');
  return icon('ing',e.k)}
-const bkLines=(k,h)=>h.bd&&h.bd[k].length?h.bd[k].map(e=>{const[a,b,v]=bkLine(k,e,h);return`<div class="bl">${bkIcon(k,e)}<span>${a}${b?`<small>${b}</small>`:''}</span><span class="${v<0?'inc':'cost'}">${v<0?'+':'−'}¥${fmt(Math.abs(v))}</span></div>`}).join(''):`<div class="bl"><span>${T('沒有支出','Nothing to pay')}</span><span></span></div>`;
+// months kept from before v258 split the extension rent in two lines
+const rentOne=L=>{const a=L.find(e=>e.k==='loc');if(!a)return L;const b=L.find(e=>e.k==='ext');return L.filter(e=>e!==a&&e!==b).concat({k:'ext',v:a.v+(b?b.v:0)})};
+const bkLines=(k,h)=>h.bd&&h.bd[k].length?(k==='rent'?rentOne(h.bd[k]):h.bd[k]).map(e=>{const[a,b,v]=bkLine(k,e,h);return`<div class="bl">${bkIcon(k,e)}<span>${a}${b?`<small>${b}</small>`:''}</span><span class="${v<0?'inc':'cost'}">${v<0?'+':'−'}¥${fmt(Math.abs(v))}</span></div>`}).join(''):`<div class="bl"><span>${T('沒有支出','Nothing to pay')}</span><span></span></div>`;
 // the month report: looks like a plain list, and each bill opens when tapped
 const bkOpen={};
 document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.bk;if(k)bkOpen[k]=e.target.open},true);
@@ -4487,7 +4489,7 @@ function compHtml(){const c=compS(),n=c.star,max=n>=10;
  if(!c.day)h+=awCard(T('評審員到店檢查',"The assessor's visit"),compV(n).map(awItem).join('')+`<p class="aw-note">${T('評審員到訪後才公佈結果','Results are given after the visit')}</p>`);
  if(c.day)h+=awCard(T('參賽證','Contest pass'),`<p class="aw-big">${T(`${Math.max(0,c.day-gDay())} 日後舉行`,`In ${Math.max(0,c.day-gDay())} days`)}</p><p class="aw-note">${T(`已報名 ${compDiv(n)}。比賽日${compMate()}會提醒你。`,`Registered for ${compDiv(n)}. ${compMate()} will tell you on the day.`)}</p>`);
  else if(ref)h+=awCard(T('評審員推薦信','Referral letter'),`<p class="aw-big">${T('已獲推薦','Referred')}</p>`)+btn('enter',T('報名參賽','Register for the contest'),true);
- else h+=btn('invite',c.visit?T('評審員正在店內評核','The assessor is in the shop'):used?T(`剛評核完，${gDate(compAgain(c))}起可再邀請`,`Just assessed. Invite again from ${gDate(compAgain(c))}`):done<Q.length?T(`達成全部要求後可邀請評審員（${done}/${Q.length}）`,`Meet all requirements to invite (${done}/${Q.length})`):T('邀請評審員到店','Invite the assessor'),!used&&done===Q.length);
+ else h+=btn('invite',c.visit?T('評審員正在店內評核','The assessor is in the shop'):used?T(`剛評核完，${gDate(compAgain(c))}起可再邀請`,`Just assessed. Invite again from ${gDate(compAgain(c))}`):done<Q.length?T('尚未達成要求','Requirements not met'):T('邀請評審員到店','Invite the assessor'),!used&&done===Q.length);
  if(c.log&&c.log.length)h+=awCard(T('歷屆往績','Record'),c.log.slice(-5).reverse().map(r=>`<div class="aw-log"><i class="m${Math.min(4,r.r)}">${r.r}</i><span>${T(`第 ${r.y} 年｜${compDiv(r.s)}`,`Year ${r.y} · ${compDiv(r.s)}`)}</span></div>`).join(''));
  return h}
 const judgeW=()=>({n:T('鮨星評審員','Sushi Star assessor'),l:{body:'#22222a',pants:'#151820',hair:'#888888',hs:0,judge:1}});
@@ -5480,7 +5482,7 @@ function step0(dt){
  for(const c of cust)if(c.del&&c.judge&&c.tasted&&S.comp)S.comp.visit=2;
  cust=cust.filter(c=>!c.del);judgeStep();dueStep();
  for(const [ci,a] of chefs.entries()){
-  const spd=2.2*(1+abw(a.s,'speed')*.006)*(a.s.sk==='swift'?1.5:1),H=chefSpot(ci),hk=H.x+','+H.y;a.H=H;a.noK=!H.kc;
+  const spd=2.2*(1+abw(a.s,'speed')*.006)*(skOn(a.s,'swift')?1.5:1),H=chefSpot(ci),hk=H.x+','+H.y;a.H=H;a.noK=!H.kc;
   if(a.st==='idle'&&(Math.abs(a.x-H.x)>.02||Math.abs(a.y-H.y)>.02)){if(a.hk!==hk||!a.path.length){a.hk=hk;a.path=route(a.x,a.y,H.x,H.y)}if(move(a,spd,dt)){a.x=H.x;a.y=H.y;a.dir=H.dir}continue}
   if(a.st==='idle'){a.dir=H.dir;a.path=[]}
   if(a.st==='dk'){if(!dkRun(a,spd,dt)){a.st='return';a.hk=''}continue}
@@ -7071,7 +7073,7 @@ function render(){
   const sz=`${COLS()}×${ROWS()}`,xn=extTot(),x=extInfo();
   h+=`<div class="card shop"><div class="nm">${T(`「${shopN()}」（${sz}）`,`${shopN()} (${sz})`)}<button class="pen" data-act="rnShop" aria-label="${T('改店名','Rename shop')}">✏️</button></div><div class="ds">${T('每月租金','Monthly rent')} <span class="cost">¥${fmt(rentNow())}</span></div>`;
   if(xn<10){const rq=extReq(),okF=rq.every(r=>r.ok);
-   h+=`<div class="ds">${x.big?T(`下一次大型擴建：店面 ${COLS()+extAdd(x.n)}×${ROWS()+extAdd(x.n)}，月租 ¥${fmt(RENT[S.shop+1])}`,`Next, a big extension: ${COLS()+extAdd(x.n)}×${ROWS()+extAdd(x.n)}, rent ¥${fmt(RENT[S.shop+1])}/month`):T(`下一次擴建：店面 ${COLS()+extAdd(x.n)}×${ROWS()+extAdd(x.n)}，租金 +20%。`,`Next extension: ${COLS()+extAdd(x.n)}×${ROWS()+extAdd(x.n)} floor, rent +20%.`)}</div>${fameFull()?`<div class="ds">${T('人氣已到上限，擴建後才會再升','Fame is full; it rises again after the extension')}</div>`:''}<div class="ds">${T('擴建條件：','Requirements:')}</div>${[...rq,cashReq(x.cost)].map(r=>`<div class="ds" style="color:${r.ok?'#43a95a':'#e0554a'}">${r.ok?'✓':'✗'} ${r.t}</div>`).join('')}<div class="acts">${okF&&S.money>=x.cost?btn('ext',(x.big?T('大型擴建 ¥','Big extension ¥'):T('擴建 ¥','Extend ¥'))+fmt(x.cost),x.cost):''}</div></div>`}
+   h+=`<div class="ds">${x.big?T(`下一次大型擴建：店面 ${COLS()+extAdd(x.n)}×${ROWS()+extAdd(x.n)}，每月租金 ¥${fmt(RENT[S.shop+1])}`,`Next, a big extension: ${COLS()+extAdd(x.n)}×${ROWS()+extAdd(x.n)}, rent ¥${fmt(RENT[S.shop+1])}/month`):T(`下一次擴建：店面 ${COLS()+extAdd(x.n)}×${ROWS()+extAdd(x.n)}，每月租金 ¥${fmt(rentFull()+RENT[S.shop]*.2)}`,`Next extension: ${COLS()+extAdd(x.n)}×${ROWS()+extAdd(x.n)}, rent ¥${fmt(rentFull()+RENT[S.shop]*.2)}/month`)}</div>${fameFull()?`<div class="ds">${T('人氣已到上限，擴建後才會再升','Fame is full; it rises again after the extension')}</div>`:''}<div class="ds">${T('擴建條件：','Requirements:')}</div>${[...rq,cashReq(x.cost)].map(r=>`<div class="ds" style="color:${r.ok?'#43a95a':'#e0554a'}">${r.ok?'✓':'✗'} ${r.t}</div>`).join('')}<div class="acts">${okF&&S.money>=x.cost?btn('ext',(x.big?T('大型擴建 ¥','Big extension ¥'):T('擴建 ¥','Extend ¥'))+fmt(x.cost),x.cost):''}</div></div>`}
   else h+=`<div class="ds" style="margin-top:6px">${T('店舖已經擴建到最大！','Your shop is as big as it gets!')}</div></div>`;
   // the shop card (rent, extension progress and requirements) only shows under the yellow Extend category
   const shopI=h.lastIndexOf('<div class="card shop">'),shopH=h.slice(shopI);h=h.slice(0,shopI);
@@ -7112,7 +7114,7 @@ function render(){
    h+=`<div class="row ${own?'':'lock'}">${icon('drink',d.k)}<div><div class="nm">${NM(d)}${own?` Lv${dkLv(d)}${dkLv(d)>=DMAX?` <em class="mx">${T('滿級','Max')}</em>`:''}`:''}</div><div class="ds">¥${fmt(dkPrice(d))}${own&&dkLv(d)<DMAX?` ▶ ${fmt(dkPrice(d,dkLv(d)+1))}`:''}</div>${w}</div>${!own?'<span></span>':dkLv(d)>=DMAX?'<span></span>':btn('drinkUp',T(`升級 ¥${fmt(dishCost(d,dkLv(d)))}`,`Upgrade ¥${fmt(dishCost(d,dkLv(d)))}`),dishCost(d,dkLv(d)),`data-k="${d.k}"`)}</div>`}}
  if(tab==='mkt'){
   const mi=S.mktIdx||1,ml=mi<.9?T('便宜','cheap'):mi>1.1?T('偏貴','pricey'):T('正常','normal');
-  h+=`<div class="ds">${T(`本月簽約市況：<b>${ml}</b>`,`Signing fees this month: <b>${ml}</b>`)}</div>`;
+  if(ml!==T('正常','normal')&&SUP.some(s=>supOpen(s)&&!S.sup[s.k]))h+=`<div class="ds">${T(`本月合作費用：<b>${ml}</b>`,`Signing fees this month: <b>${ml}</b>`)}</div>`;
   for(const s of SUP){const own=S.sup[s.k],open=supOpen(s),cost=supCost(s),y=Math.floor(s.at/12)+1,m=s.at%12+1;
    const conds=[[monthsNow()>=s.at,T(`經營至第${y}年${m}月`,`Reach Year ${y} · ${EN_TXT.mon[m-1]}`)]];if(s.fame)conds.push([S.fame>=s.fame,T(`人氣達到 ${fmt(s.fame)}（現在 ${fmt(S.fame)}）`,`Reach ${fmt(s.fame)} fame (now ${fmt(S.fame)})`)]);
    const why=`<span class="unl">🔒 ${T('解鎖條件：','To unlock:')}</span>`+conds.map(c=>`<div class="ds">${c[0]?'✅':'⬜'} ${c[1]}</div>`).join('');
@@ -7141,7 +7143,7 @@ function render(){
   h+=`<div class="rcats" style="grid-template-columns:repeat(${RL.length},minmax(0,1fr))${EN()&&RL.length>4?";--rf:13px":""}">${RL.map(c=>`<button class="rcatb ${rcat===c[0]?'on':''}" data-act="rcat" data-k="${c[0]}">${ICO(RCI[c[0]])}<span style="font-size:var(--rf,15px)">${T(c[1],c[2])}</span></button>`).join('')}</div>`;
 
   for(const r of rcat==='alc'?RES.slice().sort((a,b)=>(b.k==='i_dcounter')-(a.k==='i_dcounter')):RES.slice().sort((a,b)=>resRank(a)-resRank(b))){if(resCat(r)!==rcat||(isDk(r.k.slice(2))&&!(r.k==='i_dcounter'?alcOpen():dkOpen())))continue;if(!resDone(r)&&((r.ms!=null&&r.ms>S.shop+1)||(r.ext&&r.req&&!has(r.req))||(r.xe&&extTot()<r.xe)))continue;const done=resDone(r),ok=resOk(r),rq=r.req&&RES.find(x=>x.k===r.req),dish=r.k.startsWith('d_'),ing=resIngOk(r.k);
-   h+=`<div class="row ${(ok&&ing)||done?'':'lock'}">${rcat==='biz'?`<div class="supic rico">${RICO[r.k.startsWith('slot')?'slot':r.k]||''}</div>`:`<canvas ${r.k==='i_dcounter'?'class="asdk" ':''}width="96" height="96" data-${dish?'dish':r.k.startsWith('b_')?'drink':'item'}="${r.k.slice(2)}"></canvas>`}<div><div class="nm">${NM(r)}</div>${r.d==='解鎖'+r.n||r.k.startsWith('b_')?'':`<div class="ds">${DS(r)}</div>`}${r.k.startsWith('i_')&&!done&&ITEM[r.k.slice(2)]?`<div class="ds">${itFx(r.k.slice(2))}</div>`:''}${!ok&&!done?resWhy(r):''}${dish&&!done?`<div class="ds">${dishIng(r.k.slice(2)).map(i=>ingChip(i,1)).join('')}${ing?'':`<span class="unl">🔒 ${T('需要：','Needs: ')}${dishIng(r.k.slice(2)).filter(i=>!haveIng(i)).map(i=>{const s=SUP.find(s=>s.ings.includes(i));return ingName(i)+T(`（${s.n}）`,` (${s.e})`)}).join(T('、',', '))}</span>`}</div>`:''}</div>${done?`<span class="done">${T('完成','Done')}</span>`:ok&&ing?`<button class="btn alt" data-act="res" data-k="${r.k}" data-rp="${resC(r)}">${IC.bulb}${fmt(resC(r))}</button>`:''}</div>`}
+   h+=`<div class="row ${(ok&&ing)||done?'':'lock'}">${rcat==='biz'?`<div class="supic rico">${RICO[r.k.startsWith('slot')?'slot':r.k]||''}</div>`:`<canvas ${r.k==='i_dcounter'?'class="asdk" ':''}width="96" height="96" data-${dish?'dish':r.k.startsWith('b_')?'drink':'item'}="${r.k.slice(2)}"></canvas>`}<div><div class="nm">${NM(r)}</div>${r.d==='解鎖'+r.n||r.k.startsWith('b_')?'':`<div class="ds">${DS(r)}</div>`}${r.k.startsWith('i_')&&!done&&ITEM[r.k.slice(2)]?`<div class="ds">${itFx(r.k.slice(2))}</div>`:''}${!ok&&!done?resWhy(r):''}${dish&&!done?`<div class="ds">${dishIng(r.k.slice(2)).map(i=>ingChip(i,1)).join('')}${ing?'':`<span class="unl">🔒 ${T('需要：','Needs: ')}${dishIng(r.k.slice(2)).filter(i=>!haveIng(i)).map(i=>{const s=SUP.find(s=>s.ings.includes(i));return ingName(i)+T(`（${s.n}）`,` (${s.e})`)}).join(T('、',', '))}</span>`}</div>`:''}</div>${done?`<span class="done">${T('完成','Done')}</span>`:ok&&ing?`<button class="btn" data-act="res" data-k="${r.k}" data-rp="${resC(r)}">${resC(r)?IC.bulb+fmt(resC(r)):T('免費','Free')}</button>`:''}</div>`}
  }
  if(tab==='ad'){
   {const U=useSeats();if(U.length&&U.every(s=>occ[s.id]))h+=`<div class="card ds">${T(`座位已<b>坐滿</b>，先加座位會更划算。`,`Your seats are <b>full</b>. More seats would pay off better.`)}</div>`}
@@ -7154,9 +7156,9 @@ function render(){
   const B=[...(S.hist||[]),bookNow()];gm=Math.max(0,Math.min(B.length-1,gm));const H=B[B.length-1-gm],P=B[B.length-2-gm],live=!gm;
   h+=`<div class="gms"><button class="btn ghost" data-act="gm" data-k="1" ${gm<B.length-1?'':'disabled'} aria-label="${T('上一個月','Previous month')}">◀</button><b>${T(`第${H.y}年 `,`Year ${H.y} · `)}${bkMon(H)}${live?T('（進行中）',' (so far)'):''}</b><button class="btn ghost" data-act="gm" data-k="-1" ${gm?'':'disabled'} aria-label="${T('下一個月','Next month')}">▶</button></div>`;
   if(gcat!=='rep'){const k=gcat;
-   h+=`<div class="card"><div class="bk">${bkCat(k)}<span><b>${T(...BK_N[k])}</b>${live?`<small>${k==='ing'||k==='wat'?T('到現時為止，月尾結算','So far; paid at month end'):T('月尾支付','Paid at month end')}</small>`:''}</span>${H.tt?`<b class="cost gbig">−¥${fmt(H.tt[k])}</b>`:''}</div>${H.tt&&P&&P.tt&&!live?(d=>`<div class="ds">${T('比上個月：','Against the month before: ')}<b class="${d>0?'cost':'inc'}">${d>0?'+':d<0?'−':''}¥${fmt(Math.abs(d))}</b></div>`)(H.tt[k]-P.tt[k]):''}</div>`;
+   h+=`<div class="card"><div class="bk">${bkCat(k)}<span><b>${T(...BK_N[k])}</b>${live?`<small>${k==='ing'||k==='wat'?T('到現時為止，月尾結算','So far; paid at month end'):T('月尾支付','Paid at month end')}</small>`:''}</span>${H.tt?`<b class="cost gbig">−¥${fmt(H.tt[k])}</b>`:''}</div>${H.tt&&P&&P.tt&&!live&&H.tt[k]!==P.tt[k]?(d=>`<div class="ds">${T('比上個月：','Against the month before: ')}<b class="${d>0?'cost':'inc'}">${d>0?'+':d<0?'−':''}¥${fmt(Math.abs(d))}</b></div>`)(H.tt[k]-P.tt[k]):''}</div>`;
    if(k==='ing'&&bkSaved(H)>0)h+=`<div class="card gsv"><span>${T('講價節省的成本','Saved by bargaining')}</span><b class="inc gbig">¥${fmt(bkSaved(H))}</b>${S.life.saved?`<small>${T(`累計節省 ¥${fmt(S.life.saved)}`,`¥${fmt(S.life.saved)} saved in total`)}</small>`:''}</div>`;
-   h+=H.bd?`<div class="bls pg1">${bkLines(k,H)}</div>`:`<div class="ds">${T('這個月沒有細項。','No details for this month.')}</div>`;
+   if(k!=='rent'||!H.bd||H.bd.rent.length>1)h+=H.bd?`<div class="bls pg1">${bkLines(k,H)}</div>`:`<div class="ds">${T('這個月沒有細項。','No details for this month.')}</div>`;
    h+=costChart(k,B)}
   else{
   h+=bookTable(H)+salesChart()}
@@ -7191,10 +7193,11 @@ let fullE=0;const fullTick=dt=>{const n=useSeats().length;if(n)fullE+=((cust.fil
 const lackE={waiter:0,chef:0,clean:0};
 function lackTick(dt){const f=Math.min(1,dt/60),U=useSeats(),up=(k,v)=>lackE[k]+=((v?1:0)-lackE[k])*f;
  up('waiter',ready.length&&!waiters.some(a=>a.st==='idle'));up('chef',orders.length>1&&!chefs.some(a=>a.st==='idle'&&!a.noK));up('clean',U.filter(seatDirty).length*4>=Math.max(4,U.length))}
-function lackStep(){if(!S.tabs.staff)return null;if(gDay()%6<2){const A=aisleStep();if(A)return A}
- if(kPlaces()<roleCount('chef')&&!kFull('kcounter')&&S.money>=ITEM.kcounter.cost&&monthLeft(ITEM.kcounter.cost)>=0)return[T('加一張廚師枱','Add a chef counter'),'build','kit'];// a chef with no counter cannot cook
+// grow: the shop can extend right now, and a bigger floor is what gives a counter its place
+function lackStep(grow){if(!S.tabs.staff)return null;if(gDay()%6<2){const A=aisleStep();if(A)return A}
+ if(!grow&&kPlaces()<roleCount('chef')&&!kFull('kcounter')&&S.money>=ITEM.kcounter.cost&&monthLeft(ITEM.kcounter.cost)>=0)return[T('加一張廚師枱','Add a chef counter'),'build','kit'];// a chef with no counter cannot cook
  for(const [r,zh,en] of [['waiter','侍應','waiter'],['chef','廚師','chef'],['clean','清潔員','cleaner']]){if(lackE[r]<.5)continue;
-  if(roleCount(r)<roleCap(r)){if(r==='chef'&&roleCount(r)>=kPlaces()){if(kFull('kcounter')||S.money<ITEM.kcounter.cost||monthLeft(ITEM.kcounter.cost)<0)continue;return[T('加一張廚師枱','Add a chef counter'),'build','kit']}
+  if(roleCount(r)<roleCap(r)){if(r==='chef'&&roleCount(r)>=kPlaces()){if(grow||kFull('kcounter')||S.money<ITEM.kcounter.cost||monthLeft(ITEM.kcounter.cost)<0)continue;return[T('加一張廚師枱','Add a chef counter'),'build','kit']}
    if(S.money>hireNeed()*2&&monthLeft(hireNeed())>=0)return[T('請一位'+zh,'Hire a '+en),'staff'];continue}
   const n=RES.find(x=>/^slot\d/.test(x.k)&&!has(x.k));if(S.tabs.res&&n&&SLOTR.some((k,i)=>k===r&&!has('slot'+(i+1)))&&resOk(n)&&S.rp>=resC(n))return[T(zh+'不夠：研究名額',`Short of ${en}s: add a slot`),'res','biz']}
  return null}
@@ -7229,16 +7232,18 @@ function nextStep(){if(S.tut<99||layM||!S.sname||S.buyout&&S.buyout.on||S.tour)r
  {const n=seats().length-U.length;if(n>0)return[T(`有 ${n} 個座位走不到`,`${n} seat${n>1?'s':''} cannot be reached`),'']}
  const big=extTot()>=10,x=big?null:extInfo(),rq=big?[]:extReq();
  if(monthLeft()<0&&S.day>MDAYS/2)return[T('留錢交月費','Save for the bills'),tb('goal')?'goal':''];
- {const k=lackStep();if(k)return k}
+ const grow=x&&rq.every(r=>r.ok)&&S.money>=x.cost&&monthLeft(x.cost)>=0;
+ {const k=lackStep(grow);if(k)return k}
  // the heat decides how many seats fill: below 60% an ad brings more than any upgrade
  if(tb('ad')&&heatOn()&&(S.trend||0)<60&&!ADS.some(a=>adOn(a.k))&&ADS.some(a=>adOk(a)&&!adWait(a.k)&&(a.yen?S.money>=adCost(a)*2&&monthLeft(adCost(a))>=0:S.rp>=adCost(a))))return[T('熱度低，去登廣告','Heat is low: advertise'),'ad'];
- if(x&&rq.every(r=>r.ok)&&S.money>=x.cost&&monthLeft(x.cost)>=0)return[T('可以擴建了','Ready to extend'),'build','ext'];
+ if(grow)return[T('可以擴建了','Ready to extend'),'build','ext'];
  // the money is there and only the floor or the guests are missing: say which, instead of more upgrades
  const rich=x&&fameOk(x)&&S.money>=x.cost*1.2;if(rich&&!rq[3].ok)return slotNeed()||oddStep()||[T(`擴建：加座位 ${rq[3].n[0]}/${rq[3].n[1]}`,`Extend: seats ${rq[3].n[0]}/${rq[3].n[1]}`),'build','seat'];
  // a full house with staff to spare and floor to spare: one more seat is the cheapest thing that earns
  // (two days in six only: better sushi must not wait behind it)
  if(gDay()%6<2&&fullE>.7&&L.every(d=>S.dl[d.k]>=5)&&['waiter','chef','clean'].every(r=>!(lackE[r]>=.3))&&seats().length<COLS()*ROWS()/7&&!kFull('wtable')&&!kFull('wchair')&&monthLeft((ITEM.wtable.cost+ITEM.wchair.cost)*3)>=0&&S.money>=(ITEM.wtable.cost+ITEM.wchair.cost)*3){const k=oddStep();return k||[T('客滿：加一個座位','Full house: add a seat'),'build','seat']}
- if(tb('staff')&&S.rp>=SKCOST&&S.staff.some(skReady))return[T('替員工抽專長','Draw a speciality for your staff'),'staff'];
+ // one day in three: a boss who keeps the points for something else still hears the other ideas
+ if(gDay()%3===0&&tb('staff')&&S.rp>=SKCOST&&S.staff.some(skReady))return[T('替員工抽專長','Draw a speciality for your staff'),'staff'];
  if(tb('comp')){const c=compS();if(c.star<10&&!c.day&&!c.visit&&c.ref!==c.star+1&&!compWait(c)&&compQ(c.star).every(qOk)){const V=compV(c.star);// the assessor would turn the shop down: say so before the visit, not after it
    if(!qOk(V[2])&&tb('staff')&&gDay()%6<3)return[T(`培訓員工：${V[2].v}/${V[2].q}`,`Train your staff: ${V[2].v}/${V[2].q}`),'staff']}
   if(c.star<10&&!c.day&&!c.visit&&(c.ref===c.star+1||!compWait(c)&&compQ(c.star).every(qOk)&&compV(c.star).every(q=>q.clean||qOk(q))))return[T('挑戰鮨星大賽','Enter the contest'),'comp'];if(c.star>=10&&!c.day&&S.year>(c.crY||0)&&crQ().every(qOk)&&S.money>=crFee()*1.5)return[T('參加衛冕賽','Defend the title'),'comp']}
@@ -7250,7 +7255,7 @@ function nextStep(){if(S.tut<99||layM||!S.sname||S.buyout&&S.buyout.on||S.tour)r
  // dearer fish comes from new suppliers; a shop that grows without them earns no more than before
  // but every new sushi starts at Lv1 and pulls the bills down: first bring up what is on the menu, unless the contest asks for more kinds
  const ripe=L.every(d=>S.dl[d.k]>=8)||tb('comp')&&compS().star<10&&L.length<STARQ.dish[compS().star];
- if(ripe&&tb('mkt')&&SUP.some(s=>!S.sup[s.k]&&supOpen(s)&&S.money>=supCost(s)*1.5&&monthLeft(supCost(s)*1.5)>=0&&!(S.dlr&&S.dlr[s.k]&&S.dlr[s.k].length&&S.dlr[s.k].every(d=>d.gone))))return[T('簽一間新供應商','Sign a new supplier'),'mkt'];
+ if(ripe&&gDay()%2&&tb('mkt')&&SUP.some(s=>!S.sup[s.k]&&supOpen(s)&&S.money>=supCost(s)*1.5&&monthLeft(supCost(s)*1.5)>=0&&!(S.dlr&&S.dlr[s.k]&&S.dlr[s.k].length&&S.dlr[s.k].every(d=>d.gone))))return[T('簽一間新供應商','Sign a new supplier'),'mkt'];
  if(ripe&&tb('res')&&RES.some(r=>r.k.startsWith('d_')&&!resDone(r)&&S.rp>=resC(r)&&resIngOk(r.k)&&resOk(r)))return[T('學一款新壽司','Learn a new sushi'),'res'];
  if(tb('menu')&&L.some(d=>S.dl[d.k]<DMAX&&dishCost(d,S.dl[d.k])<=S.money*.25&&monthLeft(dishCost(d,S.dl[d.k]))>=0))return[T('升級壽司','Upgrade your sushi'),'menu'];
  const v=S.monthVis||0;if(tb('staff')&&v>20&&v-(S.monthServed||0)>v*.3&&roleCount('waiter')<roleCap('waiter')&&S.money>hireNeed()*2)return[T('多請一位侍應','Hire a waiter'),'staff'];
@@ -7268,7 +7273,7 @@ function hud(){if(!$('#ver').textContent)$('#ver').textContent=GAMEV;
  $('#hMoney').innerHTML=$('#shM').innerHTML=IC.coin+fmt(S.money);$('#hMoney').classList.toggle('neg',S.money<0);
  $('#hFame').innerHTML=IC.star+fmtC(S.fame);$('#hRp').innerHTML=IC.bulb+fmtC(S.rp);wxShow();heatBar();$('#today').innerHTML=T('今日 ','Today ')+`<span class="inc">${IC.coin}+${fmt(S.dayRev||0)}</span>`;
  $('#hDate').textContent=dateT();
- {const e=$('#limSt'),lw=limOn(),ll=!lw&&S.limL&&gDay()<S.limL.d,h=lw?`<b>${T(`極上${ingName(S.lim.i)}活動`,`Prime ${ingName(S.lim.i)} event`)}</b>${S.lim.d!=null?`<i>${T(`剩 ${S.lim.d-gDay()} 日`,`${S.lim.d-gDay()} days left`)}</i>`:''}`:ll?`<b>${T('熟客流失','Guests leaving')}</b><i>${T(`剩 ${S.limL.d-gDay()} 日`,`${S.limL.d-gDay()} days left`)}</i>`:nextHtml();if(e._h!==h){e._h=h;e.innerHTML=h;e.className='limst'+(ll?' bad':lw?'':' nx')}}
+ {const e=$('#limSt'),lw=limOn(),ll=!lw&&S.limL&&gDay()<S.limL.d,h=lw?`<b>${T(`極上${ingName(S.lim.i)}活動`,`Prime ${ingName(S.lim.i)} event`)}</b>${S.lim.d!=null?`<i>${T(`剩 ${S.lim.d-gDay()} 日`,`${S.lim.d-gDay()} days left`)}</i>`:''}`:ll?`<b>${T('客人減少','Fewer guests')}</b><i>${T(`剩 ${S.limL.d-gDay()} 日`,`${S.limL.d-gDay()} days left`)}</i>`:nextHtml();if(e._h!==h){e._h=h;e.innerHTML=h;e.className='limst'+(ll?' bad':lw?'':' nx')}}
  $('#ev').innerHTML=S.ev?deco(evT(S.ev)):(S.speed?hapFx()?T(...hapFx().t):'':T('暫停中','Paused'));
  {const pb=$('#playBtn');pb.textContent=S.speed?'■':'▶';pb.classList.toggle('on',!S.speed);pb.setAttribute('aria-label',S.speed?T('暫停','Pause'):T('開始','Play'))}
 }
@@ -7320,7 +7325,7 @@ const NEWR='#pane .row:has(.sbt:not(.one)):not(:has(~ .row .sbt)) ';
 const TUT=[
  {t:()=>['好名字！我們開始吧。','A fine name! Let us begin.'],btn:['好，請教我','Yes, please']},
  {t:()=>['先學做壽司。','First, learn to make sushi.'],lb:['研究','Lab'],sel:[TT('res')],ok:()=>shOpen('res')||has('d_tamago')},
- {t:()=>['玉子壽司不用研究點數，可以馬上學。','Tamago Nigiri costs no research points. Learn it now.'],lb:['學習','Learn'],sel:['[data-act="res"][data-k="d_tamago"]','[data-act="rcat"][data-k="dish"]',TT('res')],ok:()=>has('d_tamago')},
+ {t:()=>['玉子壽司不用研究點，可以馬上學。','Tamago Nigiri costs no research points. Learn it now.'],lb:['學習','Learn'],sel:['[data-act="res"][data-k="d_tamago"]','[data-act="rcat"][data-k="dish"]',TT('res')],ok:()=>has('d_tamago')},
  {t:()=>['關上清單，等客人上門。','Close the list and wait for guests.'],lb:['關閉','Close'],sel:['#sheetX'],ok:()=>!$('#sheet').classList.contains('on')||S.life.served>0},
  {t:()=>['客人坐下，你就會做壽司。','When a guest sits down, you make the sushi.'],ok:()=>S.life.served>0},
  {t:()=>['收到錢了！升級菜式，每碟可以賣得更貴。','You got paid! Upgrade a dish so each plate sells for more.'],lb:['餐牌','Menu'],sel:[TT('menu')],ok:()=>shOpen('menu')||(S.dl.tamago||0)>=2},
@@ -7488,7 +7493,7 @@ const HELP=[
   ['🔨','擴建','Extending',['每擴建一次，店面大一圈，租金亦會增加。','每第二次是大型擴建，會有新傢俬和新功能。'],['Each extension makes the shop bigger and raises the rent.','Every second one is big, with new furniture and features.']],
   ['🔨','門口','The door',['門口可以移位或旋轉。'],['The door can be moved or turned.']]]],
  ['菜式與食材','Dishes and ingredients',[
-  ['🍣','升級菜式','Upgrading dishes',['在「餐牌」升級，售價更高。Lv10 是 1.5 倍，Lv20 是 2 倍。'],['Upgrade in "Menu" for a better price: x1.5 at Lv10, x2 at Lv20.']],
+  ['🍣','升級菜式','Upgrading dishes',['在「餐牌」升級，售價會提高。到 Lv10 和 Lv20，會大幅提高。'],['Upgrade in "Menu" for a better price, with a big jump at Lv10 and Lv20.']],
   ['🐟','新菜式','New dishes',['在「市場」集齊食材，再到「研究」學習。'],['Get the ingredients in "Market", then learn it in "Lab".']],
   ['🍸','飲品','Drinks',['飲品雪櫃賣茶和汽水，員工會去拿給客人。'],['A drinks fridge sells tea and soda. Staff fetch them for the guests.']],
   ['🍸','酒類','Alcohol',['擴建 4 次後開放。要齊備三樣：在「研究」的「酒類」學會一款酒、一張清酒吧枱、一位飲品員。','欠了任何一樣，想喝酒的客人就會投訴。未滿 20 歲的客人不會點酒。'],['Opens after 4 extensions. You need three things: a drink learned in "Lab" under "Alcohol", a Sake Bar, and drinks staff.','If one is missing, guests who want alcohol complain. Nobody under 20 orders it.']],
@@ -8099,7 +8104,7 @@ $('#shopname').onclick=()=>renameShop();
 S.speed=1;// a shop closed during a comic or while paused opens running again
 $('#playBtn').onclick=()=>{S.speed=S.speed?0:1;hud()};
 $('#limSt').onclick=()=>{if(!limOn()&&!(S.limL&&gDay()<S.limL.d)){goNext();return}if(limOn()){const nm=ingName(S.lim.i);modal(`<h2>${T(`極上${nm}`,`Prime ${nm}`)}</h2>${limBadge(S.lim.d-gDay(),S.lim.w?T('客人','Guests')+' +10%':T('更多人點','More orders'))}${limRows(S.lim.i)}`);paintIcons()}
- else if(S.limL&&gDay()<S.limL.d)modal(`<h2>${T('客人流失','Guests are leaving')}</h2><p>${T(`${T(...S.limL.r)}投得了極上${ingName(S.limL.i)}。客人減少 10%，還有 ${S.limL.d-gDay()} 日。`,`${T(...S.limL.r)} won the prime ${ingName(S.limL.i)}. 10% fewer guests, ${S.limL.d-gDay()} days left.`)}</p>`)};
+ else if(S.limL&&gDay()<S.limL.d)modal(`<h2>${T('客人減少','Fewer guests')}</h2><p>${T(`${T(...S.limL.r)}投得了極上${ingName(S.limL.i)}。客人減少 10%，還有 ${S.limL.d-gDay()} 日。`,`${T(...S.limL.r)} won the prime ${ingName(S.limL.i)}. 10% fewer guests, ${S.limL.d-gDay()} days left.`)}</p>`)};
 
 // ---- pointer: click, drag to pan, wheel / pinch to zoom ----
 const local=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}};
