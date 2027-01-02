@@ -671,7 +671,7 @@ Object.assign(ITEM,{
  jbooth:{n:'翡翠卡位',e:'Jade Booth',v:'booth',cost:45000,seats:4,cm:14,ms:4,pad:'#2f8a6a',tb:'#1e1612',d:'翡翠綠絲絨卡位',de:'A booth in jade-green velvet.'}});
 // one-of-a-kind gifts (uq): never sold or researched, they only arrive through a lucky event and go to storage; otherwise they behave like any other furniture
 Object.assign(ITEM,{
- magstand:{n:'雜誌架',e:'Magazine Stand',uq:1,cost:3000,ap:12,tip:.08,ms:0,d:'報館送的禮物。放着刊登過你店舖的雜誌，附近客人多付 8%',de:'A gift from the media company, holding the magazines that wrote about you. Nearby guests pay 8% more.'},
+ magstand:{n:'雜誌架',e:'Magazine Stand',uq:1,cost:3000,ap:12,tip:.08,ms:0,d:'節目組送的禮物。放着刊登過你店舖的雜誌，附近客人多付 8%',de:'A gift from the show, holding the magazines that wrote about you. Nearby guests pay 8% more.'},
  udaruma:{n:'百年達摩',e:'Century Daruma',uq:1,cost:3000,ap:10,tip:.12,ms:0,d:'獨一無二的禮物。福氣滿滿，附近客人多付 12%',de:'A one-of-a-kind gift full of luck. Nearby guests pay 12% more.'},
  ufish:{n:'木雕鯛魚',e:'Carved Sea Bream',uq:1,cost:3000,ap:14,ms:0,d:'獨一無二的禮物。漁夫羅伊親手雕刻，十分有氣氛',de:'A one-of-a-kind gift, carved by Roy the fisherman. Very atmospheric.'},
  ushell:{n:'夜光寶貝',e:'Glowing Pearl Shell',uq:1,cost:3000,ap:16,ms:0,d:'獨一無二的禮物。來自深海，晚上會發出柔和的光',de:'A one-of-a-kind gift from the deep sea that glows softly.'},
@@ -2254,7 +2254,7 @@ function deco(s){s=String(s).replace(/¥(\d[\d,.]*[KM]?)/g,`<y-n>${IC.coin}$1</y
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v268',BUILD='01/02 17:37';
+const GAMEV='v269',BUILD='01/02 21:06';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 // a window whose buttons are wired up after it opens waits for its turn and is built only then, so its buttons always work
 function later(f){if(!$('#modal').classList.contains('on'))return false;mq.unshift([null,f]);return true}
@@ -2563,7 +2563,7 @@ function spawn(opt={}){
   toast('⭐',T('包場貴賓到店','The VIP has arrived'),T(`老闆你好，${r.n}已經到了。在${r.n}吃完之前，全店只招待這位客人，拜託各位了！`,`Hello! ${r.ne} has arrived. The whole shop is theirs until the meal is over, so please look after them!`)+(LILY_NEED(r)?T(' 悄悄告訴你：莉莉小時候就住在這條街，吃飯時最喜歡安安靜靜的。',' Between us: Lily grew up on this street, and likes to eat in peace.'):''),'',who('agent',{n:T(`${r.n}的經理人碧安卡`,`Bianca, ${r.ne}'s manager`)}))}
  else if(opt.lara){const r=REG.find(r=>r.ch===12);regArrive(c,r);c.laraChat=1;c.nm=['蘿拉','Lara'];c.job=[r.zh,r.en]}
  else if(regPend&&!c.critic&&!opt.iv&&!opt.judge&&!opt.tour){const r=pickReg();if(r){regPend=false;regArrive(c,r)}}
- if(opt.iv){c.iv=opt.iv;c.look={...c.look,ch:-1,...(opt.iv==='rep'?SPK.reporter.l:{ch:15,body:'#3a6a4a',pants:'#2a2a30',hair:'#1e1610',hs:1,hat:{t:'C',c:'#2a2a30'}}),skirt:false};c.nm=opt.iv==='rep'?['蘿拉','Lara']:['史提芬','Stephen'];c.job=opt.iv==='rep'?['報館記者','Newspaper reporter']:['報館攝影師','Newspaper photographer']}else if(opt.judge){c.judge=1;c.needLoo=false;c.look={...c.look,...judgeW().l,ch:24,skirt:false};c.nm=['鮨星評審員','Sushi Star assessor'];c.job=['到店評核中','Here to assess the shop']}else if(c.reg==null&&!c.critic&&!opt.lara)gstName(c);
+ if(opt.iv){c.iv=opt.iv;c.look={...c.look,ch:-1,...(opt.iv==='rep'?SPK.reporter.l:{ch:15,body:'#3a6a4a',pants:'#2a2a30',hair:'#1e1610',hs:1,hat:{t:'C',c:'#2a2a30'}}),skirt:false};c.nm=opt.iv==='rep'?['蘿拉','Lara']:['史提芬','Stephen'];c.job=opt.iv==='rep'?['美食記者','Food reporter']:['節目攝影師','Show cameraman']}else if(opt.judge){c.judge=1;c.needLoo=false;c.look={...c.look,...judgeW().l,ch:24,skirt:false};c.nm=['鮨星評審員','Sushi Star assessor'];c.job=['到店評核中','Here to assess the shop']}else if(c.reg==null&&!c.critic&&!opt.lara)gstName(c);
  occ[s.id]=c;cust.push(c);if(!opt.iv)S.monthVis=(S.monthVis||0)+1;return c;
 }
 // ---- every guest can be tapped: who they are, how they feel, and what they think of the shop ----
@@ -3008,7 +3008,7 @@ for(const [id,ch,zh,en,age,lk,why,dream] of [
  [27,23,'樂隊鼓手','Band drummer',24,['f'],['每次演出之後，整隊人都會想起這裏的壽司','after every show, the whole band thinks of the sushi here'],['在萬人體育館開演唱會','play a concert in a stadium of ten thousand']],
  [30,19,'獸醫','Veterinarian',32,['m'],['照顧完小動物，來這裏吃一頓就覺得很滿足','after looking after small animals, a meal here makes the day complete'],['開一間流浪動物之家','open a home for stray animals']]]){
  const [n,ne]=CHN[ch];Object.assign(CASTS.home[id],{ch,u:'v',n,ne,full:n,fe:ne,nick:0,kz:0,zh,en,age,lk,why,dream})}
-{const [n,ne]=CHN[12];Object.assign(CASTS.home[17],{ch:12,u:'v',n,ne,full:n,fe:ne,nick:0,kz:0,zh:'報館記者',en:'Newspaper reporter',age:27,lk:['f'],why:['訪問那天嘗過以後，一直忘不了這裏的味道','they have not forgotten the taste since the day of the interview'],dream:['寫一本關於街頭美食的書','write a book about street food']})}
+{const [n,ne]=CHN[12];Object.assign(CASTS.home[17],{ch:12,u:'v',n,ne,full:n,fe:ne,nick:0,kz:0,zh:'美食記者',en:'Food reporter',age:27,lk:['f'],why:['訪問那天嘗過以後，一直忘不了這裏的味道','they have not forgotten the taste since the day of the interview'],dream:['寫一本關於街頭美食的書','write a book about street food']})}
 {const [n,ne]=CHN[16];Object.assign(CASTS.home.find(r=>r.zh==='新晉偶像'),{ch:16,n,ne,full:n,fe:ne,nick:0,kz:0,age:20,lk:['f'],dream:['舉行第一場個人演唱會','hold their first solo concert']})}
 // when each regular turns up: a few at the opening, more with every star won in the contest (by look.ch). Lara comes after her interview
 [[11,3,26,8,1],[2,5,27,20],[9,7,18],[17,29,16],[6,28,22],[32,23],[31,21],[10,19],[33],[30],[34]].forEach((l,st)=>l.forEach(ch=>CASTS.home.find(r=>r.ch===ch).st=st));
@@ -3524,7 +3524,7 @@ function tourStep(dt){const T0=S.tour;
 // answers: [zh, en, score, tag, flag]. A flag is remembered: it can bring a question back later, and it ripples out after the article is printed
 const IVQ={
  start:['您為甚麼想開一間壽司店？','Why did you want to open a sushi shop?',[['因為我熱愛壽司，也想讓客人吃得開心。','I love sushi, and I want guests to leave happy.',12,'heart','love'],['機緣巧合，就做起來了。','It just happened, and I went with it.',5,'people'],['這一行賺錢比較快。','This line of work pays quickly.',-8,'money','money']]],
- proud:['店裏最讓您自豪的是甚麼？','What are you proudest of in the shop?',[['每位客人都能吃到新鮮的魚。','Every guest eats fresh fish.',12,'heart'],['我們的價錢相當實惠。','Our prices are very fair.',5,'people','cheap'],['我們是全城最好的，沒有人比得上。','We are the best in town and nobody comes close.',-4,'pride','boast']]],
+ proud:['店裏最讓您自豪的是甚麼？','What are you proudest of in the shop?',[['每位客人都能吃到新鮮的壽司。','Every guest gets fresh sushi.',12,'heart'],['我們的價錢相當實惠。','Our prices are very fair.',5,'people','cheap'],['我們是全城最好的，沒有人比得上。','We are the best in town and nobody comes close.',-4,'pride','boast']]],
  wait:['有客人說等得太久，您怎麼看？','Some guests say they waited too long. What do you think?',[['我們會努力改進，也歡迎客人提出意見。','We will keep improving, and we welcome the feedback.',12,'people'],['客人多的時候，等一等也是正常的。','When it is busy, a short wait is normal.',5,'heart'],['不想等的話，可以不來。','If they do not want to wait, they need not come.',-8,'pride','cold']]],
  hard:['經營上最大的困難是甚麼？','What is the hardest part of running the shop?',[['人手和成本，但有員工一起撐着，就不那麼難了。','Staff and costs, but with my team beside me it is not so hard.',12,'people','team'],['資金一直都很緊張。','Money has always been tight.',5,'money'],['同行太多，競爭太煩人了。','Too many rivals. The competition is a nuisance.',-8,'pride','rival']]],
  staff:['您怎樣看待​店裏的員工？','How do you see the people who work for you?',[['他們是店裏最重要的夥伴。','They are the most important partners the shop has.',12,'people','team'],['做好自己的工作就可以了。','As long as they do their jobs.',5,'money'],['人手很容易找，走了一個再請就是。','Staff are easy to find. If one leaves, I hire another.',-8,'money','staffLow']]],
@@ -3542,7 +3542,7 @@ const IVQ={
  eLow:['您的員工剛好聽到了剛才的話。您想對他們說甚麼？','Your staff heard what you just said. What will you tell them?',[['對不起，沒有你們就沒有這間店。','I am sorry. Without you there is no shop.',12,'people','team'],['大家繼續努力就好。','Let us all just keep working.',2,'money'],['我說的是事實。','What I said is true.',-8,'pride','staffLow']]],
  eTeam:['您很看重夥伴。生意好的時候，您會怎樣回報他們？','You value your team. When business is good, how will you repay them?',[['加薪，也給他們休息的日子。','Better pay, and proper days off.',12,'people','team'],['請大家好好吃一頓。','A good dinner for everyone.',5,'heart'],['有工作做，已經是回報。','Having a job is reward enough.',-8,'money','staffLow']]],
  eTeach:['有年輕人聽說您在受訪，跑來想跟您學師。您收嗎？','A youngster heard about the interview and wants to train under you. Will you take them?',[['收。由洗米學起。','Yes. We start with washing rice.',12,'heart','teach'],['先試一個月看看。','Let us try for a month.',5,'people'],['我沒有時間教人。','I have no time to teach.',-8,'pride','noTeach']]],
- end:['最後，您將來有甚麼計劃？','Finally, what are your plans for the future?',[['繼續把店做好，讓更多人認識壽司的好。','Keep improving the shop so more people can enjoy good sushi.',12,'heart'],['想把店面再擴大一點。','I would like to make the shop a little bigger.',5,'money','grow'],['賺夠了就收工退休。','Earn enough, then retire.',-8,'money','sell']]]};
+ end:['最後，您將來有甚麼計劃？','Finally, what are your plans for the future?',[['繼續把店做好，讓更多人認識壽司的好。','Keep improving the shop so more people can enjoy good sushi.',12,'heart'],['想把店面再擴大一點。','I would like to make the shop a little bigger.',5,'money','grow'],['賺夠了就退休。','Earn enough, then retire.',-8,'money','sell']]]};
 const IV_HAPPY=70,IV_N=8,IVECHO={eLove:'love',eMoney:'money',eBoast:'boast',eRival:'rival',eCrit:'crit',eCold:'cold',eLow:'staffLow',eTeam:'team',eTeach:'teach'};
 // saying the opposite later takes the first words back, so that what people remember never contradicts itself
 const IVOFF={team:['staffLow'],staffLow:['team'],humble:['cold','boast','rival'],noTeach:['teach'],grow:['sell'],sell:['grow'],love:['money'],money:['love']};
@@ -3552,7 +3552,7 @@ const BFLY={love:[.04,4,'觀眾說您是真心喜歡壽司的人，有人特地�
  teach:[.04,2,'幾個年輕人看了節目，到處說您肯教人。','Some youngsters now tell everyone you are willing to teach.'],
  humble:[.03,3,'老師傅看了節目很高興，帶着朋友來捧場。','Your old master liked the show and brought friends to eat.'],
  local:[.03,5,'街坊逢人就說起這集節目，替你介紹客人。','Neighbours tell everyone about the episode and send friends your way.'],
- cheap:[.01,5,'「價錢實惠」傳開了，午市多了學生。','Word of fair prices spread. More students come at lunch.'],
+ cheap:[.01,5,'「價錢實惠」傳開了，來吃壽司的學生多了。','Word of fair prices spread. More students come to eat.'],
  boast:[-.02,3,'「全城最好」引來議論，有人專程來挑剔。','"Best in town" started talk. Some come just to find fault.'],
  duel:[.02,6,'比拼的消息傳開了，看熱鬧的人擠滿門口。','News of a contest spread. Onlookers crowd the door.'],
  cold:[-.03,-8,'「不想等可以不來」被人傳開，有些客人不來了。','"Then do not come" got around. Some guests stay away.'],
@@ -3562,7 +3562,7 @@ const BFLY={love:[.04,4,'觀眾說您是真心喜歡壽司的人，有人特地�
  sell:[-.02,-4,'傳出老闆可能不做下去的消息，熟客有點擔心。','Rumour says you may give up the shop. Regulars are a little worried.']};
 // the call: once only, after half a year. Saying no, or missing it, just means she asks again a month later
 function ivAsk(){S.ivNext=gDay()+MDAYS;
- modal(`${spkBlock(who('reporter'))}<p class="bub">${T(`老闆您好，我是報館的記者蘿拉。10 日後想到店裏做一個採訪，那天客人會少一半左右。方便嗎？`,`Hello, I am Lara, a reporter. May I interview you at the shop in 10 days? About half your guests would be away that day.`)}</p>`,
+ modal(`${spkBlock(who('reporter'))}<p class="bub">${T(`老闆您好，我是美食記者蘿拉，主持節目《Let's Go Sushi》。10 日後想到店裏拍攝訪問，那天客人會少一半左右。方便嗎？`,`Hello, I am Lara, a food reporter and the host of Let's Go Sushi. May we film an interview at the shop in 10 days? About half your guests would be away that day.`)}</p>`,
   [{t:T('同意採訪','Accept'),fn:()=>{S.iv={at:gDay()+10};log(T('已答應記者採訪，10 日後到店。','You agreed to an interview in 10 days.'));save()}},{t:T('遲些再說','Some other time'),ghost:1,fn:()=>compSay(who('reporter'),T('沒問題，我下個月再來。完成訪問後，我會教你怎樣做廣告。','No problem, I will ask again next month. After the interview I can show you how to advertise.'))}])}
 function ivDay(){if(quiet())return;const free=!ivRun&&!S.buyout&&!S.tour&&!$('#modal').classList.contains('on');
  if(S.bfly&&free&&gDay()>=S.bfly.at){ivRipple();return}
@@ -3578,7 +3578,7 @@ function laraStep(){if(ivRun||S.buyout||S.tour)return;
  if(S.laraVisit&&gDay()>=S.laraVisit&&!(S.lull>0)&&!chUsed().has(12)){const c=spawn({lara:1});if(c)S.laraVisit=gDay()+1}}
 // Lara, now a friend, offers her column when the shop has gone quiet
 function laraTalk(){const a=ADS.find(x=>x.k==='press');if(S.tut!==99||!heatOn()||(S.trend||0)>=60||adOn('press')||adWait('press')||gDay()<(S.laraAt||0)||S.rp<adCost(a)||placing||moving||$('#aucFx'))return;S.laraAt=gDay()+MDAYS;save();
- modal(`${spkBlock(who('reporter'))}<p class="bub">${T('老闆，最近店裏好像靜了一點。要不要我在專欄寫寫你的店？人氣和熱度都會回來的。','Boss, it seems quieter lately. Shall I put your shop in my column? It will bring back both fame and heat.')}</p>`,
+ modal(`${spkBlock(who('reporter'))}<p class="bub">${T('老闆，最近店裏好像靜了一點。要不要我在網誌寫寫你的店？人氣和熱度都會回來的。','Boss, it seems quieter lately. Shall I write about your shop on my blog? It will bring back both fame and heat.')}</p>`,
   [{t:T(`拜託你了（${adCost(a)} 研究點）`,`Yes please (${adCost(a)} pts)`),fn:()=>adBuy('press')},{t:T('暫時不用','Not now'),ghost:1}])}
 const ivDirTo=(x,y,tx,ty)=>{const dx=tx-x,dy=ty-y;return Math.abs(dx)>Math.abs(dy)?(dx>0?0:2):(dy>0?1:3)};
 function ivOwner(){for(const L of [chefs,waiters,bars,cleaners]){const i=L.findIndex(a=>a.s&&a.s.owner);if(i>=0)return{a:L[i],L,i}}return null}
@@ -3720,9 +3720,10 @@ function ivPick(R,n){if(n===0)return'start';if(n===IV_N-1)return'end';
  const used=new Set(R.qs),rnd=a=>a[Math.floor(Math.random()*a.length)],echo=Object.keys(IVECHO).filter(k=>(!/eTeam|eLow/.test(k)||S.staff.some(s=>!s.owner))&&!used.has(k)&&R.flags.includes(IVECHO[k])&&R.said.includes(IVECHO[k]));
  if(echo.length&&Math.random()<.7)return rnd(echo);
  const rest=Object.keys(IVQ).filter(k=>k!=='start'&&k!=='end'&&(k!=='staff'||S.staff.some(s=>!s.owner))&&!IVECHO[k]&&!used.has(k));return rest.length?rnd(rest):rnd(echo)}
+const IVSOLO={hard:[0,['人手和成本。一個人撐着，但看見客人的笑容就值得。','Hands and costs. I carry it alone, but a smiling guest makes it worth it.',12,'people']],eMoney:[1,['要看他們怎樣對待熟客。','It depends on how they would treat my regulars.',8,'people']]};
 function ivQ(n,bar,d){const R=ivRun;if(!R)return;if(n>=IV_N){ivDone(bar);return}
  if(!R.qs){R.qs=[];R.flags=[];R.said=[];/* said: her next question may quote it */R.tags={};R.lay=[0,1,2,3,4,5,6,7].sort(()=>Math.random()-.5)}
- const id=R.qs[n]||(R.qs[n]=ivPick(R,n)),q=IVQ[id],ord=R.ord[n]||(R.ord[n]=[0,1,2].sort(()=>Math.random()-.5)),prev=R.shown==null?bar:R.shown;R.shown=bar;const sm=innerHeight<740;/* a short phone: two wide pictures, so that the question never covers her face */
+ const id=R.qs[n]||(R.qs[n]=ivPick(R,n)),q0=IVQ[id],alone=IVSOLO[id]&&!S.staff.some(s=>!s.owner),q=alone?[q0[0],q0[1],q0[2].map((a,i)=>i===IVSOLO[id][0]?IVSOLO[id][1]:a)]:q0,ord=R.ord[n]||(R.ord[n]=[0,1,2].sort(()=>Math.random()-.5)),prev=R.shown==null?bar:R.shown;R.shown=bar;const sm=innerHeight<740;/* a short phone: two wide pictures, so that the question never covers her face */
  const back=IVECHO[id]?`<div style="margin:3px 0 0;font-size:12.5px;color:#a8431f">${BUTTERFLY}${T('你剛才說過的話，有回響了！','Something you said has come back!')}</div>`:'';
  ivFull(`<div style="display:flex;justify-content:space-between"><b>${T(`第 ${n+1}／${IV_N} 題`,`Question ${n+1} of ${IV_N}`)}</b><span>${T('熱度','Heat')} ${Math.round(bar)}%${d?` （${d>0?'+':'−'}${Math.abs(d)}）`:''}</span></div>${back}<div class="ivbar" style="margin:4px 0 0"><i style="width:${Math.round(prev)}%"></i></div>`,ivScene(R.lay[n],T(q[0],q[1]),sm?{P:[IVS[R.lay[n]][1].find(p=>p.endsWith('*')),['wide','boss','cam'][n%3]]}:null),
   ord.map(i=>({t:T(q[2][i][0],q[2][i][1]),ghost:1,fn:()=>{const a=q[2][i];if(i===0)R.top=(R.top||0)+1;R.tags[a[3]]=(R.tags[a[3]]||0)+1;if(a[4]){R.flags=R.flags.filter(f=>f!==a[4]&&!(IVOFF[a[4]]||[]).includes(f)).concat(a[4]);if(!a[5])R.said.push(a[4])}ivReact(n,bar,i,T(a[0],a[1]))}})),sm?2:3);
@@ -3737,7 +3738,7 @@ function ivDone(bar){const R=ivRun;if(!R)return;
  R.ph='end';ivOwnerBack(R);if(R.rep)leave(R.rep);if(R.cam)leave(R.cam);R.shown=null;save();
  const tx=T('老闆，謝謝您抽時間接受訪問！這次訪問很快就會在電視上播出。','Thank you for taking the time for this interview, Boss! It will be on TV soon.');
  modal(`<div class="ds" style="margin:0 0 6px"><b>${T('熱度','Heat')} ${Math.round(bar)}%</b></div><div class="ivbar"><i style="width:${Math.round(bar)}%"></i></div>${ivPanel(tx)}`,[{t:T('好的','OK'),fn:()=>laraFriend(perfect)}]);heatAt=0;heatSeen=-1;heatBar()}
-function laraFriend(gift){const tx=T('如果想登廣告，儘管告訴我。','If you would like to advertise, just tell me.')+(gift?'<br><br>'+T('報館送您一個「雜誌架」，已放進「倉庫」。','The paper has a gift for you: a magazine rack, now in "Storage".'):'');
+function laraFriend(gift){const tx=T('如果想登廣告，儘管告訴我。','If you would like to advertise, just tell me.')+(gift?'<br><br>'+T('節目組送您一個「雜誌架」，已放進「倉庫」。','The show has a gift for you: a magazine rack, now in "Storage".'):'');
  modal(`${spkBlock(who('reporter'))}<p class="bub">${tx}</p>`,[{t:T('謝謝你，蘿拉','Thank you, Lara')}])}
 // after her first meal as a guest she offers to write about the shop
 function laraBlogChat(){S.laraAsk=0;
@@ -3946,14 +3947,14 @@ const REV_CAT={tasty:[1,'大家都說這裏的壽司好吃，食材新鮮','ever
 const REV_FIX={loobusy:['多添置一個洗手間','Add another toilet'],nomenu:['食材已齊的款式，到「研究」學會','Learn the ones whose ingredients you already have, in "Lab"'],noalc:['學會一款酒，添置清酒吧枱，再安排一位飲品員','Learn a drink under "Alcohol", buy a Sake Bar and put drinks staff at it'],nodrink:['學會一款飲品，再添置飲品雪櫃','Learn a drink and buy a drinks fridge'],slow:['多請廚師和侍應，或者添置更好的廚具','Hire more chefs and waiters, or get better kitchen gear'],loo:['多請清潔員，或者增加洗手間','Hire more cleaners or add toilets'],noloo:['在店內設置洗手間','Put in a toilet'],nosink:['在洗手間附近放一個洗手盆','Put a hand sink near the toilet'],nowall:['用「假牆」把洗手間圍起來','Put partitions around the toilet']};
 function revSummary(list){const n={};list.forEach(k=>n[k]=(n[k]||0)+1);const isG=k=>REV_CAT[k]&&REV_CAT[k][0],good=list.filter(isG).length,bad=list.length-good,pos=good>=bad;
  const top=Object.keys(n).filter(k=>!!isG(k)===pos).sort((a,b)=>n[b]-n[a])[0]||(pos?'tasty':'slow'),C=REV_CAT[top],sh=shopN(),m=pick(MAGS);
- const src=pick([['reporter',T(`《${m[0]}》最新一期提到「${sh}」：`,`The latest "${m[1]}" mentions ${sh}: `),T('報館記者蘿拉','Lara, newspaper reporter')],['reporter',T(`今天的報紙報道了「${sh}」：`,`Today's paper covers ${sh}: `),T('報館記者蘿拉','Lara, newspaper reporter')]]),nb=(!S.ivEver||Math.random()<.5)&&guestCh().filter(c=>FRONT_ART[c]&&![12,13,14,15,16].includes(c));if(nb&&nb.length){const c=pick(nb);src[0]='guest';src[1]=T(`附近的街坊最近都在議論「${sh}」：`,`The neighbours have been talking about ${sh}: `);src[2]=stNm(c);src[3]={ch:c}}
+ const src=pick([['reporter',T(`《${m[0]}》最新一期提到「${sh}」：`,`The latest "${m[1]}" mentions ${sh}: `),T('美食記者蘿拉','Lara, food reporter')],['reporter',T(`今天的報紙報道了「${sh}」：`,`Today's paper covers ${sh}: `),T('美食記者蘿拉','Lara, food reporter')]]),nb=(!S.ivEver||Math.random()<.5)&&guestCh().filter(c=>FRONT_ART[c]&&![12,13,14,15,16].includes(c));if(nb&&nb.length){const c=pick(nb);src[0]='guest';src[1]=T(`附近的街坊最近都在議論「${sh}」：`,`The neighbours have been talking about ${sh}: `);src[2]=stNm(c);src[3]={ch:c}}
  const f=pos?10:-10,t=pos?8:-8;boost(f,t);
  modal(`${spkBlock(who(src[0],{n:src[2],l:src[3]}))}<h2>${pos?T('最近評價很好','Reviews are glowing'):T('最近評價欠佳','Reviews have soured')}</h2><p class="bub">${src[1]}${T(C[1],C[2])}${T('。','.')}</p><p>${T(`最近 ${list.length} 個評價：好評 ${good} 個，差評 ${bad} 個。`,`Last ${list.length} reviews: ${good} good, ${bad} bad.`)}</p>${!pos&&REV_FIX[top]?`<p class="ds">${T('改善方法：','How to fix it: ')}${T(...REV_FIX[top])}</p>`:''}<p>${fxTxt(f,t)}</p>`,[{t:T('知道了','Understood')}])}
 function newsEvent(){const sh=shopN(),m=pick(MAGS),opts=[['reporter',T('飲食雜誌報道','Magazine feature'),T(`老闆，我替《${m[0]}》寫的「${sh}」介紹刊登了，讀者反應非常熱烈！`,`Boss, the piece I wrote about ${sh} for "${m[1]}" is out, and readers love it!`),12,15]];
  if(!S.ivEver)opts[0]=['helper',T('飲食雜誌報道','Magazine feature'),T(`最新一期《${m[0]}》介紹了「${sh}」，讀者反應非常熱烈！`,`The latest "${m[1]}" features ${sh}, and readers love it!`),12,15];
  if(S.fame>=30&&S.kk)opts.push(['influencer',T('網紅打卡','Influencer visit'),T('我昨天在你店裏拍的相片爆紅了！現在很多人都在問地址呢～','The photos I took at your shop yesterday went viral! Everyone is asking for the address~'),8,25]);
  if(S.fame>=150)opts.push(['tv',T('電視節目推介','TV spotlight'),T(`我們的美食節目剛剛介紹了「${sh}」的招牌壽司，收視很不錯！`,`Our food show just featured ${sh}'s signature sushi. The ratings were great!`),tvF(),TVH]);
- if(S.ivEver&&!S.npI)opts.push(['reporter',T('報紙專訪','Newspaper interview'),T('多謝您接受訪問！您接手父母小店的故事，今天登上了報紙。','Thank you for the interview! Your story, from a little family shop to today, is in the paper.'),15,12,T('報館記者蘿拉','Lara, newspaper reporter')]);
+ if(S.ivEver&&!S.npI)opts.push(['reporter',T('報紙專訪','Newspaper interview'),T('多謝您接受訪問！您接手父母小店的故事，今天登上了報紙。','Thank you for the interview! Your story, from a little family shop to today, is in the paper.'),15,12,T('美食記者蘿拉','Lara, food reporter')]);
  const o=pick(opts);if(o[5])S.npI=1;boost(o[3],o[4]);toast('',o[1],o[2],fxTxt(o[3],o[4]),who(o[0],o[5]?{n:o[5]}:null))}
 // everything TV does for the shop is capped: fame up by 5% of what you have, heat up by 5 points
 const tvF=()=>Math.max(1,Math.round(S.fame*.05)),TVH=5;
