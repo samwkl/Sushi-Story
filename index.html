@@ -168,7 +168,7 @@ h3{margin:16px 0 4px;font-size:17px}
 /* a phone on its side: pages open beside the shop, not over it */
 @media(orientation:landscape) and (max-height:520px){body:not(.tuton) .sheet.on,.sheet{left:auto;right:0;top:0!important;bottom:0!important;height:auto!important;width:min(420px,56vw);margin:0;z-index:20}#app:has(.sheet.on) #cv{transform:translateX(calc(max(-28vw,-210px)))}
 #tabs{flex-wrap:nowrap}#tabs::after{display:none}#tabs button:is([data-t]){flex:1 1 0;min-width:0;min-height:36px;font-size:12px}.en #tabs button:is([data-t]){font-size:11px}}
-@media(max-width:370px){.ab b em{display:none}.ab b:has(.mx){color:#c8741a}.stf .spb,.abs+.btn{margin-top:16px}}
+.ab b em.mx{display:none}.ab b:has(.mx){color:#c8741a}@media(max-width:370px){.dbt{max-width:98px!important}.dbt .btn{padding-left:8px;padding-right:8px;font-size:13px}.row .nm{overflow-wrap:normal;word-break:normal}.en .rcatb{font-size:11px!important;padding-left:2px;padding-right:2px}.en .gc .rcatb{font-size:12px!important;gap:3px}.row:has(>.rico){gap:8px}.ab b em{display:none}.stf .spb,.abs+.btn{margin-top:16px}}
 .limst:empty{display:none}
 .limst.bad{background:linear-gradient(135deg,#e05a48,#a8322a);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);animation:none}
 @keyframes limglow{50%{box-shadow:0 2px 6px rgba(0,0,0,.3),0 0 18px rgba(255,220,110,1)}}
@@ -193,6 +193,8 @@ h3{margin:16px 0 4px;font-size:17px}
 .live .hagt{display:flex;align-items:center;gap:8px;margin:4px 0 0;padding:3px 8px;border:2px solid #111!important;box-shadow:none!important;background:#fff6e2!important}.live .hagt p{margin:0;min-height:0;font-size:14px;line-height:1.3}.live .hagt b{display:none}.live .hagt .aic{width:26px;height:26px}
 #aucFx .aucacts{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px}#aucFx .aucacts .btn{display:block;margin:0;min-width:0;min-height:44px;padding:4px 2px;text-align:center;font-size:13px;line-height:1.25;white-space:nowrap}#aucFx .aucacts .btn span{display:block}#aucFx .aucacts .btn b{font-size:14px}#aucFx .aucacts .btn:nth-child(n+5){grid-column:span 2;min-height:36px}#aucFx .aucacts.h5 .btn:nth-child(5){grid-column:1/-1}#aucFx .aucacts.yn .btn{grid-column:span 2}#aucFx .aucacts.one .btn{grid-column:1/-1}
 @media(min-width:900px){.lvw{max-width:min(1000px,calc((100vh - 72px)*192/150 + 400px));height:auto;max-height:100%;margin:auto;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 400px;border:4px solid #c4452f;box-shadow:0 0 0 4px #111}.live #aucSt{grid-column:1/-1}.lvs{border-bottom:0;border-right:4px solid #111}.lvc{height:0;min-height:100%;box-sizing:border-box}.live #aucW{height:0}}
+@media(orientation:landscape) and (max-height:520px) and (max-width:899px){.lvw{max-width:none;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(300px,48%);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}.live #aucSt{grid-column:1/-1;padding:3px 10px}.live #aucSt .ingi{width:36px;height:36px}.lvs{aspect-ratio:auto;height:100%;border-bottom:0;border-right:4px solid #111}.lvc{height:0;min-height:100%;box-sizing:border-box}.live #aucW{height:0}#aucFx .aucacts .btn b{font-size:13px;letter-spacing:-.3px}}
+@media(orientation:landscape) and (max-height:520px){#aucFx .fxt{left:auto;right:16px;width:calc(50vw - 125px);box-sizing:border-box;bottom:28%}#aucFx .fxt b{font-size:20px;letter-spacing:2px}}
 @media(prefers-reduced-motion:reduce){.lvb{animation:none}}
 .aucacts.aucacts{display:grid;grid-template-columns:1fr 1fr;gap:8px}#mbox .aucacts .btn{padding-left:6px;padding-right:6px}#mbox .aucacts .btn:nth-child(1){order:2}#mbox .aucacts .btn:nth-child(2){order:1}#mbox .aucacts .btn:nth-child(3){order:4}#mbox .aucacts .btn:nth-child(4){order:3}#mbox .aucacts .btn:nth-child(5){order:5;grid-column:1/-1}
 .am.hot .amb>span,.am.me.hot .amb>span{background:linear-gradient(#ffd75a,#ff9a3c);color:#2a1508;font-size:1.1em;box-shadow:0 0 0 2px #fff3,0 0 14px #ff9a3c99}.rcatb .adic,.bk>.adic,.bl>.adic,.aw-row>.adic{width:32px!important;height:32px!important;flex:none}.gc .rcatb .adic{margin:0}.bl>.adic{margin:4px}
@@ -363,7 +365,7 @@ tr.me td{font-weight:900;color:var(--salmon)}
 .coach b,.hagt b{color:#c4452f}.coach .acts button{background:#ffd37a!important;color:#111!important;border:3px solid #111!important;border-radius:0!important}
 .coach .acts button.gh{background:#fff!important}
 /* phone held sideways: notices and lessons keep to the left of the open page, and the machine shows its result beside it */
-@media(orientation:landscape) and (max-height:520px){#app:has(.sheet.on) .coach,body #app:has(.sheet.on) .toast,body:not(.tuton) #app:has(.sheet.on) .toast{left:6px;right:auto;width:calc(100vw - min(420px,56vw) - 18px)!important;min-width:0;box-sizing:border-box;min-height:0;margin:0}.mbox:has(.slw){width:min(640px,94vw)!important;max-width:none!important}.slw{display:grid;grid-template-columns:274px 1fr;grid-template-rows:auto auto auto 1fr;column-gap:12px;text-align:left;align-items:start}.slt{grid-column:2;grid-row:1}.slm{grid-column:1;grid-row:1/5;justify-content:flex-start}.slb{grid-column:2;grid-row:2;margin-top:0}#slW{grid-column:2;grid-row:3;min-height:0}.slf{grid-column:2;grid-row:4;justify-content:flex-start;flex-wrap:wrap}.slw .slr{gap:6px}.slw .slr .adic{width:32px!important;height:32px!important}.slw .slr span{font-size:12px}}
+@media(orientation:landscape) and (max-height:520px){#app:has(.sheet.on) .coach,body #app:has(.sheet.on) .toast,body:not(.tuton) #app:has(.sheet.on) .toast{left:6px;right:auto;width:calc(100vw - min(420px,56vw) - 18px)!important;min-width:0;box-sizing:border-box;min-height:0;margin:0}/* comics: the pictures stand next to each other, the buttons in one row */#cs .cs-win{width:min(96vw,900px)!important;height:94vh!important}#cs .cs-win>div:first-child{padding-top:5px!important}#cs .pgs{margin-top:5px!important}#cs .csb{flex-direction:row!important;padding:8px 12px 10px!important}#cs .csb button{flex:1 1 0;min-width:0;padding:7px 8px!important}#cs .cmg,#cs .ivpg,#cs .cs-old .pgs>div{grid-template:minmax(0,1fr)/none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-content:stretch!important}#cs .cmg .cs-pn,#cs .ivpg .cs-pn,#cs .cs-old .cs-pn{grid-area:auto!important;width:auto!important;height:auto!important;margin:0!important}#app:has(.sheet.on) #tabs{width:calc(100vw - min(420px,56vw) - env(safe-area-inset-left) - 6px);box-sizing:border-box;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x}#app:has(.sheet.on) #tabs::-webkit-scrollbar{display:none}#app:has(.sheet.on) .hud{right:auto;width:calc(100vw - min(420px,56vw) - 6px);box-sizing:border-box;grid-template-columns:1fr}#app:has(.sheet.on) .hcard:not(.hcash){display:none}#app:has(.sheet.on) .ticker{max-width:calc(100vw - min(420px,56vw) - env(safe-area-inset-left) - 18px);box-sizing:border-box}#tabs button:is([data-t]){flex:1 1 auto!important;padding-left:2px;padding-right:2px;white-space:nowrap}#app:has(.sheet.on) #tabs button:is([data-t]){flex:0 0 auto;min-width:54px;padding-left:8px!important;padding-right:8px!important}.mbox:has(.slw){width:min(640px,94vw)!important;max-width:none!important}.slw{display:grid;grid-template-columns:274px 1fr;grid-template-rows:auto auto auto 1fr;column-gap:12px;text-align:left;align-items:start}.slt{grid-column:2;grid-row:1}.slm{grid-column:1;grid-row:1/5;justify-content:flex-start}.slb{grid-column:2;grid-row:2;margin-top:0}#slW{grid-column:2;grid-row:3;min-height:0}.slf{grid-column:2;grid-row:4;justify-content:flex-start;flex-wrap:wrap}.slw .slr{gap:6px}.slw .slr .adic{width:32px!important;height:32px!important}.slw .slr span{font-size:12px}}
 .modal{background:rgba(12,7,2,.62)}
 .rcatb,.stoi,.htoc button,.cat{color:#111!important}.rcatb.on,.stoi.on,.cat.on{background:#ffd37a!important;color:#111!important}.cats .cat.ext{grid-column:1/-1;display:flex;align-items:center;gap:12px;min-height:58px;padding:6px 14px!important;background:linear-gradient(#e2604a 6px,#c4452f 6px)!important;color:#fff6e2!important;border:3px solid #111!important;box-shadow:inset 0 0 0 3px #f2c14e,3px 3px 0 #111;font-size:20px!important}.cat.ext .pxp{width:48px;height:36px}.cat.ext b{letter-spacing:2px}.cat.ext span{margin-left:auto;display:flex;gap:3px}.cat.ext i{width:9px;height:16px;background:#7a1f1a;border:2px solid #111;box-sizing:border-box}.cat.ext i.on{background:#ffd75a}.cat.ext.on{background:linear-gradient(#ffd98a 6px,#f2b33d 6px)!important;color:#111!important;box-shadow:inset 0 0 0 3px #c4452f,3px 3px 0 #111}.cat.ext.rdy .pxp{animation:extb 1.2s ease-in-out infinite}@keyframes extb{50%{transform:translateY(-4px)}}@media(prefers-reduced-motion:reduce){.cat.ext.rdy .pxp{animation:none}}
 .limb b img,.limb b svg,.limb b canvas,.limb b .ci{display:none!important}#mbox canvas.limc{width:44px!important;height:44px!important;margin:0!important;flex:none}.limb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 12px}.limb>div{display:flex;align-items:center;justify-content:center;gap:6px;border:3px solid #111;background:#fff6e2;padding:5px 4px}.limb .pxp{width:28px;height:28px}.limb b{font-size:14px;text-align:center;line-height:1.2}#mbox canvas.limart{border-radius:0!important;border:3px solid #111;box-sizing:border-box}
@@ -753,7 +755,7 @@ const RCAT=[
  ['drink','飲品','Drinks'],
  ['alc','酒類','Alcohol'],
  ['build','建設','Build'],
- ['biz','營運','Business']];
+ ['biz','營運','Biz']];
 // the accounts pages
 const GCAT=[
  ['rep','報告','Report'],
@@ -1132,7 +1134,7 @@ const fgOld=!!(S&&S.v===2&&!S.fg);S=S&&S.v===2?Object.assign(fresh(),{lang:'zh'}
 if(S.maryAsk&&!S.mary)S.maryAsk=0;noChain();migrateSup();migrateStaff();for(const k in S.dl)S.dl[k]=Math.min(20,S.dl[k]);if(fgOld)S.fgInit=1;
 
 let dord=[],dup=[],cleaners=[],bars=[],cust=[],chefs=[],waiters=[],orders=[],ready=[],floats=[],occ={},logs=[];
-let regPend=false,regT=0,doorMove=false,doorSel=false,placing=null,placeRot=1,moving=null,sel=null,hover=null,tab='build',spawnAcc=0,secAcc=0,incSec=0,critic=false,clock=0,dirty=1;
+let regPend=false,regT=0,doorMove=false,doorSel=false,placing=null,placeRot=1,moving=null,sel=null,hover=null,tab='build',tabSeen='',spawnAcc=0,secAcc=0,incSec=0,critic=false,clock=0,dirty=1;
 
 const SH=()=>SHOP[S.shop];
 // the shop is one place that keeps growing: milestones are told as extension progress (every second one unlocks new things)
@@ -1603,7 +1605,7 @@ function aucIntro(A,cb){const d=document.createElement('div');d.id='aucFx';d.inn
  const c=d.querySelector('canvas'),g=c.getContext('2d'),Z=Math.max(1,Math.floor(Math.min(innerWidth/390,innerHeight/640))),W=Math.ceil(innerWidth/Z),H=Math.ceil(innerHeight/Z);c.width=W;c.height=H;c.style.imageRendering='pixelated';
  const SHOT=[[aucHarbour(W,H),T('清晨・漁港','Dawn · Harbour'),T('漁船陸續靠岸，送來今天的漁獲','Boats come in with the morning catch')],[aucMarket(W,H),T('魚市場','Fish market'),T(`今天的賣家：${aucN(A.co)}`,`Today's seller: ${aucN(A.co)}`)],[aucFishers(W,H,A.i),T('競投即將開始','Bidding is about to start'),T(`${aucN(A.co)}的極上${ingName(A.i)}`,`${aucN(A.co)}'s prime ${ingName(A.i)}`)]];
  const tx=d.querySelector('.fxt'),FD=.35;let i=0,t0=performance.now(),out=0,done=0;
- const label=()=>{tx.querySelector('b').textContent=SHOT[i][1];tx.querySelector('span').textContent=SHOT[i][2];tx.querySelector('i').textContent=i<SHOT.length-1?T('輕按繼續','Tap to continue'):T('輕按進入競投','Tap to start bidding')};label();
+ const label=()=>{tx.querySelector('b').textContent=SHOT[i][1];tx.querySelector('span').textContent=SHOT[i][2];tx.querySelector('i').textContent='▼'};label();
  d.onclick=()=>{if(!out&&performance.now()-t0>FD*1000)out=performance.now()};
  (function fr(now){if(done)return;now=Math.max(now,t0);
   if(out&&now-out>=FD*1000){if(i===SHOT.length-1){done=1;d.remove();cb();return}i++;t0=now;out=0;label()}
@@ -2245,7 +2247,7 @@ function deco(s){s=String(s).replace(/¥/g,IC.coin).replace(/人氣(?!名店)/g,
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v242',BUILD='01/02 12:48';
+const GAMEV='v243',BUILD='01/02 13:02';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 // a window whose buttons are wired up after it opens waits for its turn and is built only then, so its buttons always work
 function later(f){if(!$('#modal').classList.contains('on'))return false;mq.unshift([null,f]);return true}
@@ -7023,6 +7025,7 @@ function achHtml(){const list=ACH,got=list.filter(a=>S.ach[a[0]]).length;
 function render(){
  dirty=0;let h='';checkTabs();if((grp||selBox||boxOn)&&(!layM||placing||moving||sel||doorSel||doorMove))grpOff();
  const open=$('#sheet').classList.contains('on');document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',open&&b.dataset.t===tab));
+ {const b=document.querySelector('#tabs [data-t="'+tab+'"]'),x=$('#tabs');if(b&&x.scrollWidth>x.clientWidth&&tab!==tabSeen){const d=b.offsetLeft-x.offsetLeft-(x.clientWidth-b.offsetWidth)/2;x.scrollLeft=Math.max(0,d)}tabSeen=tab}
  $('#sheetTitle').textContent=(document.querySelector('#tabs [data-t="'+tab+'"]')||{}).textContent||'';
  $('#shopname').textContent=shopN()+' ✎';{const n=S.comp&&S.comp.star;if(n)$('#shopname').insertAdjacentHTML('beforeend',' '+(n<4?miniStar().repeat(n):miniStar()+'×'+n))}
  const R=T('轉向','Turn'),X=T('取消','Cancel'),need=s=>`<span class="unl">🔒 ${stgLock(SHOP.indexOf(s))}</span>`;
@@ -7690,7 +7693,7 @@ function maryScene(btns){if(document.getElementById('cs'))return;
  BT.forEach(b=>b.x=zb(b.x));
  csStyle();
  const root=document.createElement('div');root.id='cs';root.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#0c0702;opacity:0;transition:opacity .6s;color:#111';
- root.innerHTML='<div class="cs-win cs-old"><div class="pgs" style="flex:1;position:relative;min-height:0;margin:10px 10px 0"></div><div class="csb" style="display:flex;flex-direction:column;gap:8px;padding:10px 12px 16px;min-height:44px"><div class="csh" style="text-align:center;font-size:12px;font-weight:700;color:#6b5a3e">'+T('輕觸畫面，顯示下一格','Tap for the next panel')+'</div></div></div>';
+ root.innerHTML='<div class="cs-win cs-old"><div class="pgs" style="flex:1;position:relative;min-height:0;margin:10px 10px 0"></div><div class="csb" style="display:flex;flex-direction:column;gap:8px;padding:10px 12px 16px;min-height:44px"><button style="border:3px solid #111;padding:10px;font-size:15px;font-weight:800;cursor:pointer;color:#111;background:#ffe27a">'+T('下一步','Next')+'</button></div></div>';
  document.body.appendChild(root);setTimeout(()=>root.style.opacity=1,30);
  const pgs=root.querySelector('.pgs'),$b=root.querySelector('.csb'),G=['grid-template-columns:1fr 1fr;grid-template-rows:1fr 1.1fr','grid-template-columns:1fr;grid-template-rows:1fr 1fr','grid-template-columns:1fr 1fr;grid-template-rows:1fr'],PG=[];
  for(let p=0;p<3;p++){const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;display:'+(p?'none':'grid')+';gap:8px;'+G[p][0];pgs.appendChild(d);PG.push(d)}
@@ -7757,7 +7760,7 @@ function storyScene(btns){if(document.getElementById('cs'))return;csStyle();
   {pg:7,k:'omg',w:1,nm:T('老師傅','Old Master'),x:T('我願意用餘下的人生指引你，把壽司的精神傳承給你，助你建立屬於你的壽司帝國。','I will spend the rest of my life guiding you and passing the spirit of sushi on to you, to help you build your own sushi empire.')}];
  BT.forEach(b=>b.x=zb(b.x));
  const root=document.createElement('div');root.id='cs';root.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#0c0702;opacity:0;transition:opacity .6s;color:#111';
- root.innerHTML='<div class="cs-win cs-old"><div class="pgs" style="flex:1;position:relative;min-height:0;margin:10px 10px 0"></div><div class="csb" style="display:flex;flex-direction:column;gap:8px;padding:10px 12px 16px;min-height:44px"><div class="csh" style="text-align:center;font-size:12px;font-weight:700;color:#6b5a3e">'+T('輕觸畫面，顯示下一格','Tap for the next panel')+'</div></div></div>';
+ root.innerHTML='<div class="cs-win cs-old"><div class="pgs" style="flex:1;position:relative;min-height:0;margin:10px 10px 0"></div><div class="csb" style="display:flex;flex-direction:column;gap:8px;padding:10px 12px 16px;min-height:44px"><button style="border:3px solid #111;padding:10px;font-size:15px;font-weight:800;cursor:pointer;color:#111;background:#ffe27a">'+T('下一步','Next')+'</button></div></div>';
  document.body.appendChild(root);setTimeout(()=>root.style.opacity=1,30);
  const pgs=root.querySelector('.pgs'),$b=root.querySelector('.csb'),G=['1.15fr .85fr 1.2fr','1fr','1.2fr 1fr','1fr 1fr','1fr 1fr','1.2fr 1fr','1.2fr 1fr 1fr','1fr 1fr'],PG=[];
  for(let p=0;p<G.length;p++){const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;display:'+(p?'none':'grid')+';gap:8px;grid-template-columns:1fr;grid-template-rows:'+G[p];pgs.appendChild(d);PG.push(d)}
@@ -7965,7 +7968,7 @@ function extendShop(){if(extTot()>=10)return;if(isBig()){upgradeShop();return}co
  S.money-=x.cost;S.ext=(S.ext||0)+1;bgC=null;streetC=null;fitCam();log(T('店面擴建完成！','Shop extended!'));
  cmExt(()=>celebrate('🔨',T('擴建完成！','Extension done!'),T(`店面加了${extAdd(extTot())>1?'兩行兩列':'一行一列'}，現在是 ${COLS()}×${ROWS()}。每月租金變為 ¥${fmt(rentNow())}。`,`Your shop gained ${extAdd(extTot())>1?'two rows and two columns':'a row and a column'} and is now ${COLS()}×${ROWS()}. Rent is now ¥${fmt(rentNow())}/month.`)+(isBig()?'<br>'+T('下一次是大型擴建，會解鎖更多傢俬和功能！','Next is a big extension, with more furniture and features!'):'')+wPlace(),
   [T(`人氣達到 ${x.fame}`,`Reached ${x.fame} fame`),...(extTot()>1?[T('距離上次工程已過 2 個月','2 months since the last works')]:[]),T('招待了足夠的客人，座位亦已善用','Served enough guests and used the seats well'),T(`支付 ¥${fmt(x.cost)} 擴建費`,`Paid ¥${fmt(x.cost)} for the work`)]))}
-const sheet=on=>{$('#sheet').classList.toggle('on',on);render()};
+const sheet=on=>{$('#sheet').classList.toggle('on',on);if(!on)tabSeen='';render()};
 const onAct=e=>{
  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,k=b.dataset.k;
  if(a==='place'||a==='mv'||a==='stoOut')$('#sheet').classList.remove('on');
