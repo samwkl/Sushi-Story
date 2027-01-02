@@ -2254,7 +2254,7 @@ function deco(s){s=String(s).replace(/¥(\d[\d,.]*[KM]?)/g,`<y-n>${IC.coin}$1</y
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v266',BUILD='01/02 17:17';
+const GAMEV='v267',BUILD='01/02 17:32';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 // a window whose buttons are wired up after it opens waits for its turn and is built only then, so its buttons always work
 function later(f){if(!$('#modal').classList.contains('on'))return false;mq.unshift([null,f]);return true}
@@ -3675,6 +3675,7 @@ const ivBoss=a=>({...ivSetIt(),v:[2.5,3.5,70,50,12],cast:[{id:'b',p:'leo',sit:[2
 function ivChair(){const R=ivRun&&ivRun.seats||ivPair(),k=R&&R[0]&&R[0].it.k||(S.items.find(i=>isCh(i.k))||{}).k;return k?isCh(k)?k:null:S.items.some(i=>isBn(i.k))?null:'wchair'}
 function ivScenePaint(){cancelAnimationFrame(ivRaf);const pg=document.querySelector('.ivpg');if(!pg)return;const ps=[...pg.querySelectorAll('.cs-pn')],dpr=Math.min(3,Math.max(1,window.devicePixelRatio||1));
  ps.forEach((p,i)=>{const cv=p.querySelector('canvas');cv.width=Math.round(Math.max(60,p.clientWidth)*dpr);cv.height=Math.round(Math.max(60,p.clientHeight)*dpr);setTimeout(()=>{p.classList.add('on');p.querySelectorAll('.cs-bub,.cs-cap').forEach(b=>b.style.display='block')},180+i*520)});
+ /* small screens: when the balloon leaves the reporter no room, or the room picture would cut someone off, two full-width pictures replace three */{const q=ps.find(p=>p.querySelector('.cs-bub')&&/lara|mic/.test(p.dataset.t));if(q&&ps.length===3){const b=q.querySelector('.cs-bub'),d=b.style.display;b.style.display='block';const u=wide(q);b.style.display=d;const wd=ps.find(p=>p.dataset.t==='wide');if(ps.every(p=>p.clientWidth)&&(q.clientHeight-u<105||wd&&wd.clientWidth<176)){const keep=wd||ps.find(p=>p.dataset.t==='boss')||ps.find(p=>p!==q);pg.style.gridTemplateColumns='1fr';pg.style.gridTemplateRows='1fr 1fr';ps.forEach(p=>{p.style.gridColumn=p.style.gridRow='';if(p!==q&&p!==keep)p.style.display='none'});q._fs=0;ps.splice(0,ps.length,...ps.filter(p=>p===q||p===keep));ps.forEach(p=>{const cv=p.querySelector('canvas');cv.width=Math.round(Math.max(60,p.clientWidth)*dpr);cv.height=Math.round(Math.max(60,p.clientHeight)*dpr)})}}}
  const t0=performance.now();
  const put=(g,nm,an,x,y,q)=>{const s=spr(nm,an);if(!s.ok)return;g.save();g.imageSmoothingEnabled=false;g.translate(Math.round(x),Math.round(y));g.scale(q,q);g.drawImage(s.raw||s.im,-Math.round(s.cx),-s.by);g.restore()};
  const pp=(i,n)=>{i%=2*n-2;return i<n?i:2*n-2-i};
