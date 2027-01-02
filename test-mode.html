@@ -2253,7 +2253,7 @@ function deco(s){s=String(s).replace(/¥(\d[\d,.]*[KM]?)/g,`<y-n>${IC.coin}$1</y
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v258',BUILD='01/02 16:17';
+const GAMEV='v259',BUILD='01/02 16:20';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 // a window whose buttons are wired up after it opens waits for its turn and is built only then, so its buttons always work
 function later(f){if(!$('#modal').classList.contains('on'))return false;mq.unshift([null,f]);return true}
@@ -3990,6 +3990,8 @@ const hapCrew=()=>{const c=aucCrew();return c?{n:sName(c),l:staffLook(c)}:who('h
 const DAYOFF=()=>T('今天不會再有客人','No more guests today');
 // a guest with a picture, twenty or older, who brings a surprise
 const hapGst=()=>{const L=guestCh().filter(c=>FRONT_ART[c]&&CHN[c]&&(!artReg(c)||regAge(artReg(c))>=20)),c=pick(L.length?L:[1]);return{n:stNm(c),l:{ch:c}}};
+// what an old man can have kept for half a lifetime: not the autograph of a young star, the paper's own magazine stand or Roy's carving
+const OLDGIFT=['udaruma','ushell'];
 const HAPS=[
  // surprises that only happen in one district
  {k:'l_home',lc:'home',g:1,t:['老街美食節','Old street food fair'],run:()=>{hapSet(4,1.5,['老街美食節舉行中','Old street food fair']);boost(15,20);return{w:who('community'),b:T(`老闆，美食節開始了！整條街都是人！`,`Boss, the food festival is on! The street is packed!`),f:[T('未來 4 日，客人會增加','More guests for 4 days'),fxTxt(15,20)]}}},
@@ -3998,8 +4000,8 @@ const HAPS=[
  {k:'l_sub',lc:'sub',g:1,t:['村民送來收成','A gift from the harvest'],run:()=>{const p=30+S.shop*25,f=hapGain(.15).replace(/^資金 \+/,'節省食材費 ').replace(/^Money \+/,'Saved on groceries: ');S.rp+=p;return{w:{n:T('農夫何伯','Old Ho the farmer'),l:{body:'#6a8a5a',pants:'#4a3f2f',hair:'#d8d8d8',hs:0,hat:{t:'H',c:'#d9b86a'}}},b:T(`今年大豐收！這些青瓜和雞蛋送給你。`,`A bumper harvest! These cucumbers and eggs are for you.`),f:[f,T(`研究點 +${p}`,`Research points +${p}`)]}}},
  {k:'l_sea',lc:'sea',g:1,t:['郵輪泊岸','A cruise ship docks'],run:()=>{hapSet(4,1.7,['郵輪旅客上岸中','Cruise passengers ashore']);boost(10,25);return{w:who('tour'),b:T(`老闆，郵輪泊岸了！我帶第一團旅客過來了！`,`Boss, the cruise ship is in! Here comes the first group!`),f:[T('未來 4 日，客人會大增','Far more guests for 4 days'),fxTxt(10,25)]}}},
  {k:'lotto',g:1,t:['彩票中獎','A winning lottery ticket'],run:()=>({w:hapGst(),b:T(`老闆，我吃完你的壽司就中了彩票！這份給你！`,`Boss, I ate your sushi and won the lottery! This is for you!`),f:[hapGain(.35)]})},
- {k:'gift',g:1,t:['神秘禮物','A mysterious gift'],ok:()=>Object.keys(ITEM).some(k=>ITEM[k].uq&&!(S.uq||[]).includes(k)),run:()=>{const L=Object.keys(ITEM).filter(k=>ITEM[k].uq&&!(S.uq||[]).includes(k)),k=pick(L.length?L:Object.keys(ITEM).filter(k=>ITEM[k].uq)),n=NM(ITEM[k]);(S.uq=S.uq||[]).push(k);(S.store=S.store||[]).push({k,l:1,r:1});
-  return{it:k,w:{n:T('神秘老人','Mysterious old man'),l:{body:'#4a4a6a',pants:'#2a2a3a',hair:'#f0f0f0',hs:0,glasses:1}},b:T(`很久沒有吃過這麼有心思的壽司了。這件「${n}」陪了我大半生，送給你，請好好珍惜。`,`It is a long time since I had sushi made with such care. This "${n}" has been with me most of my life. I want you to have it.`),f:[T(`得到獨一無二的「${n}」`,`Received the one and only "${n}"`),T('已放入「裝修」的「倉庫」，可以隨時取出擺放','It is in "Storage" under "Decor", ready to be placed')]}}},
+ {k:'gift',g:1,t:['神秘禮物','A mysterious gift'],ok:()=>OLDGIFT.some(k=>!(S.uq||[]).includes(k)),run:()=>{const L=OLDGIFT.filter(k=>!(S.uq||[]).includes(k)),k=pick(L.length?L:OLDGIFT),n=NM(ITEM[k]);(S.uq=S.uq||[]).push(k);(S.store=S.store||[]).push({k,l:1,r:1});
+  return{it:k,w:{n:T('神秘老人','Mysterious old man'),l:{body:'#4a4a6a',pants:'#2a2a3a',hair:'#f0f0f0',hs:0,glasses:1}},b:T(`很久沒有吃過這麼有心思的壽司了。這件「${n}」陪了我大半生，送給你，請好好珍惜。`,`It is a long time since I had sushi made with such care. This "${n}" has been with me most of my life. I want you to have it.`),f:[T(`得到獨一無二的「${n}」`,`Received the one and only "${n}"`),T('已放入倉庫','It is in storage')]}}},
  {k:'chop',g:1,ok:()=>!!S.kk,t:['筷子挑戰爆紅','The chopstick challenge'],run:()=>{hapSet(5,1.8,['筷子挑戰爆紅中','Chopstick challenge craze']);boost(0,50);return{w:who('influencer'),b:T(`老闆，我在這裏拍的筷子挑戰爆紅了！`,`Boss, the chopstick challenge I filmed here went viral!`),f:[(heatOn()?T('熱度大幅上升','Heat soars'):''),T('未來 5 日，客人會多很多','Far more guests for 5 days')]}}},
  {k:'wallet',g:1,t:['失主的謝禮','A grateful owner'],run:()=>({w:hapGst(),b:T(`多謝你們送還我的錢包，這是一點心意。`,`Thank you for returning my wallet. Please accept this.`),f:[hapGain(billAvg()*10/hapInc()),hapFame(5+S.shop*4)]})},
  {k:'notes',g:1,t:['老師傅的筆記','The old master\'s notebook'],run:()=>{const p=20+S.shop*25;S.rp+=p;return{w:{n:T(...OLDM.n),l:OLDM.l},b:T(`年輕人，這本筆記有我五十多年的心得，傳給你吧。`,`Young one, over fifty years of notes. They are yours now.`),f:[T(`研究點 +${p}`,`Research points +${p}`)]}}},
@@ -4014,7 +4016,7 @@ const HAPS=[
  {k:'dark',t:['大停電','Power cut'],run:()=>{hapSet(1,.3,['停電中','Power cut'],{v:'dark'});return{w:hapCrew(),b:T(`老闆，整條街停電了！只能點蠟燭……`,`Boss, the whole street lost power! Only candles…`),f:[T('停電一整天，客人會大減','No power all day: far fewer guests')]}}},
  {k:'pipe',t:['水管爆裂','Burst pipe'],run:()=>{const f=hapLoss(.08);hapSet(2,.6,['水管維修中','Pipe being repaired'],{v:'wet',ps:[0,1,2,3,4].map(hapTile)});return{w:who('builder'),b:T(`老闆，水管爆了！要兩天才修好，地面濕滑。`,`Boss, a pipe burst! Two days to fix. Mind the wet floor.`),f:[f,T('維修 2 日，客人會減少','Repairs take 2 days: fewer guests')]}}},
  {k:'fake',t:['網上造謠','Fake reviews online'],run:()=>{const f=hapDrop(.08);hapSet(3,.75,['網上謠言流傳中','False rumours online']);boost(0,-40);return{w:hapCrew(),b:T(`老闆，網上突然多了幾十個假差評！`,`Boss, dozens of fake bad reviews appeared overnight!`),f:[f,(heatOn()?T('熱度大幅下跌','Heat drops sharply'):''),T('未來 3 日，客人會減少','Fewer guests for 3 days')]}}},
- {k:'dash',t:['有人吃霸王餐','Dine and dash'],run:()=>({w:hapCrew(),b:T(`老闆！剛才那桌客人沒付錢就跑掉了！`,`Boss! That table ran off without paying!`),f:[T('沒有收到這一餐的錢','That meal was never paid for'),hapLoss(billAvg()*4/hapInc())]})},
+ {k:'dash',t:['有人吃霸王餐','Dine and dash'],run:()=>({w:hapCrew(),b:T(`老闆！剛才那桌客人沒付錢就跑掉了！`,`Boss! That table ran off without paying!`),f:[hapLoss(billAvg()*4/hapInc())]})},
  {k:'road',t:['門外修路','Roadworks outside'],run:()=>{hapSet(4,.6,['門外修路中','Roadworks outside']);return{w:who('community'),b:T(`老闆，門外要維修電纜，這條路會封閉四天。`,`Boss, the cables outside need repairs. The road is closed for four days.`),f:[T('未來 4 日，客人會減少','Fewer guests for 4 days')]}}},
  {k:'storm',ok:()=>S.month>=6&&S.month<=10,t:['颱風來襲','Typhoon'],run:()=>{const f=hapLoss(.08);hapClear(['快回家！','Get home!']);hapSet(1,0,['颱風來襲，休息一天','Typhoon: closed today'],{v:'storm'});return{w:who('community'),b:T(`颱風來了，請立即回家！老闆，你的招牌被吹飛了！`,`A typhoon is coming, go home! Boss, your sign blew away!`),f:[DAYOFF(),f]}}},
  {k:'drunk',t:['醉漢鬧事','A drunken brawl'],run:()=>{hapClear(['快走！','Let us go!']);for(let i=0;i<5;i++){const p=hapTile();S.trash=S.trash||[];if(S.trash.length<8)S.trash.push({id:S.nid++,x:p.x+(Math.random()-.5)*.24,y:p.y+(Math.random()-.5)*.24,k:i%5})}return{w:hapCrew(),b:T(`老闆，有個醉漢掃掉了所有碟子，客人都嚇跑了！`,`Boss, a drunk swept the plates off, and guests ran!`),f:[T('所有客人離開，沒有付錢','Every guest left without paying'),T('地上一片狼藉，需要清理','The floor is a mess and needs cleaning'),hapLoss(.05)]}}},
@@ -8497,7 +8499,7 @@ function testAct(k){const closeP=()=>$('#modal').classList.remove('on');let msg=
 if(TEST){const b=document.createElement('button');b.className='ib';b.id='ztest';b.textContent=T('測試','Test');$('#zset').after(b);b.onclick=testPanel;
  document.addEventListener('click',e=>{const t=e.target.closest('[data-tst]');if(t)testAct(t.dataset.tst)});log(T('測試模式・更新 '+BUILD,'Test mode, updated '+BUILD))}
 function frame(now){
- requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;clock+=dt;carT+=dt;// the street stays alive while the shop is paused
+ requestAnimationFrame(frame);const dt=Math.max(0,Math.min(.1,(now-last)/1000));last=now;clock+=dt;carT+=dt;// the street stays alive while the shop is paused
 S.saved=Date.now();if(document.querySelector('.cpg'))return;// the shop waits while the contest is told
  unstick(dt);
  let rem=S.sname&&!layM&&!window.csHold&&!$('#aucFx')&&!(ivRun&&['q','ask','asknone'].includes(ivRun.ph))?dt*S.speed:0;while(rem>0){const s=Math.min(rem,.05);step(s);rem-=s}
