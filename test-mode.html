@@ -2254,7 +2254,7 @@ function deco(s){s=String(s).replace(/¥(\d[\d,.]*[KM]?)/g,`<y-n>${IC.coin}$1</y
 function log(m){logs.unshift(m);logs=logs.slice(0,4);$('#log').innerHTML=deco(m)}
 // pop-ups wait in line if one is already open (e.g. month report then year ranking)
 const mq=[];
-const GAMEV='v251',BUILD='01/02 14:52';
+const GAMEV='v252',BUILD='01/02 15:01';
 const XSVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 // a window whose buttons are wired up after it opens waits for its turn and is built only then, so its buttons always work
 function later(f){if(!$('#modal').classList.contains('on'))return false;mq.unshift([null,f]);return true}
@@ -3122,7 +3122,7 @@ function regPaid(c,amt){if(c.star){if(LILY_NEED(REG[c.reg])&&c.dish.k===REG[c.re
  if(regDue(r,st))regStory(r)}
 // what each answer leads to: [affection, money, fame, heat, research]. Only what the act would really touch changes, and some answers change nothing. Shown after choosing
 const STORIES=[
- [`{n}剛做完通宵的工作，一坐下就說：「甚麼都好，我想快點吃完回家睡覺。」`,`{n} has worked all night: "Anything. I just want to eat fast and go home to sleep."`,[
+ [`{n}昨晚整夜沒有睡，一坐下就說：「甚麼都好，我想快點吃完回家睡覺。」`,`{n} has not slept all night: "Anything. I just want to eat fast and go home to sleep."`,[
   [`讓對方插隊，先做這一份`,`Jump the queue and make theirs first`,[22,0,-4,0,0]],
   [`請對方喝一碗熱湯，勸對方先歇一歇`,`Give them hot soup and ask them to rest a while`,[34,-2,0,0,0]],
   [`照排隊次序做，但做得特別仔細`,`Keep the queue, but make it with extra care`,[0,0,0,0,0]]]],
@@ -3146,7 +3146,7 @@ const STORIES=[
   [`放下手上的事，聽對方說完`,`Stop and hear them out`,[34,0,0,-5,0]],
   [`一邊做壽司一邊應着`,`Listen with half an ear while you work`,[0,0,0,0,0]],
   [`坦白說現在很忙，約對方打烊後再聊`,`Say you are busy and offer to talk after closing`,[22,0,0,0,-2]]]],
- [`{n}帶着孩子來，孩子想吃生魚，{n}卻不准。孩子開始大哭。`,`{n}'s child wants raw fish, {n} says no, and the crying starts.`,[
+ [`{n}帶着親戚的孩子來，孩子想吃生魚，{n}卻不准。孩子開始大哭。`,`{n} has brought a small cousin who wants raw fish. {n} says no, and the crying starts.`,[
   [`另外為孩子做一件熟食小壽司`,`Make the child a little cooked piece`,[22,-2,0,0,0]],
   [`站在{n}這邊，勸孩子長大再吃`,`Back {n} up and tell the child to wait`,[10,0,0,0,0]],
   [`用魚形的玩法逗孩子笑`,`Clown around with fish shapes to cheer the child up`,[14,0,-3,6,0]]]],
@@ -3345,7 +3345,7 @@ const PQ={};
  [`{n}合上書：「有一本書說，壽司最初是用來保存魚的方法，是真的嗎？」`,`{n} closes a book: "I read that sushi began as a way to preserve fish. Is that true?"`,'B',[`「是真的！我慢慢說給你聽。」`,`"It is! Let me tell you all about it."`],[`「書上說得對。」`,`"The book is right."`],[`「我只管做，不管歷史。」`,`"I just make it. History is not my job."`]],
  [`{n}嘆了口氣：「有人還書時，書頁都被茶弄濕了。」`,`{n} sighs: "Someone returned a book soaked with tea."`,'C',[`「真可惜，愛惜東西的人才明白你的心情。」`,`"What a pity. People who care for things know how you feel."`],[`「晾乾之後，也許還可以看。」`,`"Once it dries, it may still be readable."`],[`「一本書而已。」`,`"It is only a book."`]],
  [`{n}放下沉甸甸的袋子：「今天搬了三百本書，手都抬不起來。」`,`{n} puts down a heavy bag: "I moved three hundred books today. I can hardly lift my arms."`,'D',[`「辛苦了，今天的小菜算我的。」`,`"Well done. The side dish is on me today."`],[`「今天早點休息吧。」`,`"Get some rest tonight."`],[`「書又不重。」`,`"Books are not heavy."`]],
- [`{n}輕聲問：「我想在書店裏放一個角落，專門介紹你的壽司故事，可以嗎？」`,`{n} asks softly: "I would like a corner in my bookshop that tells the story of your sushi. May I?"`,'A',[`「當然，我把學師時的筆記也借給你。」`,`"Of course. I will even lend you my notes from my training."`],[`「好啊，寫好給我看看。」`,`"Sure. Show me when it is written."`],[`「我的故事沒有人想看。」`,`"Nobody wants to read about me."`]],
+ [`{n}輕聲說：「我的小書店快要開了，想留一個角落介紹你的壽司故事，可以嗎？」`,`{n} says softly: "My little bookshop opens soon. May I keep a corner for the story of your sushi?"`,'A',[`「當然，我把學師時的筆記也借給你。」`,`"Of course. I will even lend you my notes from my training."`],[`「好啊，寫好給我看看。」`,`"Sure. Show me when it is written."`],[`「我的故事沒有人想看。」`,`"Nobody wants to read about me."`]],
 ],
 18:[
  [`{n}說：「店裏那張枱的木紋很美，平時怎樣保養？」`,`{n} says: "The table in your shop has lovely grain. How do you look after it?"`,'B',[`「每晚用濕布順着木紋抹，再抹乾。」`,`"Every night I wipe along the grain with a damp cloth, then dry it."`],[`「勤力抹就可以了。」`,`"Just wipe it often."`],[`「壞了就換一張。」`,`"If it breaks, I buy another."`]],
